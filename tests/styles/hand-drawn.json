@@ -1,0 +1,55 @@
+{
+  "style": "hand-drawn",
+  "cardSelector": ".card[data-id=\"hand-drawn\"]",
+  "fpClass": "p-drawn",
+  "fonts": [
+    "Caveat",
+    "Patrick Hand",
+    "ZCOOL KuaiLe",
+    "Ma Shan Zheng",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "胶带条",
+      "selector": ".drawn-tape",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "便利贴",
+      "selector": ".drawn-note",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "涂鸦箭头",
+      "selector": ".drawn-arrow",
+      "min": 1,
+      "state": "motion"
+    }
+  ],
+  "neighbours": "与孟菲斯贴纸、侘寂慢读不混：手写字抖动边框便利贴胶带涂鸦箭头",
+  "material": {
+    "selector": ".sig-drawn",
+    "property": "backgroundColor",
+    "contains": "rgb(255, 253, 245)"
+  },
+  "motionCheck": {
+    "selector": ".drawn-arrow path",
+    "property": "animationName",
+    "contains": "drawn-stroke"
+  },
+  "sigTest": {
+    "name": "便利贴选择",
+    "steps": [
+      {
+        "click": ".drawn-note.n3"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "便利贴三"
+    }
+  }
+}

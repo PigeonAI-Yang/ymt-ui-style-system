@@ -1,0 +1,60 @@
+{
+  "style": "linear-dark",
+  "cardSelector": ".card[data-id=\"linear-dark\"]",
+  "fpClass": "p-linear",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "命令面板入口",
+      "selector": ".cmdk-open",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "Issue式列表行",
+      "selector": ".issue-row",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "快捷键标记kbd",
+      "selector": ".sig-linear kbd",
+      "min": 3,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与 Notion 白底文档、macOS 毛玻璃窗口不混：近黑细线+唯一靛蓝+等宽快捷键标记",
+  "material": {
+    "selector": ".sig-linear",
+    "property": "backgroundColor",
+    "contains": "rgb(13, 14, 16)"
+  },
+  "motionCheck": {
+    "selector": ".issue-row",
+    "property": "transitionDuration",
+    "contains": "0.15s"
+  },
+  "sigTest": {
+    "name": "命令面板打开过滤",
+    "steps": [
+      {
+        "click": ".cmdk-open"
+      },
+      {
+        "fill": [
+          ".cmdk-input",
+          "验收"
+        ]
+      }
+    ],
+    "expect": {
+      "selector": ".cmdk",
+      "visible": true,
+      "textIncludes": "验收表"
+    }
+  }
+}

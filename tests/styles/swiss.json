@@ -1,0 +1,48 @@
+{
+  "style": "swiss",
+  "cardSelector": ".card[data-id=\"swiss\"]",
+  "fpClass": "p-swiss",
+  "fonts": [
+    "Archivo",
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "红色编号系统",
+      "selector": ".swiss-grid span",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "海报大标题",
+      "selector": ".swiss-head b",
+      "min": 1,
+      "state": "layout"
+    }
+  ],
+  "neighbours": "与包豪斯三原色、扁平化磁贴不混：白底红黑大字严格网格编号系统",
+  "material": {
+    "selector": ".sig-swiss",
+    "property": "borderTopColor",
+    "contains": "rgb(226, 0, 26)"
+  },
+  "motionCheck": {
+    "selector": ".swiss-btn",
+    "property": "transitionDuration",
+    "contains": "0.05s"
+  },
+  "sigTest": {
+    "name": "网格显形",
+    "steps": [
+      {
+        "click": ".swiss-btn"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-swiss",
+      "classIncludes": "sig-on",
+      "textIncludes": "网格已显形"
+    }
+  }
+}

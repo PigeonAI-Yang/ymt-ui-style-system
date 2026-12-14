@@ -1,0 +1,118 @@
+# New style template — signature layer required
+# Copy this file, rename in snake_case, fill EVERY field, then add one row to registry.yaml.
+# A style is not colours+radius on a shared skeleton. If any signature field below
+# is empty, vague, or "same as other styles", the style is not finished.
+# Do not leave a field empty. If a value truly does not apply, write none and say why.
+
+name: new-style
+label: 新风格
+best_for: [填适用场景, 如工作台]
+keywords: [填关键词, 如极简]
+
+# 原版标志性特征清单:遮住名字靠什么认出它?逐条写原版的版式/组件/字体/材质/动效特征
+original_reference:
+  - 填原版特征1,如同色底面+双柔影凸起
+  - 填原版特征2
+  - 填原版特征3
+
+# 自有版式结构:桌面/平板/手机各自怎么组织,必须是本风格自己的结构
+# 禁止:标题栏+侧边栏+hero+指标+章节+条形图+阶段卡+清单的同一骨架换色
+signature_layout: 填桌面1180结构;平板768结构;手机390结构(导航形态必须体现本风格,不许通用药丸导航,不许悬浮遮挡正文)
+
+# 标志性组件:至少1个、最好3个,必须真实可交互,写清形态与状态
+signature_components:
+  - 填标志性组件1及交互,如命令面板⌘K唤起可键盘选择
+  - 填标志性组件2
+  - 填标志性组件3
+
+tokens:
+  background: "#ffffff"
+  surface: "#f5f5f5"
+  border: "1px solid #e0e0e0"
+  text: "#111111"
+  muted: "#666666"  # 自己的对比度达标色,禁止用opacity冒充
+  accent: "#000000"
+  accent_ink: "#ffffff"  # accent上的文字色,对比度≥4.5:1
+  chart_palette: ["#000000", "#666666", "#999999"]  # 只用本风格图表色
+  radius: 8px
+  shadow: none
+  chrome: 填窗口/标题栏形态,如红黄绿圆点只属于macOS,终端是命令提示符,报纸是刊头
+  background_decoration: 填背景装饰,如玻璃必须有光斑可折射,没有写none并说明
+
+typography:
+  font: 填正文字体名
+  display_font: 填标题/展示字体名
+  mono_font: none  # 没有写none
+  loading: 填真加载方式,如Google Fonts链接(display=swap)/系统字体栈/自托管;只写font-family名不加载=简化失败
+  chinese: 填中文对应字体及加载方式,必须与其它风格可区分,禁止全部回落同一字体
+  title_size: 28px
+  body_size: 14px
+  rule: 字体必须真加载;加载失败回退也要可读
+
+# 材质实现:怎么写出这种材质,不是渐变+阴影近似
+material: 填材质做法,如皮革颗粒SVG滤镜/玻璃折射边缘/手绘抖动线/黏土内高光体积;纯色风格写明无材质及理由
+
+# 图标系统:本风格自己的SVG图标语言
+icon_system: 填网格/描边或填充/处理方式,如24px网格描边双态;禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充
+
+components:
+  card: 填卡片怎么画(无卡片风格写用什么代替,如细线分节)
+  button: 填按钮怎么画及按下/选中状态
+  chart: 填图表怎么画(标志性图表形态,非一律4条圆角条)
+  checklist: 填清单怎么画及勾选状态
+  navigation: 填导航怎么画
+  mobile_navigation: 填手机端导航形态,必须体现本风格
+  section_number: 填章节序号怎么画
+  phase_card: 填阶段卡怎么画
+  pill: 填标签怎么画
+  code_block: 填代码块底色与字色
+
+motion:
+  signature: 填本风格标志性动效,如涟漪/故障抖动/打字机/弹簧形变/硬切;禁止同一套fade-in改名复用
+  fade_in: 200ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 动效按本定义执行;尊重prefers-reduced-motion;无JS时内容完整可见
+
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5  # 正文/muted/标签/按钮/色块文字在实际背景上都要达到,脚本审计清零
+  dark_mode: true  # 有深色变体才写true,并定义深色token;深底风格不等于有深色模式
+
+donts:  # 硬约束,不是气质描述;违反一条即失败
+  - 填本风格绝对不能出现的东西,如无渐变风格任何位置不得有渐变
+  - 不要同一骨架换色冒充本风格
+  - 不要文字/emoji凑图标,不要只写字体名不加载
+
+acceptance:  # 逐条验收,缺一不算完成
+  - 遮住名字能认出原版,且与相邻风格并排不混淆(写明最易混的邻居及区别)
+  - 桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的
+  - 至少一个标志性组件真实可交互,无死按钮/死清单
+  - 字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现
+  - 对比度脚本审计零组低于4.5:1(三档/深浅/预览/勾选状态)
+  - 导航不遮挡,无截断/换行错乱/横向溢出,手机自动切手机档,触控≥44px
+  - 完整内容不简化,小预览与完整案例同token同标志性层
+  - 专属CSS类名与案例class一致且已验证生效,无失效样式块
+
+# 执行状态机契约:本风格每状态专属输入/输出,通用定义见 ../execution-state-machine.yaml
+# 每状态 in 必须填本风格具体值(原版特征/版式/组件/字体/材质/图标/动效原文),out 必须填可检查的证据产物
+# 禁止25份复制同一段空话;out 与其它风格雷同即按同一骨架换色判定失败
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例;按intake→brief→reference→layout→components→typography→material→icons→motion→render→contrast_audit→signature_check→deliver顺序,任一硬门失败经fix_loop回退归属状态并重跑下游,无输出证据不得进入下一状态
+  states:
+    intake: {in: ["完整内容(不删减)+唯一风格名+本定义文件全文"], out: ["intake_record: style/内容章节清单与字数或哈希/交付面"]}
+    brief: {in: ["intake_record+best_for+donts"], out: ["design_brief六件事:谁用/何用/必现内容/风格/三档1180-768-390/验收办法"]}
+    reference: {in: ["填本风格original_reference逐条"], out: ["reference_checklist:每条特征的落点映射+最易混邻居及区别"]}
+    layout: {in: ["填本风格signature_layout原文"], out: ["layout_spec_1180/768/390逐档结构+与共享骨架差异说明"]}
+    components: {in: ["填本风格signature_components+components原文"], out: ["component_inventory+至少一个标志性组件真实交互证明"]}
+    typography: {in: ["填display/font/mono/loading/chinese原文"], out: ["font_loading_evidence真加载+中文可区分证据+回退说明"]}
+    material: {in: ["填本风格material+背景/面/阴影token"], out: ["material_implementation具体做法+截图可辨部位"]}
+    icons: {in: ["填本风格icon_system原文"], out: ["svg_icon_inventory逐位置SVG形态,无文字/emoji图标"]}
+    motion: {in: ["填motion.signature及各动效token"], out: ["motion_inventory+reduced-motion内容完整证据"]}
+    render: {in: ["前序全部输出+tokens+donts"], out: ["screenshot_1180/768/390+交互实操日志+专属类名生效证明"]}
+    contrast_audit: {in: ["三档截图+tokens+min_contrast"], out: ["contrast_report脚本审计failing_groups=0"]}
+    signature_check: {in: ["reference_checklist+acceptance+donts"], out: ["遮名辨识结论+邻居区分结论+donts逐条核查"]}
+    fix_loop: {in: ["任一状态fail证据与原因"], out: ["fix_record:failed_state/root_cause/change/states_rerun,回退重做"]}
+    deliver: {in: ["全部前序状态pass证据"], out: ["delivery_evidence_package全清单,缺一状态=未完成,未验项明说"]}

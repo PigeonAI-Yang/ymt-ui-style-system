@@ -1,0 +1,514 @@
+#!/usr/bin/env node
+// Frontend test suite for ymt-ui-style-system cases.
+// One style instance per run. Generic cases (state-machine must-verify list)
+// + per-style signature cases from tests/styles/<style>.json.
+// Exit 0 only if every case passes. A failing case names the state-machine
+// state to return to (fix_loop). Never edit a test to match a broken page:
+// fix the test only when the test itself is wrong, and say so in the report.
+//
+// Usage:
+//   cd tests && npm install        # playwright-core only, no browser download
+//   node run.mjs --style macos
+//   node run.mjs --style macos --url file:///path/to/index.html --out ../evidence/macos
+// Chromium: $CHROMIUM_PATH, else $PUPPETEER_EXECUTABLE_PATH, else
+// /opt/hatch/bin/hatch-chromium-sandbox, else playwright-core default.
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const skillRoot = path.resolve(here, '..');
+const args = process.argv.slice(2);
+const opt = (k, d) => { const i = args.indexOf(k); return i >= 0 ? args[i + 1] : d; };
+const style = opt('--style', 'macos');
+const defaultUrl = 'file://' + path.resolve(skillRoot, '../../ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html');
+const url = opt('--url', process.env.YMT_SELECTOR_URL || defaultUrl);
+const outDir = path.resolve(opt('--out', path.join(skillRoot, 'evidence', style)));
+const cfgPath = path.join(here, 'styles', `${style}.json`);
+if (!fs.existsSync(cfgPath)) { console.error(`No per-style test config: ${cfgPath}. Add tests/styles/${style}.json first (signature selectors/search/window buttons/fonts).`); process.exit(2); }
+const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+fs.mkdirSync(outDir, { recursive: true });
+
+const exe = process.env.CHROMIUM_PATH || process.env.PUPPETEER_EXECUTABLE_PATH ||
+  (fs.existsSync('/opt/hatch/bin/hatch-chromium-sandbox') ? '/opt/hatch/bin/hatch-chromium-sandbox' : undefined);
+const WIDTHS = [1180, 768, 390];
+const results = [];
+function record(id, state, name, pass, detail) {
+  results.push({ id, state, name, pass: !!pass, detail: String(detail ?? '') });
+  console.log(`${pass ? 'PASS' : 'FAIL'} [${state}] ${id} ${name}${detail ? ' — ' + detail : ''}`);
+}
+async function check(id, state, name, fn) {
+  try { const d = await fn(); record(id, state, name, true, d); }
+  catch (e) { record(id, state, name, false, e.message); }
+}
+const assert = (cond, msg) => { if (!cond) throw new Error(msg); };
+
+const browser = await chromium.launch({ executablePath: exe, args: ['--no-sandbox'] });
+async function openCase(viewportWidth, scheme = 'light') {
+  const ctx = await browser.newContext({
+    viewport: { width: Math.max(viewportWidth + 80, 430), height: 1000 },
+    colorScheme: scheme,
+    permissions: ['clipboard-read', 'clipboard-write'],
+  });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on('pageerror', e => errors.push(String(e)));
+  await page.goto(url);
+  await page.waitForTimeout(600);
+  await page.locator(`${cfg.cardSelector} .view-btn`).click();
+  await page.waitForTimeout(500);
+  // Drive the in-page width switcher to the tier under test.
+  const mode = viewportWidth === 1180 ? 'desktop' : viewportWidth === 768 ? 'tablet' : 'phone';
+  await page.locator(`#widthSeg button[data-wmode="${mode}"]`).click();
+  await page.waitForTimeout(500);
+  return { ctx, page, errors };
+}
+const fp = page => page.locator('#fpWrapPage .fp');
+
+// ---------- render: three tiers x light/dark, screenshots, no truncation/overflow/occlusion ----------
+for (const scheme of ['light', 'dark']) {
+  for (const w of WIDTHS) {
+    await check(`render-${scheme}-${w}`, 'render', `${scheme} ${w}px 打开/截图/无溢出无截断无遮挡`, async () => {
+      const { ctx, page, errors } = await openCase(w, scheme);
+      try {
+        assert(await fp(page).count() === 1, 'full case .fp not found');
+        assert((await fp(page).getAttribute('class')).includes(cfg.fpClass), `fp class missing ${cfg.fpClass}`);
+        const shot = path.join(outDir, `test-screenshot-${scheme}-${w}.png`);
+        await page.screenshot({ path: shot });
+        const m = await page.evaluate(() => {
+          const fp = document.querySelector('#fpWrapPage .fp');
+          const title = fp.querySelector('.fp-tb-title');
+          const h1 = fp.querySelector('h1');
+          let occluded = false;
+          if (h1) { const r = h1.getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, Math.min(r.top + 10, innerHeight - 5)); occluded = !!el && el !== h1 && !h1.contains(el) && !el.contains(h1); }
+          const clipped = [...fp.querySelectorAll('h1,h2,.fp-tb-title,button')].filter(e => e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX === 'visible').map(e => e.className + ':' + e.innerText.trim().slice(0, 20));
+          return {
+            docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+            titleTruncated: title ? title.scrollWidth > title.clientWidth + 1 : null,
+            titleText: title?.innerText, occluded, clipped: clipped.slice(0, 5),
+            widthValue: document.getElementById('widthValue')?.innerText,
+          };
+        });
+        assert(errors.length === 0, `pageerrors: ${errors.join('; ')}`);
+        assert(m.docOverflow <= 1, `horizontal overflow ${m.docOverflow}px`);
+        assert(!m.titleTruncated, `titlebar title truncated: ${m.titleText}`);
+        assert(!m.occluded, 'h1 occluded by floating layer');
+        assert(m.clipped.length === 0, `clipped text: ${m.clipped.join(', ')}`);
+        return `shot=${path.basename(shot)} widthValue=${m.widthValue}`;
+      } finally { await ctx.close(); }
+    });
+  }
+}
+
+// ---------- mobile auto-tier ----------
+await check('mobile-auto-tier', 'render', '手机视口打开自动切390档', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(url); await page.waitForTimeout(600);
+    await page.locator(`${cfg.cardSelector} .view-btn`).click(); await page.waitForTimeout(500);
+    const v = await page.evaluate(() => document.getElementById('widthValue')?.innerText);
+    assert(v === '390', `widthValue=${v}, expected 390`);
+    return `widthValue=${v}`;
+  } finally { await ctx.close(); }
+});
+
+// ---------- content completeness ----------
+await check('content-12-chapters', 'intake', '完整12章内容未简化', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const n = await fp(page).locator('.fp-sec-head').count();
+    assert(n === 12, `sections=${n}`);
+    return `sections=${n}`;
+  } finally { await ctx.close(); }
+});
+
+// ---------- signature elements + SVG icons ----------
+for (const sig of cfg.signature || []) {
+  await check(`signature-${sig.selector}`, sig.state || 'signature_check', `标志性元素: ${sig.name}`, async () => {
+    const { ctx, page } = await openCase(1180);
+    try {
+      const n = await fp(page).locator(sig.selector).count();
+      assert(n >= (sig.min || 1), `count=${n} < ${sig.min || 1}`);
+      return `count=${n}`;
+    } finally { await ctx.close(); }
+  });
+}
+await check('icons-svg', 'icons', '图标为SVG且无emoji凑图标', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const m = await fp(page).evaluate(el => ({
+      svgs: el.querySelectorAll('svg').length,
+      emoji: (el.innerText.match(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu) || []).length,
+    }));
+    assert(m.svgs >= 20, `svg count=${m.svgs}`);
+    assert(m.emoji === 0, `emoji in case text=${m.emoji}`);
+    return `svg=${m.svgs} emoji=${m.emoji}`;
+  } finally { await ctx.close(); }
+});
+
+// ---------- typography: fonts really loaded ----------
+await check('fonts-loaded', 'typography', '字体真加载(非只写名字)', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const m = await page.evaluate(async fonts => {
+      await document.fonts.ready;
+      const faces = [...document.fonts].map(f => ({ family: f.family, status: f.status }));
+      return fonts.map(name => ({ name, check: document.fonts.check(`16px "${name}"`), faces: faces.filter(f => f.family.includes(name)) }));
+    }, cfg.fonts || []);
+    const bad = m.filter(f => !f.check || (f.faces.length && !f.faces.some(x => x.status === 'loaded')));
+    assert(bad.length === 0, `not loaded: ${JSON.stringify(bad)} (offline sandbox font fetch may be the cause; that is a waivable item only with user waiver)`);
+    return m.map(f => `${f.name}:loaded`).join(' ');
+  } finally { await ctx.close(); }
+});
+
+// ---------- material ----------
+if (cfg.material) await check('material', 'material', '材质实现(计算样式)', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const prop = cfg.material.property || 'backdropFilter';
+    const want = cfg.material.contains || cfg.material.backdropFilterContains;
+    const v = await fp(page).locator(cfg.material.selector).first().evaluate((e, pr) => getComputedStyle(e)[pr], prop);
+    assert(v && String(v).includes(want), `${prop}=${v}, expected contains ${want}`);
+    return `${prop}=${v}`;
+  } finally { await ctx.close(); }
+});
+// ---------- signature component interaction (per-style) ----------
+if (cfg.sigTest) await check('signature-interaction', 'components', `标志性组件真交互: ${cfg.sigTest.name || ''}`, async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    for (const step of cfg.sigTest.steps || []) {
+      if (step.click) { const el = fp(page).locator(step.click).first(); await el.scrollIntoViewIfNeeded(); await el.click(); }
+      if (step.fill) await fp(page).locator(step.fill[0]).first().fill(step.fill[1]);
+      if (step.press) await page.keyboard.press(step.press);
+      if (step.hover) await fp(page).locator(step.hover).first().hover();
+      await page.waitForTimeout(step.wait || 350);
+    }
+    const ex = cfg.sigTest.expect || {};
+    const el = fp(page).locator(ex.selector).first();
+    assert(await el.count() === 1, `expect selector ${ex.selector} count=${await el.count()}`);
+    const m = await el.evaluate(e => ({ text: e.innerText || '', cls: String(e.className), display: getComputedStyle(e).display, visibility: getComputedStyle(e).visibility, pressed: e.getAttribute('aria-pressed') }));
+    if (ex.visible) assert(m.display !== 'none' && m.visibility !== 'hidden', `expected visible, got ${JSON.stringify(m)}`);
+    if (ex.textIncludes) assert(m.text.includes(ex.textIncludes), `text "${m.text.slice(0,80)}" missing "${ex.textIncludes}"`);
+    if (ex.classIncludes) assert(m.cls.includes(ex.classIncludes), `class "${m.cls}" missing "${ex.classIncludes}"`);
+    if (ex.pressed) assert(m.pressed === ex.pressed, `aria-pressed=${m.pressed}`);
+    return `steps=${(cfg.sigTest.steps||[]).length} expect ${ex.selector} ok text="${m.text.trim().slice(0,40)}"`;
+  } finally { await ctx.close(); }
+});
+if (cfg.motionCheck) await check('signature-motion', 'motion', '标志性动效计算样式', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const v = await fp(page).locator(cfg.motionCheck.selector).first().evaluate((e, pr) => getComputedStyle(e)[pr], cfg.motionCheck.property);
+    assert(v && !/^(none|0s|0ms)$/.test(String(v).trim()), `${cfg.motionCheck.property}=${v}`);
+    if (cfg.motionCheck.contains) assert(String(v).includes(cfg.motionCheck.contains), `${cfg.motionCheck.property}=${v} missing ${cfg.motionCheck.contains}`);
+    return `${cfg.motionCheck.property}=${v}`;
+  } finally { await ctx.close(); }
+});
+
+// ---------- interactions ----------
+await check('checklist-toggle', 'components', '清单勾选与进度更新', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const item = fp(page).locator('.fp-checklist li').first();
+    await item.scrollIntoViewIfNeeded(); await item.click(); await page.waitForTimeout(300);
+    const prog = await fp(page).locator('.fp-check-progress').innerText();
+    assert(/1\s*\/\s*7/.test(prog), `progress=${prog}`);
+    return `progress=${prog.replace(/\n/g, ' ')}`;
+  } finally { await ctx.close(); }
+});
+if (cfg.search) {
+  await check('search-filter', 'components', '搜索过滤章节', async () => {
+    const { ctx, page } = await openCase(1180);
+    try {
+      await fp(page).locator(cfg.search.input).fill(cfg.search.query); await page.waitForTimeout(400);
+      const vis = await fp(page).locator(cfg.search.links).evaluateAll(els => els.filter(e => e.offsetParent !== null).length);
+      assert(vis >= 1 && vis < 12, `visible links=${vis}`);
+      return `query=${cfg.search.query} visible=${vis}`;
+    } finally { await ctx.close(); }
+  });
+  await check('search-empty', 'components', '搜索无结果提示', async () => {
+    const { ctx, page } = await openCase(1180);
+    try {
+      await fp(page).locator(cfg.search.input).fill(cfg.search.emptyQuery); await page.waitForTimeout(400);
+      const shown = await fp(page).locator(cfg.search.noResults).evaluate(e => getComputedStyle(e).display !== 'none' && e.innerText.trim().length > 0);
+      assert(shown, 'no-results hint not shown');
+      return 'hint shown';
+    } finally { await ctx.close(); }
+  });
+}
+if (cfg.windowButtons) await check('window-buttons', 'components', '红黄绿按钮真交互(关/最小化/缩放/重开)', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const w = cfg.windowButtons;
+    await fp(page).locator(w.min).click(); await page.waitForTimeout(300);
+    assert(await fp(page).evaluate(e => e.classList.contains('mac-min')), 'minimize did not apply mac-min');
+    await fp(page).locator(w.min).click(); await page.waitForTimeout(300);
+    await fp(page).locator(w.zoom).click(); await page.waitForTimeout(300);
+    assert(await fp(page).evaluate(e => e.classList.contains('mac-zoom')), 'zoom did not apply mac-zoom');
+    await fp(page).locator(w.zoom).click(); await page.waitForTimeout(300);
+    await fp(page).locator(w.close).click(); await page.waitForTimeout(300);
+    assert(await fp(page).evaluate(e => e.classList.contains('mac-closed')), 'close did not apply mac-closed');
+    await fp(page).locator(w.reopen).click(); await page.waitForTimeout(300);
+    assert(!(await fp(page).evaluate(e => e.classList.contains('mac-closed'))), 'reopen did not restore');
+    return 'close/min/zoom/reopen all responded';
+  } finally { await ctx.close(); }
+});
+await check('copy-clipboard', 'components', '复制按钮真复制到剪贴板', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const btn = fp(page).locator('.fp-copy-btn').first();
+    await btn.scrollIntoViewIfNeeded(); await btn.click(); await page.waitForTimeout(500);
+    const clip = await page.evaluate(() => navigator.clipboard.readText()).catch(e => `ERR:${e.message}`);
+    assert(clip && !clip.startsWith('ERR:') && clip.length > 10, `clipboard=${String(clip).slice(0, 80)}`);
+    return `clipboard ${clip.length} chars`;
+  } finally { await ctx.close(); }
+});
+await check('hover-focus', 'motion', '悬停/聚焦状态', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    const lights = fp(page).locator('.mac-lights');
+    if (await lights.count()) {
+      await lights.hover(); await page.waitForTimeout(350);
+      const op = await fp(page).locator('.mac-light svg').first().evaluate(e => getComputedStyle(e).opacity);
+      assert(Number(op) > 0.5, `traffic-light hover symbol opacity=${op}`);
+    }
+    const btn = fp(page).locator('.fp-plan-btn');
+    // Programmatic .focus() correctly does not trigger :focus-visible;
+    // navigate by keyboard (Shift+Tab then Tab) like a real keyboard user.
+    await btn.focus(); await page.keyboard.press('Shift+Tab'); await page.keyboard.press('Tab'); await page.waitForTimeout(200);
+    const outline = await btn.evaluate(e => { const s = getComputedStyle(e); return s.outlineStyle + '/' + s.outlineWidth; });
+    assert(!outline.startsWith('none'), `focus outline=${outline}`);
+    return `hover symbol visible, focus outline=${outline}`;
+  } finally { await ctx.close(); }
+});
+
+// ---------- touch targets at phone tier ----------
+// Scope: every visible button/a/input/.fp-checklist li in the case (an input
+// inside a <label> is measured by its label hit area). BOTH dimensions must
+// be >=44px: a 36x44 target fails. Height-only judgement was a real hole
+// (macOS traffic lights at 36px wide passed) — do not weaken this back.
+await check('touch-targets-390', 'render', '手机档触控目标宽高均≥44px', async () => {
+  const { ctx, page } = await openCase(390);
+  try {
+    const m = await fp(page).evaluate(el => {
+      const targets = [...el.querySelectorAll('button,a,input,.fp-checklist li')]
+        .filter(e => e.offsetParent !== null)
+        .map(e => { const t = e.closest('label,button,a') || e; const r = t.getBoundingClientRect(); return { cls: String(e.className), text: (e.innerText || e.placeholder || e.getAttribute('aria-label') || '').trim().slice(0, 16), w: Math.round(r.width * 10) / 10, h: Math.round(r.height * 10) / 10 }; });
+      return {
+        checked: targets.length,
+        small: targets.filter(x => x.w < 44 || x.h < 44),
+        lights: targets.filter(x => x.cls.includes('mac-light')).map(x => `${x.w}x${x.h}`),
+        minW: Math.min(...targets.map(x => x.w)), minH: Math.min(...targets.map(x => x.h)),
+      };
+    });
+    assert(m.small.length === 0, `targets with width or height <44px: ${JSON.stringify(m.small.slice(0, 8))} (checked=${m.checked} lights=${m.lights.join(',')})`);
+    return `checked=${m.checked} minW=${m.minW} minH=${m.minH} lights=${m.lights.join(',')} all width&height >=44px`;
+  } finally { await ctx.close(); }
+});
+
+// ---------- spring / sliding-selection animation process ----------
+// Animation *process* is automatable and must never be listed as a waivable
+// unchecked item: really click a different chapter link, sample the sliding
+// pill's transform every animation frame, and assert it travels through
+// multiple intermediate positions and settles on the target. Asserting only
+// the end state does not verify the animation.
+if (cfg.spring) await check('spring-animation-process', 'motion', '弹簧选中蓝底动画过程逐帧采样', async () => {
+  const { ctx, page } = await openCase(1180);
+  try {
+    await page.waitForTimeout(700); // let any entry transition settle
+    const links = fp(page).locator(cfg.spring.links);
+    const targetIdx = cfg.spring.targetIndex ?? 4;
+    assert(await links.count() > targetIdx, `spring links=${await links.count()}`);
+    assert(await fp(page).locator(cfg.spring.pill).count() === 1, 'sliding pill not found before click');
+    // Install the rAF sampler BEFORE the real click so no frame is missed.
+    await page.evaluate(pillSel => {
+      const pill = document.querySelector(`#fpWrapPage .fp ${pillSel}`);
+      window.__springSamples = [];
+      const t0 = performance.now();
+      const tick = () => {
+        const cs = getComputedStyle(pill);
+        const m = new DOMMatrixReadOnly(cs.transform);
+        const r = pill.getBoundingClientRect();
+        window.__springSamples.push({ t: Math.round(performance.now() - t0), tx: Math.round(m.e * 100) / 100, ty: Math.round(m.f * 100) / 100, left: Math.round(r.left * 100) / 100, top: Math.round(r.top * 100) / 100, transition: cs.transitionProperty + ' ' + cs.transitionDuration });
+        if (performance.now() - t0 < 1100) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }, cfg.spring.pill);
+    await links.nth(targetIdx).click(); // real chapter switch
+    await page.waitForTimeout(1300);
+    const data = await page.evaluate(({ pillSel, linksSel, targetIdx }) => {
+      const fpEl = document.querySelector('#fpWrapPage .fp');
+      const pill = fpEl.querySelector(pillSel);
+      const active = fpEl.querySelector(`${linksSel}.fp-active`) || fpEl.querySelectorAll(linksSel)[targetIdx];
+      const pr = pill.getBoundingClientRect(), ar = active.getBoundingClientRect();
+      return {
+        samples: window.__springSamples || [],
+        activeText: active.innerText.trim(),
+        finalDelta: { dx: Math.round((pr.left - ar.left) * 100) / 100, dy: Math.round((pr.top - ar.top) * 100) / 100, dw: Math.round((pr.width - ar.width) * 100) / 100, dh: Math.round((pr.height - ar.height) * 100) / 100 },
+      };
+    }, { pillSel: cfg.spring.pill, linksSel: cfg.spring.links, targetIdx });
+    const s = data.samples;
+    const start = s[0], end = s[s.length - 1];
+    const axis = Math.abs(end.ty - start.ty) >= Math.abs(end.tx - start.tx) ? 'ty' : 'tx';
+    const dir = Math.sign(end[axis] - start[axis]) || 1;
+    const travel = Math.abs(end[axis] - start[axis]);
+    // Intermediate = a sampled position that is neither the start nor the
+    // settled end; spring overshoot past the target and the settle-back
+    // positions count (they are the process). An instant swap yields 0.
+    // Headless Chromium on this blur-heavy page renders ~12fps, so a 450ms
+    // transition yields only ~5 distinct positions; >=3 distinct
+    // intermediates + monotonic approach + overshoot/settle still separates
+    // a real spring from an end-state swap (0 intermediates).
+    const intermediates = [...new Set(s.map(x => Math.round(x[axis] * 2) / 2))]
+      .filter(v => Math.abs(v - start[axis]) > 0.5 && Math.abs(v - end[axis]) > 0.5);
+    // Reasonable approach: progress is monotonic until the spring peak
+    // (overshoot past the target is expected for a spring curve), then it
+    // settles back; the final samples must be stationary on the target.
+    const peakIdx = s.reduce((bi, x, i) => (dir * x[axis] > dir * s[bi][axis] ? i : bi), 0);
+    let monotonicToPeak = true;
+    for (let i = 1; i <= peakIdx; i++) if (dir * (s[i][axis] - s[i - 1][axis]) < -0.6) monotonicToPeak = false;
+    const overshoot = Math.round(dir * (s[peakIdx][axis] - end[axis]) * 100) / 100;
+    const tail = s.slice(-5).map(x => x[axis]);
+    const tailSpread = Math.round((Math.max(...tail) - Math.min(...tail)) * 100) / 100;
+    const summary = { axis, start: start?.[axis], end: end?.[axis], travel: Math.round(travel * 100) / 100, sampleCount: s.length, distinctIntermediates: intermediates.length, monotonicToPeak, overshoot, tailSpread, finalDelta: data.finalDelta, activeText: data.activeText, transition: s[0]?.transition };
+    // Save raw samples as evidence even if an assertion below fails.
+    fs.writeFileSync(path.join(outDir, 'spring-samples.json'), JSON.stringify({ style, ranAt: new Date().toISOString(), summary, samples: s }, null, 2) + '\n');
+    assert(s.length >= 15, `only ${s.length} rAF samples captured`);
+    assert(travel >= 60, `pill travel ${travel}px too small to prove sliding (start=${start[axis]} end=${end[axis]})`);
+    assert(intermediates.length >= 3, `only ${intermediates.length} distinct intermediate positions — animation process not observed (end-state only?)`);
+    assert(monotonicToPeak, 'pill did not approach target monotonically before spring peak');
+    assert(Math.abs(data.finalDelta.dx) <= 2 && Math.abs(data.finalDelta.dy) <= 2, `final pill/target misalignment ${JSON.stringify(data.finalDelta)}`);
+    assert(tailSpread <= 0.6, `pill still moving at end of sampling, tail spread=${tailSpread}px`);
+    return `samples=${s.length} travel=${summary.travel}px intermediates=${intermediates.length} overshoot=${overshoot}px monotonicToPeak=${monotonicToPeak} finalDelta=${data.finalDelta.dx},${data.finalDelta.dy} active=${data.activeText} raw=spring-samples.json`;
+  } finally { await ctx.close(); }
+});
+
+// ---------- contrast audit (scripted, composited backgrounds) ----------
+const contrastFn = () => {
+  const parse = c => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(',').map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const over = (fg, bg) => ({ r: fg.r * fg.a + bg.r * (1 - fg.a), g: fg.g * fg.a + bg.g * (1 - fg.a), b: fg.b * fg.a + bg.b * (1 - fg.a), a: 1 });
+  const lum = c => { const f = v => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); }; return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b); };
+  const fp = document.querySelector('#fpWrapPage .fp');
+  let checked = 0, min = 99; const failing = [];
+  for (const el of fp.querySelectorAll('*')) {
+    const text = [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim());
+    if (!text || el.offsetParent === null) continue;
+    const cs = getComputedStyle(el);
+    if (cs.visibility === 'hidden' || Number(cs.opacity) === 0) continue;
+    let fg = parse(cs.color); if (!fg) continue;
+    // composite background up the ancestor chain over white/black page base
+    let bg = { r: 255, g: 255, b: 255, a: 1 }; const chain = [];
+    for (let n = el; n && n !== document.body; n = n.parentElement) chain.unshift(n);
+    let opacity = 1;
+    for (const n of chain) { const s = getComputedStyle(n); opacity *= Number(s.opacity); const c = parse(s.backgroundColor); if (c && c.a > 0) bg = over(c, bg);
+      // Absolutely-positioned background layers (e.g. macOS sliding selection
+      // pill .mac-sel, pointer-events:none) paint under the text but are not
+      // ancestors; composite any such layer covering the text centre.
+      const r = el.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      for (const kid of n.children || []) { if (kid === el || kid.contains(el)) continue; const ks = getComputedStyle(kid); if (ks.position !== 'absolute') continue; const kr = kid.getBoundingClientRect(); if (cx < kr.left || cx > kr.right || cy < kr.top || cy > kr.bottom) continue; const kc = parse(ks.backgroundColor); if (kc && kc.a > 0) bg = over(kc, bg); } }
+    fg = { ...fg, a: fg.a * opacity };
+    if (cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text') {
+      bg = { r: 255, g: 255, b: 255, a: 1 };
+      for (const n of chain.slice(0, -1)) { const c = parse(getComputedStyle(n).backgroundColor); if (c && c.a > 0) bg = over(c, bg); }
+    }
+    // Gradient backgrounds/text: audit the worst-case colour stop, not
+    // transparent-on-white. Phase cards paint white text on an opaque
+    // linear-gradient (backgroundColor transparent) and gradient headlines
+    // use background-clip:text with transparent colour; both were ratio 1.
+    const stops = img => {
+      if (!img || img === 'none') return [];
+      // Only linear gradients form an opaque backdrop layer. Radial dot
+      // patterns (Memphis terrazzo) and orbs are decoration over the solid
+      // background-color, not the surface text sits on.
+      const starts = [...img.matchAll(/(linear|radial|conic)-gradient\(/g)];
+      const src = starts.filter((m, i) => m[1] === 'linear')
+        .map(m => img.slice(m.index, starts[starts.indexOf(m) + 1]?.index ?? img.length)).join(',');
+      if (!src) return [];
+      return [...src.matchAll(/rgba?\(([^)]+)\)/g)].map(m => parse(m[0])).filter(c => c && c.a >= 0.9);
+    };
+    let bgCandidates = [bg];
+    // Nearest opaque layer wins: a card's solid surface covers the page
+    // gradient behind it, so only the first gradient/solid met walking
+    // up from the text counts (the element's own gradient is its text
+    // fill when colour is transparent, handled below).
+    for (let i = chain.length - 1; i >= 0; i--) {
+      const n = chain[i], ns = getComputedStyle(n);
+      if (!(n === el && fg.a < 0.05)) {
+        const st = stops(ns.backgroundImage);
+        if (st.length) {
+          // Translucent panels above the gradient still darken it:
+          // composite every layer between gradient and text over each stop.
+          bgCandidates = st.map(c => {
+            let b = over(c, { r: 255, g: 255, b: 255, a: 1 });
+            for (const above of chain.slice(i + 1)) {
+              const ac = parse(getComputedStyle(above).backgroundColor);
+              if (ac && ac.a > 0) b = over(ac, b);
+            }
+            return b;
+          });
+          break;
+        }
+      }
+      const c = parse(ns.backgroundColor);
+      if (c && c.a >= 0.85) { bgCandidates = [bg]; break; }
+    }
+    let fgCandidates = [fg];
+    const clipText = cs.webkitBackgroundClip === 'text' || cs.backgroundClip === 'text';
+    if (clipText) {
+      // background-clip:text — the element's own background (gradient stops
+      // or solid colour) IS the text colour; the backdrop is the ancestor.
+      const st = stops(cs.backgroundImage);
+      const solid = parse(cs.backgroundColor);
+      fgCandidates = st.length ? st : (solid && solid.a > 0 ? [solid] : [fg]);
+      bgCandidates = [bg];
+      for (let i = chain.length - 2; i >= 0; i--) {
+        const ns = getComputedStyle(chain[i]);
+        const ast = stops(ns.backgroundImage);
+        if (ast.length) {
+          bgCandidates = ast.map(c => {
+            let b = over(c, { r: 255, g: 255, b: 255, a: 1 });
+            for (const above of chain.slice(i + 1, -1)) {
+              const ac = parse(getComputedStyle(above).backgroundColor);
+              if (ac && ac.a > 0) b = over(ac, b);
+            }
+            return b;
+          });
+          break;
+        }
+        const c = parse(ns.backgroundColor);
+        if (c && c.a >= 0.99) break;
+      }
+    } else if (fg.a < 0.05) {
+      const st = stops(cs.backgroundImage);
+      if (st.length) fgCandidates = st;
+    }
+    let ratio = 99;
+    for (const b of bgCandidates) for (const f of fgCandidates) {
+      const eff = over({ ...f, a: f.a * (fg.a < 0.05 ? opacity : 1) }, b);
+      const r = (Math.max(lum(eff), lum(b)) + 0.05) / (Math.min(lum(eff), lum(b)) + 0.05);
+      if (r < ratio) ratio = r;
+    }
+    checked++; if (ratio < min) min = ratio;
+    if (ratio < 4.5) failing.push({ cls: el.className, text: el.innerText.trim().slice(0, 24), ratio: Math.round(ratio * 100) / 100 });
+  }
+  return { checked, minRatio: Math.round(min * 100) / 100, failingGroups: failing.length, failing: failing.slice(0, 10) };
+};
+for (const scheme of ['light', 'dark']) for (const w of WIDTHS) {
+  await check(`contrast-${scheme}-${w}`, 'contrast_audit', `对比度脚本审计 ${scheme} ${w}px ≥4.5:1`, async () => {
+    const { ctx, page } = await openCase(w, scheme);
+    try {
+      const r = await page.evaluate(contrastFn);
+      assert(r.failingGroups === 0, `failing=${r.failingGroups} min=${r.minRatio} e.g. ${JSON.stringify(r.failing.slice(0, 3))}`);
+      return `checked=${r.checked} min=${r.minRatio}`;
+    } finally { await ctx.close(); }
+  });
+}
+
+await browser.close();
+const failed = results.filter(r => !r.pass);
+const report = { style, url, ranAt: new Date().toISOString(), total: results.length, passed: results.length - failed.length, failed: failed.length, results };
+fs.writeFileSync(path.join(outDir, 'test-results.json'), JSON.stringify(report, null, 2) + '\n');
+console.log(`\n${style}: ${report.passed}/${report.total} passed, ${failed.length} failed. Report: ${path.join(outDir, 'test-results.json')}`);
+if (failed.length) console.log('Return via fix_loop to: ' + [...new Set(failed.map(f => f.state))].join(' -> '));
+process.exit(failed.length ? 1 : 0);

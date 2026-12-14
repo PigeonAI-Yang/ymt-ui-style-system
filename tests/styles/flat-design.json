@@ -1,0 +1,46 @@
+{
+  "style": "flat-design",
+  "cardSelector": ".card[data-id=\"flat-design\"]",
+  "fpClass": "p-flat",
+  "fonts": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "纯色磁贴",
+      "selector": ".flat-tile",
+      "min": 4,
+      "state": "components"
+    },
+    {
+      "name": "扁平几何图形",
+      "selector": ".flat-art",
+      "min": 1,
+      "state": "material"
+    }
+  ],
+  "neighbours": "与 Material 阴影层级、瑞士网格不混：纯色磁贴无阴影无渐变深底白字",
+  "material": {
+    "selector": ".sig-flat",
+    "property": "boxShadow",
+    "contains": "none"
+  },
+  "motionCheck": {
+    "selector": ".flat-tile",
+    "property": "transitionDuration",
+    "contains": "0.15s"
+  },
+  "sigTest": {
+    "name": "磁贴选择",
+    "steps": [
+      {
+        "click": ".flat-tile.green"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "规则磁贴"
+    }
+  }
+}

@@ -1,0 +1,149 @@
+name: wabi-sabi
+label: 侘寂风
+best_for:
+- 内容
+- 品牌
+- 生活方式
+keywords:
+- 米灰
+- 留白
+- 手工
+tokens:
+  background: '#efece5'
+  surface: '#f7f4ee'
+  border: '1px solid #d8d2c4'
+  text: '#3a3630'
+  muted: '#6f675a'
+  accent: '#7a6a53'
+  radius: 4px
+  shadow: none
+typography:
+  font: Georgia
+  title_size: 30px
+  body_size: 16px
+  mono_font: none
+  display_font: Georgia/衬线
+  loading: Google Fonts真加载Source Serif 4
+  chinese: Noto Serif SC真加载,行高1.9
+  rule: 字体必须真加载(外链/系统栈写明),只写font-family名不加载=简化失败;加载失败回退也要可读
+components:
+  card: 米灰、不完美手工质感、大量留白、细线
+  button: 米灰底、细线框
+  chart: muted 陶土色条形
+  checklist: 手工感方框、勾选变陶土色
+  navigation: 极简文字导航
+motion:
+  fade_in: 400ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: false
+  signature: 400ms慢淡入,无计数无抬升
+  rule: 动效按本风格定义,禁止同一套fade-in改名复用;尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 16px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要用鲜艳色
+- 不要用硬阴影
+- 不要塞满页面
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+original_reference:
+- 大幅留白单列慢读
+- 手工纸纹不完美边缘
+- 米灰陶土低饱和
+- 减密度
+signature_layout: 慢读版式:单列窄文宽,章节间距大,指标弱化为行内数字;手机同单列,禁止仪表盘塞满
+signature_components:
+- 手工纸纹背景:SVG噪点极淡
+- 不完美分隔线:微抖手绘线SVG
+- 印章式小标记(陶土色)
+material: 米灰纸面+陶土色,无鲜艳色硬阴影;留白本身是材质
+icon_system: 极简线条SVG,陶土单色,少而精。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
+acceptance:
+- '遮住名字能认出原版: 遮名看留白纸纹慢读认出侘寂;塞满12章仪表盘即违反自身donts'
+- 桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色
+- 至少一个标志性组件真实可交互,无死按钮/死清单
+- 字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似
+- 正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零
+- 导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档
+- 完整内容不简化,小预览与完整案例同token同标志性层
+
+# 执行状态机契约:本风格每状态专属输入/输出,通用状态定义见 ../execution-state-machine.yaml
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:wabi-sabi;按intake→brief→reference→layout→components→typography→material→icons→motion→render→contrast_audit→signature_check→deliver顺序,任一硬门失败经fix_loop回退归属状态并重跑下游,无输出证据不得进入下一状态
+  states:
+    intake:
+      in:
+      - 完整内容(不删减)+唯一风格wabi-sabi(侘寂风)+styles/wabi-sabi.yaml全文
+      out:
+      - 'intake_record: style=wabi-sabi, 内容章节清单与字数/哈希, 交付面'
+    brief:
+      in:
+      - intake_record + best_for=['内容', '品牌', '生活方式'] + donts=['不要用鲜艳色', '不要用硬阴影', '不要塞满页面', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - 'design_brief六件事: 谁用/何用/必现内容/wabi-sabi/三档1180-768-390/验收办法(对比度脚本+遮名辨识)'
+    reference:
+      in:
+      - original_reference=['大幅留白单列慢读', '手工纸纹不完美边缘', '米灰陶土低饱和', '减密度']
+      out:
+      - 'reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)'
+    layout:
+      in:
+      - signature_layout=慢读版式:单列窄文宽,章节间距大,指标弱化为行内数字;手机同单列,禁止仪表盘塞满
+      out:
+      - 'layout_spec_1180/768/390: 按上列wabi-sabi自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明'
+    components:
+      in:
+      - signature_components=['手工纸纹背景:SVG噪点极淡', '不完美分隔线:微抖手绘线SVG', '印章式小标记(陶土色)']
+      - 'components={''card'': ''米灰、不完美手工质感、大量留白、细线'', ''button'': ''米灰底、细线框'', ''chart'': ''muted 陶土色条形'', ''checklist'': ''手工感方框、勾选变陶土色'', ''navigation'': ''极简文字导航''}'
+      out:
+      - 'component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮'
+    typography:
+      in:
+      - display=Georgia/衬线; font=Georgia; mono=none; loading=Google Fonts真加载Source Serif 4; chinese=Noto Serif SC真加载,行高1.9
+      out:
+      - 'font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明'
+    material:
+      in:
+      - material=米灰纸面+陶土色,无鲜艳色硬阴影;留白本身是材质
+      - tokens.background=#efece5; surface=#f7f4ee; shadow=none
+      out:
+      - 'material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明'
+    icons:
+      in:
+      - icon_system=极简线条SVG,陶土单色,少而精。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
+      out:
+      - 'svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列wabi-sabi图标语言; 无文字/emoji图标'
+    motion:
+      in:
+      - motion.signature=400ms慢淡入,无计数无抬升; fade_in=400ms; hover_lift=0px; bar_expand=True; count_up=False
+      out:
+      - 'motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据'
+    render:
+      in:
+      - layout/components/typography/material/icons/motion全部输出 + tokens + donts
+      out:
+      - 'screenshot_1180/768/390: wabi-sabi三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明'
+    contrast_audit:
+      in:
+      - '三档截图 + tokens={''background'': ''#efece5'', ''surface'': ''#f7f4ee'', ''border'': ''1px solid #d8d2c4'', ''text'': ''#3a3630'', ''muted'': ''#6f675a'', ''accent'': ''#7a6a53'', ''radius'': ''4px'', ''shadow'': ''none''} + min_contrast=4.5'
+      out:
+      - 'contrast_report: wabi-sabi三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1'
+    signature_check:
+      in:
+      - 'reference_checklist + acceptance=[''遮住名字能认出原版: 遮名看留白纸纹慢读认出侘寂;塞满12章仪表盘即违反自身donts'', ''桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色'', ''至少一个标志性组件真实可交互,无死按钮/死清单'', ''字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似'', ''正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零'', ''导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档'', ''完整内容不简化,小预览与完整案例同token同标志性层''] + donts=[''不要用鲜艳色'', ''不要用硬阴影'', ''不要塞满页面'', ''不要同一骨架换色冒充本风格'', ''不要文字/emoji凑图标,不要只写字体名不加载'']'
+      out:
+      - 'name_hidden_verdict: 遮名逐条对[''大幅留白单列慢读'', ''手工纸纹不完美边缘'', ''米灰陶土低饱和'', ''减密度'']打勾认出wabi-sabi; neighbour_distinction_verdict; donts逐条核查'
+    fix_loop:
+      in:
+      - wabi-sabi任一状态fail的证据与原因
+      out:
+      - 'fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过'
+    deliver:
+      in:
+      - 全部前序状态pass证据记录
+      out:
+      - 'delivery_evidence_package(wabi-sabi): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成'

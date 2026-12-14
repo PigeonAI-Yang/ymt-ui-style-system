@@ -1,0 +1,143 @@
+# YMT Infinite UI Style System
+
+## What a style is (read this first)
+
+- A style is **not** colours, radius and shadow on a shared skeleton. A style is a signature layer: its own layout structure, signature components, actually-loaded typography, material implementation, SVG icon system, and signature motion — recognisable with its name hidden, against the original style it imitates.
+- A 2026-12-14 audit proved why this rule exists: 25 cases built from thin definitions (8 colour tokens each) became one layout recoloured 25 times — same titlebar/sidebar/hero/stats/chapters/bars/phase-cards/checklist, one component set, two fonts actually loaded while the rest were named but never loaded, one icon set drawn five ways, materials approximated with gradient+shadow+blur, one fade-in renamed 25 times. Faithfully following a thin definition produces simplified cases. The definition file must therefore carry the signature layer, so following the file means following the original.
+- Never simplify complete content the user did not ask to simplify. Never ship a simplified sample preview when the user asked to see the full effect. The selector card preview must use the same tokens and signature layer as the full case it opens.
+
+## Separate content from style — without flattening style
+
+- Content model = semantic sections only (title, stats, chapters, checklist, buttons, charts), no colours/fonts/layout in it. Changing style never changes content; changing content never edits a style file.
+- Separation does **not** mean every style gets the same DOM. Each style file's `signature_layout` decides how the same content is structured: a newspaper gets masthead + multi-column + drop cap, a terminal gets command stream, wabi-sabi gets single-column slow reading with large whitespace, art deco gets a symmetry axis. If two styles would produce identical structure differing only in CSS variables, at least one is wrong.
+- Components likewise: each style must include at least one signature component that really works (Material FAB + ripple, Linear command palette, Notion blocks/slash menu, Fluent reveal light, terminal typing stream + blinking cursor, Stripe slanted gradient + real chart, newspaper masthead, pixel block bars, hand-drawn sticky notes). Rounded bars + pills + checkbox-and-progress in every style is a failed set.
+
+## Choose a style
+
+- Read `styles/registry.yaml` first; registry order and style ids are stable, do not rename or reorder existing styles.
+- Match style to purpose (daily workbench vs report vs cover), recommend durable low-noise for daily use, loud styles only for covers/one-offs. Fall back to `macos` when none is named. Ask only when two fit equally, showing names only.
+
+## The signature layer (every style, every case)
+
+Each `styles/<name>.yaml` must define, concretely and executably — no empty fields, no vague words like "premium/clean" alone:
+
+1. `original_reference` — the original style's signature features checklist (what makes it recognisable: e.g. neumorphism = same-colour surface + dual soft shadows; liquid glass = bright refractive floating capsules + dark text).
+2. `signature_layout` — desktop/tablet/mobile structure in this style's own terms, including its own navigation shape. Mobile must express the style (its navigation shape, card shape, type, colour, motion), never collapse into a generic stacked list or generic pill nav.
+3. `signature_components` — at least one, preferably three, signature components with real interaction and states (normal/hover/pressed/selected/disabled/empty/error). No dead buttons, no checklist that cannot be ticked, no button that is only text.
+4. `typography` — display/body/mono fonts **with loading method** (Google Fonts link, system stack, or self-hosted) and a distinguishable Chinese counterpart. Writing a font-family name without loading it is a simplification failure: Roboto/Segoe UI/Futura/Comic Sans/Georgia named-but-not-loaded, and all-Chinese-falling-back-to-one-font, were audit findings. Pixel style needs a pixel font; hand-drawn needs a handwriting font (incl. Chinese handwriting); newspaper/deco/wabi need real serif loading.
+5. `material` — how the material is implemented, not approximated: glass needs orbs/scene behind to refract; liquid glass needs refractive edges/highlights distinct from glassmorphism's deep frost; skeuomorphism needs leather/wood/metal texture + stitching; hand-drawn needs jittered strokes; clay needs inner-highlight volume; neumorphism needs same-colour dual shadows. Gradient+shadow+blur alone is not a material.
+6. `icon_system` — this style's own SVG icon language (grid, stroke/fill, treatment): SF-Symbols-like coloured tiles for macOS, Fluent icons, Material Symbols, Bauhaus geometry, pixel blocks, terminal command symbols. **Forbidden:** text/glyph/emoji as icons; one symbol set redrawn with different stroke widths passed off as 25 icon systems; macOS traffic lights or rainbow sidebar icons in non-macOS styles.
+7. `motion.signature` — this style's own motion (ripple, glitch, typing, spring morph, hard cut, slow fade…). Reusing one fade-in renamed per style is forbidden. Follow motion tokens exactly (no hover lift if defined 0, no count-up if off) and always respect `prefers-reduced-motion`, with content fully visible without JS/animation.
+8. `tokens` — every visible token from this style only: surface, border, radius, shadow, section number, sidebar icon, chart palette, phase card, pill, code block, callout, checklist box, button, window chrome, background decoration, `accent_ink` (contrast-checked text on accent). Never reuse a light style's card token on a dark/saturated style; never white text on a near-white card; shared blue-purple gradients across styles are a failure.
+9. `donts` — hard constraints, not flavour: a no-gradient style gets no gradient anywhere (headline, badges, phase cards included); a no-cards style gets ruled sections; a don't-fill-the-page style (wabi-sabi) must not become a dense dashboard.
+10. `acceptance` — including the name-hidden test (below).
+
+## Execution state machine (mandatory, no skipping)
+
+Authoritative definition: [`execution-state-machine.yaml`](execution-state-machine.yaml); human summary: [`STATE_MACHINE.md`](STATE_MACHINE.md). Every render/repair runs as **one state-machine instance for one style** — never a batch. Each style file's `execution.states` gives that style's own input/output contract per state; generic output text that does not reference the style's own contract values fails as recoloured skeleton.
+
+State flow, in order, each a hard gate:
+
+`intake → brief → reference → layout → components → typography → material → icons → motion → render → contrast_audit → signature_check → deliver`, with `fix_loop` entered from any failed gate.
+
+- **intake** — in: complete content (never pre-simplified) + one registry style + its definition file read in full. Out: intake record (style, content sections, count/hash, surface).
+- **brief** — in: intake record + best_for + donts. Out: six-item design brief incl. tiers 1180/768/390 and how it will be checked.
+- **reference** — in: `original_reference` + acceptance. Out: checklist mapping every original feature to a landing spot + neighbour confusion pairs.
+- **layout** — in: `signature_layout`. Out: 1180/768/390 layout specs in this style's own structure + diff vs shared skeleton. Same DOM recoloured, generic mobile pill nav, or occluding dock = fail here.
+- **components** — in: `signature_components` + `components`. Out: component inventory with states + proof ≥1 signature component really interacts. Dead/text-only buttons = fail.
+- **typography** — in: display/body/mono/loading/chinese. Out: font-loading evidence + distinguishable Chinese evidence. Named-but-not-loaded fonts, all-Chinese-one-fallback = fail.
+- **material** — in: `material` + background/surface/shadow tokens. Out: concrete implementation + where it is visible in render. Gradient+shadow+blur impersonating texture/refraction/jitter/volume = fail.
+- **icons** — in: `icon_system`. Out: SVG icon inventory in this style's language. Text/emoji icons, one set with changed stroke width, macOS traffic lights outside macOS = fail.
+- **motion** — in: `motion.signature` + motion tokens. Out: motion inventory + reduced-motion evidence. One fade-in renamed = fail.
+- **render** — in: all previous outputs + tokens + donts. Out: screenshots at 1180/768/390 actually opened (mobile auto-tier proof), interaction exercise log, proof style-specific CSS classes actually apply. Code-inspection-only, sample-based batch claims, dead style blocks = fail.
+- **contrast_audit** — in: screenshots + tokens. Out: scripted contrast report, zero groups <4.5:1 on actual composited background across tiers/schemes/previews/states. Eyeballing instead of script = fail.
+- **signature_check** — in: reference checklist + acceptance + donts. Out: name-hidden verdict per original feature, neighbour-distinction verdict, donts audit. Numeric pass but unrecognisable/confusable, or any signature layer missing = fail.
+- **fix_loop** — in: any fail evidence. Out: fix record (failed state, root cause, change, states rerun). Fix in the owning state, rerun it and all downstream states with new evidence; patching downstream only or skipping the failed state = fail.
+- **deliver** — in: pass evidence records for every previous state. Out: delivery evidence package (intake, brief, reference checklist, three-tier layouts, components, font/material/icon/motion evidence, three screenshots, interaction log, zero-failing contrast report, name-hidden + neighbour verdicts, donts audit, fix records, unchecked items named plainly). **Missing one state = not done**, however good it looks.
+
+Rules: no output evidence, no transition. Simplification is a failure verdict in its owning state, not a shortcut. A checker must reject missing evidence records, generic cross-style-identical outputs in layout/components/typography/material/icons/motion, and delivery without three screenshots + contrast report + name-hidden verdict.
+
+### Mandatory checker gate (entry + delivery)
+
+Calling this skill for any style render/repair means entering the state machine above — there is no other entry. Before claiming completion or delivering, the agent **must** run the checker script and get exit code 0:
+
+```bash
+# 1. At intake, generate the evidence package for the one style:
+python3 scripts/check_state_machine.py --init <style> --out evidence/<style>/evidence.json
+# 2. Fill every state with real evidence (screenshots saved as files,
+#    contrast report, name-hidden verdict, fix records, unchecked items).
+# 3. Before delivery, run the gate:
+python3 scripts/check_state_machine.py --style <style> --evidence evidence/<style>/evidence.json
+echo $?   # must be 0
+```
+
+- Non-zero exit = delivery forbidden, completion must not be claimed. Follow the script's output: return via `fix_loop` to the named owning state(s), rerun them and all downstream states with new evidence, then re-run the checker.
+- The checker validates: 14 states present in order, each verdict pass, inputs/outputs non-empty and referencing this style's own `execution` contract values (generic/placeholder/copied text fails), evidence files exist, render screenshots at 1180/768/390 exist, interaction log present, `contrast_report.failing_groups == 0` with `min_ratio >= 4.5`, name-hidden + neighbour verdicts, donts audit, well-formed fix records, unchecked items named.
+- **Frontend tests are part of the gate.** Before delivery, run the automated frontend test suite for this one style and record its result in the evidence package:
+
+```bash
+cd tests && npm install   # once; playwright-core + system Chromium
+node run.mjs --style <style>   # exit 0 only if every case passes
+```
+
+  The suite (`tests/run.mjs`, per-style config `tests/styles/<style>.json`, see `tests/README.md`) covers the must-verify list by actually running the page: 1180/768/390 x light/dark screenshots with no overflow/truncation/occlusion, mobile auto-tier, complete content, signature elements, SVG icons, fonts really loaded, material applied, checklist/search/window-button/copy-to-clipboard interaction, hover + keyboard focus, phone touch targets width AND height both >=44px (height-only judgement let 36x44 targets pass — a known hole), spring/sliding-selection animation process sampled per animation frame (real click + rAF transform sampling; animation process is automatable and must never be listed as a waivable unchecked item or asserted by end state only), and scripted contrast audit >=4.5:1 on composited backgrounds. The checker requires `deliver.test_results` pointing at a `test-results.json` with `failed == 0`; a failing case names the state to return to via fix_loop. Never edit a test to match a broken page — only when the test itself is wrong, and say so. Unchecked items no longer pass by being named: every `unchecked_items` entry needs a matching recorded user waiver (`deliver.waivers[{item,waived_by,reason}]`), and only waivable items (real-device Safari/iOS/Android rendering, font subsets with no real equivalent, clipboard read-back forbidden by permission) may be waived. Everything else is verified by the agent running the tests — never by asking the user to check.
+- **Standing waiver (Yang, 2026-12-14):** Yang said “OK OK，以后这种都是豁免掉了哈” and “这两项我豁免，macOS 过门”. Waivable items of the same kind — real-device Safari/iOS/Android rendering (incl. real-device frosted-glass/container-query behaviour the cloud browser cannot verify) and animation frame-by-frame screenshots beyond automated process sampling — are standing-waived (where an animation process can be sampled automatically, as with the macOS spring, sampling is must-verify and is not waived): record them automatically in `deliver.waivers[{item,waived_by:"Yang",reason,date}]` citing this standing waiver, without asking Yang again each time. This standing waiver covers **only** that waivable kind. Must-verify items the frontend tests can run (three tiers x light/dark, contrast, interaction, clipboard write, hover/focus, fonts really loaded, SVG icons, signature elements, no truncation/occlusion/overflow, complete content) are **never** waived by it: unchecked or failing must-verify items fail the gate and return via fix_loop.
+- Honest boundary: the script is a hard gate **inside this skill's workflow**, enforced by the agent running it and reporting its exit code. It is not a system-level interceptor that physically blocks a tool call if the agent never runs it — which is exactly why running it, and quoting its result, is a mandatory step of every delivery under this skill, and a delivery report without the checker's PASS line is incomplete.
+
+## Render a page
+
+- Build with `artifact.create_web_static` (fixed page) or `create_web_fullstack` (saved state). Pass content as the user wrote it; name the style file in the brief rather than pasting it whole.
+- Keep reference interactions (copy buttons with feedback, progress, checklist toggling with count) unless the style file redefines their form — form changes, function stays real. Checklist state is session-only unless saving was explicitly asked.
+- Design brief before building, six things: who for, what for, content that must appear, style, width tiers, how it will be checked. Flow: explore → converge → land with real content, real interactions, real check.
+- Picker/selector pages themselves: clean, macOS style, no explanatory-text piles; only style name, preview, actions; view/copy buttons in one design language at the card footer, never floating alone over imagery. Controls sit with existing buttons.
+- No previous-version/revision commentary inside deliverables; no time-sensitive news/prices/model names as long-lived copy.
+
+## Work one at a time, self-check, in order
+
+- Work through styles **one at a time in registry order** (or the user-agreed repair order), self-checking each before starting the next. Never batch-claim a set from representative samples; never deliver 25 knowing one fails.
+- For each style, actually open desktop 1180px, tablet 768px and mobile 390px and look — selector card, full page, phone tier. Mobile opening must auto-select the mobile tier; width switching must show all three tiers conveniently.
+- Verify no style-specific CSS block is dead from a mistyped class name (the hand-drawn `.p-hand` vs `p-drawn` block that never matched is the cautionary case): confirm the signature rules actually apply in the rendered page, not only in source.
+- Report honestly what was actually opened/checked and what was not (dark mode not screenshot, hover not verified, font blocked in check environment…). A builder audit pass is not user confirmation.
+
+## Highest design standard (non-negotiable checks)
+
+- **Name-hidden recognition:** hide the style name; it must still be recognisable as its original and not confusable with neighbours (glass vs liquid glass vs vaporwave; macOS vs Fluent vs liquid glass; clay vs neumorphism). Check against `original_reference`, not only numeric metrics.
+- **Contrast ≥4.5:1** for body, muted, pill/badge, button and coloured-tile text, on the actual composited background (gradient position, orb reach, opacity chain, gradient text), all tiers, light+dark, previews and checklist done states. Prove it with a scripted audit reaching zero failing groups — screenshots alone missed 368 light / 550 dark failing groups on 2026-12-14, mostly mobile/dark rules hard-coding light surfaces over dark tokens and muted text on saturated tiles. Mobile/dark surfaces must come from style tokens, never a shared light default. Never fake muted with opacity over unknown background.
+- **No occlusion:** navigation/dock/toolbar never floats over title or body text; it sits in flow or reserved space. Acceptance includes a no-occlusion look at mobile.
+- **No truncation/wrapping mess/horizontal overflow** at any tier; top navigation in one clean row on mobile; touch targets ≥44px in both width and height; search icons must not overlap placeholder text; preview bottom rows must not clip.
+- **Real interaction:** every button/checklist/tab/width switch responds; copy buttons really copy with feedback.
+- **Full fidelity:** complete content, real icons/charts, signature layer present. If full fidelity is heavy, say so and let the user choose — never silently substitute a reduced sample.
+
+## AI UI/UX knowledge (apply inside this skill)
+
+- AI is fast at exploring styles/colours/layouts, weak at judging real-phone usability — so check on real widths instead of guessing.
+- Content first, style second; describe visuals in concrete tokens (values, radius, shadow, sizes, spacing), not adjectives.
+- Responsive in three tiers with style-specific forms (desktop sidebar / tablet icon rail / mobile style-own navigation), verified by switching width.
+- Every component defined with states; acceptance on real mobile width before delivery.
+
+## Add a new style
+
+- Copy `styles/_template.yaml`, fill **every** field including the full signature layer and the `execution.states` input/output contract for every state, add one registry row. Do not edit SKILL.md or existing style files to add a style.
+- A new style whose definition is only colour tokens, or whose execution contract is generic copy-paste, is not finished. Test by running one full state-machine instance on an existing content model, then run the delivery checklist.
+
+## Delivery checklist (per style, all must pass)
+
+- [ ] State machine run for this one style with a pass evidence record for every state (intake→…→deliver); missing state = not done.
+- [ ] `scripts/check_state_machine.py --style <style> --evidence evidence/<style>/evidence.json` run before delivery and exited 0; PASS line quoted in the delivery report. Non-zero = not delivered, return via fix_loop.
+- [ ] `tests/run.mjs --style <style>` run and all cases passed (`test-results.json` failed=0 recorded in evidence); unchecked items only waivable ones with recorded user waivers.
+
+- [ ] Content unchanged, complete, not simplified; preview = full case tokens/signature.
+- [ ] Layout is this style's own structure (desktop/tablet/mobile), not shared skeleton recoloured.
+- [ ] ≥1 signature component present and really interactive; no dead controls.
+- [ ] Fonts actually loaded (incl. Chinese counterpart distinguishable); icons are this style's SVG system, no text/emoji icons.
+- [ ] Material implemented (texture/refraction/jitter/volume as applicable), not gradient approximation.
+- [ ] Motion is this style's signature; reduced-motion respected; content visible without JS.
+- [ ] Name-hidden test passes vs original and vs neighbouring styles.
+- [ ] Contrast script audit zero groups <4.5:1 across tiers/schemes/states/previews.
+- [ ] No occlusion, truncation, wrapping mess, horizontal overflow; mobile auto-tier; targets ≥44px in both dimensions.
+- [ ] Copy/checklist/width-switch interactions exercised; donts honoured everywhere.
+- [ ] Checked by opening 1180/768/390 and looking; unchecked items reported plainly, not implied passed.
+
+## Available connectors
+
+- Use `muse.connector_search` / `muse.skill_search` for related capabilities; if nothing fits, see [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md).

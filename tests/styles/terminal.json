@@ -1,0 +1,58 @@
+{
+  "style": "terminal",
+  "cardSelector": ".card[data-id=\"terminal\"]",
+  "fpClass": "p-terminal",
+  "fonts": [
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "闪烁块光标",
+      "selector": ".term-cursor",
+      "min": 1,
+      "state": "motion"
+    },
+    {
+      "name": "命令输入行",
+      "selector": ".term-input",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "命令输出流",
+      "selector": ".term-out",
+      "min": 1,
+      "state": "layout"
+    }
+  ],
+  "neighbours": "与赛博朋克霓虹 HUD、像素游戏框不混：黑底绿字等宽命令流+闪烁块光标",
+  "material": {
+    "selector": ".sig-terminal",
+    "property": "backgroundColor",
+    "contains": "rgb(0, 0, 0)"
+  },
+  "motionCheck": {
+    "selector": ".term-cursor",
+    "property": "animationName",
+    "contains": "term-blink"
+  },
+  "sigTest": {
+    "name": "终端命令回车",
+    "steps": [
+      {
+        "fill": [
+          ".term-input",
+          "help"
+        ]
+      },
+      {
+        "press": "Enter"
+      }
+    ],
+    "expect": {
+      "selector": ".term-out",
+      "textIncludes": "可用命令"
+    }
+  }
+}

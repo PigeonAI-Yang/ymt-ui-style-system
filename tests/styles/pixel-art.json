@@ -1,0 +1,53 @@
+{
+  "style": "pixel-art",
+  "cardSelector": ".card[data-id=\"pixel-art\"]",
+  "fpClass": "p-pixel",
+  "fonts": [
+    "Press Start 2P",
+    "VT323",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "像素字体标题",
+      "selector": ".pixel-title",
+      "min": 1,
+      "state": "typography"
+    },
+    {
+      "name": "游戏菜单",
+      "selector": ".pixel-menu button",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "像素块条",
+      "selector": ".pixel-bar",
+      "min": 1,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与终端命令流、赛博朋克 HUD 不混：像素字体像素块条游戏菜单硬边",
+  "material": {
+    "selector": ".sig-pixel",
+    "property": "boxShadow",
+    "contains": "6px 6px 0px"
+  },
+  "motionCheck": {
+    "selector": ".pixel-bar",
+    "property": "animationName",
+    "contains": "pixel-fill"
+  },
+  "sigTest": {
+    "name": "关卡菜单选择",
+    "steps": [
+      {
+        "click": ".pixel-menu button[data-sig-choice=accept]"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "关卡三"
+    }
+  }
+}

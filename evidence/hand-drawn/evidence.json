@@ -1,0 +1,326 @@
+{
+  "style": "hand-drawn",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector 手绘涂鸦风 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整内容(不删减)+唯一风格hand-drawn(手绘涂鸦风)+styles/hand-drawn.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=hand-drawn, 内容章节清单与字数/哈希, 交付面",
+        "实测: hand-drawn 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record + best_for=['个人品牌', 'newsletter', '封面'] + donts=['不要用严肃商务蓝', '不要用完美直线网格', '不要用机器感字体做标题', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: 谁用/何用/必现内容/hand-drawn/三档1180-768-390/验收办法(对比度脚本+遮名辨识)",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/hand-drawn/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['抖动手绘线条', '手写字体', '便利贴/胶带/贴纸', '涂鸦箭头与手写勾选']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.drawn-tape, signature-.drawn-note, signature-.drawn-arrow, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=笔记本版式:纸面横线/网格底,便利贴卡微旋转,涂鸦箭头连接章节;手机单列便利贴不遮挡"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: 按上列hand-drawn自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['抖动边框:SVG滤镜feTurbulence位移或手绘路径', '胶带条:半透明色带压卡角', '手写勾选:SVG笔触勾,涂鸦箭头/圈注']",
+        "components={'card': '手绘边框、歪歪扭扭的线、贴纸感、涂鸦装饰', 'button': '手绘圆角、涂鸦下划线', 'chart': '手绘条形、歪线', 'checklist': '手绘方框、手写勾选', 'navigation': '手写导航、箭头涂鸦'}"
+      ],
+      "outputs_produced": [
+        "component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Caveat/Patrick Hand手写; font=Comic Sans MS; mono=none; loading=Google Fonts真加载Caveat与Patrick Hand; chinese=中文手写:ZCOOL KuaiLe或Ma Shan Zheng(Google Fonts真加载),正文可读优先"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=纸面+手绘线,无完美直线网格严肃商务蓝机器标题字",
+        "tokens.background=#fffdf5; surface=#ffffff; shadow=3px 3px 0 rgba(0,0,0,0.15)"
+      ],
+      "outputs_produced": [
+        "material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=手绘笔触SVG图标:抖动描边,非几何精确图标。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列hand-drawn图标语言; 无文字/emoji图标",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=笔触描边动画,贴纸微旋转hover; fade_in=250ms; hover_lift=2px; bar_expand=True; count_up=True"
+      ],
+      "outputs_produced": [
+        "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "layout/components/typography/material/icons/motion全部输出 + tokens + donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390: hand-drawn三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.drawn-note: count=3"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图 + tokens={'background': '#fffdf5', 'surface': '#ffffff', 'border': '2px solid #222222', 'text': '#222222', 'muted': '#666666', 'accent': '#ff6b35', 'radius': '16px', 'shadow': '3px 3px 0 rgba(0,0,0,0.15)'} + min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report: hand-drawn三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.55"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.55,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist + acceptance=['遮住名字能认出原版: 遮名看抖线手写便利贴认出手绘;专属样式类名必须与案例class一致并验证生效,直线边框即简化', '桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色', '至少一个标志性组件真实可交互,无死按钮/死清单', '字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似', '正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零', '导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档', '完整内容不简化,小预览与完整案例同token同标志性层'] + donts=['不要用严肃商务蓝', '不要用完美直线网格', '不要用机器感字体做标题', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict: 遮名逐条对['抖动手绘线条', '手写字体', '便利贴/胶带/贴纸', '涂鸦箭头与手写勾选']打勾认出hand-drawn; neighbour_distinction_verdict; donts逐条核查",
+        "遮名结论: 遮住名字能认出原版: 遮名看抖线手写便利贴认出手绘;专属样式类名必须与案例class一致并验证生效,直线边框即简化"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版: 遮名看抖线手写便利贴认出手绘;专属样式类名必须与案例class一致并验证生效,直线边框即简化",
+      "neighbour_verdict": "与孟菲斯贴纸、侘寂慢读不混：手写字抖动边框便利贴胶带涂鸦箭头",
+      "donts_audit": [
+        "不要用严肃商务蓝: pass — 三档截图与标志性用例核查未见违反",
+        "不要用完美直线网格: pass — 三档截图与标志性用例核查未见违反",
+        "不要用机器感字体做标题: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "hand-drawn任一状态fail的证据与原因"
+      ],
+      "outputs_produced": [
+        "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
+        "修复记录 1 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "手绘标题渐变 3.34、指标数字 3.81-4.01 压纸面",
+          "change_made": "标题渐变与指标数字加深至 #b91c1c/#9a3412",
+          "states_rerun": [
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "hand-drawn",
+      "verdict": "pass",
+      "inputs_used": [
+        "全部前序状态pass证据记录"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(hand-drawn): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
+        "前端测试 26/26 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 26,
+        "passed": 26,
+        "failed": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "style": "art-deco",
+  "cardSelector": ".card[data-id=\"art-deco\"]",
+  "fpClass": "p-deco",
+  "fonts": [
+    "Cinzel",
+    "Marcellus",
+    "Noto Serif SC"
+  ],
+  "signature": [
+    {
+      "name": "扇形纹样",
+      "selector": ".deco-fan",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "菱形序号",
+      "selector": ".deco-dia",
+      "min": 3,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与拟物化皮革黄铜、复古报纸不混：黑金对称扇形菱形阶梯边框",
+  "material": {
+    "selector": ".sig-deco",
+    "property": "backgroundColor",
+    "contains": "rgb(10, 10, 10)"
+  },
+  "motionCheck": {
+    "selector": ".deco-fan path",
+    "property": "transitionDuration",
+    "contains": "1s"
+  },
+  "sigTest": {
+    "name": "金线展开",
+    "steps": [
+      {
+        "click": ".deco-btn[data-sig-toggle]"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-deco",
+      "classIncludes": "sig-on",
+      "textIncludes": "金线已展开"
+    }
+  }
+}

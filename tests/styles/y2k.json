@@ -1,0 +1,53 @@
+{
+  "style": "y2k",
+  "cardSelector": ".card[data-id=\"y2k\"]",
+  "fpClass": "p-y2k",
+  "fonts": [
+    "Nunito",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "铬色泡泡标题",
+      "selector": ".y2k-chrome",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "星芒贴纸",
+      "selector": ".y2k-star",
+      "min": 2,
+      "state": "components"
+    },
+    {
+      "name": "果冻按钮",
+      "selector": ".y2k-btn.jelly",
+      "min": 1,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与孟菲斯撞色、液态玻璃不混：铬色泡泡字+银灰塑料+星芒贴纸",
+  "material": {
+    "selector": ".sig-y2k",
+    "property": "backgroundColor",
+    "contains": "rgb(232, 232, 240)"
+  },
+  "motionCheck": {
+    "selector": ".y2k-star",
+    "property": "animationName",
+    "contains": "y2k-twinkle"
+  },
+  "sigTest": {
+    "name": "星芒闪烁关闭",
+    "steps": [
+      {
+        "click": ".y2k-btn[data-sig-toggle]"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-y2k",
+      "classIncludes": "sig-on",
+      "textIncludes": "已静止"
+    }
+  }
+}

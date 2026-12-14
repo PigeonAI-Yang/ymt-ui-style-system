@@ -1,0 +1,53 @@
+{
+  "style": "notion",
+  "cardSelector": ".card[data-id=\"notion\"]",
+  "fpClass": "p-notion",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "块拖拽柄",
+      "selector": ".notion-handle",
+      "min": 2,
+      "state": "components"
+    },
+    {
+      "name": "斜杠插入菜单",
+      "selector": ".notion-slash button",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "数据库灰标签",
+      "selector": ".notion-tag",
+      "min": 3,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与 Linear 近黑面板、Stripe 数据卡不混：白底文档+块结构+灰标签，无卡片无阴影无彩色",
+  "material": {
+    "selector": ".sig-notion",
+    "property": "backgroundColor",
+    "contains": "rgb(255, 255, 255)"
+  },
+  "motionCheck": {
+    "selector": ".sig-notion button",
+    "property": "transitionDuration",
+    "contains": "0.15s"
+  },
+  "sigTest": {
+    "name": "斜杠菜单插入块",
+    "steps": [
+      {
+        "click": ".notion-slash button"
+      }
+    ],
+    "expect": {
+      "selector": ".notion-inserted",
+      "textIncludes": "文本块"
+    }
+  }
+}

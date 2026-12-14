@@ -1,0 +1,5 @@
+name: "ymt-ui-style-system"
+title: "YMT Infinite UI Style System"
+description: "Render the same content in any UI style from a style registry, and add a new style by adding one definition file."
+category: "Work and knowledge"
+include_in_prompt: true

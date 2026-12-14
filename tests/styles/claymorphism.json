@@ -1,0 +1,47 @@
+{
+  "style": "claymorphism",
+  "cardSelector": ".card[data-id=\"claymorphism\"]",
+  "fpClass": "p-clay",
+  "fonts": [
+    "Nunito",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "黏土按钮",
+      "selector": ".clay-btn",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "马卡龙黏土块",
+      "selector": ".clay-tiles>div",
+      "min": 3,
+      "state": "material"
+    }
+  ],
+  "neighbours": "与新拟态同色浮雕、液态玻璃不混：粉彩黏土鼓面内高光彩色软影",
+  "material": {
+    "selector": ".sig-clay",
+    "property": "borderRadius",
+    "contains": "36px"
+  },
+  "motionCheck": {
+    "selector": ".clay-btn",
+    "property": "transitionDuration",
+    "contains": "0.3s"
+  },
+  "sigTest": {
+    "name": "黏土按压凹陷",
+    "steps": [
+      {
+        "click": ".clay-btn.pink"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-clay",
+      "classIncludes": "sig-on",
+      "textIncludes": "已压扁"
+    }
+  }
+}

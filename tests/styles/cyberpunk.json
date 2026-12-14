@@ -1,0 +1,55 @@
+{
+  "style": "cyberpunk",
+  "cardSelector": ".card[data-id=\"cyberpunk\"]",
+  "fpClass": "p-cyber",
+  "fonts": [
+    "Orbitron",
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "故障标题",
+      "selector": ".cyber-glitch",
+      "min": 1,
+      "state": "motion"
+    },
+    {
+      "name": "HUD数据读数",
+      "selector": ".cyber-readouts>div",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "扫描线",
+      "selector": ".cyber-scan",
+      "min": 1,
+      "state": "material"
+    }
+  ],
+  "neighbours": "与终端绿字命令流、蒸汽波落日不混：黑底霓虹青粉切角 HUD+故障标题",
+  "material": {
+    "selector": ".sig-cyber",
+    "property": "backgroundColor",
+    "contains": "rgb(7, 7, 15)"
+  },
+  "motionCheck": {
+    "selector": ".cyber-glitch",
+    "property": "animationName",
+    "contains": "cyber-jitter"
+  },
+  "sigTest": {
+    "name": "故障效果关闭",
+    "steps": [
+      {
+        "click": ".cyber-btn[data-sig-toggle]"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-cyber",
+      "classIncludes": "sig-on",
+      "textIncludes": "已关闭"
+    }
+  }
+}

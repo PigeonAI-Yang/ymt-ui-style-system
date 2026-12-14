@@ -1,0 +1,326 @@
+{
+  "style": "skeuomorphism",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector 拟物化风 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整内容(不删减)+唯一风格skeuomorphism(拟物化风)+styles/skeuomorphism.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=skeuomorphism, 内容章节清单与字数/哈希, 交付面",
+        "实测: skeuomorphism 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record + best_for=['怀旧', '工具类', '复古'] + donts=['不要用扁平纯色', '不要用霓虹', '不要用大圆角玻璃', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: 谁用/何用/必现内容/skeuomorphism/三档1180-768-390/验收办法(对比度脚本+遮名辨识)",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/skeuomorphism/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['皮质/木纹/金属真实纹理', '缝线装饰', '凹凸真实按钮深度', '黄铜/皮革配色']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.skeuo-plate, signature-.skeuo-btn, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=实物场景版式:木桌/皮面背景+纸面/金属面板,导航如实物工具栏;手机纹理保留但文字区垫纸面保可读"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: 按上列skeuomorphism自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['纹理实现:SVG噪点/木纹渐变+皮革颗粒滤镜,非纯渐变', '缝线:虚线描边沿面板边缘', '金属按钮:多层渐变+内高光+按下深度']",
+        "components={'card': '皮质木纹金属质感、真实按钮、缝线装饰', 'button': '金属质感、按下有深度', 'chart': '木纹底、金色条形', 'checklist': '皮质方框、金属勾选', 'navigation': '木纹导航栏、金属按钮'}"
+      ],
+      "outputs_produced": [
+        "component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Georgia衬线; font=Georgia; mono=none; loading=Google Fonts真加载Source Serif 4; chinese=Noto Serif SC真加载"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=真实材质:皮革颗粒/木纹/拉丝金属,投影符合光源;无扁平纯色霓虹大圆角玻璃",
+        "tokens.background=#3a2e25; surface=#5a4636; shadow=inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.5)"
+      ],
+      "outputs_produced": [
+        "material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=浮雕SVG图标:金属/皮革底+压印符号。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列skeuomorphism图标语言; 无文字/emoji图标",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=按压深度变化,无漂浮抬升; fade_in=200ms; hover_lift=0px; bar_expand=True; count_up=True"
+      ],
+      "outputs_produced": [
+        "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "layout/components/typography/material/icons/motion全部输出 + tokens + donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390: skeuomorphism三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.skeuo-btn: count=2"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图 + tokens={'background': '#3a2e25', 'surface': '#5a4636', 'border': '2px solid #2a1f18', 'text': '#f5e6d3', 'muted': '#c9b8a3', 'accent': '#d4af37', 'radius': '8px', 'shadow': 'inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.5)'} + min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report: skeuomorphism三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.77"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.77,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist + acceptance=['遮住名字能认出原版: 遮名看皮木金属缝线认出拟物;棕金渐变卡片即简化失败', '桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色', '至少一个标志性组件真实可交互,无死按钮/死清单', '字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似', '正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零', '导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档', '完整内容不简化,小预览与完整案例同token同标志性层'] + donts=['不要用扁平纯色', '不要用霓虹', '不要用大圆角玻璃', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict: 遮名逐条对['皮质/木纹/金属真实纹理', '缝线装饰', '凹凸真实按钮深度', '黄铜/皮革配色']打勾认出skeuomorphism; neighbour_distinction_verdict; donts逐条核查",
+        "遮名结论: 遮住名字能认出原版: 遮名看皮木金属缝线认出拟物;棕金渐变卡片即简化失败"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版: 遮名看皮木金属缝线认出拟物;棕金渐变卡片即简化失败",
+      "neighbour_verdict": "与扁平化纯色、装饰艺术黑金不混：皮革木纹黄铜缝线真实材质",
+      "donts_audit": [
+        "不要用扁平纯色: pass — 三档截图与标志性用例核查未见违反",
+        "不要用霓虹: pass — 三档截图与标志性用例核查未见违反",
+        "不要用大圆角玻璃: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "skeuomorphism任一状态fail的证据与原因"
+      ],
+      "outputs_produced": [
+        "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
+        "修复记录 1 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "黄铜铭牌/按钮渐变暗端压深字 3.12/3.68",
+          "change_made": "黄铜渐变提亮为 #f4dc96→#e0bc62→#cfa845",
+          "states_rerun": [
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "skeuomorphism",
+      "verdict": "pass",
+      "inputs_used": [
+        "全部前序状态pass证据记录"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(skeuomorphism): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
+        "前端测试 25/25 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 25,
+        "passed": 25,
+        "failed": 0
+      }
+    }
+  ]
+}

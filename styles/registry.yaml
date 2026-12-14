@@ -1,0 +1,130 @@
+# Style registry
+# Add a style by adding one row here and one file under styles/.
+# Do not edit SKILL.md or any other style file to add a style.
+
+styles:
+  - name: macos
+    label: macOS 风格
+    file: styles/macos.yaml
+    best_for: [报告, 方案, 分享给别人看]
+    keywords: [毛玻璃, 圆角, 浅深色自适应]
+  - name: linear-dark
+    label: Linear 暗色
+    file: styles/linear-dark.yaml
+    best_for: [工作台, 后台, 每天盯着看]
+    keywords: [极简, 暗色, 细线]
+  - name: notion
+    label: Notion 文档风
+    file: styles/notion.yaml
+    best_for: [文档, 内容多, 表格多]
+    keywords: [留白, 层级, 文档]
+  - name: stripe
+    label: Stripe 商务风
+    file: styles/stripe.yaml
+    best_for: [仪表盘, 数据报表, 给别人看]
+    keywords: [商务, 大数字, 图表]
+  - name: fluent
+    label: Windows Fluent 风
+    file: styles/fluent.yaml
+    best_for: [Windows 用户, 工作台]
+    keywords: [半透明, 活泼, 光感]
+  - name: material
+    label: Material 风
+    file: styles/material.yaml
+    best_for: [多人共用工具, 上手快]
+    keywords: [卡片, 阴影, 反馈清楚]
+  - name: terminal
+    label: 终端黑客风
+    file: styles/terminal.yaml
+    best_for: [代码, AI, 实测类工具]
+    keywords: [命令行, 等宽字体, 极客]
+  - name: brutalist
+    label: 粗野主义风
+    file: styles/brutalist.yaml
+    best_for: [封面, 活动页, 视觉冲击]
+    keywords: [大色块, 粗黑边, 超大字]
+  - name: glass
+    label: 玻璃拟态风
+    file: styles/glass.yaml
+    best_for: [首页, 登录页, 封面]
+    keywords: [半透明, 模糊, 光斑]
+  - name: neumorphism
+    label: 新拟态风
+    file: styles/neumorphism.yaml
+    best_for: [轻量工具, 柔和界面]
+    keywords: [柔和, 凸起, 浅灰]
+  - name: cyberpunk
+    label: 赛博朋克风
+    file: styles/cyberpunk.yaml
+    best_for: [游戏, AI 生成类, 封面]
+    keywords: [霓虹, 发光, 黑底]
+  - name: liquid-glass
+    label: 苹果液态玻璃风
+    file: styles/liquid-glass.yaml
+    best_for: [封面, 首页, 卡片]
+    keywords: [液态玻璃, 折射光, 通透]
+  - name: retro-newspaper
+    label: 复古报纸风
+    file: styles/retro-newspaper.yaml
+    best_for: [长文, 日报, 内容站]
+    keywords: [报纸, 衬线, 米白]
+  - name: bauhaus
+    label: 包豪斯风
+    file: styles/bauhaus.yaml
+    best_for: [封面, 品牌页, 艺术]
+    keywords: [三原色, 几何, 粗黑线]
+  - name: swiss
+    label: 瑞士国际主义风
+    file: styles/swiss.yaml
+    best_for: [报告, 海报, 网格排版]
+    keywords: [网格, 红色点缀, 超大字]
+  - name: memphis
+    label: 孟菲斯风
+    file: styles/memphis.yaml
+    best_for: [活动页, 年轻化产品, 封面]
+    keywords: [撞色, 波点, 锯齿]
+  - name: y2k
+    label: Y2K 千禧风
+    file: styles/y2k.yaml
+    best_for: [封面, 社交产品, 潮流]
+    keywords: [银色, 金属, 泡泡字]
+  - name: vaporwave
+    label: 蒸汽波风
+    file: styles/vaporwave.yaml
+    best_for: [音乐, 艺术, AI 生成类]
+    keywords: [紫粉渐变, 落日, 故障字]
+  - name: claymorphism
+    label: 黏土拟态风
+    file: styles/claymorphism.yaml
+    best_for: [轻量工具, 生活类, 可爱界面]
+    keywords: [黏土, 圆鼓鼓, 柔和]
+  - name: skeuomorphism
+    label: 拟物化风
+    file: styles/skeuomorphism.yaml
+    best_for: [怀旧, 工具类, 复古]
+    keywords: [皮质, 金属, 木纹]
+  - name: flat-design
+    label: 扁平化风
+    file: styles/flat-design.yaml
+    best_for: [后台, 工具, 耐看]
+    keywords: [纯色, 无阴影, 简洁]
+  - name: art-deco
+    label: 装饰艺术风
+    file: styles/art-deco.yaml
+    best_for: [品牌, 高端产品, 封面]
+    keywords: [黑金, 对称, 细金线]
+  - name: wabi-sabi
+    label: 侘寂风
+    file: styles/wabi-sabi.yaml
+    best_for: [内容, 品牌, 生活方式]
+    keywords: [米灰, 留白, 手工]
+  - name: pixel-art
+    label: 像素风
+    file: styles/pixel-art.yaml
+    best_for: [游戏, 极客产品, 封面]
+    keywords: [像素, 8-bit, 游戏]
+  - name: hand-drawn
+    label: 手绘涂鸦风
+    file: styles/hand-drawn.yaml
+    best_for: [个人品牌, newsletter, 封面]
+    keywords: [手写, 涂鸦, 贴纸]

@@ -1,0 +1,64 @@
+{
+  "cardSelector": ".card[data-id=\"macos\"]",
+  "fonts": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "fpClass": "p-macos",
+  "material": {
+    "backdropFilterContains": "blur",
+    "selector": ".fp-titlebar"
+  },
+  "neighbours": "Fluent 方角亚克力/Windows控件、液态玻璃悬浮胶囊与 macOS 红黄绿+彩色侧边栏图标不混",
+  "search": {
+    "emptyQuery": "不存在的章节xyz",
+    "input": ".mac-search",
+    "links": ".fp-sidebar .fp-nav a",
+    "noResults": ".mac-no-results",
+    "query": "验收"
+  },
+  "signature": [
+    {
+      "min": 3,
+      "name": "红黄绿窗口按钮",
+      "selector": ".mac-lights .mac-light",
+      "state": "components"
+    },
+    {
+      "min": 1,
+      "name": "工具栏搜索框",
+      "selector": ".mac-search",
+      "state": "components"
+    },
+    {
+      "min": 1,
+      "name": "半透明侧边栏",
+      "selector": ".fp-sidebar",
+      "state": "layout"
+    },
+    {
+      "min": 12,
+      "name": "彩色侧边栏SVG图标",
+      "selector": ".fp-sidebar .fp-ico svg",
+      "state": "icons"
+    },
+    {
+      "min": 1,
+      "name": "系统蓝胶囊主按钮",
+      "selector": ".fp-plan-btn",
+      "state": "components"
+    }
+  ],
+  "style": "macos",
+  "windowButtons": {
+    "close": ".mac-close",
+    "min": ".mac-min-btn",
+    "reopen": ".mac-reopen",
+    "zoom": ".mac-zoom-btn"
+  },
+  "spring": {
+    "pill": ".mac-sel",
+    "links": ".fp-sidebar .fp-nav a",
+    "targetIndex": 4
+  }
+}

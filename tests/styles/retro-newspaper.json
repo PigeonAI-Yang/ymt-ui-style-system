@@ -1,0 +1,53 @@
+{
+  "style": "retro-newspaper",
+  "cardSelector": ".card[data-id=\"retro-newspaper\"]",
+  "fpClass": "p-paper",
+  "fonts": [
+    "Playfair Display",
+    "Source Serif 4",
+    "Noto Serif SC"
+  ],
+  "signature": [
+    {
+      "name": "报纸刊头",
+      "selector": ".paper-masthead",
+      "min": 1,
+      "state": "layout"
+    },
+    {
+      "name": "双线规则",
+      "selector": ".paper-rule",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "首字下沉",
+      "selector": ".paper-drop",
+      "min": 1,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与侘寂慢读、手绘笔记本不混：刊头双线+分栏+首字下沉+油墨黑",
+  "material": {
+    "selector": ".sig-paper",
+    "property": "backgroundColor",
+    "contains": "rgb(253, 251, 245)"
+  },
+  "motionCheck": {
+    "selector": ".sig-paper button",
+    "property": "transitionDuration",
+    "contains": "0.15s"
+  },
+  "sigTest": {
+    "name": "分栏切换",
+    "steps": [
+      {
+        "click": ".sig-paper button[data-sig-choice=one]"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "单栏"
+    }
+  }
+}

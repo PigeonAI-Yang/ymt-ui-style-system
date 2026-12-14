@@ -1,0 +1,54 @@
+{
+  "style": "brutalist",
+  "cardSelector": ".card[data-id=\"brutalist\"]",
+  "fpClass": "p-brutalist",
+  "fonts": [
+    "Archivo Black",
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "跑马灯横幅",
+      "selector": ".brutal-marquee",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "粗黑表格",
+      "selector": ".brutal-table",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "原始链接蓝",
+      "selector": ".brutal-link",
+      "min": 1,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与包豪斯三原色构成、孟菲斯撞色贴纸不混：黄底粗黑边硬阴影超大字原始链接",
+  "material": {
+    "selector": ".sig-brutal",
+    "property": "boxShadow",
+    "contains": "6px 6px 0px"
+  },
+  "motionCheck": {
+    "selector": ".brutal-track",
+    "property": "animationName",
+    "contains": "brutal-scroll"
+  },
+  "sigTest": {
+    "name": "跑马灯暂停",
+    "steps": [
+      {
+        "click": ".brutal-btn"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-brutal",
+      "classIncludes": "sig-on",
+      "textIncludes": "已暂停"
+    }
+  }
+}

@@ -1,0 +1,33 @@
+PASS [render] render-light-1180 light 1180px 打开/截图/无溢出无截断无遮挡 — shot=test-screenshot-light-1180.png widthValue=1180
+PASS [render] render-light-768 light 768px 打开/截图/无溢出无截断无遮挡 — shot=test-screenshot-light-768.png widthValue=768
+PASS [render] render-light-390 light 390px 打开/截图/无溢出无截断无遮挡 — shot=test-screenshot-light-390.png widthValue=390
+PASS [render] render-dark-1180 dark 1180px 打开/截图/无溢出无截断无遮挡 — shot=test-screenshot-dark-1180.png widthValue=1180
+PASS [render] render-dark-768 dark 768px 打开/截图/无溢出无截断无遮挡 — shot=test-screenshot-dark-768.png widthValue=768
+PASS [render] render-dark-390 dark 390px 打开/截图/无溢出无截断无遮挡 — shot=test-screenshot-dark-390.png widthValue=390
+PASS [render] mobile-auto-tier 手机视口打开自动切390档 — widthValue=390
+PASS [intake] content-12-chapters 完整12章内容未简化 — sections=12
+PASS [components] signature-.mac-lights .mac-light 标志性元素: 红黄绿窗口按钮 — count=3
+PASS [components] signature-.mac-search 标志性元素: 工具栏搜索框 — count=1
+PASS [layout] signature-.fp-sidebar 标志性元素: 半透明侧边栏 — count=1
+PASS [icons] signature-.fp-sidebar .fp-ico svg 标志性元素: 彩色侧边栏SVG图标 — count=12
+PASS [components] signature-.fp-plan-btn 标志性元素: 系统蓝胶囊主按钮 — count=1
+PASS [icons] icons-svg 图标为SVG且无emoji凑图标 — svg=35 emoji=0
+PASS [typography] fonts-loaded 字体真加载(非只写名字) — Inter:loaded Noto Sans SC:loaded
+PASS [material] material 材质实现(backdrop-filter) — backdropFilter=blur(20px) saturate(1.8)
+PASS [components] checklist-toggle 清单勾选与进度更新 — progress=练习进度 1 / 7
+PASS [components] search-filter 搜索过滤章节 — query=验收 visible=1
+PASS [components] search-empty 搜索无结果提示 — hint shown
+PASS [components] window-buttons 红黄绿按钮真交互(关/最小化/缩放/重开) — close/min/zoom/reopen all responded
+PASS [components] copy-clipboard 复制按钮真复制到剪贴板 — clipboard 181 chars
+PASS [motion] hover-focus 悬停/聚焦状态 — hover symbol visible, focus outline=solid/2px
+FAIL [render] touch-targets-390 手机档触控目标宽高均≥44px — targets with width or height <44px: [{"cls":"mac-light mac-close","text":"关闭窗口","w":36,"h":44},{"cls":"mac-light mac-min-btn","text":"最小化窗口","w":36,"h":44},{"cls":"mac-light mac-zoom-btn","text":"缩放窗口，收起或展开侧边栏","w":36,"h":44}] (checked=24 lights=36x44,36x44,36x44)
+FAIL [motion] spring-animation-process 弹簧选中蓝底动画过程逐帧采样 — only 2 distinct intermediate positions — animation process not observed (end-state only?)
+PASS [contrast_audit] contrast-light-1180 对比度脚本审计 light 1180px ≥4.5:1 — checked=267 min=4.7
+PASS [contrast_audit] contrast-light-768 对比度脚本审计 light 768px ≥4.5:1 — checked=261 min=4.7
+PASS [contrast_audit] contrast-light-390 对比度脚本审计 light 390px ≥4.5:1 — checked=256 min=4.7
+PASS [contrast_audit] contrast-dark-1180 对比度脚本审计 dark 1180px ≥4.5:1 — checked=267 min=4.7
+PASS [contrast_audit] contrast-dark-768 对比度脚本审计 dark 768px ≥4.5:1 — checked=261 min=4.7
+PASS [contrast_audit] contrast-dark-390 对比度脚本审计 dark 390px ≥4.5:1 — checked=256 min=4.7
+
+macos: 28/30 passed, 2 failed. Report: /tmp/macos-tightened-before/test-results.json
+Return via fix_loop to: render -> motion

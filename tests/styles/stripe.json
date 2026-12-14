@@ -1,0 +1,52 @@
+{
+  "style": "stripe",
+  "cardSelector": ".card[data-id=\"stripe\"]",
+  "fpClass": "p-stripe",
+  "fonts": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "斜切渐变带",
+      "selector": ".stripe-band",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "真实折线面积图",
+      "selector": ".stripe-chart",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "状态标签数据表",
+      "selector": ".stripe-pill",
+      "min": 2,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与 Material 涟漪 FAB、Notion 文档不混：白卡细边+紫色+斜切渐变带+真实图表",
+  "material": {
+    "selector": ".sig-stripe",
+    "property": "boxShadow",
+    "contains": "rgba(16, 24, 40"
+  },
+  "motionCheck": {
+    "selector": ".stripe-line",
+    "property": "animationName",
+    "contains": "stripe-draw"
+  },
+  "sigTest": {
+    "name": "图表数据点切换",
+    "steps": [
+      {
+        "click": ".stripe-points button[data-sig-choice=accept]"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "对比度脚本清零"
+    }
+  }
+}

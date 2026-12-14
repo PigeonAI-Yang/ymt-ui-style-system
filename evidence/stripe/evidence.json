@@ -1,0 +1,326 @@
+{
+  "style": "stripe",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector Stripe 商务风 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整内容(不删减)+唯一风格stripe(Stripe 商务风)+styles/stripe.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=stripe, 内容章节清单与字数/哈希, 交付面",
+        "实测: stripe 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record + best_for=['仪表盘', '数据报表', '给别人看'] + donts=['不要用黑底', '不要用霓虹', '不要用粗黑边', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: 谁用/何用/必现内容/stripe/三档1180-768-390/验收办法(对比度脚本+遮名辨识)",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/stripe/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['白卡细边轻阴影+紫#635bff', '斜切彩色渐变网格英雄区', '大数字指标+真实图表', '顶部导航紫下划线']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.stripe-band, signature-.stripe-chart, signature-.stripe-pill, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=桌面:顶部导航+斜切渐变英雄带+数据仪表盘网格;平板:指标2列;手机:顶栏折叠,指标逐张堆叠,图表全宽"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: 按上列stripe自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['斜切渐变网格:clip-path斜切+多色渐变网格(紫/青/橙)作英雄背景', '真实图表:折线/面积图SVG带坐标轴与hover数值提示,非4条圆角条充数', '数据表:金额等宽右对齐,状态标签绿/灰']",
+        "components={'card': '白卡、细边框、轻阴影', 'button': '紫色填充、圆角 8px', 'chart': '蓝紫柔和渐变条形', 'checklist': '圆角方框、勾选变紫', 'navigation': '顶部导航、当前页紫色下划线'}"
+      ],
+      "outputs_produced": [
+        "component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Inter(近sohne气质); font=Inter; mono=none; loading=Google Fonts真加载Inter; chinese=Noto Sans SC(Google Fonts)"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=干净商务面:白卡+1px#e3e8ee边+轻阴影;渐变只用于英雄斜切带与图表",
+        "tokens.background=#f6f9fc; surface=#ffffff; shadow=0 1px 3px rgba(0,0,0,0.06)"
+      ],
+      "outputs_produced": [
+        "material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=实心小图标SVG:紫/灰单色,16px,无彩色圆角底。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列stripe图标语言; 无文字/emoji图标",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=顺滑:200ms淡入,图表线条描边动画,数字计数; fade_in=200ms; hover_lift=2px; bar_expand=True; count_up=True"
+      ],
+      "outputs_produced": [
+        "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "layout/components/typography/material/icons/motion全部输出 + tokens + donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390: stripe三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.stripe-chart: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图 + tokens={'background': '#f6f9fc', 'surface': '#ffffff', 'border': '1px solid #e3e8ee', 'text': '#1a1f36', 'muted': '#697386', 'accent': '#635bff', 'radius': '8px', 'shadow': '0 1px 3px rgba(0,0,0,0.06)'} + min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report: stripe三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.63"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.63,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist + acceptance=['遮住名字能认出原版: 遮名看斜切渐变+紫+大数字图表认出Stripe;与Material(涟漪/FAB)不混', '桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色', '至少一个标志性组件真实可交互,无死按钮/死清单', '字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似', '正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零', '导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档', '完整内容不简化,小预览与完整案例同token同标志性层'] + donts=['不要用黑底', '不要用霓虹', '不要用粗黑边', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict: 遮名逐条对['白卡细边轻阴影+紫#635bff', '斜切彩色渐变网格英雄区', '大数字指标+真实图表', '顶部导航紫下划线']打勾认出stripe; neighbour_distinction_verdict; donts逐条核查",
+        "遮名结论: 遮住名字能认出原版: 遮名看斜切渐变+紫+大数字图表认出Stripe;与Material(涟漪/FAB)不混"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版: 遮名看斜切渐变+紫+大数字图表认出Stripe;与Material(涟漪/FAB)不混",
+      "neighbour_verdict": "与 Material 涟漪 FAB、Notion 文档不混：白卡细边+紫色+斜切渐变带+真实图表",
+      "donts_audit": [
+        "不要用黑底: pass — 三档截图与标志性用例核查未见违反",
+        "不要用霓虹: pass — 三档截图与标志性用例核查未见违反",
+        "不要用粗黑边: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "stripe任一状态fail的证据与原因"
+      ],
+      "outputs_produced": [
+        "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
+        "修复记录 1 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "审计脚本不认渐变背景/渐变字(白字压阶段渐变卡算成白底 ratio=1);修正审计取最近不透明层渐变最差色标后, Stripe 标题渐变最浅色标 #635bff 对白底真实 4.45:1",
+          "change_made": "tests/run.mjs 对比度审计按最近不透明层+渐变最差色标计算; Stripe .fp-grad 渐变加深为 #4f46e5→#006d85",
+          "states_rerun": [
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "stripe",
+      "verdict": "pass",
+      "inputs_used": [
+        "全部前序状态pass证据记录"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(stripe): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
+        "前端测试 26/26 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 26,
+        "passed": 26,
+        "failed": 0
+      }
+    }
+  ]
+}

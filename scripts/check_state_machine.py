@@ -1,0 +1,423 @@
+#!/usr/bin/env python3
+"""State-machine delivery gate for ymt-ui-style-system.
+
+Usage:
+  check_state_machine.py --init macos --out evidence/macos/evidence.json
+  check_state_machine.py --style macos --evidence evidence/macos/evidence.json
+
+Exit 0 only when the evidence package proves every state ran, in order,
+with this style's own contract values, real evidence files, three-tier
+screenshots, a zero-failing contrast report, and a name-hidden verdict.
+Any missing/failing item exits non-zero and names the state to return to
+(fix_loop -> owning state). Delivery is forbidden on non-zero exit.
+
+Evidence package format (JSON, UTF-8):
+{
+  "style": "macos",
+  "surface": "selector case / page / report ...",
+  "states": [
+    {"state": "intake", "style": "macos", "verdict": "pass",
+     "inputs_used": ["... this style's contract values ..."],
+     "outputs_produced": ["... concrete evidence, not placeholders ..."],
+     "checked_at_widths": [1180, 768, 390],
+     "evidence_files": ["relative/or/absolute/path"]},
+    "... brief, reference, layout, components, typography, material,",
+    "... icons, motion,",
+    {"state": "render", "screenshots": {"1180": "shot-1180.png",
+      "768": "shot-768.png", "390": "shot-390.png"},
+     "interaction_log": ["clicked ... -> ..."]},
+    {"state": "contrast_audit",
+     "contrast_report": {"failing_groups": 0, "min_ratio": 4.7,
+                         "file": "contrast-report.json"}},
+    {"state": "signature_check", "name_hidden_verdict": "...",
+     "neighbour_verdict": "...", "donts_audit": ["dont 1: pass - ..."]},
+    {"state": "fix_loop", "fix_records": [{"failed_state": "layout",
+      "root_cause": "...", "change_made": "...",
+      "states_rerun": ["layout", "components"]}]},
+    {"state": "deliver", "unchecked_items": ["named plainly, [] if none"]}
+  ]
+}
+Paths resolve relative to the evidence file's directory, then cwd, then
+the skill root. Files must exist and be non-empty.
+No third-party dependency required: evidence is JSON (stdlib). Style
+contracts are read with PyYAML when available, else a text fallback.
+"""
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+SKILL_ROOT = Path(__file__).resolve().parent.parent
+STATES = ["intake", "brief", "reference", "layout", "components",
+          "typography", "material", "icons", "motion", "render",
+          "contrast_audit", "signature_check", "fix_loop", "deliver"]
+WIDTHS = [1180, 768, 390]
+CONTRACT_STATES = {"reference", "layout", "components", "typography",
+                   "material", "icons", "motion", "signature_check"}
+PLACEHOLDER_RE = re.compile(
+    r"(TODO|TBD|XXX|placeholder|lorem|待填|待补|填本风格|填原版|填标志性|"
+    r"填桌面|填材质|填网格|填正文|同上|复制粘贴|example\.com)", re.I)
+GENERIC = ["generic", "same as other styles", "与其它风格相同", "与其它风格雷同"]
+
+
+def load_yaml(path):
+    try:
+        import yaml
+        with open(path, encoding="utf-8") as fh:
+            return yaml.safe_load(fh)
+    except Exception:
+        return None
+
+
+def registry_styles():
+    data = load_yaml(SKILL_ROOT / "styles" / "registry.yaml")
+    if isinstance(data, dict) and isinstance(data.get("styles"), list):
+        return [s["name"] for s in data["styles"]
+                if isinstance(s, dict) and s.get("name")]
+    text = (SKILL_ROOT / "styles" / "registry.yaml").read_text(encoding="utf-8")
+    return re.findall(r"-\s+name:\s*([a-z0-9-]+)", text)
+
+
+def distinctive(blob):
+    chunks = re.split(r"[\s,，;；:：/()（）\[\]【】'\"=+\-—]+", blob)
+    out = [c.strip() for c in chunks
+           if len(c.strip()) >= 4 and not PLACEHOLDER_RE.search(c)]
+    return sorted(set(out), key=len, reverse=True)[:80]
+
+
+def contract_terms(style):
+    path = SKILL_ROOT / "styles" / f"{style}.yaml"
+    if not path.exists():
+        return {}
+    data = load_yaml(path)
+    terms = {}
+    if isinstance(data, dict):
+        states = ((data.get("execution") or {}).get("states") or {})
+        for state, spec in states.items():
+            if isinstance(spec, dict):
+                blob = " ".join(str(x) for x in
+                                (spec.get("in") or []) + (spec.get("out") or []))
+                terms[state] = distinctive(blob)
+        return terms
+    text = path.read_text(encoding="utf-8")
+    for state in STATES:
+        m = re.search(rf"(?m)^    {state}:\n(.*?)(?=^    [a-z_]+:|\Z)",
+                      text, re.S)
+        terms[state] = distinctive(m.group(1)) if m else []
+    return terms
+
+
+def as_text(value):
+    if value is None:
+        return ""
+    if isinstance(value, str):
+        return value
+    return json.dumps(value, ensure_ascii=False)
+
+
+def resolve_path(raw, evidence_dir):
+    p = Path(str(raw)).expanduser()
+    cands = [p] if p.is_absolute() else [evidence_dir / p, Path.cwd() / p,
+                                          SKILL_ROOT / p]
+    for c in cands:
+        if c.exists():
+            return c
+    return cands[0]
+
+
+class Gate:
+    def __init__(self):
+        self.failures = []
+
+    def fail(self, state, message):
+        self.failures.append((state, message))
+
+    def report(self, style):
+        if not self.failures:
+            print(f"PASS: style={style} states={len(STATES)}/{len(STATES)} "
+                  f"widths={WIDTHS} contrast failing_groups=0")
+            print("State-machine gate passed. Delivery allowed.")
+            return 0
+        print(f"FAIL: style={style} - delivery FORBIDDEN "
+              f"({len(self.failures)} failure(s))")
+        seen = []
+        for state, message in self.failures:
+            print(f"  [{state}] {message}")
+            if state not in seen:
+                seen.append(state)
+        print("Return via fix_loop to owning state(s), in order: "
+              + " -> ".join(s for s in STATES if s in seen)
+              + "; rerun each owning state and all downstream states "
+                "with new evidence, then re-run this checker.")
+        return 1
+
+
+def check_file(gate, state, raw, evidence_dir, label):
+    if not raw or not str(raw).strip():
+        gate.fail(state, f"{label}: path missing")
+        return
+    p = resolve_path(raw, evidence_dir)
+    if not p.is_file():
+        gate.fail(state, f"{label}: evidence file does not exist: {raw}")
+    elif p.stat().st_size == 0:
+        gate.fail(state, f"{label}: evidence file is empty: {raw}")
+
+
+def check(style, evidence_path):
+    gate = Gate()
+    styles = registry_styles()
+    if style not in styles:
+        gate.fail("intake", f"style '{style}' not in registry {styles}")
+        return gate.report(style)
+    ep = Path(evidence_path).expanduser()
+    if not ep.is_file():
+        gate.fail("intake", f"evidence package does not exist: {evidence_path}")
+        return gate.report(style)
+    try:
+        pkg = json.loads(ep.read_text(encoding="utf-8"))
+    except Exception as exc:
+        gate.fail("intake", f"evidence package is not valid JSON: {exc}")
+        return gate.report(style)
+    evidence_dir = ep.resolve().parent
+    if pkg.get("style") != style:
+        gate.fail("intake",
+                  f"package style {pkg.get('style')!r} != --style {style!r}")
+    records = pkg.get("states")
+    if not isinstance(records, list):
+        gate.fail("intake", "package has no 'states' list")
+        return gate.report(style)
+    names = [r.get("state") if isinstance(r, dict) else None for r in records]
+    if names != STATES:
+        gate.fail("intake",
+                  f"states must be exactly the 14 in order {STATES}; got {names}")
+    by_state = {r.get("state"): r for r in records if isinstance(r, dict)}
+    terms = contract_terms(style)
+    outputs_by_state = {}
+    for state in STATES:
+        rec = by_state.get(state)
+        if rec is None:
+            gate.fail(state, "missing evidence record (state never ran)")
+            continue
+        if rec.get("style") != style:
+            gate.fail(state, f"record style {rec.get('style')!r} != {style!r}")
+        if rec.get("verdict") != "pass":
+            gate.fail(state, f"verdict is {rec.get('verdict')!r}, not 'pass'; "
+                             "enter fix_loop and rerun this state")
+        inputs = rec.get("inputs_used")
+        outputs = rec.get("outputs_produced")
+        if not isinstance(inputs, list) or not [x for x in inputs if str(x).strip()]:
+            gate.fail(state, "inputs_used missing/empty")
+        if not isinstance(outputs, list) or not [x for x in outputs if str(x).strip()]:
+            gate.fail(state, "outputs_produced missing/empty "
+                             "(no evidence, no transition)")
+        blob = as_text(inputs) + "\n" + as_text(outputs)
+        outputs_by_state[state] = as_text(outputs).strip()
+        if PLACEHOLDER_RE.search(blob):
+            gate.fail(state, "inputs/outputs contain placeholder/template text")
+        if state in CONTRACT_STATES:
+            for phrase in GENERIC:
+                if phrase in blob:
+                    gate.fail(state, f"generic/copied wording detected: {phrase!r}")
+            wanted = terms.get(state) or []
+            hits = [t for t in wanted if t in blob]
+            if wanted and len(hits) < 2:
+                gate.fail(state, "evidence does not reference this style's own "
+                                 f"contract values (matched {len(hits)} "
+                                 f"distinctive term(s), need >=2; "
+                                 f"e.g. {wanted[:4]}) - generic output fails")
+        widths = rec.get("checked_at_widths")
+        if state in ("layout", "render", "contrast_audit",
+                     "signature_check", "deliver"):
+            if not isinstance(widths, list) or sorted(widths) != sorted(WIDTHS):
+                gate.fail(state, f"checked_at_widths must be {WIDTHS}; got {widths}")
+        for raw in rec.get("evidence_files") or []:
+            check_file(gate, state, raw, evidence_dir, "evidence_files")
+    seen = {}
+    for state, text in outputs_by_state.items():
+        if text and text in seen:
+            gate.fail(state, f"outputs_produced identical to state "
+                             f"'{seen[text]}' (copied/generic evidence)")
+        elif text:
+            seen[text] = state
+    rec = by_state.get("render") or {}
+    shots = rec.get("screenshots") or {}
+    for w in WIDTHS:
+        raw = shots.get(str(w)) or shots.get(w)
+        if not raw:
+            gate.fail("render", f"screenshot_{w} missing")
+        else:
+            if not re.search(r"\.(png|jpe?g|webp)$", str(raw), re.I):
+                gate.fail("render", f"screenshot_{w} is not an image path: {raw}")
+            check_file(gate, "render", raw, evidence_dir, f"screenshot_{w}")
+    log = rec.get("interaction_log")
+    if not isinstance(log, list) or not [x for x in log if str(x).strip()]:
+        gate.fail("render", "interaction_log missing/empty (interactions must "
+                            "be exercised, not code-inspected)")
+    rec = by_state.get("contrast_audit") or {}
+    report = rec.get("contrast_report") or {}
+    if report.get("failing_groups") != 0:
+        gate.fail("contrast_audit", "contrast_report.failing_groups must be 0; "
+                                    f"got {report.get('failing_groups')!r}")
+    ratio = report.get("min_ratio")
+    if not isinstance(ratio, (int, float)) or ratio < 4.5:
+        gate.fail("contrast_audit", "contrast_report.min_ratio must be a "
+                                    f"number >=4.5; got {ratio!r}")
+    if report.get("file"):
+        check_file(gate, "contrast_audit", report["file"], evidence_dir,
+                   "contrast_report.file")
+    rec = by_state.get("signature_check") or {}
+    for field in ("name_hidden_verdict", "neighbour_verdict"):
+        if not str(rec.get(field) or "").strip():
+            gate.fail("signature_check", f"{field} missing/empty")
+    donts = rec.get("donts_audit")
+    if not isinstance(donts, list) or not [x for x in donts if str(x).strip()]:
+        gate.fail("signature_check", "donts_audit missing/empty")
+    rec = by_state.get("fix_loop") or {}
+    fixes = rec.get("fix_records")
+    if not isinstance(fixes, list):
+        gate.fail("fix_loop", "fix_records missing (use [] only if no gate "
+                              "ever failed, and say so in outputs_produced)")
+    else:
+        for i, fix in enumerate(fixes):
+            if not isinstance(fix, dict):
+                gate.fail("fix_loop", f"fix_records[{i}] is not an object")
+                continue
+            for field in ("failed_state", "root_cause", "change_made",
+                          "states_rerun"):
+                if not fix.get(field):
+                    gate.fail("fix_loop", f"fix_records[{i}].{field} missing")
+            if fix.get("failed_state") not in STATES:
+                gate.fail("fix_loop", f"fix_records[{i}].failed_state "
+                                      f"{fix.get('failed_state')!r} is not a state")
+    rec = by_state.get("deliver") or {}
+    if "unchecked_items" not in rec or not isinstance(rec["unchecked_items"], list):
+        gate.fail("deliver", "unchecked_items missing (name unchecked items "
+                             "plainly; [] only if truly none)")
+    else:
+        # Unchecked items no longer pass by being named: each needs a
+        # recorded user waiver (waivable items only). A must-verify item
+        # left unchecked, or a waivable item without waiver, fails here.
+        waivers = rec.get("waivers") or []
+        for item in rec["unchecked_items"]:
+            ok = any(isinstance(w, dict) and w.get("item") == item
+                     and str(w.get("waived_by") or "").strip()
+                     and str(w.get("reason") or "").strip()
+                     for w in waivers)
+            if not ok:
+                gate.fail("deliver",
+                          f"unchecked item without user waiver: {item!r} "
+                          "(verify it via tests/, or record "
+                          "deliver.waivers[{item,waived_by,reason}] with "
+                          "explicit user approval)")
+    # Frontend test suite is part of the gate: delivery requires a
+    # test-results.json from tests/run.mjs with zero failures.
+    tr = rec.get("test_results")
+    if not isinstance(tr, dict) or not tr.get("file"):
+        gate.fail("deliver", "test_results missing: run "
+                             "tests/run.mjs --style " + style +
+                             " and record deliver.test_results{file,total,"
+                             "passed,failed}")
+    else:
+        check_file(gate, "deliver", tr["file"], evidence_dir, "test_results.file")
+        tp = resolve_path(tr["file"], evidence_dir)
+        if tp.is_file():
+            try:
+                data = json.loads(tp.read_text(encoding="utf-8"))
+            except Exception as exc:
+                gate.fail("deliver", f"test_results file is not JSON: {exc}")
+                data = {}
+            if data.get("style") != style:
+                gate.fail("deliver", f"test_results style "
+                                     f"{data.get('style')!r} != {style!r}")
+            if not data.get("total") or data.get("failed") != 0 or \
+                    data.get("passed") != data.get("total"):
+                gate.fail("deliver",
+                          f"frontend tests not all passing: "
+                          f"passed={data.get('passed')}/{data.get('total')} "
+                          f"failed={data.get('failed')}; fix via fix_loop "
+                          "and rerun tests/run.mjs")
+            for field in ("total", "passed", "failed"):
+                if tr.get(field) != data.get(field):
+                    gate.fail("deliver",
+                              f"test_results.{field}={tr.get(field)!r} "
+                              f"does not match test file {data.get(field)!r}")
+    return gate.report(style)
+
+
+def init_template(style, out_path):
+    styles = registry_styles()
+    if style not in styles:
+        print(f"FAIL: style '{style}' not in registry {styles}", file=sys.stderr)
+        return 1
+    terms = contract_terms(style)
+    records = []
+    for state in STATES:
+        rec = {
+            "state": state, "style": style, "verdict": "pass",
+            "inputs_used": [f"TODO_FILL: quote {style} contract inputs for "
+                            f"{state} (distinctive terms e.g. "
+                            f"{(terms.get(state) or [])[:4]})"],
+            "outputs_produced": [f"TODO_FILL: concrete {state} evidence "
+                                 f"for {style}"],
+            "checked_at_widths": WIDTHS, "evidence_files": [],
+        }
+        if state == "render":
+            rec["screenshots"] = {str(w): f"screenshot-{w}.png" for w in WIDTHS}
+            rec["interaction_log"] = ["TODO_FILL: clicked ... -> ..."]
+        if state == "contrast_audit":
+            rec["contrast_report"] = {"failing_groups": None,
+                                      "min_ratio": None,
+                                      "file": "contrast-report.json"}
+        if state == "signature_check":
+            rec["name_hidden_verdict"] = "TODO_FILL"
+            rec["neighbour_verdict"] = "TODO_FILL"
+            rec["donts_audit"] = ["TODO_FILL: each dont -> pass/fail + evidence"]
+        if state == "fix_loop":
+            rec["fix_records"] = []
+        if state == "deliver":
+            rec["unchecked_items"] = ["TODO_FILL: name unchecked items, "
+                                      "or [] if none"]
+            rec["waivers"] = []
+            rec["test_results"] = {"file": "test-results.json",
+                                   "total": None, "passed": None,
+                                   "failed": None}
+        records.append(rec)
+    pkg = {"style": style, "surface": "TODO_FILL", "states": records}
+    out = Path(out_path).expanduser()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(json.dumps(pkg, ensure_ascii=False, indent=2) + "\n",
+                   encoding="utf-8")
+    print(f"Wrote evidence template for {style}: {out}")
+    print("Fill every TODO_FILL with real evidence, add the three "
+          "screenshots and contrast report, then run:")
+    print(f"  {sys.argv[0]} --style {style} --evidence {out}")
+    return 0
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(
+        description="State-machine delivery gate for ymt-ui-style-system. "
+                    "Exit 0 = delivery allowed; non-zero = forbidden, "
+                    "return via fix_loop to the named owning state(s).",
+        epilog="Examples:\n"
+               "  %(prog)s --init macos --out evidence/macos/evidence.json\n"
+               "  %(prog)s --style macos --evidence evidence/macos/evidence.json\n",
+        formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--style", help="registry style id, e.g. macos")
+    ap.add_argument("--evidence", help="path to evidence package JSON")
+    ap.add_argument("--init", metavar="STYLE",
+                    help="generate an evidence-package template for STYLE")
+    ap.add_argument("--out", help="output path for --init")
+    args = ap.parse_args(argv)
+    if args.init:
+        if not args.out:
+            ap.error("--init requires --out")
+        return init_template(args.init, args.out)
+    if not args.style or not args.evidence:
+        ap.error("checking requires --style and --evidence (or use --init)")
+    return check(args.style, args.evidence)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

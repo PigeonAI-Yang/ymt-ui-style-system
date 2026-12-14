@@ -1,0 +1,47 @@
+{
+  "style": "bauhaus",
+  "cardSelector": ".card[data-id=\"bauhaus\"]",
+  "fpClass": "p-bauhaus",
+  "fonts": [
+    "Jost",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "红圆蓝方黄三角构成",
+      "selector": ".bau-stage span",
+      "min": 4,
+      "state": "material"
+    },
+    {
+      "name": "原色块导航",
+      "selector": ".bau-nav button",
+      "min": 3,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与粗野主义黄底海报、瑞士红黑网格不混：红黄蓝几何构成+斜线张力",
+  "material": {
+    "selector": ".sig-bau",
+    "property": "backgroundColor",
+    "contains": "rgb(245, 240, 230)"
+  },
+  "motionCheck": {
+    "selector": ".bau-circle",
+    "property": "transitionDuration",
+    "contains": "0.25s"
+  },
+  "sigTest": {
+    "name": "几何构成重排",
+    "steps": [
+      {
+        "click": ".bau-btn"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-bau",
+      "classIncludes": "sig-on",
+      "textIncludes": "已重排"
+    }
+  }
+}

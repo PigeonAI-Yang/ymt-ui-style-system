@@ -1,0 +1,161 @@
+{
+  "style": "macos",
+  "ranAt": "2026-12-14T14:10:38.344Z",
+  "summary": {
+    "axis": "ty",
+    "start": 54,
+    "end": 318,
+    "travel": 264,
+    "sampleCount": 17,
+    "distinctIntermediates": 4,
+    "monotonicToPeak": true,
+    "overshoot": 10.77,
+    "tailSpread": 0,
+    "finalDelta": {
+      "dx": 0,
+      "dy": 0,
+      "dw": 0,
+      "dh": 0
+    },
+    "activeText": "三段流程",
+    "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+  },
+  "samples": [
+    {
+      "t": 4,
+      "tx": 12,
+      "ty": 54,
+      "left": 53,
+      "top": 373.75,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 12,
+      "tx": 12,
+      "ty": 54,
+      "left": 53,
+      "top": 373.75,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 29,
+      "tx": 12,
+      "ty": 54,
+      "left": 53,
+      "top": 373.75,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 46,
+      "tx": 12,
+      "ty": 54,
+      "left": 53,
+      "top": 373.75,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 125,
+      "tx": 12,
+      "ty": 203.86,
+      "left": 53,
+      "top": 523.61,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 203,
+      "tx": 12,
+      "ty": 309.51,
+      "left": 53,
+      "top": 559.26,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 281,
+      "tx": 12,
+      "ty": 328.77,
+      "left": 53,
+      "top": 425.77,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 363,
+      "tx": 12,
+      "ty": 323.96,
+      "left": 53,
+      "top": 420.96,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 464,
+      "tx": 12,
+      "ty": 318.41,
+      "left": 53,
+      "top": 415.41,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 580,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 678,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 680,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 786,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 939,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1016,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1094,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1176,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    }
+  ]
+}

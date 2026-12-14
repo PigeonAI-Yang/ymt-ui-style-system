@@ -1,0 +1,46 @@
+{
+  "style": "fluent",
+  "cardSelector": ".card[data-id=\"fluent\"]",
+  "fpClass": "p-fluent",
+  "fonts": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "命令栏",
+      "selector": ".fluent-bar button",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "Reveal光效卡片",
+      "selector": ".fluent-reveal",
+      "min": 3,
+      "state": "material"
+    }
+  ],
+  "neighbours": "与 macOS 红黄绿毛玻璃、液态玻璃胶囊不混：亚克力方角+Reveal 光+Windows 命令栏",
+  "material": {
+    "selector": ".sig-fluent",
+    "property": "backdropFilter",
+    "contains": "blur(30px)"
+  },
+  "motionCheck": {
+    "selector": ".fluent-reveal",
+    "property": "transitionDuration",
+    "contains": "0.25s"
+  },
+  "sigTest": {
+    "name": "命令栏切换材质",
+    "steps": [
+      {
+        "click": ".fluent-bar button[data-sig-choice=mica]"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "Mica"
+    }
+  }
+}

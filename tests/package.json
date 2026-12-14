@@ -1,0 +1,1 @@
+{"dependencies":{"playwright-core":"^1.49.0"},"description":"Frontend test suite for ymt-ui-style-system cases. Uses playwright-core with the system Chromium (no browser download).","name":"ymt-ui-style-system-tests","private":true,"scripts":{"test":"node run.mjs","test:macos":"node run.mjs --style macos"},"type":"module"}

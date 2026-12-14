@@ -1,0 +1,48 @@
+{
+  "style": "memphis",
+  "cardSelector": ".card[data-id=\"memphis\"]",
+  "fpClass": "p-memphis",
+  "fonts": [
+    "Archivo Black",
+    "Nunito",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "锯齿分隔带",
+      "selector": ".memphis-zig",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "撞色贴纸标签",
+      "selector": ".memphis-tags span",
+      "min": 4,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与粗野主义、Y2K 铬色不混：奶油底撞色波点锯齿水磨石拼贴",
+  "material": {
+    "selector": ".sig-memphis",
+    "property": "backgroundColor",
+    "contains": "rgb(255, 248, 231)"
+  },
+  "motionCheck": {
+    "selector": ".memphis-tags span",
+    "property": "transitionDuration",
+    "contains": "0.3s"
+  },
+  "sigTest": {
+    "name": "贴纸对齐",
+    "steps": [
+      {
+        "click": ".memphis-btn"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-memphis",
+      "classIncludes": "sig-on",
+      "textIncludes": "已对齐"
+    }
+  }
+}

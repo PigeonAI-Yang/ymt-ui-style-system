@@ -1,0 +1,192 @@
+{
+  "style": "retro-newspaper",
+  "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
+  "ranAt": "2026-12-14T13:27:42.667Z",
+  "total": 26,
+  "passed": 26,
+  "failed": 0,
+  "results": [
+    {
+      "id": "render-light-1180",
+      "state": "render",
+      "name": "light 1180px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-1180.png widthValue=1180"
+    },
+    {
+      "id": "render-light-768",
+      "state": "render",
+      "name": "light 768px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-768.png widthValue=768"
+    },
+    {
+      "id": "render-light-390",
+      "state": "render",
+      "name": "light 390px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-390.png widthValue=390"
+    },
+    {
+      "id": "render-dark-1180",
+      "state": "render",
+      "name": "dark 1180px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-1180.png widthValue=1180"
+    },
+    {
+      "id": "render-dark-768",
+      "state": "render",
+      "name": "dark 768px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-768.png widthValue=768"
+    },
+    {
+      "id": "render-dark-390",
+      "state": "render",
+      "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "mobile-auto-tier",
+      "state": "render",
+      "name": "手机视口打开自动切390档",
+      "pass": true,
+      "detail": "widthValue=390"
+    },
+    {
+      "id": "content-12-chapters",
+      "state": "intake",
+      "name": "完整12章内容未简化",
+      "pass": true,
+      "detail": "sections=12"
+    },
+    {
+      "id": "signature-.paper-masthead",
+      "state": "layout",
+      "name": "标志性元素: 报纸刊头",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.paper-rule",
+      "state": "material",
+      "name": "标志性元素: 双线规则",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.paper-drop",
+      "state": "components",
+      "name": "标志性元素: 首字下沉",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "icons-svg",
+      "state": "icons",
+      "name": "图标为SVG且无emoji凑图标",
+      "pass": true,
+      "detail": "svg=30 emoji=0"
+    },
+    {
+      "id": "fonts-loaded",
+      "state": "typography",
+      "name": "字体真加载(非只写名字)",
+      "pass": true,
+      "detail": "Playfair Display:loaded Source Serif 4:loaded Noto Serif SC:loaded"
+    },
+    {
+      "id": "material",
+      "state": "material",
+      "name": "材质实现(计算样式)",
+      "pass": true,
+      "detail": "backgroundColor=rgb(253, 251, 245)"
+    },
+    {
+      "id": "signature-interaction",
+      "state": "components",
+      "name": "标志性组件真交互: 分栏切换",
+      "pass": true,
+      "detail": "steps=1 expect [data-sig-status] ok text=\"单栏：手机上也保留刊头、栏线与首字下沉。\""
+    },
+    {
+      "id": "signature-motion",
+      "state": "motion",
+      "name": "标志性动效计算样式",
+      "pass": true,
+      "detail": "transitionDuration=0.15s"
+    },
+    {
+      "id": "checklist-toggle",
+      "state": "components",
+      "name": "清单勾选与进度更新",
+      "pass": true,
+      "detail": "progress=练习进度 1 / 7"
+    },
+    {
+      "id": "copy-clipboard",
+      "state": "components",
+      "name": "复制按钮真复制到剪贴板",
+      "pass": true,
+      "detail": "clipboard 181 chars"
+    },
+    {
+      "id": "hover-focus",
+      "state": "motion",
+      "name": "悬停/聚焦状态",
+      "pass": true,
+      "detail": "hover symbol visible, focus outline=solid/2px"
+    },
+    {
+      "id": "touch-targets-390",
+      "state": "render",
+      "name": "手机档触控目标宽高均≥44px",
+      "pass": true,
+      "detail": "checked=22 minW=68 minH=44 lights= all width&height >=44px"
+    },
+    {
+      "id": "contrast-light-1180",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 1180px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=279 min=5.64"
+    },
+    {
+      "id": "contrast-light-768",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 768px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=273 min=5.64"
+    },
+    {
+      "id": "contrast-light-390",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 390px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=267 min=5.64"
+    },
+    {
+      "id": "contrast-dark-1180",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 1180px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=279 min=5.64"
+    },
+    {
+      "id": "contrast-dark-768",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 768px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=273 min=5.64"
+    },
+    {
+      "id": "contrast-dark-390",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 390px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=267 min=5.64"
+    }
+  ]
+}

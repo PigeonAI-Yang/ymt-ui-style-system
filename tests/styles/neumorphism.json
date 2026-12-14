@@ -1,0 +1,53 @@
+{
+  "style": "neumorphism",
+  "cardSelector": ".card[data-id=\"neumorphism\"]",
+  "fpClass": "p-neu",
+  "fonts": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "凸起按钮",
+      "selector": ".neu-btn",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "凹陷轨道滑杆",
+      "selector": ".neu-range",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "圆形凸起开关",
+      "selector": ".neu-round",
+      "min": 1,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与黏土拟态彩色鼓面、玻璃拟态霜面不混：同色底面双柔影凸起/凹陷",
+  "material": {
+    "selector": ".sig-neu",
+    "property": "boxShadow",
+    "contains": "rgb(184, 188, 196)"
+  },
+  "motionCheck": {
+    "selector": ".neu-btn",
+    "property": "transitionDuration",
+    "contains": "0.25s"
+  },
+  "sigTest": {
+    "name": "凸起按钮按下凹陷",
+    "steps": [
+      {
+        "click": ".neu-btn"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-neu",
+      "classIncludes": "sig-on",
+      "textIncludes": "内凹"
+    }
+  }
+}

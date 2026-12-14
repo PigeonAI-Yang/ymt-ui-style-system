@@ -1,0 +1,54 @@
+{
+  "style": "vaporwave",
+  "cardSelector": ".card[data-id=\"vaporwave\"]",
+  "fpClass": "p-vapor",
+  "fonts": [
+    "Playfair Display",
+    "JetBrains Mono",
+    "Noto Serif SC"
+  ],
+  "signature": [
+    {
+      "name": "条纹落日",
+      "selector": ".vapor-sun",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "透视网格地面",
+      "selector": ".vapor-floor",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "故障标题",
+      "selector": ".vapor-title",
+      "min": 1,
+      "state": "motion"
+    }
+  ],
+  "neighbours": "与玻璃拟态霜面、赛博朋克 HUD 不混：深紫落日条纹太阳+透视网格地面",
+  "material": {
+    "selector": ".sig-vapor",
+    "property": "backgroundColor",
+    "contains": "rgb(32, 9, 77)"
+  },
+  "motionCheck": {
+    "selector": ".vapor-floor",
+    "property": "animationName",
+    "contains": "vapor-roll"
+  },
+  "sigTest": {
+    "name": "网格滚动停止",
+    "steps": [
+      {
+        "click": ".vapor-btn[data-sig-toggle]"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-vapor",
+      "classIncludes": "sig-on",
+      "textIncludes": "已静止"
+    }
+  }
+}

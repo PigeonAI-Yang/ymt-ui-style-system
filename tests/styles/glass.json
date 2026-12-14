@@ -1,0 +1,53 @@
+{
+  "style": "glass",
+  "cardSelector": ".card[data-id=\"glass\"]",
+  "fpClass": "p-glass",
+  "fonts": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "色球光斑",
+      "selector": ".glass-orb",
+      "min": 2,
+      "state": "material"
+    },
+    {
+      "name": "霜面面板",
+      "selector": ".glass-panel",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "玻璃胶囊按钮",
+      "selector": ".glass-btn",
+      "min": 2,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与液态玻璃明亮通透、蒸汽波落日网格不混：深饱和底+色球+白字霜面",
+  "material": {
+    "selector": ".glass-panel",
+    "property": "backdropFilter",
+    "contains": "blur(20px)"
+  },
+  "motionCheck": {
+    "selector": ".glass-btn",
+    "property": "transitionDuration",
+    "contains": "0.3s"
+  },
+  "sigTest": {
+    "name": "霜面加深切换",
+    "steps": [
+      {
+        "click": ".glass-btn[data-sig-toggle]"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-glass",
+      "classIncludes": "sig-on",
+      "textIncludes": "霜面加深"
+    }
+  }
+}

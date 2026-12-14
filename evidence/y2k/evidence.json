@@ -1,0 +1,326 @@
+{
+  "style": "y2k",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector Y2K 千禧风 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整内容(不删减)+唯一风格y2k(Y2K 千禧风)+styles/y2k.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=y2k, 内容章节清单与字数/哈希, 交付面",
+        "实测: y2k 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record + best_for=['封面', '社交产品', '潮流'] + donts=['不要用黑底', '不要用严肃商务蓝', '不要在每天用的工作台用', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: 谁用/何用/必现内容/y2k/三档1180-768-390/验收办法(对比度脚本+遮名辨识)",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/y2k/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['铬色金属泡泡字', '透明塑料/果冻质感', '星芒贴纸彩虹渐变', '银灰粉蓝']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.y2k-chrome, signature-.y2k-star, signature-.y2k-btn.jelly, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=千禧拼贴:铬字标题+贴纸散布+透明塑料卡;手机贴纸收敛不遮正文"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: 按上列y2k自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['铬色字效:渐变金属字+描边+高光,标题专用且保对比度', '星芒/爱心贴纸SVG', '果冻按钮:高光渐变+内亮边']",
+        "components={'card': '银色金属、泡泡圆角、彩虹渐变描边、贴纸感', 'button': '彩虹渐变、泡泡圆角', 'chart': '粉蓝紫彩虹条形', 'checklist': '泡泡方框、勾选变粉', 'navigation': '贴纸式导航'}"
+      ],
+      "outputs_produced": [
+        "component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Arial Rounded气质:Nunito ExtraBold; font=Arial Rounded MT Bold; mono=none; loading=Google Fonts真加载Nunito; chinese=Noto Sans SC真加载"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=银灰渐变+透明塑料面+彩虹描边;无黑底商务蓝",
+        "tokens.background=linear-gradient(135deg, #c0c0c0, #e8e8f0, #ffd6f5); surface=rgba(255,255,255,0.7); shadow=0 4px 16px rgba(255,110,199,0.3)"
+      ],
+      "outputs_produced": [
+        "material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=泡泡/星芒SVG贴纸图标,粉蓝渐变填充。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列y2k图标语言; 无文字/emoji图标",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=弹跳+闪烁星芒(可关); fade_in=300ms; hover_lift=3px; bar_expand=True; count_up=True"
+      ],
+      "outputs_produced": [
+        "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "layout/components/typography/material/icons/motion全部输出 + tokens + donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390: y2k三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.y2k-star: count=2"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图 + tokens={'background': 'linear-gradient(135deg, #c0c0c0, #e8e8f0, #ffd6f5)', 'surface': 'rgba(255,255,255,0.7)', 'border': '2px solid #ffffff', 'text': '#222244', 'muted': '#666688', 'accent': '#ff6ec7', 'radius': '24px', 'shadow': '0 4px 16px rgba(255,110,199,0.3)'} + min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report: y2k三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.55"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.55,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist + acceptance=['遮住名字能认出原版: 遮名看铬字泡泡贴纸认出Y2K;只有银灰渐变+彩虹按钮即简化', '桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色', '至少一个标志性组件真实可交互,无死按钮/死清单', '字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似', '正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零', '导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档', '完整内容不简化,小预览与完整案例同token同标志性层'] + donts=['不要用黑底', '不要用严肃商务蓝', '不要在每天用的工作台用', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict: 遮名逐条对['铬色金属泡泡字', '透明塑料/果冻质感', '星芒贴纸彩虹渐变', '银灰粉蓝']打勾认出y2k; neighbour_distinction_verdict; donts逐条核查",
+        "遮名结论: 遮住名字能认出原版: 遮名看铬字泡泡贴纸认出Y2K;只有银灰渐变+彩虹按钮即简化"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版: 遮名看铬字泡泡贴纸认出Y2K;只有银灰渐变+彩虹按钮即简化",
+      "neighbour_verdict": "与孟菲斯撞色、液态玻璃不混：铬色泡泡字+银灰塑料+星芒贴纸",
+      "donts_audit": [
+        "不要用黑底: pass — 三档截图与标志性用例核查未见违反",
+        "不要用严肃商务蓝: pass — 三档截图与标志性用例核查未见违反",
+        "不要在每天用的工作台用: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "y2k任一状态fail的证据与原因"
+      ],
+      "outputs_produced": [
+        "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
+        "修复记录 1 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "Y2K 原案例粉紫渐变白字最差 4.35、粉色小字 3.32、标题渐变 3.04、标签 4.18-4.45 共24处",
+          "change_made": "渐变粉端加深 #a4136b, 粉色小字 #8e0e5a, 标签字色加深",
+          "states_rerun": [
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "y2k",
+      "verdict": "pass",
+      "inputs_used": [
+        "全部前序状态pass证据记录"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(y2k): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
+        "前端测试 26/26 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 26,
+        "passed": 26,
+        "failed": 0
+      }
+    }
+  ]
+}

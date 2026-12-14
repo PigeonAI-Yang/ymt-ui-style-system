@@ -1,0 +1,372 @@
+# YMT UI style execution state machine
+# Authoritative machine-readable definition. SKILL.md explains it; this file is what
+# an executor/checker validates against. One instance = one style, run alone.
+# No state may be skipped. No output evidence = state not done = next state locked.
+
+version: 1
+instance:
+  rule: one_style_at_a_time
+  key: style_name            # registry name, e.g. macos; never a batch of styles
+  start_state: intake
+  terminal_state: deliver
+  evidence_root: "evidence/<style_name>/"   # per-instance outputs land here or are named in the delivery report
+  invariants:
+    - content_is_never_simplified_without_user_asking
+    - no_state_transition_without_output_evidence
+    - simplification_in_any_state_is_failure_not_a_shortcut
+    - failed_state_returns_via_fix_loop_to_the_owning_state_and_reruns_downstream_states
+    - batch_claims_from_representative_samples_are_forbidden
+
+# A state record in the delivery evidence package must carry these fields.
+evidence_record:
+  required: [state, style, inputs_used, outputs_produced, verdict, checked_at_widths]
+  verdict_values: [pass, fail]
+  note: "verdict=fail must name fail_to; a missing record means the state never ran"
+
+states:
+  intake:
+    purpose: 接收完整内容与唯一风格选择,冻结本次实例的范围
+    inputs:
+      - user_content_verbatim_or_content_model   # 完整文案/语义章节,不得预先删减
+      - style_name_from_registry                 # styles/registry.yaml 中一个 name
+      - style_file                               # styles/<name>.yaml 全文
+      - target_surface                           # 页面/报告/选择器案例等交付面
+    outputs:
+      - intake_record: {style, style_file, content_sections_list, content_hash_or_word_count, target_surface}
+    entry: user_asked_for_a_style_render_or_repair
+    exit_pass:
+      - exactly_one_style_named_and_exists_in_registry
+      - content_sections_enumerated_none_dropped
+      - style_file_read_in_full
+    fail_to: intake
+    hard_gate: true
+    simplification_failures:
+      - 把完整内容先删成样例再开工
+      - 一次实例塞多个风格批量赶工
+      - 没读风格定义文件凭印象开工
+
+  brief:
+    purpose: 设计简报六件事,先说清再动手
+    inputs:
+      - intake_record
+      - style.best_for
+      - style.donts
+    outputs:
+      - design_brief: {who_for, what_for, must_appear_content, style, width_tiers: [1180, 768, 390], how_checked}
+    entry: intake_passed
+    exit_pass:
+      - all_six_brief_items_written_concretely
+      - width_tiers_are_1180_768_390
+      - how_checked_names_contrast_audit_and_signature_check
+    fail_to: brief
+    hard_gate: true
+    simplification_failures:
+      - 简报只有风格名没有验收办法
+      - 用premium/clean等形容词代替具体token与结构
+
+  reference:
+    purpose: 原版标志性特征清单,作为后面每一状态的对照系
+    inputs:
+      - style.original_reference
+      - style.acceptance
+      - neighbouring_styles_named_in_acceptance
+    outputs:
+      - reference_checklist: 每条original_reference映射到计划中的版式/组件/字体/材质/图标/动效落点
+      - neighbour_confusion_pairs: 最易混邻居及区别点清单
+    entry: brief_passed
+    exit_pass:
+      - every_original_reference_item_has_a_planned_landing_spot
+      - neighbour_pairs_named_with_distinguishing_features
+    fail_to: reference
+    hard_gate: true
+    simplification_failures:
+      - 只抄颜色token当原版特征
+      - 特征清单没有落点,后面无从验收
+
+  layout:
+    purpose: 本风格自有版式结构,三档各自成立
+    inputs:
+      - reference_checklist
+      - style.signature_layout
+      - content_sections_list
+    outputs:
+      - layout_spec_1180: 桌面结构(导航形态/栏宽/内容组织)
+      - layout_spec_768: 平板结构
+      - layout_spec_390: 手机结构(本风格导航形态,在正文流或预留区,不悬浮遮挡)
+      - structure_diff_note: 与共享骨架(标题栏+侧边栏+hero+指标+章节+条形+阶段卡+清单)的结构差异
+    entry: reference_passed
+    exit_pass:
+      - three_tiers_each_described_in_this_styles_own_structure
+      - mobile_navigation_expresses_this_style_not_generic_pill_nav
+      - structure_is_not_shared_skeleton_recoloured
+    fail_to: layout
+    hard_gate: true
+    simplification_failures:
+      - 同一DOM骨架换CSS变量冒充本风格版式
+      - 手机端塌成通用堆叠列表或通用药丸导航
+      - 悬浮Dock/导航遮挡标题正文
+
+  components:
+    purpose: 标志性组件真实可交互,普通组件用本风格形态
+    inputs:
+      - layout_spec_1180
+      - layout_spec_768
+      - layout_spec_390
+      - style.signature_components
+      - style.components
+    outputs:
+      - component_inventory: 每组件的形态/状态(normal/hover/pressed/selected/disabled/empty/error适用项)
+      - signature_component_proof: 至少一个标志性组件的真实交互说明(点什么发生什么)
+    entry: layout_passed
+    exit_pass:
+      - at_least_one_signature_component_present_and_interactive
+      - no_dead_button_no_untickable_checklist_no_text_only_button
+      - chart_checklist_pill_forms_are_this_styles_not_universal_rounded_bars_and_pills
+    fail_to: components
+    hard_gate: true
+    simplification_failures:
+      - 标志性组件缺席只剩通用卡片条形图
+      - 按钮只是span文字,清单点不动
+      - 组件状态只有默认态
+
+  typography:
+    purpose: 字体真加载,含可区分的中文对应
+    inputs:
+      - style.typography.display_font
+      - style.typography.font
+      - style.typography.mono_font
+      - style.typography.loading
+      - style.typography.chinese
+    outputs:
+      - font_loading_evidence: 加载链接/系统栈声明原文+渲染中实际生效字体核查
+      - chinese_font_evidence: 中文实际字体与其它风格可区分的核查
+      - fallback_note: 加载失败回退仍可读的说明
+    entry: components_passed
+    exit_pass:
+      - every_named_font_is_actually_loaded_or_a_declared_system_stack
+      - chinese_does_not_fall_back_to_the_same_font_as_every_other_style
+      - display_font_matches_original_character
+    fail_to: typography
+    hard_gate: true
+    simplification_failures:
+      - 只写font-family名不加载(Roboto/SegoeUI/Futura/ComicSans/Georgia式)
+      - 中文全部回落PingFang/微软雅黑一个字体
+      - 像素风无像素字体/手绘无手写体/报纸装饰无衬线展示字
+
+  material:
+    purpose: 材质实现而非渐变阴影近似
+    inputs:
+      - style.material
+      - style.tokens.background
+      - style.tokens.surface
+      - style.tokens.shadow
+      - reference_checklist
+    outputs:
+      - material_implementation: 具体做法(CSS/SVG滤镜/纹理/折射/双影等)及作用元素清单
+      - material_look_evidence: 渲染截图中材质可辨的部位说明
+    entry: typography_passed
+    exit_pass:
+      - material_mechanism_matches_original_reference
+      - background_gives_material_something_to_work_on_where_required
+    fail_to: material
+    hard_gate: true
+    simplification_failures:
+      - 渐变加阴影加模糊冒充纹理/折射/抖动/体积
+      - 玻璃无光斑可折射,拟物无纹理缝线,液态玻璃做成深紫霜面
+      - 深色实心面板冒充玻璃,平滑渐变冒充场景
+
+  icons:
+    purpose: 本风格自己的SVG图标系统
+    inputs:
+      - style.icon_system
+      - component_inventory
+      - layout_spec_1180
+    outputs:
+      - svg_icon_inventory: 每个图标位置的SVG形态(网格/描边或填充/处理)
+      - icon_language_note: 与其它风格图标系统的区别
+    entry: material_passed
+    exit_pass:
+      - every_icon_is_svg_in_this_styles_language
+      - no_text_glyph_emoji_icons
+      - not_one_symbol_set_with_changed_stroke_width
+      - no_macos_traffic_lights_or_rainbow_icons_outside_macos
+    fail_to: icons
+    hard_gate: true
+    simplification_failures:
+      - 文字/字形/emoji凑图标
+      - 一套符号改线宽冒充25套图标系统
+      - 非macOS风格出现红黄绿圆点或彩虹侧边栏图标
+
+  motion:
+    purpose: 本风格标志性动效,克制且可关
+    inputs:
+      - style.motion.signature
+      - style.motion.fade_in
+      - style.motion.hover_lift
+      - style.motion.bar_expand
+      - style.motion.count_up
+    outputs:
+      - motion_inventory: 每处动效的触发/时长/缓动,及与定义token一致性
+      - reduced_motion_evidence: prefers-reduced-motion下内容完整可见
+    entry: icons_passed
+    exit_pass:
+      - signature_motion_present_or_explicitly_none_by_definition
+      - motion_tokens_followed_exactly
+      - content_visible_without_js_or_animation
+    fail_to: motion
+    hard_gate: true
+    simplification_failures:
+      - 同一套fade-in改名复用25次
+      - 定义说无抬升/无计数却照做通用动效
+      - 动效遮挡或延迟内容可读
+
+  render:
+    purpose: 三档真实渲染并逐档打开看
+    inputs:
+      - layout_outputs
+      - component_inventory
+      - font_loading_evidence
+      - material_implementation
+      - svg_icon_inventory
+      - motion_inventory
+      - style.tokens
+      - style.donts
+    outputs:
+      - screenshot_1180: 桌面完整案例(及选择器小预览如适用)
+      - screenshot_768: 平板完整案例
+      - screenshot_390: 手机完整案例,手机打开自动切手机档的证据
+      - interaction_exercise_log: 复制/清单/宽度切换/标志性组件实际操作记录
+      - class_effectiveness_proof: 专属CSS类名与案例class一致且规则实际生效
+    entry: motion_passed
+    exit_pass:
+      - all_three_widths_actually_opened_and_looked_at
+      - no_occlusion_truncation_wrapping_mess_horizontal_overflow
+      - touch_targets_at_least_44px
+      - interactions_exercised_not_only_code_inspected
+    fail_to: render
+    hard_gate: true
+    simplification_failures:
+      - 只看代码不打开页面就宣称完成
+      - 只抽查代表风格推断整套合格
+      - 专属样式块类名写错整块失效无人发现
+      - 小预览与完整案例不同token不同标志性层
+
+  contrast_audit:
+    purpose: 对比度脚本审计清零,不靠肉眼
+    inputs:
+      - render_screenshots
+      - style.tokens
+      - style.readability.min_contrast
+    outputs:
+      - contrast_report: 脚本审计结果,覆盖三档/深浅/小预览/清单勾选态/色块标签按钮muted
+      - failing_groups_count: 必须为0
+    entry: render_passed
+    exit_pass:
+      - zero_groups_below_4_5_to_1_on_actual_composited_background
+      - muted_not_faked_with_opacity_over_unknown_background
+      - mobile_and_dark_surfaces_come_from_style_tokens_not_shared_light_default
+    fail_to: contrast_audit
+    hard_gate: true
+    simplification_failures:
+      - 白字压近白卡/深灰字压深底/色块上弱文字
+      - 只算token色值不算渐变位置光斑透明度叠加后的实际背景
+      - 截图看着还行代替脚本审计
+
+  signature_check:
+    purpose: 遮名辨识加标志性层齐全,数值过关不等于设计过关
+    inputs:
+      - reference_checklist
+      - neighbour_confusion_pairs
+      - render_screenshots
+      - style.acceptance
+      - style.donts
+    outputs:
+      - name_hidden_verdict: 遮住名字能否认出原版,逐条对original_reference打勾
+      - neighbour_distinction_verdict: 与最易混邻居并排不混淆的证据
+      - donts_audit: 每条donts逐条核查结果
+    entry: contrast_audit_passed
+    exit_pass:
+      - recognisable_without_name_against_original
+      - distinguishable_from_named_neighbours
+      - every_dont_honoured_everywhere_including_headline_badges_phase_cards
+      - signature_layout_components_typography_material_icons_motion_all_present
+    fail_to: signature_check
+    hard_gate: true
+    simplification_failures:
+      - 数值指标全过但遮名认不出或与邻居撞脸
+      - 无渐变风格出现渐变标题/阶段卡
+      - 标志性层任一层缺席仍宣称忠实还原
+
+  fix_loop:
+    purpose: 不合格回退到归属状态重做,并重跑其下游状态
+    inputs:
+      - any_state_verdict_fail_with_reason
+      - failing_evidence
+    outputs:
+      - fix_record: {failed_state, root_cause, change_made, states_rerun}
+    entry: any_hard_gate_failed
+    exit_pass:
+      - root_cause_fixed_in_owning_state_not_patched_downstream_only
+      - owning_state_and_all_downstream_states_rerun_with_new_evidence
+    fail_to: fix_loop
+    hard_gate: true
+    simplification_failures:
+      - 跳过失败状态直接交付
+      - 只改截图好看不改归属状态的输入契约
+      - 修完不重跑对比度与遮名检查
+
+  deliver:
+    purpose: 交付证据包,缺一状态视为未完成
+    inputs:
+      - evidence_records_for_all_previous_states
+    outputs:
+      - delivery_evidence_package:
+          - intake_record
+          - design_brief
+          - reference_checklist
+          - layout_spec_1180_768_390
+          - component_inventory_and_signature_proof
+          - font_loading_evidence
+          - material_implementation
+          - svg_icon_inventory
+          - motion_inventory
+          - screenshots_1180_768_390
+          - interaction_exercise_log
+          - contrast_report_zero_failing
+          - name_hidden_and_neighbour_verdicts
+          - donts_audit
+          - fix_records_if_any
+          - unchecked_items_reported_plainly
+    entry: signature_check_passed
+    exit_pass:
+      - every_state_has_a_pass_evidence_record
+      - unchecked_items_named_not_implied_passed
+      - user_can_open_and_check_the_result
+    fail_to: fix_loop
+    hard_gate: true
+    simplification_failures:
+      - 缺状态证据仍宣称全部完成
+      - 把构建审计通过说成用户已确认
+      - 没验到的不说,暗示已验
+
+transitions:
+  - {from: intake, to: brief, guard: intake.exit_pass}
+  - {from: brief, to: reference, guard: brief.exit_pass}
+  - {from: reference, to: layout, guard: reference.exit_pass}
+  - {from: layout, to: components, guard: layout.exit_pass}
+  - {from: components, to: typography, guard: components.exit_pass}
+  - {from: typography, to: material, guard: typography.exit_pass}
+  - {from: material, to: icons, guard: material.exit_pass}
+  - {from: icons, to: motion, guard: icons.exit_pass}
+  - {from: motion, to: render, guard: motion.exit_pass}
+  - {from: render, to: contrast_audit, guard: render.exit_pass}
+  - {from: contrast_audit, to: signature_check, guard: contrast_audit.exit_pass}
+  - {from: signature_check, to: deliver, guard: signature_check.exit_pass}
+  - {from: any, to: fix_loop, guard: any_hard_gate_failed}
+  - {from: fix_loop, to: owning_failed_state, guard: fix_record_written, then: rerun_downstream_in_order}
+
+checker_rules:
+  - missing_evidence_record_for_a_state_means_not_done
+  - a_state_output_that_does_not_reference_this_styles_execution_contract_values_is_generic_and_fails
+  - identical_output_text_across_styles_in_layout_components_typography_material_icons_or_motion_fails_as_recoloured_skeleton
+  - delivery_without_screenshots_1180_768_390_and_contrast_report_and_name_hidden_verdict_is_incomplete

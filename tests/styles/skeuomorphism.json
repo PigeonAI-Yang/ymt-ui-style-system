@@ -1,0 +1,47 @@
+{
+  "style": "skeuomorphism",
+  "cardSelector": ".card[data-id=\"skeuomorphism\"]",
+  "fpClass": "p-skeuo",
+  "fonts": [
+    "Source Serif 4",
+    "Noto Serif SC"
+  ],
+  "signature": [
+    {
+      "name": "黄铜铭牌",
+      "selector": ".skeuo-plate",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "金属皮革按钮",
+      "selector": ".skeuo-btn",
+      "min": 2,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与扁平化纯色、装饰艺术黑金不混：皮革木纹黄铜缝线真实材质",
+  "material": {
+    "selector": ".sig-skeuo",
+    "property": "backgroundColor",
+    "contains": "rgb(74, 56, 40)"
+  },
+  "motionCheck": {
+    "selector": ".skeuo-btn",
+    "property": "transitionDuration",
+    "contains": "0.18s"
+  },
+  "sigTest": {
+    "name": "黄铜按钮按压深度",
+    "steps": [
+      {
+        "click": ".skeuo-btn[data-sig-toggle]"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-skeuo",
+      "classIncludes": "sig-on",
+      "textIncludes": "已按下"
+    }
+  }
+}

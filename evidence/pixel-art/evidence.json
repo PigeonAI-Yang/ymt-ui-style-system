@@ -1,0 +1,327 @@
+{
+  "style": "pixel-art",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector 像素风 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整内容(不删减)+唯一风格pixel-art(像素风)+styles/pixel-art.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=pixel-art, 内容章节清单与字数/哈希, 交付面",
+        "实测: pixel-art 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record + best_for=['游戏', '极客产品', '封面'] + donts=['不要用圆角', '不要用渐变', '不要在每天用的工作台用', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: 谁用/何用/必现内容/pixel-art/三档1180-768-390/验收办法(对比度脚本+遮名辨识)",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/pixel-art/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['像素字体', '像素块图标/边框阶梯阴影', '无抗锯齿硬边', '8-bit游戏UI框']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.pixel-title, signature-.pixel-menu button, signature-.pixel-bar, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=游戏窗版式:像素边框面板+状态栏(HP/分数式指标);手机单列像素框,正文可读字号"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: 按上列pixel-art自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['像素字体标题/数字', '像素块条形:方块格填充而非平滑条', '游戏对话框式卡片:像素角框+▶光标']",
+        "components={'card': '像素块、硬边、8-bit 字体、游戏感', 'button': '像素按钮、硬阴影、按下移位', 'chart': '像素方块条形', 'checklist': '像素方框、勾选像素勾', 'navigation': '像素导航、闪烁光标'}"
+      ],
+      "outputs_produced": [
+        "component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Press Start 2P标题+VT323正文; font=monospace; mono=monospace; loading=Google Fonts真加载Press Start 2P与VT323; chinese=中文像素回退:标题用Noto Sans SC粗黑加像素描边效果,正文Noto Sans SC;不得假装中文是像素字体"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=硬边像素面,image-rendering:pixelated,阶梯阴影;无圆角渐变平滑边缘",
+        "tokens.background=#1a1a2e; surface=#16213e; shadow=4px 4px 0 #000000"
+      ],
+      "outputs_produced": [
+        "material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=像素块拼SVG图标:rect网格,无平滑曲线。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列pixel-art图标语言; 无文字/emoji图标",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=steps()阶梯动画,闪烁光标;无平滑淡入; fade_in=100ms; hover_lift=0px; bar_expand=True; count_up=True"
+      ],
+      "outputs_produced": [
+        "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "layout/components/typography/material/icons/motion全部输出 + tokens + donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390: pixel-art三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.pixel-menu button: count=3"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图 + tokens={'background': '#1a1a2e', 'surface': '#16213e', 'border': '4px solid #0f3460', 'text': '#e8e8ff', 'muted': '#a8b2d1', 'accent': '#00ffcc', 'radius': '0px', 'shadow': '4px 4px 0 #000000'} + min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report: pixel-art三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.82"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.82,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist + acceptance=['遮住名字能认出原版: 遮名看像素字块边认出像素风;平滑等宽字+圆角条即简化', '桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色', '至少一个标志性组件真实可交互,无死按钮/死清单', '字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似', '正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零', '导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档', '完整内容不简化,小预览与完整案例同token同标志性层'] + donts=['不要用圆角', '不要用渐变', '不要在每天用的工作台用', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict: 遮名逐条对['像素字体', '像素块图标/边框阶梯阴影', '无抗锯齿硬边', '8-bit游戏UI框']打勾认出pixel-art; neighbour_distinction_verdict; donts逐条核查",
+        "遮名结论: 遮住名字能认出原版: 遮名看像素字块边认出像素风;平滑等宽字+圆角条即简化"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版: 遮名看像素字块边认出像素风;平滑等宽字+圆角条即简化",
+      "neighbour_verdict": "与终端命令流、赛博朋克 HUD 不混：像素字体像素块条游戏菜单硬边",
+      "donts_audit": [
+        "不要用圆角: pass — 三档截图与标志性用例核查未见违反",
+        "不要用渐变: pass — 三档截图与标志性用例核查未见违反",
+        "不要在每天用的工作台用: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "pixel-art任一状态fail的证据与原因"
+      ],
+      "outputs_produced": [
+        "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
+        "修复记录 1 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "像素标题闪烁动画低透明帧被对比度审计采样到 1.98:1",
+          "change_made": "标题去闪烁, steps 阶梯动效移到像素块条背景位移",
+          "states_rerun": [
+            "motion",
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "pixel-art",
+      "verdict": "pass",
+      "inputs_used": [
+        "全部前序状态pass证据记录"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(pixel-art): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
+        "前端测试 26/26 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 26,
+        "passed": 26,
+        "failed": 0
+      }
+    }
+  ]
+}

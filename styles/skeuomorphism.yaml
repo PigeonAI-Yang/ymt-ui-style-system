@@ -1,0 +1,149 @@
+name: skeuomorphism
+label: 拟物化风
+best_for:
+- 怀旧
+- 工具类
+- 复古
+keywords:
+- 皮质
+- 金属
+- 木纹
+tokens:
+  background: '#3a2e25'
+  surface: '#5a4636'
+  border: '2px solid #2a1f18'
+  text: '#f5e6d3'
+  muted: '#c9b8a3'
+  accent: '#d4af37'
+  radius: 8px
+  shadow: inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.5)
+typography:
+  font: Georgia
+  title_size: 30px
+  body_size: 15px
+  mono_font: none
+  display_font: Georgia衬线
+  loading: Google Fonts真加载Source Serif 4
+  chinese: Noto Serif SC真加载
+  rule: 字体必须真加载(外链/系统栈写明),只写font-family名不加载=简化失败;加载失败回退也要可读
+components:
+  card: 皮质木纹金属质感、真实按钮、缝线装饰
+  button: 金属质感、按下有深度
+  chart: 木纹底、金色条形
+  checklist: 皮质方框、金属勾选
+  navigation: 木纹导航栏、金属按钮
+motion:
+  fade_in: 200ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  signature: 按压深度变化,无漂浮抬升
+  rule: 动效按本风格定义,禁止同一套fade-in改名复用;尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要用扁平纯色
+- 不要用霓虹
+- 不要用大圆角玻璃
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+original_reference:
+- 皮质/木纹/金属真实纹理
+- 缝线装饰
+- 凹凸真实按钮深度
+- 黄铜/皮革配色
+signature_layout: 实物场景版式:木桌/皮面背景+纸面/金属面板,导航如实物工具栏;手机纹理保留但文字区垫纸面保可读
+signature_components:
+- 纹理实现:SVG噪点/木纹渐变+皮革颗粒滤镜,非纯渐变
+- 缝线:虚线描边沿面板边缘
+- 金属按钮:多层渐变+内高光+按下深度
+material: 真实材质:皮革颗粒/木纹/拉丝金属,投影符合光源;无扁平纯色霓虹大圆角玻璃
+icon_system: 浮雕SVG图标:金属/皮革底+压印符号。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
+acceptance:
+- '遮住名字能认出原版: 遮名看皮木金属缝线认出拟物;棕金渐变卡片即简化失败'
+- 桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色
+- 至少一个标志性组件真实可交互,无死按钮/死清单
+- 字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似
+- 正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零
+- 导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档
+- 完整内容不简化,小预览与完整案例同token同标志性层
+
+# 执行状态机契约:本风格每状态专属输入/输出,通用状态定义见 ../execution-state-machine.yaml
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:skeuomorphism;按intake→brief→reference→layout→components→typography→material→icons→motion→render→contrast_audit→signature_check→deliver顺序,任一硬门失败经fix_loop回退归属状态并重跑下游,无输出证据不得进入下一状态
+  states:
+    intake:
+      in:
+      - 完整内容(不删减)+唯一风格skeuomorphism(拟物化风)+styles/skeuomorphism.yaml全文
+      out:
+      - 'intake_record: style=skeuomorphism, 内容章节清单与字数/哈希, 交付面'
+    brief:
+      in:
+      - intake_record + best_for=['怀旧', '工具类', '复古'] + donts=['不要用扁平纯色', '不要用霓虹', '不要用大圆角玻璃', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - 'design_brief六件事: 谁用/何用/必现内容/skeuomorphism/三档1180-768-390/验收办法(对比度脚本+遮名辨识)'
+    reference:
+      in:
+      - original_reference=['皮质/木纹/金属真实纹理', '缝线装饰', '凹凸真实按钮深度', '黄铜/皮革配色']
+      out:
+      - 'reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)'
+    layout:
+      in:
+      - signature_layout=实物场景版式:木桌/皮面背景+纸面/金属面板,导航如实物工具栏;手机纹理保留但文字区垫纸面保可读
+      out:
+      - 'layout_spec_1180/768/390: 按上列skeuomorphism自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明'
+    components:
+      in:
+      - signature_components=['纹理实现:SVG噪点/木纹渐变+皮革颗粒滤镜,非纯渐变', '缝线:虚线描边沿面板边缘', '金属按钮:多层渐变+内高光+按下深度']
+      - 'components={''card'': ''皮质木纹金属质感、真实按钮、缝线装饰'', ''button'': ''金属质感、按下有深度'', ''chart'': ''木纹底、金色条形'', ''checklist'': ''皮质方框、金属勾选'', ''navigation'': ''木纹导航栏、金属按钮''}'
+      out:
+      - 'component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮'
+    typography:
+      in:
+      - display=Georgia衬线; font=Georgia; mono=none; loading=Google Fonts真加载Source Serif 4; chinese=Noto Serif SC真加载
+      out:
+      - 'font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明'
+    material:
+      in:
+      - material=真实材质:皮革颗粒/木纹/拉丝金属,投影符合光源;无扁平纯色霓虹大圆角玻璃
+      - tokens.background=#3a2e25; surface=#5a4636; shadow=inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.5)
+      out:
+      - 'material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明'
+    icons:
+      in:
+      - icon_system=浮雕SVG图标:金属/皮革底+压印符号。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
+      out:
+      - 'svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列skeuomorphism图标语言; 无文字/emoji图标'
+    motion:
+      in:
+      - motion.signature=按压深度变化,无漂浮抬升; fade_in=200ms; hover_lift=0px; bar_expand=True; count_up=True
+      out:
+      - 'motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据'
+    render:
+      in:
+      - layout/components/typography/material/icons/motion全部输出 + tokens + donts
+      out:
+      - 'screenshot_1180/768/390: skeuomorphism三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明'
+    contrast_audit:
+      in:
+      - '三档截图 + tokens={''background'': ''#3a2e25'', ''surface'': ''#5a4636'', ''border'': ''2px solid #2a1f18'', ''text'': ''#f5e6d3'', ''muted'': ''#c9b8a3'', ''accent'': ''#d4af37'', ''radius'': ''8px'', ''shadow'': ''inset 0 1px 0 rgba(255,255,255,0.2), 0 4px 8px rgba(0,0,0,0.5)''} + min_contrast=4.5'
+      out:
+      - 'contrast_report: skeuomorphism三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1'
+    signature_check:
+      in:
+      - 'reference_checklist + acceptance=[''遮住名字能认出原版: 遮名看皮木金属缝线认出拟物;棕金渐变卡片即简化失败'', ''桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色'', ''至少一个标志性组件真实可交互,无死按钮/死清单'', ''字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似'', ''正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零'', ''导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档'', ''完整内容不简化,小预览与完整案例同token同标志性层''] + donts=[''不要用扁平纯色'', ''不要用霓虹'', ''不要用大圆角玻璃'', ''不要同一骨架换色冒充本风格'', ''不要文字/emoji凑图标,不要只写字体名不加载'']'
+      out:
+      - 'name_hidden_verdict: 遮名逐条对[''皮质/木纹/金属真实纹理'', ''缝线装饰'', ''凹凸真实按钮深度'', ''黄铜/皮革配色'']打勾认出skeuomorphism; neighbour_distinction_verdict; donts逐条核查'
+    fix_loop:
+      in:
+      - skeuomorphism任一状态fail的证据与原因
+      out:
+      - 'fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过'
+    deliver:
+      in:
+      - 全部前序状态pass证据记录
+      out:
+      - 'delivery_evidence_package(skeuomorphism): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成'

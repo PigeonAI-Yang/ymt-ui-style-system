@@ -1,0 +1,52 @@
+{
+  "style": "liquid-glass",
+  "cardSelector": ".card[data-id=\"liquid-glass\"]",
+  "fpClass": "p-liquid",
+  "fonts": [
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "滑动胶囊",
+      "selector": ".liquid-pill",
+      "min": 1,
+      "state": "motion"
+    },
+    {
+      "name": "折射玻璃卡",
+      "selector": ".liquid-card",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "胶囊分段控件",
+      "selector": ".liquid-seg button",
+      "min": 3,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与玻璃拟态深紫霜面、macOS 窗口不混：明亮通透折射胶囊+深色字+弹簧形变",
+  "material": {
+    "selector": ".liquid-card",
+    "property": "backdropFilter",
+    "contains": "blur(20px)"
+  },
+  "motionCheck": {
+    "selector": ".liquid-pill",
+    "property": "transitionDuration",
+    "contains": "0.55s"
+  },
+  "sigTest": {
+    "name": "胶囊滑动切换",
+    "steps": [
+      {
+        "click": ".liquid-seg button[data-sig-choice=phone]"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "手机档"
+    }
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "style": "wabi-sabi",
+  "cardSelector": ".card[data-id=\"wabi-sabi\"]",
+  "fpClass": "p-wabi",
+  "fonts": [
+    "Source Serif 4",
+    "Noto Serif SC"
+  ],
+  "signature": [
+    {
+      "name": "不完美分隔线",
+      "selector": ".wabi-line",
+      "min": 1,
+      "state": "material"
+    },
+    {
+      "name": "陶土印章",
+      "selector": ".wabi-seal",
+      "min": 1,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与复古报纸刊头、手绘贴纸不混：米灰纸纹大幅留白单列慢读陶土印章",
+  "material": {
+    "selector": ".sig-wabi",
+    "property": "backgroundColor",
+    "contains": "rgb(247, 244, 238)"
+  },
+  "motionCheck": {
+    "selector": ".wabi-seal",
+    "property": "transitionDuration",
+    "contains": "0.4s"
+  },
+  "sigTest": {
+    "name": "盖印",
+    "steps": [
+      {
+        "click": ".wabi-btn"
+      }
+    ],
+    "expect": {
+      "selector": ".sig-wabi",
+      "classIncludes": "sig-on",
+      "textIncludes": "已盖印"
+    }
+  }
+}

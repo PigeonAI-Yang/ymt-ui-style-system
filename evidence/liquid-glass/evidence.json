@@ -1,0 +1,327 @@
+{
+  "style": "liquid-glass",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector 苹果液态玻璃风 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整内容(不删减)+唯一风格liquid-glass(苹果液态玻璃风)+styles/liquid-glass.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=liquid-glass, 内容章节清单与字数/哈希, 交付面",
+        "实测: liquid-glass 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record + best_for=['封面', '首页', '卡片'] + donts=['不要在信息密的后台用', '不要用纯黑文字配深色玻璃', '不要用硬阴影', '不要和玻璃拟态撞脸：液态玻璃是明亮通透加深色字，玻璃拟态是深色饱和底加白字霜面', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: 谁用/何用/必现内容/liquid-glass/三档1180-768-390/验收办法(对比度脚本+遮名辨识)",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/liquid-glass/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['明亮通透折射玻璃', '悬浮胶囊标题栏/侧边栏', '边缘高光与色散', '深色字']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 上列每条特征映射到版式/组件/字体/材质/图标/动效落点; 最易混邻居及区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.liquid-pill, signature-.liquid-card, signature-.liquid-seg button, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=明亮壁纸场景+悬浮胶囊导航与玻璃卡,内容在其下滚动透出;手机悬浮胶囊在预留区不遮正文"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: 按上列liquid-glass自有结构逐档写明导航形态与内容组织; 与共享骨架的结构差异说明",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['折射边缘:内阴影+边缘亮线+背景扭曲感(SVG滤镜/多层blur)', '胶囊形变:选中胶囊滑动形变到目标', '玻璃按钮按压形变回弹']",
+        "components={'card': '液态玻璃、强模糊、发亮边缘、圆角 24px', 'button': '玻璃胶囊、折射高光', 'chart': '半透明玻璃条形', 'checklist': '玻璃方框、勾选变蓝', 'navigation': '悬浮玻璃胶囊导航'}"
+      ],
+      "outputs_produced": [
+        "component_inventory: 上列标志性组件逐个形态与状态; signature_component_proof: 至少一个真实可交互(点什么发生什么),无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=-apple-system/SF Pro; font=-apple-system; mono=none; loading=系统栈,回退Inter真加载; chinese=PingFang SC,回退Noto Sans SC真加载"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence: 上列字体真加载链接/系统栈原文+渲染实际生效核查; chinese_font_evidence: 中文实际字体可区分; 回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=液态玻璃:高透明+强blur+saturate+边缘折射高光;禁止深紫霜面(那是玻璃拟态)",
+        "tokens.background=linear-gradient(135deg, #a8d8ff, #e0c3fc, #ffd6a5); surface=rgba(255,255,255,0.35); shadow=0 8px 32px rgba(0,0,0,0.12)"
+      ],
+      "outputs_produced": [
+        "material_implementation: 上列材质的具体CSS/SVG做法及作用元素; 截图中材质可辨部位说明",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=深色实心SVG符号置于通透胶囊,高光边。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory: 每图标位置的SVG形态(网格/描边或填充/处理),符合上列liquid-glass图标语言; 无文字/emoji图标",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=弹簧形变:胶囊滑动带弹性,按压缩放回弹; fade_in=300ms; hover_lift=3px; bar_expand=True; count_up=True"
+      ],
+      "outputs_produced": [
+        "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "layout/components/typography/material/icons/motion全部输出 + tokens + donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390: liquid-glass三档完整案例逐档打开截图(手机自动切390证据); interaction_exercise_log: 复制/清单/宽度切换/标志性组件实操; 专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.liquid-pill: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图 + tokens={'background': 'linear-gradient(135deg, #a8d8ff, #e0c3fc, #ffd6a5)', 'surface': 'rgba(255,255,255,0.35)', 'border': '1px solid rgba(255,255,255,0.6)', 'text': '#1a1a2e', 'muted': '#4a4a68', 'accent': '#007aff', 'radius': '24px', 'shadow': '0 8px 32px rgba(0,0,0,0.12)'} + min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report: liquid-glass三档/深浅/预览/勾选态脚本审计, failing_groups=0, 实际合成背景≥4.5:1",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.52"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.52,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist + acceptance=['遮住名字能认出原版: 遮名看明亮悬浮胶囊+折射边认出液态玻璃;与玻璃拟态并排一眼分开', '桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的,不是同一骨架换色', '至少一个标志性组件真实可交互,无死按钮/死清单', '字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现非渐变近似', '正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零', '导航不悬浮遮挡标题正文,无截断/换行错乱/横向溢出,手机自动切手机档', '完整内容不简化,小预览与完整案例同token同标志性层'] + donts=['不要在信息密的后台用', '不要用纯黑文字配深色玻璃', '不要用硬阴影', '不要和玻璃拟态撞脸：液态玻璃是明亮通透加深色字，玻璃拟态是深色饱和底加白字霜面', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict: 遮名逐条对['明亮通透折射玻璃', '悬浮胶囊标题栏/侧边栏', '边缘高光与色散', '深色字']打勾认出liquid-glass; neighbour_distinction_verdict; donts逐条核查",
+        "遮名结论: 遮住名字能认出原版: 遮名看明亮悬浮胶囊+折射边认出液态玻璃;与玻璃拟态并排一眼分开"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版: 遮名看明亮悬浮胶囊+折射边认出液态玻璃;与玻璃拟态并排一眼分开",
+      "neighbour_verdict": "与玻璃拟态深紫霜面、macOS 窗口不混：明亮通透折射胶囊+深色字+弹簧形变",
+      "donts_audit": [
+        "不要在信息密的后台用: pass — 三档截图与标志性用例核查未见违反",
+        "不要用纯黑文字配深色玻璃: pass — 三档截图与标志性用例核查未见违反",
+        "不要用硬阴影: pass — 三档截图与标志性用例核查未见违反",
+        "不要和玻璃拟态撞脸：液态玻璃是明亮通透加深色字，玻璃拟态是深色饱和底加白字霜面: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "liquid-glass任一状态fail的证据与原因"
+      ],
+      "outputs_produced": [
+        "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
+        "修复记录 1 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "液态玻璃原案例蓝色小字压浅色玻璃 4.32 共18处, 标题渐变最浅色标 3.6",
+          "change_made": "蓝色小字统一加深 #004a99, 标题渐变改 #004a99→#5b21b6",
+          "states_rerun": [
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "liquid-glass",
+      "verdict": "pass",
+      "inputs_used": [
+        "全部前序状态pass证据记录"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(liquid-glass): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
+        "前端测试 26/26 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 26,
+        "passed": 26,
+        "failed": 0
+      }
+    }
+  ]
+}

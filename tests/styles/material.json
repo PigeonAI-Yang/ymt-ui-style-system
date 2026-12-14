@@ -1,0 +1,52 @@
+{
+  "style": "material",
+  "cardSelector": ".card[data-id=\"material\"]",
+  "fpClass": "p-material",
+  "fonts": [
+    "Roboto",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "FAB悬浮按钮",
+      "selector": ".mat-fab",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "涟漪按钮",
+      "selector": ".mat-ripple",
+      "min": 3,
+      "state": "motion"
+    },
+    {
+      "name": "tonal容器",
+      "selector": ".mat-tonal",
+      "min": 3,
+      "state": "material"
+    }
+  ],
+  "neighbours": "与 Fluent 亚克力、扁平化纯色磁贴不混：FAB+涟漪+tonal 容器+分层阴影",
+  "material": {
+    "selector": ".sig-material",
+    "property": "boxShadow",
+    "contains": "rgba(60, 64, 67"
+  },
+  "motionCheck": {
+    "selector": ".mat-fab",
+    "property": "transitionDuration",
+    "contains": "0.2s"
+  },
+  "sigTest": {
+    "name": "涟漪按钮选择",
+    "steps": [
+      {
+        "click": ".mat-btn.tonal"
+      }
+    ],
+    "expect": {
+      "selector": "[data-sig-status]",
+      "textIncludes": "Tonal"
+    }
+  }
+}
