@@ -1,3 +1,23 @@
+<p align="center">
+  <img src="docs/brand/lockup-horizontal.png" width="320" alt="羊毛团">
+</p>
+
+<p align="center">
+  <img src="docs/brand/miejiang.png" width="120" alt="咩酱，羊毛团吉祥物">
+</p>
+
+<p align="center">
+  本技能由羊毛团维护 · <a href="https://ymtuan.live">ymtuan.live</a> · AI省钱情报站
+</p>
+
+<p align="center">
+  <a href="https://ymtuan.live"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-ymtuan.live-f5c518?style=flat-square" alt="官网 ymtuan.live"></a>
+  <a href="https://x.com/ymtuanlive"><img src="https://img.shields.io/badge/X-%40ymtuanlive-000000?style=flat-square&logo=x&logoColor=white" alt="X @ymtuanlive"></a>
+  <a href="https://github.com/PigeonAI-Yang/ymt-ui-style-system"><img src="https://img.shields.io/github/stars/PigeonAI-Yang/ymt-ui-style-system?style=flat-square&logo=github&label=GitHub%20Star" alt="GitHub Star"></a>
+  <img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-25%20%E7%A7%8D%E7%8E%B0%E6%88%90-2563eb?style=flat-square" alt="25 种风格">
+  <img src="https://img.shields.io/badge/%E6%A3%80%E6%9F%A5-%E5%81%9A%E5%AE%8C%E7%9C%9F%E6%A3%80%E6%9F%A5%EF%BC%8C%E4%B8%8D%E8%BF%87%E5%85%B3%E4%B8%8D%E8%AE%B8%E4%BA%A4-16a34a?style=flat-square" alt="做完真检查，不过关不许交">
+</p>
+
 # ymt-ui-style-system
 
 **AI 做的页面，为什么全长一个样？**
@@ -114,6 +134,7 @@ AI 最爱说“做完了”，其实手机上字都挤没了。这个 skill 不�
 SKILL.md                      AI 先读这个，里面写了做页面的规矩
 README.md                     本页
 docs/gallery/                 上面 25 种风格的截图
+docs/brand/                   羊毛团 logo 和吉祥物咩酱
 styles/registry.yaml          风格名单，25 种都在这里
 styles/<style>.yaml           每种风格的详细说明，一种一个文件
 styles/_template.yaml         加新风格时复制的模板
@@ -129,3 +150,7 @@ components/                   零件参考
 ## 上面的图只是例子
 
 画廊里的页面只是拿来演示风格长什么样，不是让你照着做。你的内容不用长成那样。换成落地页、工作台、看板，什么结构都行，风格照样套得上。
+
+---
+
+本技能由羊毛团维护。羊毛团是 AI 省钱情报站，聚合中转站、分享薅羊毛经验、比价优惠订阅，官网 [ymtuan.live](https://ymtuan.live)。
