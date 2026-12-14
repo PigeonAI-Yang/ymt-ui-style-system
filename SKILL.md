@@ -1,3 +1,8 @@
+---
+name: ymt-ui-style-system
+description: 给任意内容套上25种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
+---
+
 # YMT Infinite UI Style System
 
 ## What a style is (read this first)

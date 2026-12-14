@@ -32,6 +32,83 @@
 
 不装，你每次做页面都在给 AI 上美术课。装了，你只管说要哪种。
 
+## 安装
+
+现在没人手动装技能了，都是叫 AI 自己装。你要做的就一件事：找到你用的那个 AI，复制下面对应的一段话，发给它。它会自己下载、自己放好、自己检查。装完你就能直接说“用 macOS 风格做这个页面”。
+
+### Claude Code
+
+```text
+帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
+把它克隆到 ~/.claude/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+```
+
+### Codex
+
+```text
+帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
+把它克隆到 ~/.codex/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+```
+
+### OpenCode
+
+```text
+帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
+把它克隆到 ~/.config/opencode/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+```
+
+### Cursor
+
+```text
+帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
+把它克隆到 ~/.cursor/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+```
+
+### Muse
+
+```text
+帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
+把它克隆到 ~/workspace/custom-skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹），并把它设为每次对话都带上。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+```
+
+### 其他 AI（通用）
+
+很多 AI 都读同一个位置 `~/.agents/skills/`，装到这里，几个 AI 能共用一份，不用每个装一遍：
+
+```text
+帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
+把它克隆到 ~/.agents/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+```
+
+### 一条命令装到多个 AI
+
+装了 Vercel 的 skills 工具的话，一条命令能选装到好几个 AI：
+
+```bash
+npx skills add PigeonAI-Yang/ymt-ui-style-system
+```
+
+### 手动装（对照表）
+
+想自己动手也行，就是把仓库克隆到你那个 AI 放技能的文件夹：
+
+| AI | 放到这里 |
+|---|---|
+| Claude Code | `~/.claude/skills/ymt-ui-style-system` |
+| Codex | `~/.codex/skills/ymt-ui-style-system` |
+| OpenCode | `~/.config/opencode/skills/ymt-ui-style-system` |
+| Cursor | `~/.cursor/skills/ymt-ui-style-system` |
+| Muse | `~/workspace/custom-skills/ymt-ui-style-system` |
+| 通用（多个 AI 共用） | `~/.agents/skills/ymt-ui-style-system` |
+
+```bash
+git clone https://github.com/PigeonAI-Yang/ymt-ui-style-system <上面对应的路径>
+```
+
+只想给某个项目用，就把技能放进项目里：Claude Code 放 `.claude/skills/`，OpenCode 放 `.opencode/skills/`，Cursor 放 `.cursor/skills/` 或 `.agents/skills/`，都放在项目根目录下。
+
+装好没有，看一眼就知道：那个文件夹顶层有 `SKILL.md`，`styles/registry.yaml` 里能数出 25 种风格。然后重启或新开一个对话，跟 AI 说“列一下 ymt-ui-style-system 有哪些风格”，它能列出来，就是装好了。
+
 ## 25 种风格长什么样
 
 下面每一张都是真做出来的页面截图，图下是名字。看中哪张，记住它的英文名字，用的时候告诉 AI 就行。
