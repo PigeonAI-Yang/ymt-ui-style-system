@@ -1,0 +1,24 @@
+name: CI
+
+# 每次 push 和每个 PR 都跑。检查不过，PR 不许合并。
+# 说明：证据截图不在仓库里（图片大），CI 里跳过截图文件存在检查，
+# 其他检查全跑。CI 通过不等于完整过门，交付前本地要带截图跑全门。
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: 风格定义 + 证据包检查
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 装 PyYAML
+        run: pip install pyyaml
+      - name: 跑 CI 检查（25 风格定义、注册表、测试配置、证据包）
+        run: python3 scripts/ci_check.py
