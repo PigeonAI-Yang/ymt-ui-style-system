@@ -127,8 +127,10 @@ def resolve_path(raw, evidence_dir):
 
 
 class Gate:
-    def __init__(self):
+    def __init__(self, ci=False):
         self.failures = []
+        self.ci = ci
+        self.skipped_images = 0
 
     def fail(self, state, message):
         self.failures.append((state, message))
@@ -137,7 +139,15 @@ class Gate:
         if not self.failures:
             print(f"PASS: style={style} states={len(STATES)}/{len(STATES)} "
                   f"widths={WIDTHS} contrast failing_groups=0")
-            print("State-machine gate passed. Delivery allowed.")
+            if self.ci:
+                # Honest CI wording: screenshots are not in the repo, so
+                # CI did NOT verify them. This is not the full gate.
+                print(f"CI mode: {self.skipped_images} screenshot/image "
+                      "file(s) not in repo, existence NOT verified in CI. "
+                      "All other checks ran. Full gate (with screenshots) "
+                      "must pass locally before delivery.")
+            else:
+                print("State-machine gate passed. Delivery allowed.")
             return 0
         print(f"FAIL: style={style} - delivery FORBIDDEN "
               f"({len(self.failures)} failure(s))")
@@ -153,9 +163,18 @@ class Gate:
         return 1
 
 
+IMAGE_RE = re.compile(r"\.(png|jpe?g|webp)$", re.I)
+
+
 def check_file(gate, state, raw, evidence_dir, label):
     if not raw or not str(raw).strip():
         gate.fail(state, f"{label}: path missing")
+        return
+    if gate.ci and IMAGE_RE.search(str(raw)):
+        # Screenshots are deliberately not committed (binary, large).
+        # CI still requires the path to be recorded (checked by caller
+        # for screenshots), but cannot verify the file exists.
+        gate.skipped_images += 1
         return
     p = resolve_path(raw, evidence_dir)
     if not p.is_file():
@@ -164,8 +183,8 @@ def check_file(gate, state, raw, evidence_dir, label):
         gate.fail(state, f"{label}: evidence file is empty: {raw}")
 
 
-def check(style, evidence_path):
-    gate = Gate()
+def check(style, evidence_path, ci=False):
+    gate = Gate(ci=ci)
     styles = registry_styles()
     if style not in styles:
         gate.fail("intake", f"style '{style}' not in registry {styles}")
@@ -409,6 +428,11 @@ def main(argv=None):
     ap.add_argument("--init", metavar="STYLE",
                     help="generate an evidence-package template for STYLE")
     ap.add_argument("--out", help="output path for --init")
+    ap.add_argument("--ci", action="store_true",
+                    help="CI mode: screenshots/images are not in the repo, "
+                         "so skip only their file-existence check (paths "
+                         "must still be recorded). Every other check runs. "
+                         "CI PASS is not the full delivery gate.")
     args = ap.parse_args(argv)
     if args.init:
         if not args.out:
@@ -416,7 +440,7 @@ def main(argv=None):
         return init_template(args.init, args.out)
     if not args.style or not args.evidence:
         ap.error("checking requires --style and --evidence (or use --init)")
-    return check(args.style, args.evidence)
+    return check(args.style, args.evidence, ci=args.ci)
 
 
 if __name__ == "__main__":
