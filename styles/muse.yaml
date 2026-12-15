@@ -1,0 +1,196 @@
+name: muse
+label: Muse风格
+best_for:
+- AI产品
+- 个人助手
+- 对话界面
+keywords:
+- Muse
+- 暖奶油
+- 审批卡
+- 五标签
+- Jolly
+original_reference:
+- 2026-12查证Muse(Meta个人AI agent,2026-09-08上线,muse.ai/App):五标签Chat/Feed/Ideas/Goals/Library,手机底栏、web左轨
+- Chat顶部吉祥物Jolly(奶油色毛绒圆角色)给建议任务;消息式聊天,输入栏附件+听写语音常驻
+- 审批卡(批准发送/花费,选项按钮)与交互浏览器小窗、连接器列表、目标清单勾选、Ideas建议卡为标志组件
+- 暖奶油底+深棕黑文字+Muse蓝主色(登录蓝按钮/连接按钮),大圆角卡片,自绘圆润毛绒角色非logo
+signature_layout: 桌面1180:还原Muse web,左侧五标签左轨(Chat/Feed/Ideas/Goals/Library图标+文字)+主区Jolly建议任务卡、消息流、审批卡(批准发送/先改一改/取消选项胶囊)、Ideas建议卡与目标清单,底部消息输入栏(附件+听写语音+发送);平板768:左轨收窄只留图标;手机390:单列消息流,五标签改手机底栏(正文流内不遮挡),审批卡选项胶囊换行,输入栏正文流
+signature_components:
+- 审批卡:批准发送/先改一改/取消选项胶囊可点,选中态+状态文案真切换
+- 五标签导航:桌面左轨/手机底栏(Chat/Feed/Ideas/Goals/Library)可点切换选中态
+- Jolly建议任务卡+Ideas建议卡点击填入发送,目标清单可勾选,输入栏附件菜单+听写语音+三态发送钮
+tokens:
+  background: '#fff8ee'
+  surface: '#ffefd6'
+  border: '1px solid #ecd9bd'
+  text: '#2b1d12'
+  muted: '#5f5245'
+  accent: '#0057d9'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0057d9'
+  - '#b45309'
+  - '#137333'
+  radius: 24px
+  shadow: 0 2px 16px rgba(120,72,20,.14)
+  chrome: 无窗口圆点:细线顶栏+奶油毛绒圆角色标记,不放对方logo
+  background_decoration: 暖奶油底+柔和琥珀光晕+大圆角毛绒卡
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 32px
+  body_size: 16px
+  rule: 字体真加载;渐变标题字对比度脚本核查
+material: 奶油毛绒感:暖奶油底#fff8ee+白奶油大圆角卡24px+柔和棕色投影,角色为自绘奶油圆团SVG(腮红/圆眼)非logo,蓝仅作主按钮与选中态
+design_tokens:
+  desktop: 数值按公开截图比例量测/推定,非官方规格。字号字重行高:问候32px/700/1.25深棕黑,正文16px/400/1.65,左轨标签12px/600/1.3,卡片标题15px/650;图标22px线宽2.2圆端,图标文字比22:12间距6px;间距4/8/12/16/24;左轨宽84px,标签行高56px圆角18px,hover#ffefd6选中#ffe3b3配蓝字#0047b3;审批卡圆角24px边框1px#ecd9bd内边距16px,选项胶囊高44px圆角999px;输入框高64px圆角28px内边距10px14px;发送钮视觉34px命中44px箭头17px;阅读列800px段距24px;颜色#2b1d12/#5f5245/#fff8ee底/#0057d9蓝
+  mobile: 数值按公开截图比例量测/推定,非官方规格。正文15px/400/行高1.65;大标题26px/700/1.3;边距16px;图标22px线宽2.2,图标文字比22:11间距4px;间距4/8/12/16;输入框高56px圆角28px;发送钮视觉34px命中44px箭头17px;底栏高64px五标签均分,选项胶囊高44px圆角999px;hover底#ffefd6选中#ffe3b3
+reference_source: '2026-12-15 查证: Muse=Meta个人AI agent,2026-09-08上线,muse.ai/App;公开资料五标签Chat/Feed/Ideas/Goals/Library手机底栏web左轨、Jolly建议任务、审批卡/选项按钮、浏览器小窗、连接器列表、目标清单、Ideas建议卡。来源
+  https://view.asiae.co.kr/en/article/2026121008532430387 、https://www.testingcatalog.com/metas-muse-agent-enters-closed-alpha-with-invite-codes/
+  、https://memeburn.com/meta-muse-web-ui-walkthrough/ 、https://ai.toolyuzu.com/en/meta-muse-guide/ 及本地
+  ~/docs/client-surfaces.md。查不到精确像素值,design_tokens数值为按公开截图比例量测/推定,非官方规格'
+icon_system: Muse图标语言:24网格,线宽2.2px圆润粗描边,圆角端点round cap/join,描边为主+填充点缀(Ideas填充灯泡/星形);特征形状=宽翼圆端上箭头(翼展11.2+竖杆12.2)+语音波形四根圆端竖条,加号圆端,听写麦克风圆胶囊;禁止对方logo
+send_icon_path: M12 18.6V6.4M6.4 11.8 12 6.2l5.6 5.6
+send_control: 形状圆形;视觉直径34px;空态奶油圆#ffefd6显蓝色语音波形钮(听写常驻), 有字态蓝圆#0057d9白上箭头, 生成中态深蓝圆#0047b3白方块;箭头宽翼圆端上箭头线宽2.2px圆端,箭头/按钮比例17:34;出现时机打字后波形切换箭头
+components:
+  card: 白奶油大圆角24px柔棕影
+  button: Muse蓝胶囊白字
+  chart: 蓝/琥珀/绿条
+  checklist: 奶油边圆框蓝勾选目标清单
+  navigation: 桌面五标签左轨
+  mobile_navigation: 手机五标签底栏正文流内
+  section_number: 蓝底白字圆
+  phase_card: 奶油分档面
+  pill: 奶油底深棕字选项胶囊
+  code_block: 深棕底奶油字
+motion:
+  signature: Jolly圆团轻 bob 呼吸+审批卡选项胶囊按压缩放,消息奶油淡入上浮
+  fade_in: 240ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关bob
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要蓝紫渐变星光冒充
+- 不要放对方logo或冒充官网
+- 不要冷白灰底丢掉暖奶油与深棕黑
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看暖奶油底+五标签左轨/底栏+Jolly圆团建议卡+审批卡选项胶囊认出Muse风格;与Claude区别在蓝主色与审批卡/五标签,与Gemini区别在奶油底无蓝紫渐变星光
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,奶油毛绒材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:muse;按intake→brief→reference→layout→components→typography→material→icons→motion→render→contrast_audit→signature_check→deliver顺序,失败经fix_loop回退重跑下游
+  states:
+    intake:
+      in:
+      - 完整12章手册内容(不删减)+唯一风格muse(Muse风格)+styles/muse.yaml全文
+      out:
+      - 'intake_record: style=muse, 12章清单, 选择器完整案例交付面'
+    brief:
+      in:
+      - intake_record+best_for=['AI产品', '个人助手', '对话界面']+donts=['不要蓝紫渐变星光冒充', '不要放对方logo或冒充官网', '不要冷白灰底丢掉暖奶油与深棕黑',
+        '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - 'design_brief六件事: 个人助手用户/消息式手册/muse/三档1180-768-390/对比度脚本+遮名辨识验收'
+    reference:
+      in:
+      - original_reference=['2026-12查证Muse(Meta个人AI agent,2026-09-08上线,muse.ai/App):五标签Chat/Feed/Ideas/Goals/Library,手机底栏、web左轨',
+        'Chat顶部吉祥物Jolly(奶油色毛绒圆角色)给建议任务;消息式聊天,输入栏附件+听写语音常驻', '审批卡(批准发送/花费,选项按钮)与交互浏览器小窗、连接器列表、目标清单勾选、Ideas建议卡为标志组件',
+        '暖奶油底+深棕黑文字+Muse蓝主色(登录蓝按钮/连接按钮),大圆角卡片,自绘圆润毛绒角色非logo']
+      - 'reference_source=2026-12-15 查证: Muse=Meta个人AI agent,2026-09-08上线,muse.ai/App;公开资料五标签Chat/Feed/Ideas/Goals/Library手机底栏web左轨、Jolly建议任务、审批卡/选项按钮、浏览器小窗、连接器列表、目标清单、Ideas建议卡。来源
+        https://view.asiae.co.kr/en/article/2026121008532430387 、https://www.testingcatalog.com/metas-muse-agent-enters-closed-alpha-with-invite-codes/
+        、https://memeburn.com/meta-muse-web-ui-walkthrough/ 、https://ai.toolyuzu.com/en/meta-muse-guide/
+        及本地 ~/docs/client-surfaces.md。查不到精确像素值,design_tokens数值为按公开截图比例量测/推定,非官方规格'
+      - 'design_tokens={''desktop'': ''数值按公开截图比例量测/推定,非官方规格。字号字重行高:问候32px/700/1.25深棕黑,正文16px/400/1.65,左轨标签12px/600/1.3,卡片标题15px/650;图标22px线宽2.2圆端,图标文字比22:12间距6px;间距4/8/12/16/24;左轨宽84px,标签行高56px圆角18px,hover#ffefd6选中#ffe3b3配蓝字#0047b3;审批卡圆角24px边框1px#ecd9bd内边距16px,选项胶囊高44px圆角999px;输入框高64px圆角28px内边距10px14px;发送钮视觉34px命中44px箭头17px;阅读列800px段距24px;颜色#2b1d12/#5f5245/#fff8ee底/#0057d9蓝'',
+        ''mobile'': ''数值按公开截图比例量测/推定,非官方规格。正文15px/400/行高1.65;大标题26px/700/1.3;边距16px;图标22px线宽2.2,图标文字比22:11间距4px;间距4/8/12/16;输入框高56px圆角28px;发送钮视觉34px命中44px箭头17px;底栏高64px五标签均分,选项胶囊高44px圆角999px;hover底#ffefd6选中#ffe3b3''}'
+      out:
+      - 'reference_checklist: 五标签/Jolly/审批卡/Ideas/目标清单每条落点映射+邻居区别(见acceptance),数值标注量测推定'
+    layout:
+      in:
+      - signature_layout=桌面1180:还原Muse web,左侧五标签左轨(Chat/Feed/Ideas/Goals/Library图标+文字)+主区Jolly建议任务卡、消息流、审批卡(批准发送/先改一改/取消选项胶囊)、Ideas建议卡与目标清单,底部消息输入栏(附件+听写语音+发送);平板768:左轨收窄只留图标;手机390:单列消息流,五标签改手机底栏(正文流内不遮挡),审批卡选项胶囊换行,输入栏正文流
+      out:
+      - 'layout_spec_1180/768/390: muse五标签左轨与手机底栏自有结构逐档+与共享骨架差异'
+    components:
+      in:
+      - signature_components=['审批卡:批准发送/先改一改/取消选项胶囊可点,选中态+状态文案真切换', '五标签导航:桌面左轨/手机底栏(Chat/Feed/Ideas/Goals/Library)可点切换选中态',
+        'Jolly建议任务卡+Ideas建议卡点击填入发送,目标清单可勾选,输入栏附件菜单+听写语音+三态发送钮']
+      - 'components={''card'': ''白奶油大圆角24px柔棕影'', ''button'': ''Muse蓝胶囊白字'', ''chart'': ''蓝/琥珀/绿条'', ''checklist'':
+        ''奶油边圆框蓝勾选目标清单'', ''navigation'': ''桌面五标签左轨'', ''mobile_navigation'': ''手机五标签底栏正文流内'', ''section_number'':
+        ''蓝底白字圆'', ''phase_card'': ''奶油分档面'', ''pill'': ''奶油底深棕字选项胶囊'', ''code_block'': ''深棕底奶油字''}'
+      out:
+      - component_inventory+审批卡选项真交互证明,无死按钮
+    typography:
+      in:
+      - display=Inter;font=Inter;loading=Google Fonts真加载Inter+JetBrains Mono;chinese=Noto Sans SC(Google
+        Fonts真加载)
+      out:
+      - font_loading_evidence真加载+中文可区分+回退说明
+    material:
+      in:
+      - material=奶油毛绒感:暖奶油底#fff8ee+白奶油大圆角卡24px+柔和棕色投影,角色为自绘奶油圆团SVG(腮红/圆眼)非logo,蓝仅作主按钮与选中态
+      - 'tokens={''background'': ''#fff8ee'', ''surface'': ''#ffefd6'', ''border'': ''1px solid #ecd9bd'',
+        ''text'': ''#2b1d12'', ''muted'': ''#5f5245'', ''accent'': ''#0057d9'', ''accent_ink'': ''#ffffff'',
+        ''chart_palette'': [''#0057d9'', ''#b45309'', ''#137333''], ''radius'': ''24px'', ''shadow'':
+        ''0 2px 16px rgba(120,72,20,.14)'', ''chrome'': ''无窗口圆点:细线顶栏+奶油毛绒圆角色标记,不放对方logo'', ''background_decoration'':
+        ''暖奶油底+柔和琥珀光晕+大圆角毛绒卡''}'
+      out:
+      - material_implementation奶油毛绒CSS/SVG做法+截图可辨部位
+    icons:
+      in:
+      - icon_system=Muse图标语言:24网格,线宽2.2px圆润粗描边,圆角端点round cap/join,描边为主+填充点缀(Ideas填充灯泡/星形);特征形状=宽翼圆端上箭头(翼展11.2+竖杆12.2)+语音波形四根圆端竖条,加号圆端,听写麦克风圆胶囊;禁止对方logo
+      - send_icon_path=M12 18.6V6.4M6.4 11.8 12 6.2l5.6 5.6
+      - send_control=形状圆形;视觉直径34px;空态奶油圆#ffefd6显蓝色语音波形钮(听写常驻), 有字态蓝圆#0057d9白上箭头, 生成中态深蓝圆#0047b3白方块;箭头宽翼圆端上箭头线宽2.2px圆端,箭头/按钮比例17:34;出现时机打字后波形切换箭头
+      out:
+      - svg_icon_inventory逐位置SVG形态,无文字/emoji/对方logo,发送三态波形箭头方块
+    motion:
+      in:
+      - motion.signature=Jolly圆团轻 bob 呼吸+审批卡选项胶囊按压缩放,消息奶油淡入上浮
+      out:
+      - motion_inventory+reduced-motion内容完整证据
+    render:
+      in:
+      - muse前序全部输出+tokens+donts
+      out:
+      - screenshot_1180/768/390 muse三档打开+交互日志+专属类名生效证明
+    contrast_audit:
+      in:
+      - '三档截图+tokens={''background'': ''#fff8ee'', ''surface'': ''#ffefd6'', ''border'': ''1px solid #ecd9bd'',
+        ''text'': ''#2b1d12'', ''muted'': ''#5f5245'', ''accent'': ''#0057d9'', ''accent_ink'': ''#ffffff'',
+        ''chart_palette'': [''#0057d9'', ''#b45309'', ''#137333''], ''radius'': ''24px'', ''shadow'':
+        ''0 2px 16px rgba(120,72,20,.14)'', ''chrome'': ''无窗口圆点:细线顶栏+奶油毛绒圆角色标记,不放对方logo'', ''background_decoration'':
+        ''暖奶油底+柔和琥珀光晕+大圆角毛绒卡''} min_contrast=4.5'
+      out:
+      - contrast_report muse三档深浅脚本审计failing_groups=0
+    signature_check:
+      in:
+      - reference_checklist+acceptance=['遮住名字能认出原版:遮名看暖奶油底+五标签左轨/底栏+Jolly圆团建议卡+审批卡选项胶囊认出Muse风格;与Claude区别在蓝主色与审批卡/五标签,与Gemini区别在奶油底无蓝紫渐变星光',
+        '桌面1180/平板768/手机390逐个打开看过', '至少一个标志性组件真实可交互', '字体真加载,图标SVG,奶油毛绒材质实现', '对比度脚本审计清零≥4.5:1', '导航不遮挡无截断溢出,手机自动档,触控≥44px',
+        '完整内容不简化,预览同token']+donts=['不要蓝紫渐变星光冒充', '不要放对方logo或冒充官网', '不要冷白灰底丢掉暖奶油与深棕黑', '不要同一骨架换色冒充本风格',
+        '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - name_hidden_verdict遮名认出muse+neighbour_distinction+donts逐条核查
+    fix_loop:
+      in:
+      - muse任一状态fail证据
+      out:
+      - fix_record failed_state/root_cause/change/states_rerun回退重做
+    deliver:
+      in:
+      - muse全部前序pass证据
+      out:
+      - delivery_evidence_package(muse)全清单缺一未完成未验项明说

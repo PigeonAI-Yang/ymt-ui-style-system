@@ -1,0 +1,166 @@
+{
+  "style": "muse",
+  "cardSelector": ".card[data-id=\"muse\"]",
+  "fpClass": "p-muse",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "消息输入栏",
+      "selector": ".muse-composer input",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "三态发送钮",
+      "selector": ".muse-send",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "审批卡选项胶囊",
+      "selector": ".muse-approve-opt",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "五标签导航",
+      "selector": ".muse-nav-item",
+      "min": 5,
+      "state": "layout"
+    },
+    {
+      "name": "Jolly建议卡",
+      "selector": ".muse-jolly",
+      "min": 1,
+      "state": "signature_check"
+    },
+    {
+      "name": "Ideas建议卡",
+      "selector": ".muse-chip",
+      "min": 3,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与Claude区别在Muse蓝与审批卡五标签,与Gemini区别在暖奶油底无蓝紫渐变星光",
+  "material": {
+    "selector": ".sig-muse",
+    "property": "backgroundColor",
+    "contains": "rgb(255, 248, 238)"
+  },
+  "motionCheck": {
+    "selector": ".muse-send",
+    "property": "transitionDuration",
+    "contains": "0.24s"
+  },
+  "sigTest": {
+    "name": "审批卡选项胶囊真交互",
+    "steps": [
+      {
+        "click": ".muse-approve-opt[data-muse-approve=\"批准发送\"]"
+      }
+    ],
+    "expect": {
+      "selector": ".muse-approval-status",
+      "textIncludes": "已批准"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "输入框圆角28",
+      "selector": ".muse-composer",
+      "property": "borderRadius",
+      "contains": "28px",
+      "state": "layout"
+    },
+    {
+      "name": "左轨标签字号12",
+      "selector": ".muse-nav-item span",
+      "property": "fontSize",
+      "contains": "12px",
+      "state": "typography"
+    },
+    {
+      "name": "问候标题32",
+      "selector": ".muse-greeting",
+      "property": "fontSize",
+      "contains": "32px",
+      "state": "typography"
+    },
+    {
+      "name": "手机发送钮视觉直径",
+      "selector": ".muse-send .send-face",
+      "property": "width",
+      "kind": "send-diameter",
+      "range": [
+        28,
+        40
+      ],
+      "width": 390,
+      "state": "components"
+    },
+    {
+      "name": "手机输入框高度",
+      "selector": ".muse-composer",
+      "property": "height",
+      "kind": "composer-height",
+      "range": [
+        48,
+        72
+      ],
+      "width": 390,
+      "state": "layout"
+    },
+    {
+      "name": "手机正文字号",
+      "selector": ".muse-msg-assistant p",
+      "property": "fontSize",
+      "kind": "mobile-body-font",
+      "range": [
+        15,
+        16
+      ],
+      "width": 390,
+      "state": "typography"
+    },
+    {
+      "name": "发送箭头图标存在",
+      "selector": ".muse-send",
+      "property": "arrow",
+      "kind": "arrow-icon",
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送图标与三家不同形",
+      "selector": ".muse-send",
+      "property": "iconHash",
+      "kind": "icon-distinct",
+      "hash": "dcb0a741bc7d13ed",
+      "notHashes": [
+        "d697763d49ef217f",
+        "73cb2775b86360a8",
+        "b4bd22b9d394c681"
+      ],
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送三态空/有字/生成中",
+      "selector": ".muse-send",
+      "property": "states",
+      "kind": "send-states",
+      "input": ".muse-composer input",
+      "width": 390,
+      "state": "components"
+    }
+  ],
+  "mobile": {
+    "greeting": ".sig-muse .muse-greeting",
+    "composer": ".muse-composer",
+    "body": ".muse-msg-assistant p"
+  }
+}

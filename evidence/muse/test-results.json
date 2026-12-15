@@ -1,0 +1,283 @@
+{
+  "style": "muse",
+  "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
+  "ranAt": "2026-12-15T08:23:34.358Z",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "results": [
+    {
+      "id": "render-light-1180",
+      "state": "render",
+      "name": "light 1180px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-1180.png widthValue=1180"
+    },
+    {
+      "id": "render-light-768",
+      "state": "render",
+      "name": "light 768px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-768.png widthValue=768"
+    },
+    {
+      "id": "render-light-390",
+      "state": "render",
+      "name": "light 390px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-390.png widthValue=390"
+    },
+    {
+      "id": "render-dark-1180",
+      "state": "render",
+      "name": "dark 1180px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-1180.png widthValue=1180"
+    },
+    {
+      "id": "render-dark-768",
+      "state": "render",
+      "name": "dark 768px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-768.png widthValue=768"
+    },
+    {
+      "id": "render-dark-390",
+      "state": "render",
+      "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "mobile-auto-tier",
+      "state": "render",
+      "name": "手机视口打开自动切390档",
+      "pass": true,
+      "detail": "widthValue=390"
+    },
+    {
+      "id": "content-12-chapters",
+      "state": "intake",
+      "name": "完整12章内容未简化",
+      "pass": true,
+      "detail": "sections=12"
+    },
+    {
+      "id": "signature-.muse-composer input",
+      "state": "components",
+      "name": "标志性元素: 消息输入栏",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.muse-send",
+      "state": "components",
+      "name": "标志性元素: 三态发送钮",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.muse-approve-opt",
+      "state": "components",
+      "name": "标志性元素: 审批卡选项胶囊",
+      "pass": true,
+      "detail": "count=3"
+    },
+    {
+      "id": "signature-.muse-nav-item",
+      "state": "layout",
+      "name": "标志性元素: 五标签导航",
+      "pass": true,
+      "detail": "count=17"
+    },
+    {
+      "id": "signature-.muse-jolly",
+      "state": "signature_check",
+      "name": "标志性元素: Jolly建议卡",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.muse-chip",
+      "state": "components",
+      "name": "标志性元素: Ideas建议卡",
+      "pass": true,
+      "detail": "count=3"
+    },
+    {
+      "id": "icons-svg",
+      "state": "icons",
+      "name": "图标为SVG且无emoji凑图标",
+      "pass": true,
+      "detail": "svg=71 emoji=0"
+    },
+    {
+      "id": "fonts-loaded",
+      "state": "typography",
+      "name": "字体真加载(非只写名字)",
+      "pass": true,
+      "detail": "Inter:loaded JetBrains Mono:loaded Noto Sans SC:loaded"
+    },
+    {
+      "id": "material",
+      "state": "material",
+      "name": "材质实现(计算样式)",
+      "pass": true,
+      "detail": "backgroundColor=rgb(255, 248, 238)"
+    },
+    {
+      "id": "signature-interaction",
+      "state": "components",
+      "name": "标志性组件真交互: 审批卡选项胶囊真交互",
+      "pass": true,
+      "detail": "steps=1 expect .muse-approval-status ok text=\"已批准：我现在发送，并把花费记录留档。\""
+    },
+    {
+      "id": "signature-motion",
+      "state": "motion",
+      "name": "标志性动效计算样式",
+      "pass": true,
+      "detail": "transitionDuration=0.24s"
+    },
+    {
+      "id": "numeric-.muse-composer-borderRadius",
+      "state": "layout",
+      "name": "设计数值: 输入框圆角28",
+      "pass": true,
+      "detail": "borderRadius=28px @1180"
+    },
+    {
+      "id": "numeric-.muse-nav-item span-fontSize",
+      "state": "typography",
+      "name": "设计数值: 左轨标签字号12",
+      "pass": true,
+      "detail": "fontSize=12px @1180"
+    },
+    {
+      "id": "numeric-.muse-greeting-fontSize",
+      "state": "typography",
+      "name": "设计数值: 问候标题32",
+      "pass": true,
+      "detail": "fontSize=32px @1180"
+    },
+    {
+      "id": "numeric-send-diameter-width",
+      "state": "components",
+      "name": "设计数值: 手机发送钮视觉直径",
+      "pass": true,
+      "detail": "width=34px @390"
+    },
+    {
+      "id": "numeric-composer-height-height",
+      "state": "layout",
+      "name": "设计数值: 手机输入框高度",
+      "pass": true,
+      "detail": "height=56px @390"
+    },
+    {
+      "id": "numeric-mobile-body-font-fontSize",
+      "state": "typography",
+      "name": "设计数值: 手机正文字号",
+      "pass": true,
+      "detail": "fontSize=15px @390"
+    },
+    {
+      "id": "numeric-arrow-icon-arrow",
+      "state": "icons",
+      "name": "设计数值: 发送箭头图标存在",
+      "pass": true,
+      "detail": "arrow 17x17 stroke=rgb(255, 250, 241)"
+    },
+    {
+      "id": "numeric-icon-distinct-iconHash",
+      "state": "icons",
+      "name": "设计数值: 发送图标与三家不同形",
+      "pass": true,
+      "detail": "send icon hash=dcb0a741bc7d13ed distinct"
+    },
+    {
+      "id": "numeric-send-states-states",
+      "state": "components",
+      "name": "设计数值: 发送三态空/有字/生成中",
+      "pass": true,
+      "detail": "states empty=rgb(255, 239, 214) typed=rgb(0, 87, 217) gen=generating"
+    },
+    {
+      "id": "mobile-first-screen",
+      "state": "layout",
+      "name": "390首屏不局促: 问候+输入框可见/标题≤2层/正文行高≥1.6",
+      "pass": true,
+      "detail": "greetingTop=470 composerTop=822 heads=0 body=15/24.75"
+    },
+    {
+      "id": "checklist-toggle",
+      "state": "components",
+      "name": "清单勾选与进度更新",
+      "pass": true,
+      "detail": "progress=练习进度 1 / 7"
+    },
+    {
+      "id": "copy-clipboard",
+      "state": "components",
+      "name": "复制按钮真复制到剪贴板",
+      "pass": true,
+      "detail": "clipboard 181 chars"
+    },
+    {
+      "id": "hover-focus",
+      "state": "motion",
+      "name": "悬停/聚焦状态",
+      "pass": true,
+      "detail": "hover symbol visible, focus outline=solid/2px"
+    },
+    {
+      "id": "touch-targets-390",
+      "state": "render",
+      "name": "手机档触控目标宽高均≥44px",
+      "pass": true,
+      "detail": "checked=43 minW=44 minH=44 lights= all width&height >=44px"
+    },
+    {
+      "id": "contrast-light-1180",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 1180px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=311 min=5.72"
+    },
+    {
+      "id": "contrast-light-768",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 768px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=291 min=5.72"
+    },
+    {
+      "id": "contrast-light-390",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 390px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=285 min=5.72"
+    },
+    {
+      "id": "contrast-dark-1180",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 1180px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=311 min=5.79"
+    },
+    {
+      "id": "contrast-dark-768",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 768px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=291 min=6"
+    },
+    {
+      "id": "contrast-dark-390",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 390px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=285 min=5.79"
+    }
+  ]
+}
