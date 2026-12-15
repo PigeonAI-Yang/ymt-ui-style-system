@@ -24,7 +24,7 @@ INK = (26, 22, 18)
 MUTED = (110, 100, 88)
 CARD = (255, 255, 255)
 BORDER = (222, 210, 190)
-RADIUS = 10          # card corner radius; must stay <= 12 (checker)
+RADIUS = 4           # card corner radius; must stay <= 4 (checker)
 SAFE_MARGIN = 14     # screenshot inset inside card; must stay >= 12
 CANVAS_W = 1800
 PAD = 48
@@ -151,7 +151,7 @@ def distill():
         t = row / ih
         draw.line([(ix, iy + row), (ix + iw, iy + row)],
                   fill=(int(80 + 60 * t), int(90 - 20 * t), 235))
-    draw.rounded_rectangle([ix + 70, iy + 60, ix + iw - 70, iy + 190], 28,
+    draw.rounded_rectangle([ix + 70, iy + 60, ix + iw - 70, iy + 190], RADIUS,
                            fill=(255, 255, 255))
     draw.text((ix + 105, iy + 88), "Welcome to Our Platform",
               font=font(38, True), fill=(50, 50, 80))
@@ -160,7 +160,7 @@ def distill():
     for i in range(3):
         cx = ix + 70 + i * ((iw - 140) // 3)
         draw.rounded_rectangle([cx, iy + 230, cx + (iw - 180) // 3, iy + ih - 50],
-                               24, fill=(255, 255, 255))
+                               RADIUS, fill=(255, 255, 255))
         r = 42
         ccx, ccy = cx + (iw - 180) // 6, iy + 230 + (ih - 280) // 2
         draw.ellipse([ccx - r, ccy - r, ccx + r, ccy + r], fill=(170, 160, 250))

@@ -2,7 +2,7 @@
 """Verify docs/showcase images against showcase.json (CI gate).
 
 Catches the three defects Yang found on 2026-12-16:
-1. Big corner radius cutting screenshot text -> radius <= 12 and the
+1. Big corner radius cutting screenshot text -> radius <= 4 and the
    screenshot must be inset by safe_margin >= 12 inside its card, so
    the radius only ever cuts card background.
 2. Scene label lying about size (desktop image labelled "App") ->
@@ -26,7 +26,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-MAX_RADIUS = 12
+MAX_RADIUS = 4
 MIN_SAFE_MARGIN = 12
 MIN_EDGE = 24
 DESKTOP_SCENES = {"workbench", "website", "after"}
