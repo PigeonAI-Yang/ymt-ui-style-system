@@ -9,7 +9,10 @@ What this checks, on every push and pull request:
 3. tests/styles/<style>.json exists and parses for every style.
 4. Every style's evidence package passes
    scripts/check_state_machine.py --ci.
-5. GitHub maintenance consistency (MAINTENANCE.md): style count in
+5. Showcase images (scripts/check_showcase.py): small radius only,
+   screenshot inset safe margin, scene labels match real source size
+   (App = phone portrait, workbench/website = desktop landscape).
+6. GitHub maintenance consistency (MAINTENANCE.md): style count in
    README/README.en/llms.txt/docs/seo.md matches registry, gallery
    images exist and are referenced, llms lists every style, and
    VERSION == CHANGELOG latest == README highlights version.
@@ -136,7 +139,15 @@ def main():
     print("evidence: state-machine gate (CI mode, screenshots not in "
           "repo and NOT verified here)")
 
-    # 5. GitHub maintenance consistency: count / gallery / version.
+    # 5. Showcase guardrail: radius / safe margin / scene-size truth.
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_showcase.py")],
+        capture_output=True, text=True)
+    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        fail(f"showcase guardrail failed\n{proc.stdout}")
+
+    # 6. GitHub maintenance consistency: count / gallery / version.
     n = len(names)
     count_pats = [r"(\d+)\s*种风格", r"(\d+)\s*种现成", r"现成\s*(\d+)\s*种",
                   r"(\d+)\s*种都在", r"(\d+)种UI风格", r"(\d+) styles",
@@ -163,6 +174,12 @@ def main():
         ref = f"docs/gallery/{name}.jpg"
         if ref not in readme or ref not in readme_en:
             fail(f"gallery {ref} not referenced in both READMEs")
+    for shot in ("same-product-6-styles", "three-scenes", "distill-before-after"):
+        ref = f"docs/showcase/{shot}.jpg"
+        if not (ROOT / ref).is_file():
+            fail(f"showcase {ref} missing")
+        if ref not in readme or ref not in readme_en:
+            fail(f"showcase {ref} not referenced in both READMEs (first screen)")
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     for name in names:
         if name not in llms:

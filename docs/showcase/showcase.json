@@ -1,0 +1,324 @@
+{
+  "generated_by": "scripts/make_showcase.py",
+  "images": [
+    {
+      "file": "docs/showcase/same-product-6-styles.jpg",
+      "canvas": [
+        1800,
+        988
+      ],
+      "panels": [
+        {
+          "label": "macOS 风格",
+          "scene": null,
+          "style": "macos",
+          "source": "evidence/macos/test-screenshot-light-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            48,
+            168,
+            549,
+            340
+          ],
+          "screenshot_box": [
+            62,
+            182,
+            521,
+            312
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "Linear 暗色",
+          "scene": null,
+          "style": "linear-dark",
+          "source": "evidence/linear-dark/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            625,
+            168,
+            549,
+            340
+          ],
+          "screenshot_box": [
+            639,
+            182,
+            521,
+            312
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "复古报纸风",
+          "scene": null,
+          "style": "retro-newspaper",
+          "source": "evidence/retro-newspaper/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            1202,
+            168,
+            549,
+            340
+          ],
+          "screenshot_box": [
+            1216,
+            182,
+            521,
+            312
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "终端黑客风",
+          "scene": null,
+          "style": "terminal",
+          "source": "evidence/terminal/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            48,
+            566,
+            549,
+            340
+          ],
+          "screenshot_box": [
+            62,
+            580,
+            521,
+            312
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "粗野主义风",
+          "scene": null,
+          "style": "brutalist",
+          "source": "evidence/brutalist/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            625,
+            566,
+            549,
+            340
+          ],
+          "screenshot_box": [
+            639,
+            580,
+            521,
+            312
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "GPT 风格",
+          "scene": null,
+          "style": "chatgpt",
+          "source": "evidence/chatgpt/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            1202,
+            566,
+            549,
+            340
+          ],
+          "screenshot_box": [
+            1216,
+            580,
+            521,
+            312
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        }
+      ]
+    },
+    {
+      "file": "docs/showcase/three-scenes.jpg",
+      "canvas": [
+        1800,
+        850
+      ],
+      "panels": [
+        {
+          "label": "工作台",
+          "scene": "workbench",
+          "style": "linear-dark",
+          "source": "evidence/linear-dark/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            48,
+            361,
+            600,
+            371
+          ],
+          "screenshot_box": [
+            62,
+            375,
+            572,
+            343
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "网站",
+          "scene": "website",
+          "style": "glass",
+          "source": "evidence/glass/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            684,
+            361,
+            600,
+            371
+          ],
+          "screenshot_box": [
+            698,
+            375,
+            572,
+            343
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "App",
+          "scene": "app",
+          "style": "muse",
+          "source": "evidence/muse/screenshot-390.png",
+          "source_width": 390,
+          "crop": [
+            42,
+            170,
+            428,
+            772
+          ],
+          "panel": [
+            1380,
+            168,
+            372,
+            564
+          ],
+          "screenshot_box": [
+            1394,
+            182,
+            344,
+            536
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        }
+      ]
+    },
+    {
+      "file": "docs/showcase/distill-before-after.jpg",
+      "canvas": [
+        1800,
+        755
+      ],
+      "panels": [
+        {
+          "label": "蒸馏前：AI 脸",
+          "scene": "before",
+          "style": null,
+          "source": null,
+          "source_width": null,
+          "crop": null,
+          "panel": [
+            48,
+            168,
+            760,
+            503
+          ],
+          "screenshot_box": [
+            62,
+            182,
+            732,
+            475
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        },
+        {
+          "label": "蒸馏后：GPT 风格入库",
+          "scene": "after",
+          "style": "chatgpt",
+          "source": "evidence/chatgpt/screenshot-1180.png",
+          "source_width": 1180,
+          "crop": [
+            20,
+            214,
+            1240,
+            945
+          ],
+          "panel": [
+            932,
+            168,
+            820,
+            503
+          ],
+          "screenshot_box": [
+            946,
+            182,
+            792,
+            475
+          ],
+          "radius": 10,
+          "safe_margin": 14
+        }
+      ]
+    }
+  ]
+}

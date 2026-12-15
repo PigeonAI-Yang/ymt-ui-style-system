@@ -36,6 +36,16 @@
 
 不装，你每次做页面都在给 AI 上美术课。装了，你只管说要哪种。
 
+![同一个产品，6 种完全不同的样子](docs/showcase/same-product-6-styles.jpg)
+
+**同一个产品，换风格就是换一张脸。** 上面是同一份内容做成的 6 种样子：macOS、Linear、报纸、终端、粗野主义、GPT风格。骨架、字体、按钮、质感全变，不是换个颜色糊弄你。现成 29 种，工作台、网站、桌面应用、手机 App，做什么都够了。
+
+![工作台、网站、App，一个技能全包](docs/showcase/three-scenes.jpg)
+
+**看到别人设计好？截图给它，蒸馏成你的。** 给个名字、网址或截图，它全网搜真界面样本，把设计语言一条条量出来入库。以后一句话，就能用那种高级感做你自己的产品。
+
+![蒸馏前后对比](docs/showcase/distill-before-after.jpg)
+
 > 一句话说清：ymt-ui-style-system 是羊毛团维护的一套 AI UI 风格技能（agent skill），给 AI 一份内容、选一种风格，它就按那种风格把页面做出来，现成 29 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
 
 ## v1.2.0 更新亮点

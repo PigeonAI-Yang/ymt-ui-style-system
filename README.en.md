@@ -36,6 +36,16 @@ Once it's installed, you bring the content and pick a style. Landing page, workb
 
 Skip this skill and you'll spend every page giving your AI an art lesson. Install it, and all you have to say is which style you want.
 
+![The same product in 6 completely different styles](docs/showcase/same-product-6-styles.jpg)
+
+**Same product, different style, different face.** Above is one piece of content built six ways: macOS, Linear, newspaper, terminal, brutalist, GPT. Layout, type, buttons, and texture all change — not just the colors. 29 styles ready to use: workbench, website, desktop app, mobile app, this one skill covers it all.
+
+![Workbench, website, app — one skill covers all three](docs/showcase/three-scenes.jpg)
+
+**See a design you love? Screenshot it, distill it, make it yours.** Give a name, URL, or screenshot and it gathers real interface samples from across the web, measures the design language piece by piece, and adds it to your library. One sentence later, your own product carries that same premium feel.
+
+![Before and after distillation](docs/showcase/distill-before-after.jpg)
+
 > In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 29 ready-made styles, and it builds the page in that style — then runs real checks, and if anything fails, it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor, and Muse.
 
 ## What's new in v1.2.0
