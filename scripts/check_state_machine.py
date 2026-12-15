@@ -68,6 +68,12 @@ GRANDFATHERED = {"macos","linear-dark","notion","stripe","fluent","material",
  "claymorphism","skeuomorphism","flat-design","art-deco","wabi-sabi",
  "pixel-art","hand-drawn"}
 DESIGN_TOKEN_KEYS = ["字号","图标","间距","圆角","hover"]
+# Serious-distillation guardrail (2026-12-15): styles distilled before it
+# (original 25 + first brand batch) are grandfathered for reference
+# evidence; muse and every later style must prove real-interface samples,
+# >=2 cross sources, measurement method, side-by-side comparison checklist,
+# and inferred values labelled as inferred (never as fact).
+REFERENCE_GRANDFATHERED = GRANDFATHERED | {"chatgpt","claude","gemini"}
 
 
 def load_yaml(path):
@@ -380,6 +386,41 @@ def check(style, evidence_path, ci=False):
             gate.fail("reference", "reference_source missing or without "
                       "check date (YYYY-MM): research the product's "
                       "current interface first, record source + date")
+        # Serious distillation: real sample + cross sources + measurement
+        # + comparison checklist + inferred labelling (muse onwards).
+        if style not in REFERENCE_GRANDFATHERED:
+            rev = spec.get("reference_evidence") or {}
+            samples = rev.get("samples") or []
+            if not samples:
+                gate.fail("reference", "reference_evidence.samples missing: "
+                          "distillation requires a real-interface screenshot "
+                          "sample (user or official) saved under "
+                          "evidence/<style>/reference/")
+            for sp in samples:
+                check_file(gate, "reference", str(sp), evidence_dir,
+                           "reference sample")
+            sources = rev.get("sources") or []
+            if len([x for x in sources if str(x).strip()]) < 2:
+                gate.fail("reference", "reference_evidence.sources must "
+                          "cross-check >=2 sources (official/store/report/"
+                          "local docs); single-source distillation = fail")
+            if not str(rev.get("measurement") or "").strip():
+                gate.fail("reference", "reference_evidence.measurement "
+                          "missing: record how numbers were measured "
+                          "against the sample")
+            comp = str(rev.get("comparison") or "")
+            if not comp:
+                gate.fail("reference", "reference_evidence.comparison "
+                          "missing: side-by-side sample-vs-case checklist "
+                          "(bubble colour/radius/topbar/bottombar/composer)")
+            else:
+                check_file(gate, "reference", comp, evidence_dir,
+                           "comparison checklist")
+            if "推定" not in str(rev.get("inferred") or "") and \
+                    not rev.get("inferred"):
+                gate.fail("reference", "reference_evidence.inferred "
+                          "missing: values that could not be verified must "
+                          "be labelled 推定, never presented as fact")
         raw_dt = spec.get("design_tokens")
         # Tiered guardrail (2026-12-15): desktop numbers must not be
         # scaled into mobile. design_tokens must be {desktop, mobile}.

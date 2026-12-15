@@ -135,3 +135,5 @@ SVG 图标、标志性元素、无截断/遮挡/溢出、完整内容）不豁�
 2. **设计数值分档必填**：`design_tokens: {desktop, mobile}` 两套数值，禁止桌面缩放手机；写清字号/字重/行高、图标尺寸与比例、间距、圆角边框、线宽/填充、颜色层级、hover/selected，对话类另写输入框高/圆角、发送钮视觉直径+命中区+箭头。mobile 硬区间：正文15–16px、大标题≤28px、行高≥1.6、边距14–20px、输入框高48–72px、图标钮视觉≤40px命中≥44px。
 3. **数值真生效**：`numericChecks` 必须含 send-diameter/composer-height/mobile-body-font/arrow-icon 四类并在390实测；检查脚本校验 design_tokens 分档完整性+mobile数值区间+numericChecks种类与通过记录。
 老 25 种在检查脚本 GRANDFATHERED 名单内，不追溯、不破坏 CI；名单外新风格一律强制。
+
+蒸馏严肃查证（2026-12-15）：reference 状态另需真界面样本存 evidence/<id>/reference/、多来源≥2交叉、量测方法、案例与样本并排比对清单、查不到数值标注推定；checker 强制（muse 起，老风格 grandfather）。

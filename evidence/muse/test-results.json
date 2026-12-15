@@ -1,7 +1,7 @@
 {
   "style": "muse",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T08:23:34.358Z",
+  "ranAt": "2026-12-15T08:50:20.474Z",
   "total": 39,
   "passed": 39,
   "failed": 0,
@@ -109,7 +109,7 @@
       "state": "icons",
       "name": "图标为SVG且无emoji凑图标",
       "pass": true,
-      "detail": "svg=71 emoji=0"
+      "detail": "svg=73 emoji=0"
     },
     {
       "id": "fonts-loaded",
@@ -123,7 +123,7 @@
       "state": "material",
       "name": "材质实现(计算样式)",
       "pass": true,
-      "detail": "backgroundColor=rgb(255, 248, 238)"
+      "detail": "backgroundColor=rgb(247, 247, 248)"
     },
     {
       "id": "signature-interaction",
@@ -142,9 +142,9 @@
     {
       "id": "numeric-.muse-composer-borderRadius",
       "state": "layout",
-      "name": "设计数值: 输入框圆角28",
+      "name": "设计数值: 输入框胶囊圆角",
       "pass": true,
-      "detail": "borderRadius=28px @1180"
+      "detail": "borderRadius=999px @1180"
     },
     {
       "id": "numeric-.muse-nav-item span-fontSize",
@@ -186,28 +186,28 @@
       "state": "icons",
       "name": "设计数值: 发送箭头图标存在",
       "pass": true,
-      "detail": "arrow 17x17 stroke=rgb(255, 250, 241)"
+      "detail": "arrow 17x17 stroke=rgb(17, 17, 19)"
     },
     {
       "id": "numeric-icon-distinct-iconHash",
       "state": "icons",
       "name": "设计数值: 发送图标与三家不同形",
       "pass": true,
-      "detail": "send icon hash=dcb0a741bc7d13ed distinct"
+      "detail": "send icon hash=d2746cb6b3529a0e distinct"
     },
     {
       "id": "numeric-send-states-states",
       "state": "components",
       "name": "设计数值: 发送三态空/有字/生成中",
       "pass": true,
-      "detail": "states empty=rgb(255, 239, 214) typed=rgb(0, 87, 217) gen=generating"
+      "detail": "states empty=rgba(0, 0, 0, 0) typed=rgb(11, 94, 215) gen=generating"
     },
     {
       "id": "mobile-first-screen",
       "state": "layout",
       "name": "390首屏不局促: 问候+输入框可见/标题≤2层/正文行高≥1.6",
       "pass": true,
-      "detail": "greetingTop=470 composerTop=822 heads=0 body=15/24.75"
+      "detail": "greetingTop=0 composerTop=663 heads=0 body=15/24.75"
     },
     {
       "id": "checklist-toggle",
@@ -235,49 +235,49 @@
       "state": "render",
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
-      "detail": "checked=43 minW=44 minH=44 lights= all width&height >=44px"
+      "detail": "checked=42 minW=44 minH=44 lights= all width&height >=44px"
     },
     {
       "id": "contrast-light-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=311 min=5.72"
+      "detail": "checked=310 min=5.79"
     },
     {
       "id": "contrast-light-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=291 min=5.72"
+      "detail": "checked=290 min=5.79"
     },
     {
       "id": "contrast-light-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=285 min=5.72"
+      "detail": "checked=277 min=5.79"
     },
     {
       "id": "contrast-dark-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=311 min=5.79"
+      "detail": "checked=310 min=5.84"
     },
     {
       "id": "contrast-dark-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=291 min=6"
+      "detail": "checked=290 min=5.84"
     },
     {
       "id": "contrast-dark-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=285 min=5.79"
+      "detail": "checked=277 min=5.84"
     }
   ]
 }

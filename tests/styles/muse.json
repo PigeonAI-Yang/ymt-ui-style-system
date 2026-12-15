@@ -45,11 +45,11 @@
       "state": "components"
     }
   ],
-  "neighbours": "与Claude区别在Muse蓝与审批卡五标签,与Gemini区别在暖奶油底无蓝紫渐变星光",
+  "neighbours": "与Claude区别在浅灰底蓝灰气泡顶栏名牌,与Gemini区别在无蓝紫渐变星光",
   "material": {
     "selector": ".sig-muse",
     "property": "backgroundColor",
-    "contains": "rgb(255, 248, 238)"
+    "contains": "rgb(247, 247, 248)"
   },
   "motionCheck": {
     "selector": ".muse-send",
@@ -70,10 +70,10 @@
   },
   "numericChecks": [
     {
-      "name": "输入框圆角28",
+      "name": "输入框胶囊圆角",
       "selector": ".muse-composer",
       "property": "borderRadius",
-      "contains": "28px",
+      "contains": "999px",
       "state": "layout"
     },
     {
@@ -139,7 +139,7 @@
       "selector": ".muse-send",
       "property": "iconHash",
       "kind": "icon-distinct",
-      "hash": "dcb0a741bc7d13ed",
+      "hash": "d2746cb6b3529a0e",
       "notHashes": [
         "d697763d49ef217f",
         "73cb2775b86360a8",

@@ -1,6 +1,6 @@
 ---
 name: ymt-ui-style-system
-description: 给任意内容套上28种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
+description: 给任意内容套上29种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
 ---
 
 # YMT Infinite UI Style System
@@ -122,18 +122,18 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - Responsive in three tiers with style-specific forms (desktop sidebar / tablet icon rail / mobile style-own navigation), verified by switching width.
 - Every component defined with states; acceptance on real mobile width before delivery.
 
-## 蒸馏一个新风格 (distill a new style — core capability)
+## 蒸馏一个新风格 (distill a new style — core capability, serious research)
 
-看到别人设计好，想把那种感觉变成自己的？给 AI 一个**名字、网址或截图**，按下面确定性流程把风格蒸馏入库。判断力用在看懂风格，流程保证不糊弄：
+蒸馏是严肃查证，不是临场发挥（2026-12-15 教训：Muse 风拿二手报道量数值，做成暖奶油底，与真界面浅灰底蓝/灰气泡差特别大，护栏还放行）。看到别人设计好，给 AI 一个**名字、网址或截图**，按下面确定性流程入库：
 
-1. **输入**：风格名称 / 产品网址 / 界面截图（任一即可；有截图先量截图，有网址先打开看，只有名字先查）。
-2. **查证最新界面**（reference 硬门）：查该产品当前界面结构，`reference_source` 写出处+查证日期；凭印象画旧版 = 失败。
-3. **量设计语言数值**：字号层级/字重/行高、图标尺寸与图标-文字比例、间距系统、圆角边框、图标线宽/填充、颜色层级、hover/selected 态——写进 `design_tokens`，禁止氛围词。
-4. **写定义**：照 `_template.yaml` 填满 signature layer + execution 契约，registry 加一行；模仿风格不冒充官网、不放对方 logo。
-5. **做案例**：同内容完整案例（不简化），标志性布局/组件/动效，三档 1180/768/390。
-6. **测试**：`tests/styles/<id>.json` 含 signature + `numericChecks`≥3 断言数值真生效，跑通前端测试。
-7. **checker 入库**：`check_state_machine.py` exit 0 才算入库；走分支+PR+CI，人点头才合并。
-首批示范：GPT风格 / Claude风格 / Gemini风格（第26-28种）就是这样蒸馏出来的。
+1. **真界面样本必填**：用户截图或官方截图存 `evidence/<id>/reference/`；没有真样本不许蒸馏，只有名字先去找官方/应用商店截图。
+2. **多来源交叉**：官网/应用商店/报道/本地文档至少两源互证，`reference_evidence.sources` 逐条记录；单源 = reference 失败。
+3. **数值对着样本量**：量测方法写进 `reference_evidence.measurement`（截图尺寸、换算比例、取色方式）；字号/图标/间距/圆角/颜色写进分档 `design_tokens`，禁止氛围词。
+4. **推定标注**：查不到的数值写进 `reference_evidence.inferred` 并标注推定，不得当事实呈现；桌面无样本时按手机语言外推必须标注。
+5. **并排比对清单**：案例与样本逐项对（气泡颜色/圆角/顶栏/底栏/输入框/图标），清单存 `evidence/<id>/reference/comparison-checklist.md`，`reference_evidence.comparison` 指向它。
+6. **写定义**：照 `_template.yaml` 填满 signature layer + execution 契约 + `reference_evidence`，registry 加一行；模仿风格不冒充官网、不放对方 logo。
+7. **做案例+测试+checker**：同内容完整案例三档，`numericChecks` 断言数值真生效，`check_state_machine.py` exit 0 才算入库（checker 强制样本文件存在+来源≥2+量测+比对清单+推定标注，muse 起新风格适用，老风格 grandfather）；走分支+PR+CI，人点头才合并。
+示范：GPT/Claude/Gemini（26-28）为首批；Muse（29）按严肃查证重蒸。
 
 ## Add a new style
 

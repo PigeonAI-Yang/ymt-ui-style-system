@@ -375,3 +375,5 @@ checker_rules:
   - a_state_output_that_does_not_reference_this_styles_execution_contract_values_is_generic_and_fails
   - identical_output_text_across_styles_in_layout_components_typography_material_icons_or_motion_fails_as_recoloured_skeleton
   - delivery_without_screenshots_1180_768_390_and_contrast_report_and_name_hidden_verdict_is_incomplete
+
+# 蒸馏严肃查证: reference需真样本+来源>=2+量测方法+并排比对清单+推定标注, checker强制(muse起)

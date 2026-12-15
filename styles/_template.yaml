@@ -10,6 +10,13 @@ best_for: [填适用场景, 如工作台]
 keywords: [填关键词, 如极简]
 
 # 查证来源(新风格必填):扩展前先查该产品最新界面,写出处+查证日期;凭印象画旧版=reference失败
+# 严肃查证(新风格必填,checker强制):真界面样本+多来源+量测方法+并排比对+推定标注
+reference_evidence:
+  samples: ["evidence/<id>/reference/真界面截图.jpg"]
+  sources: ["来源1:用户/官方截图出处+日期", "来源2:官网/应用商店/报道/本地文档出处"]
+  measurement: "量测方法:截图尺寸/换算比例/取色方式"
+  comparison: "evidence/<id>/reference/comparison-checklist.md"
+  inferred: "推定项:查不到的数值逐条标注推定,不得当事实"
 reference_source: "填查证日期+出处,如 2026-12 查证: 官方帮助/实机截图出处, 当前界面结构要点"
 
 # 设计语言数值(新风格必填,禁止只写氛围词):案例按数值还原,测试numericChecks断言计算样式

@@ -48,15 +48,18 @@
         "design_tokens={'desktop': '数值按公开截图比例量测/推定,非官方规格。字号字重行高:问候32px/700/1.25深棕黑,正文16px/400/1.65,左轨标签12px/600/1.3,卡片标题15px/650;图标22px线宽2.2圆端,图标文字比22:12间距6px;间距4/8/12/16/24;左轨宽84px,标签行高56px圆角18px,hover#ffefd6选中#ffe3b3配蓝字#0047b3;审批卡圆角24px边框1px#ecd9bd内边距16px,选项胶囊高44px圆角999px;输入框高64px圆角28px内边距10px14px;发送钮视觉34px命中44px箭头17px;阅读列800px段距24px;颜色#2b1d12/#5f5245/#fff8ee底/#0057d9蓝', 'mobile': '数值按公开截图比例量测/推定,非官方规格。正文15px/400/行高1.65;大标题26px/700/1.3;边距16px;图标22px线宽2.2,图标文字比22:11间距4px;间距4/8/12/16;输入框高56px圆角28px;发送钮视觉34px命中44px箭头17px;底栏高64px五标签均分,选项胶囊高44px圆角999px;hover底#ffefd6选中#ffe3b3'}"
       ],
       "outputs_produced": [
-        "reference_checklist: 五标签/Jolly/审批卡/Ideas/目标清单每条落点映射+邻居区别(见acceptance),数值标注量测推定",
-        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.muse-composer input, signature-.muse-send, signature-.muse-approve-opt, signature-.muse-nav-item, signature-.muse-jolly, signature-.muse-chip, signature-interaction, signature-motion"
+        "reference_checklist: 五标签/Jolly/审批卡/Ideas/目标清单每条落点映射+邻居区别(见acceptance),数值标注量测推定 严肃查证:真样本+三来源+量测+并排比对清单+推定标注",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.muse-composer input, signature-.muse-send, signature-.muse-approve-opt, signature-.muse-nav-item, signature-.muse-jolly, signature-.muse-chip, signature-interaction, signature-motion 严肃查证:真样本+三来源+量测+并排比对清单+推定标注"
       ],
       "checked_at_widths": [
         1180,
         768,
         390
       ],
-      "evidence_files": []
+      "evidence_files": [
+        "reference/real-chat-2026-12-15.jpg",
+        "reference/comparison-checklist.md"
+      ]
     },
     {
       "state": "layout",
@@ -285,6 +288,20 @@
             "layout",
             "typography",
             "components",
+            "render",
+            "contrast_audit",
+            "signature_check"
+          ]
+        },
+        {
+          "failed_state": "reference",
+          "root_cause": "二手报道量数值蒸馏偏离真界面(奶油底 vs 浅灰蓝灰气泡)",
+          "change_made": "严肃查证护栏+对真截图重蒸muse,发送视觉34命中44",
+          "states_rerun": [
+            "reference",
+            "layout",
+            "components",
+            "icons",
             "render",
             "contrast_audit",
             "signature_check"
