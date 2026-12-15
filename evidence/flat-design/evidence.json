@@ -274,13 +274,14 @@
       "evidence_files": [],
       "fix_records": [
         {
-          "failed_state": "contrast_audit",
-          "root_cause": "扁平化手机档标题蓝压白底 3.42:1",
-          "change_made": "手机档标题色加深 #0b4f8a",
+          "failed_state": "motion",
+          "root_cause": "动画护栏量测: .flat-tile声明background-color .15s过渡但hover/active无规则,三态range=0死过渡;选中仅outline",
+          "change_made": "选择器补四色hover深一档/active再深一档(橙active修正至深字5.09:1)/选中底bar;复测133-134ms中间位置8",
           "states_rerun": [
-            "contrast_audit",
-            "signature_check",
-            "deliver"
+            "motion",
+            "components",
+            "render",
+            "contrast_audit"
           ]
         }
       ]
@@ -294,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(flat-design): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 25/25 全过, 证据包齐全交付"
+        "前端测试 35/35 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -317,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 25,
-        "passed": 25,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }

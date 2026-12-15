@@ -43,5 +43,129 @@
       "classIncludes": "sig-on",
       "textIncludes": "已压扁"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "黏土按钮果冻按压",
+      "trigger": {
+        "type": "press",
+        "selector": ".clay-btn.pink"
+      },
+      "target": ".clay-btn.pink",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          40,
+          400
+        ],
+        "curve": "spring",
+        "overshoot": [
+          0.002,
+          0.03
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.3s cubic-bezier(.34,1.56,.64,1) scale(.92)量测后定区间(2026-12-15实测82/83ms,过冲0.008,中间位置8)"
+    },
+    {
+      "name": "黏土压扁选中态",
+      "trigger": {
+        "type": "click",
+        "selector": ".clay-btn.pink"
+      },
+      "target": ".clay-btn.pink",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          30,
+          400
+        ],
+        "curve": "spring",
+        "overshoot": [
+          0.002,
+          0.03
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.3s弹簧scale(.94)+内影量测后定区间(实测67/67ms,过冲0.006,中间位置7;内影已改三层真插值)"
+    },
+    {
+      "name": "黏土卡hover上浮",
+      "trigger": {
+        "type": "hover",
+        "selector": ".fp-card"
+      },
+      "target": ".fp-card",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          80,
+          450
+        ],
+        "overshoot": [
+          0,
+          1
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.22s ease translateY(-2px)量测后定区间(实测167/167ms,中间位置10)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "黏土按钮",
+      "selector": ".clay-btn.pink",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约23ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".clay-btn.pink"
 }

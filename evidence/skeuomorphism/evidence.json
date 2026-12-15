@@ -274,13 +274,14 @@
       "evidence_files": [],
       "fix_records": [
         {
-          "failed_state": "contrast_audit",
-          "root_cause": "黄铜铭牌/按钮渐变暗端压深字 3.12/3.68",
-          "change_made": "黄铜渐变提亮为 #f4dc96→#e0bc62→#cfa845",
+          "failed_state": "motion",
+          "root_cause": "动画护栏量测: 黄铜/皮革钮物理按压与hover均range=0,只有toggle锁定后才下沉;清单hover仅渐变背景色快照无差异",
+          "change_made": "选择器补两钮hover提亮/:active translateY(4px)深度下沉与内影、清单hover背景色;复测按压133-134ms中间位置8",
           "states_rerun": [
-            "contrast_audit",
-            "signature_check",
-            "deliver"
+            "motion",
+            "components",
+            "render",
+            "contrast_audit"
           ]
         }
       ]
@@ -294,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(skeuomorphism): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 25/25 全过, 证据包齐全交付"
+        "前端测试 35/35 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -317,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 25,
-        "passed": 25,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }

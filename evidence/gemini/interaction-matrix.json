@@ -1,0 +1,73 @@
+{
+  "style": "gemini",
+  "ranAt": "2026-12-15T11:04:07.710Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".gemini-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "临时聊天钮",
+      "selector": ".gemini-temp",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "建议chip",
+      "selector": ".gemini-chip",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".gemini-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

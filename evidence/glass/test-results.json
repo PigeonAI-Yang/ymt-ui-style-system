@@ -1,9 +1,9 @@
 {
   "style": "glass",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-14T13:15:28.087Z",
-  "total": 26,
-  "passed": 26,
+  "ranAt": "2026-12-15T11:50:39.149Z",
+  "total": 36,
+  "passed": 36,
   "failed": 0,
   "results": [
     {
@@ -147,18 +147,88 @@
       "detail": "checked=22 minW=62.8 minH=44 lights= all width&height >=44px"
     },
     {
+      "id": "motion-玻璃胶囊按钮hover上浮",
+      "state": "motion",
+      "name": "动画逐帧采样: 玻璃胶囊按钮hover上浮",
+      "pass": true,
+      "detail": "duration=186ms intermediates=2 range=3 overshoot=0 slope=0 maxFrame=104ms attempts=1"
+    },
+    {
+      "id": "motion-霜面加深面板底色",
+      "state": "motion",
+      "name": "动画逐帧采样: 霜面加深面板底色",
+      "pass": true,
+      "detail": "duration=210ms intermediates=3 range=40.2 overshoot=0 slope=1.75 maxFrame=80ms attempts=1"
+    },
+    {
+      "id": "motion-清单勾选进度条",
+      "state": "motion",
+      "name": "动画逐帧采样: 清单勾选进度条",
+      "pass": true,
+      "detail": "duration=344ms intermediates=5 range=101.625 overshoot=0 slope=0.84 maxFrame=82ms attempts=1"
+    },
+    {
+      "id": "motion-reduced",
+      "state": "motion",
+      "name": "reduced-motion: 动画关停且内容可见",
+      "pass": true,
+      "detail": "animation=none visible=true"
+    },
+    {
+      "id": "motion-perf",
+      "state": "motion",
+      "name": "性能门槛: 长帧/最长帧/有效帧率",
+      "pass": true,
+      "detail": "maxFrame=104ms longFrames=1 minFps=43"
+    },
+    {
+      "id": "matrix-霜面切换按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 霜面切换按钮 [default/hover/focus-visible/selected/active]",
+      "pass": true,
+      "detail": "default:visible hover:bg+transform focus-visible:bg+transform+outline selected:bg+transform+outline+pressed active:bg+transform+outline+pressed"
+    },
+    {
+      "id": "matrix-主按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 主按钮 [default/hover/active/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:filter active:filter focus-visible:filter+outline"
+    },
+    {
+      "id": "matrix-侧边栏章节行",
+      "state": "components",
+      "name": "交互状态矩阵: 侧边栏章节行 [default/hover/focus-visible/selected]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline selected:color+outline+shadow+cls"
+    },
+    {
+      "id": "matrix-验收清单项",
+      "state": "components",
+      "name": "交互状态矩阵: 验收清单项 [default/hover/focus-visible/selected]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline selected:bg+outline+pressed+cls"
+    },
+    {
+      "id": "motion-regression",
+      "state": "motion",
+      "name": "回归基线: 动画数值与截图哈希对比",
+      "pass": true,
+      "detail": "baseline created hash=99d5698c8911831f"
+    },
+    {
       "id": "contrast-light-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=275 min=5.84"
+      "detail": "checked=275 min=5.31"
     },
     {
       "id": "contrast-light-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=269 min=5.84"
+      "detail": "checked=269 min=5.31"
     },
     {
       "id": "contrast-light-390",
@@ -172,14 +242,14 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=275 min=5.84"
+      "detail": "checked=275 min=5.31"
     },
     {
       "id": "contrast-dark-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=269 min=5.84"
+      "detail": "checked=269 min=5.31"
     },
     {
       "id": "contrast-dark-390",

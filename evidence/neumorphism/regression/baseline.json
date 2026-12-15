@@ -1,0 +1,23 @@
+{
+  "style": "neumorphism",
+  "screenshotHash": "43f9d0eca8495609",
+  "motion": [
+    {
+      "name": "凸起按钮按下凹陷双影翻转",
+      "durationMs": 200,
+      "intermediates": 12
+    },
+    {
+      "name": "圆形开关凹陷",
+      "durationMs": 200,
+      "intermediates": 12
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 361,
+      "intermediates": 22
+    }
+  ],
+  "updatedAt": "2026-12-15T10:44:13.418Z",
+  "reason": "explicit --update-baseline"
+}

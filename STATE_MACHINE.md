@@ -36,7 +36,7 @@ intake → brief → reference → layout → components → typography → mate
 | typography | display/font/mono/loading/chinese | 字体真加载证据、中文可区分证据 | 只写字体名不加载、中文全回落同一字体 |
 | material | material、背景/面/阴影 token | 材质具体做法、截图可辨部位 | 渐变+阴影+模糊冒充纹理/折射/体积 |
 | icons | icon_system | 逐位置 SVG 图标清单（本风格语言） | 文字/emoji 图标、一套符号改线宽、小尺寸图标线宽不分档显粗（线宽/字形比超上限） |
-| motion | motion.signature 与动效 token | 动效清单、reduced-motion 证据、逐帧采样 motion-samples.json（时长/曲线/过冲/中间位置）、交互状态矩阵、性能长帧、回归基线（muse起强制） | 同一 fade-in 改名复用、声明transition没真动、声明状态无可测差异 |
+| motion | motion.signature 与动效 token | 动效清单、reduced-motion 证据、逐帧采样 motion-samples.json（时长/曲线/过冲/中间位置）、交互状态矩阵、性能长帧、回归基线（全部29种强制） | 同一 fade-in 改名复用、声明transition没真动、声明状态无可测差异 |
 | render | 前序全部输出、tokens、donts | 1180/768/390 截图、交互实操日志、类名生效证明 | 只看代码、抽查推断、样式块失效 |
 | contrast_audit | 三档截图、tokens | 脚本对比度报告，failing_groups=0 | 肉眼代替脚本、白字压白卡 |
 | signature_check | reference 清单、acceptance、donts | 遮名辨识结论、邻居区分、donts 逐条核查 | 数值过但认不出/撞脸、标志层缺席 |

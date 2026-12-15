@@ -264,7 +264,7 @@
       ],
       "outputs_produced": [
         "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
-        "本轮无硬门失败, fix_records 为空属实"
+        "修复记录 1 条, 见 fix_records"
       ],
       "checked_at_widths": [
         1180,
@@ -272,7 +272,19 @@
         390
       ],
       "evidence_files": [],
-      "fix_records": []
+      "fix_records": [
+        {
+          "failed_state": "motion",
+          "root_cause": "动画护栏量测: 金线展开dashoffset 0到0,1s stroke-dashoffset过渡为死过渡,点击仅瞬时drop-shadow;按钮active/selected与hover同形",
+          "change_made": "选择器改扇形默认dashoffset:300半展开,sig-on到0真1s描边过渡;补active深金(置于hover规则后才生效)/选中双线内框;复测783ms中间位置47",
+          "states_rerun": [
+            "motion",
+            "components",
+            "render",
+            "contrast_audit"
+          ]
+        }
+      ]
     },
     {
       "state": "deliver",
@@ -283,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(art-deco): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 25/25 全过, 证据包齐全交付"
+        "前端测试 35/35 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -306,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 25,
-        "passed": 25,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }

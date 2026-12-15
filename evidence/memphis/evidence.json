@@ -274,13 +274,14 @@
       "evidence_files": [],
       "fix_records": [
         {
-          "failed_state": "contrast_audit",
-          "root_cause": "孟菲斯水磨石波点是径向渐变小圆点, 审计把黑点当整层背景, 黑字 ratio=1",
-          "change_made": "审计渐变层只认 linear-gradient, 径向波点/光球按装饰层处理, 底色取实色 background-color",
+          "failed_state": "motion",
+          "root_cause": "动画护栏量测: 贴纸对齐仅rotate(-4deg到0),scale量程0.002近乎不可测;按钮active与hover同形、selected无视觉差异",
+          "change_made": "选择器补sig-on贴纸translateY(-6px)弹簧上跳、按钮active scale(.96)、选中粉底黑字;复测上跳250ms过冲0.583px",
           "states_rerun": [
-            "contrast_audit",
-            "signature_check",
-            "deliver"
+            "motion",
+            "components",
+            "render",
+            "contrast_audit"
           ]
         }
       ]
@@ -294,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(memphis): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 25/25 全过, 证据包齐全交付"
+        "前端测试 35/35 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -317,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 25,
-        "passed": 25,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }

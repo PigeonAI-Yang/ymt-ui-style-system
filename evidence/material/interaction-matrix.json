@@ -1,0 +1,93 @@
+{
+  "style": "material",
+  "ranAt": "2026-12-15T11:42:29.981Z",
+  "controls": [
+    {
+      "name": "Tonal涟漪按钮",
+      "selector": ".mat-btn.tonal",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg",
+          "shadow"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "shadow",
+          "pressed"
+        ],
+        "active": [
+          "bg",
+          "outline",
+          "shadow",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "FAB悬浮按钮",
+      "selector": ".mat-fab",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "active": [
+          "transform",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed",
+          "cls"
+        ]
+      }
+    }
+  ]
+}

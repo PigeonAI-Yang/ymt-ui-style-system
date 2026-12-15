@@ -1,0 +1,211 @@
+{
+  "style": "liquid-glass",
+  "ranAt": "2026-12-15T10:41:56.328Z",
+  "checks": [
+    {
+      "name": "胶囊弹簧滑动形变",
+      "samples": 80,
+      "start": 0,
+      "end": 553.312,
+      "range": 603.954,
+      "intermediates": 5,
+      "durationMs": 461,
+      "overshoot": 50.642,
+      "slopeRatio": 60.12,
+      "maxFrameMs": 125,
+      "longFrames": 1,
+      "fps": 42
+    },
+    {
+      "name": "分段按钮按压缩放",
+      "samples": 36,
+      "start": 1,
+      "end": 0.94,
+      "range": 0.06,
+      "intermediates": 2,
+      "durationMs": 77,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 117,
+      "longFrames": 1,
+      "fps": 33
+    },
+    {
+      "name": "玻璃卡hover上浮",
+      "samples": [
+        {
+          "t": 293,
+          "v": 0
+        },
+        {
+          "t": 312,
+          "v": 0
+        },
+        {
+          "t": 318,
+          "v": 0
+        },
+        {
+          "t": 335,
+          "v": 0
+        },
+        {
+          "t": 352,
+          "v": 0
+        },
+        {
+          "t": 370,
+          "v": 0
+        },
+        {
+          "t": 386,
+          "v": 0
+        },
+        {
+          "t": 410,
+          "v": 0
+        },
+        {
+          "t": 617,
+          "v": 0
+        },
+        {
+          "t": 640,
+          "v": 0
+        },
+        {
+          "t": 722,
+          "v": -1.952
+        },
+        {
+          "t": 810,
+          "v": -2.889
+        },
+        {
+          "t": 902,
+          "v": -3
+        },
+        {
+          "t": 1015,
+          "v": -3
+        },
+        {
+          "t": 1094,
+          "v": -3
+        },
+        {
+          "t": 1101,
+          "v": -3
+        },
+        {
+          "t": 1118,
+          "v": -3
+        },
+        {
+          "t": 1134,
+          "v": -3
+        },
+        {
+          "t": 1151,
+          "v": -3
+        },
+        {
+          "t": 1168,
+          "v": -3
+        },
+        {
+          "t": 1184,
+          "v": -3
+        },
+        {
+          "t": 1202,
+          "v": -3
+        }
+      ],
+      "start": 0,
+      "end": -3,
+      "range": 3,
+      "intermediates": 2,
+      "durationMs": 180,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 207,
+      "longFrames": 2,
+      "fps": 18
+    }
+  ],
+  "attempts": [
+    {
+      "name": "胶囊弹簧滑动形变",
+      "attempt": 1,
+      "summary": {
+        "name": "胶囊弹簧滑动形变",
+        "samples": 80,
+        "start": 0,
+        "end": 553.312,
+        "range": 603.954,
+        "intermediates": 5,
+        "durationMs": 461,
+        "overshoot": 50.642,
+        "slopeRatio": 60.12,
+        "maxFrameMs": 125,
+        "longFrames": 1,
+        "fps": 42
+      }
+    },
+    {
+      "name": "分段按钮按压缩放",
+      "attempt": 1,
+      "summary": {
+        "name": "分段按钮按压缩放",
+        "samples": 36,
+        "start": 1,
+        "end": 0.94,
+        "range": 0.06,
+        "intermediates": 2,
+        "durationMs": 77,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 117,
+        "longFrames": 1,
+        "fps": 33
+      }
+    },
+    {
+      "name": "玻璃卡hover上浮",
+      "attempt": 1,
+      "summary": {
+        "name": "玻璃卡hover上浮",
+        "samples": 53,
+        "start": 0,
+        "end": -3,
+        "range": 3,
+        "intermediates": 1,
+        "durationMs": 81,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 120,
+        "longFrames": 1,
+        "fps": 44
+      }
+    },
+    {
+      "name": "玻璃卡hover上浮",
+      "attempt": 2,
+      "summary": {
+        "name": "玻璃卡hover上浮",
+        "samples": 22,
+        "start": 0,
+        "end": -3,
+        "range": 3,
+        "intermediates": 2,
+        "durationMs": 180,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 207,
+        "longFrames": 2,
+        "fps": 18
+      }
+    }
+  ]
+}

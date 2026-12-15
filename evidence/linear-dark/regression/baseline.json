@@ -1,0 +1,23 @@
+{
+  "style": "linear-dark",
+  "screenshotHash": "ee17c6a662c84b99",
+  "motion": [
+    {
+      "name": "Issue行hover高亮",
+      "durationMs": 133,
+      "intermediates": 8
+    },
+    {
+      "name": "命令面板入口hover底色",
+      "durationMs": 133,
+      "intermediates": 8
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 367,
+      "intermediates": 22
+    }
+  ],
+  "updatedAt": "2026-12-15T11:30:54.721Z",
+  "reason": "initial baseline"
+}

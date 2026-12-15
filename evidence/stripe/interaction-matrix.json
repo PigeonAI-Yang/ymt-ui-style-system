@@ -1,0 +1,95 @@
+{
+  "style": "stripe",
+  "ranAt": "2026-12-15T11:36:33.918Z",
+  "controls": [
+    {
+      "name": "图表阶段按钮",
+      "selector": ".stripe-points button[data-sig-choice=\"accept\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "color",
+          "outline",
+          "pressed"
+        ],
+        "active": [
+          "bg",
+          "color",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "color",
+          "outline",
+          "shadow",
+          "cls"
+        ]
+      }
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed",
+          "cls"
+        ]
+      }
+    }
+  ]
+}

@@ -1,9 +1,9 @@
 {
   "style": "terminal",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-14T13:08:04.512Z",
-  "total": 26,
-  "passed": 26,
+  "ranAt": "2026-12-15T11:26:57.894Z",
+  "total": 36,
+  "passed": 36,
   "failed": 0,
   "results": [
     {
@@ -145,6 +145,76 @@
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
       "detail": "checked=21 minW=68 minH=44 lights= all width&height >=44px"
+    },
+    {
+      "id": "motion-光标闪烁循环",
+      "state": "motion",
+      "name": "动画逐帧采样: 光标闪烁循环",
+      "pass": true,
+      "detail": "duration=660ms intermediates=1 range=1 overshoot=1 slope=100 maxFrame=19ms attempts=1"
+    },
+    {
+      "id": "motion-命令输入聚焦底色步进",
+      "state": "motion",
+      "name": "动画逐帧采样: 命令输入聚焦底色步进",
+      "pass": true,
+      "detail": "duration=150ms intermediates=2 range=12.334 overshoot=0 slope=0.54 maxFrame=18ms attempts=1"
+    },
+    {
+      "id": "motion-清单勾选进度条",
+      "state": "motion",
+      "name": "动画逐帧采样: 清单勾选进度条",
+      "pass": true,
+      "detail": "duration=354ms intermediates=22 range=101.625 overshoot=0 slope=1.01 maxFrame=29ms attempts=1"
+    },
+    {
+      "id": "motion-reduced",
+      "state": "motion",
+      "name": "reduced-motion: 动画关停且内容可见",
+      "pass": true,
+      "detail": "animation=none visible=true"
+    },
+    {
+      "id": "motion-perf",
+      "state": "motion",
+      "name": "性能门槛: 长帧/最长帧/有效帧率",
+      "pass": true,
+      "detail": "maxFrame=29ms longFrames=0 minFps=61"
+    },
+    {
+      "id": "matrix-终端命令输入框",
+      "state": "components",
+      "name": "交互状态矩阵: 终端命令输入框 [default/hover/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:bg+outline"
+    },
+    {
+      "id": "matrix-主按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 主按钮 [default/hover/active/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:bg active:bg focus-visible:bg+outline"
+    },
+    {
+      "id": "matrix-侧边栏章节行",
+      "state": "components",
+      "name": "交互状态矩阵: 侧边栏章节行 [default/hover/focus-visible/selected]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline selected:bg+color+outline+shadow+cls"
+    },
+    {
+      "id": "matrix-验收清单项",
+      "state": "components",
+      "name": "交互状态矩阵: 验收清单项 [default/hover/focus-visible/selected]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline selected:bg+outline+pressed+cls"
+    },
+    {
+      "id": "motion-regression",
+      "state": "motion",
+      "name": "回归基线: 动画数值与截图哈希对比",
+      "pass": true,
+      "detail": "baseline created hash=99fd71288c137d65"
     },
     {
       "id": "contrast-light-1180",

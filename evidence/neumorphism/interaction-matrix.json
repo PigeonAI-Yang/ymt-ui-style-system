@@ -1,0 +1,89 @@
+{
+  "style": "neumorphism",
+  "ranAt": "2026-12-15T10:44:13.391Z",
+  "controls": [
+    {
+      "name": "凸起按钮",
+      "selector": ".neu-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "shadow"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "color",
+          "outline",
+          "shadow",
+          "pressed"
+        ],
+        "active": [
+          "color",
+          "outline",
+          "shadow",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "圆形凸起开关",
+      "selector": ".neu-round",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "shadow"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "outline",
+          "shadow",
+          "pressed"
+        ],
+        "active": [
+          "outline",
+          "shadow",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "shadow"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "凹陷轨道滑杆",
+      "selector": ".neu-range",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

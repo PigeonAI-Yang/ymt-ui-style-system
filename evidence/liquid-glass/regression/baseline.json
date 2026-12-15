@@ -1,0 +1,23 @@
+{
+  "style": "liquid-glass",
+  "screenshotHash": "ad259e55ba6af9ca",
+  "motion": [
+    {
+      "name": "胶囊弹簧滑动形变",
+      "durationMs": 461,
+      "intermediates": 5
+    },
+    {
+      "name": "分段按钮按压缩放",
+      "durationMs": 77,
+      "intermediates": 2
+    },
+    {
+      "name": "玻璃卡hover上浮",
+      "durationMs": 180,
+      "intermediates": 2
+    }
+  ],
+  "updatedAt": "2026-12-15T10:42:15.830Z",
+  "reason": "explicit --update-baseline"
+}

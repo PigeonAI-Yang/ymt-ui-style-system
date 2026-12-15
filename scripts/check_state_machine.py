@@ -589,15 +589,17 @@ def check(style, evidence_path, ci=False):
                                   "proven in computed styles)")
                 except Exception:
                     pass
-    # Motion guardrail (2026-12-15): muse onwards must prove animation
+    # Motion guardrail (2026-12-15): ALL styles must prove animation
     # process + interaction states + perf + regression, not just declare
-    # transitions. Older styles grandfathered until promoted in batches.
-    if style not in REFERENCE_GRANDFATHERED:
-        cfgp2 = SKILL_ROOT / "tests" / "styles" / f"{style}.json"
-        try:
-            cfg2 = json.loads(cfgp2.read_text(encoding="utf-8"))
-        except Exception:
-            cfg2 = {}
+    # transitions. Promotion completed for all 29 styles; motion
+    # grandfather list is empty (reference/design-token grandfathering
+    # above is a separate, older rule and remains).
+    cfgp2 = SKILL_ROOT / "tests" / "styles" / f"{style}.json"
+    try:
+        cfg2 = json.loads(cfgp2.read_text(encoding="utf-8"))
+    except Exception:
+        cfg2 = {}
+    if True:  # motion guardrail: no grandfathering, every style enforced
         mcs = cfg2.get("motionChecks") or []
         if len(mcs) < 2:
             gate.fail("motion", "motionChecks must be >=2 (signature + "

@@ -42,5 +42,127 @@
       "selector": "[data-sig-status]",
       "textIncludes": "规则磁贴"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "绿磁贴hover深一档",
+      "trigger": {
+        "type": "hover",
+        "selector": ".flat-tile.green"
+      },
+      "target": ".flat-tile.green",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          70,
+          260
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按定义150ms淡入无抬升与现实现background-color .15s linear量测(补前hover无差异死过渡;补四色深档后实测134/134ms中间位置8)"
+    },
+    {
+      "name": "绿磁贴选中深档",
+      "trigger": {
+        "type": "click",
+        "selector": ".flat-tile.green"
+      },
+      "target": ".flat-tile.green",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          70,
+          260
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,量测点击选中时背景.15s线性过渡+选中底bar(实测134/133ms中间位置8过冲0)"
+    },
+    {
+      "name": "绿磁贴按压再深一档",
+      "trigger": {
+        "type": "press",
+        "selector": ".flat-tile.green"
+      },
+      "target": ".flat-tile.green",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          70,
+          260
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,量测active再深一档.15s线性过渡(实测133/133ms中间位置8)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "纯色磁贴",
+      "selector": ".flat-tile.green",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约21ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".flat-tile.green"
 }

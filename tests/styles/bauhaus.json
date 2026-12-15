@@ -43,5 +43,127 @@
       "classIncludes": "sig-on",
       "textIncludes": "已重排"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "红圆步进重排",
+      "trigger": {
+        "type": "click",
+        "selector": ".bau-btn"
+      },
+      "target": ".bau-circle",
+      "property": "transformX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          80,
+          320
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.25s steps(3)几何位移量测后定区间(2026-12-15实测150/169ms,位移120px,中间位置2即三步步进,过冲0)"
+    },
+    {
+      "name": "蓝方步进重排",
+      "trigger": {
+        "type": "click",
+        "selector": ".bau-btn"
+      },
+      "target": ".bau-square",
+      "property": "transformX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          80,
+          320
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.25s steps(3)反向位移量测后定区间(实测166/150ms,位移-90px,中间位置2,过冲0)"
+    },
+    {
+      "name": "重排按钮按压硬跳",
+      "trigger": {
+        "type": "press",
+        "selector": ".bau-btn"
+      },
+      "target": ".bau-btn",
+      "property": "transformX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          0,
+          80
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 0
+      },
+      "source": "推定: 无动画录屏样本,按定义硬切/几何位移补齐:active translate(2px,2px)且transition:none(补前hover/active无任何差异,实测range=0)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "重排构成按钮",
+      "selector": ".bau-btn",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "原色块导航",
+      "selector": ".bau-nav button",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约21ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".bau-circle"
 }

@@ -1,0 +1,23 @@
+{
+  "style": "fluent",
+  "screenshotHash": "19e45a065bfc7220",
+  "motion": [
+    {
+      "name": "Reveal卡hover上浮",
+      "durationMs": 118,
+      "intermediates": 2
+    },
+    {
+      "name": "命令栏云母按钮选中底色",
+      "durationMs": 176,
+      "intermediates": 3
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 367,
+      "intermediates": 6
+    }
+  ],
+  "updatedAt": "2026-12-15T11:39:40.273Z",
+  "reason": "initial baseline"
+}

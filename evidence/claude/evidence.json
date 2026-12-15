@@ -264,7 +264,7 @@
       ],
       "outputs_produced": [
         "fix_record failed_state/root_cause/change/states_rerun回退重做",
-        "本轮无硬门失败, fix_records 为空属实"
+        "修复记录 1 条, 见 fix_records"
       ],
       "checked_at_widths": [
         1180,
@@ -274,17 +274,14 @@
       "evidence_files": [],
       "fix_records": [
         {
-          "failed_state": "layout",
-          "root_cause": "护栏未覆盖细节层:桌面数值硬塞手机,输入框巨大发送钮44px实心大黑圈",
-          "change_made": "design_tokens分档+mobile硬区间;发送钮视觉小圆+44命中区+箭头;手机输入框/字号/首屏重排;numericChecks四类390实测",
+          "failed_state": "components",
+          "root_cause": "发送钮hover背景被.send-face护栏的background:transparent!important覆盖,hover无任何可测变化(矩阵探针hover diff为空)",
+          "change_made": "选择器.claude-send:hover改filter:brightness(.92),transition的background.32s改filter.32s;矩阵hover:filter通过",
           "states_rerun": [
-            "layout",
             "components",
-            "typography",
-            "icons",
+            "motion",
             "render",
             "contrast_audit",
-            "signature_check",
             "deliver"
           ]
         }
@@ -299,7 +296,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(claude)全清单缺一未完成未验项明说",
-        "前端测试 31/31 全过, 证据包齐全交付"
+        "前端测试 47/47 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -322,8 +319,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 37,
-        "passed": 37,
+        "total": 47,
+        "passed": 47,
         "failed": 0
       }
     }

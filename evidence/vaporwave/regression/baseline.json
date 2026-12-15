@@ -1,0 +1,23 @@
+{
+  "style": "vaporwave",
+  "screenshotHash": "6dbe6fbdc1befb26",
+  "motion": [
+    {
+      "name": "停下网格地面淡出",
+      "durationMs": 283,
+      "intermediates": 17
+    },
+    {
+      "name": "霓虹卡hover上浮",
+      "durationMs": 167,
+      "intermediates": 10
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 367,
+      "intermediates": 22
+    }
+  ],
+  "updatedAt": "2026-12-15T11:14:02.851Z",
+  "reason": "initial baseline"
+}

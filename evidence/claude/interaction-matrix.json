@@ -1,0 +1,74 @@
+{
+  "style": "claude",
+  "ranAt": "2026-12-15T10:56:10.235Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".claude-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "transform",
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "会话行",
+      "selector": ".claude-session[data-q^=\"主提示词\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "cls"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".claude-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "加号钮",
+      "selector": ".claude-plus",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

@@ -50,5 +50,127 @@
       "classIncludes": "sig-on",
       "textIncludes": "已静止"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "停下网格地面淡出",
+      "trigger": {
+        "type": "click",
+        "selector": ".vapor-btn[data-sig-toggle]"
+      },
+      "target": ".vapor-floor",
+      "property": "opacity",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          100,
+          600
+        ],
+        "overshoot": [
+          0,
+          0.05
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.35s opacity ease(1->.35)量测后定区间;网格滚动本体2.2s linear已探针量测backgroundPosition第三层1.5->16.6px/300ms步进(多层calc采样器parseFloat读不了,故以停网格状态切换逐帧采样+motionCheck animationName双证)"
+    },
+    {
+      "name": "霓虹卡hover上浮",
+      "trigger": {
+        "type": "hover",
+        "selector": ".fp-card"
+      },
+      "target": ".fp-card",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          80,
+          450
+        ],
+        "overshoot": [
+          0,
+          1
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.22s ease translateY(-2px)量测后定区间(实测167/167ms,中间位置10)"
+    },
+    {
+      "name": "清单勾选进度条",
+      "trigger": {
+        "type": "click",
+        "selector": ".fp-checklist li"
+      },
+      "target": ".fp-cp-fill",
+      "property": "width",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          700
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.45s width ease量测后定区间(实测363/358ms,中间位置22)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "停网格按钮",
+      "selector": ".vapor-btn[data-sig-toggle]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约60-61fps、最大帧间隔约27ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".vapor-floor"
 }

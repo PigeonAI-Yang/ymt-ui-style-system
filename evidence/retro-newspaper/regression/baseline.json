@@ -1,0 +1,23 @@
+{
+  "style": "retro-newspaper",
+  "screenshotHash": "8b414358f8e4d4a2",
+  "motion": [
+    {
+      "name": "分栏按钮hover墨色",
+      "durationMs": 133,
+      "intermediates": 8
+    },
+    {
+      "name": "单栏按钮选中反白",
+      "durationMs": 119,
+      "intermediates": 7
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 363,
+      "intermediates": 22
+    }
+  ],
+  "updatedAt": "2026-12-15T11:53:00.784Z",
+  "reason": "initial baseline"
+}

@@ -49,5 +49,129 @@
       "classIncludes": "sig-on",
       "textIncludes": "已静止"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "星芒闪烁循环",
+      "kind": "loop",
+      "trigger": {
+        "type": "none"
+      },
+      "target": ".y2k-star.st1",
+      "property": "scale",
+      "width": 1180,
+      "windowMs": 1900,
+      "expect": {
+        "durationMs": [
+          1500,
+          3200
+        ],
+        "overshoot": [
+          0,
+          0.15
+        ],
+        "minIntermediates": 10
+      },
+      "source": "推定: 无动画录屏样本,按现实现1.8s ease-in-out twinkle(scale.72+rotate24deg)量测后定区间(实测峰值时长2458/2254ms,range.342,中间位置40/39;loop时长为峰值时刻x2相位相关故区间放宽)"
+    },
+    {
+      "name": "果冻按钮按压回弹",
+      "trigger": {
+        "type": "press",
+        "selector": ".y2k-btn[data-sig-toggle]"
+      },
+      "target": ".y2k-btn[data-sig-toggle]",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          30,
+          400
+        ],
+        "curve": "spring",
+        "overshoot": [
+          0.002,
+          0.03
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.25s cubic-bezier(.34,1.56,.64,1) scale(.92)量测后定区间(实测67/66ms,过冲0.008,中间位置7)"
+    },
+    {
+      "name": "清单勾选进度条",
+      "trigger": {
+        "type": "click",
+        "selector": ".fp-checklist li"
+      },
+      "target": ".fp-cp-fill",
+      "property": "width",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          700
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.45s width ease量测后定区间(实测347/348ms,中间位置7/8;渐变阴影页帧率约40fps)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "果冻开关按钮",
+      "selector": ".y2k-btn[data-sig-toggle]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"flow\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "铬面渐变+阴影页无头Chromium实测约40-61fps、最大帧间隔约69ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".y2k-star"
 }

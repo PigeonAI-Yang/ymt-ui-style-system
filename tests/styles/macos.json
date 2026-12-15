@@ -60,5 +60,128 @@
     "pill": ".mac-sel",
     "links": ".fp-sidebar .fp-nav a",
     "targetIndex": 4
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "侧边栏选中蓝底弹簧滑动",
+      "trigger": {
+        "type": "click",
+        "selector": ".fp-sidebar .fp-nav a[data-goto=\"flow\"]"
+      },
+      "target": ".mac-sel",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          700
+        ],
+        "curve": "spring",
+        "overshoot": [
+          2,
+          25
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.45s cubic-bezier(.32,1.35,.36,1)量测后定区间(2026-12-15实测时长300/302ms,过冲7.3/9.6px,中间位置3)"
+    },
+    {
+      "name": "工具栏搜索聚焦",
+      "trigger": {
+        "type": "type",
+        "selector": ".mac-search",
+        "text": "验收"
+      },
+      "target": ".mac-search-wrap",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          40,
+          450
+        ],
+        "curve": "ease-in-out",
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.15s background transition量测后定区间(实测81/143ms,中间位置2)"
+    },
+    {
+      "name": "清单勾选进度条",
+      "trigger": {
+        "type": "click",
+        "selector": ".fp-checklist li"
+      },
+      "target": ".fp-cp-fill",
+      "property": "width",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          700
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.45s width ease量测后定区间(实测311/329ms,中间位置5)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "系统蓝胶囊主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "工具栏搜索框",
+      "selector": ".mac-search",
+      "snapshotSelector": ".mac-search-wrap",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 250,
+    "maxLongFrames": 2,
+    "minFps": 8,
+    "reason": "毛玻璃重页面无头Chromium实测最大帧间隔146ms、弹簧采样约16fps,按实测放宽;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".mac-sel"
 }

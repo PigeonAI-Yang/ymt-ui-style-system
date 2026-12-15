@@ -1,0 +1,97 @@
+{
+  "style": "brutalist",
+  "ranAt": "2026-12-15T11:47:10.603Z",
+  "controls": [
+    {
+      "name": "暂停跑马灯按钮",
+      "selector": ".brutal-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform",
+          "shadow"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "color",
+          "transform",
+          "outline",
+          "shadow",
+          "pressed"
+        ],
+        "active": [
+          "bg",
+          "color",
+          "transform",
+          "outline",
+          "shadow",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "原始链接",
+      "selector": ".brutal-link",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "active": [
+          "bg",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed",
+          "cls"
+        ]
+      }
+    }
+  ]
+}

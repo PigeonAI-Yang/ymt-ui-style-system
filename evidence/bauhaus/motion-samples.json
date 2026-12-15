@@ -1,0 +1,217 @@
+{
+  "style": "bauhaus",
+  "ranAt": "2026-12-15T11:57:03.643Z",
+  "checks": [
+    {
+      "name": "红圆步进重排",
+      "samples": 57,
+      "start": 0,
+      "end": 120,
+      "range": 120,
+      "intermediates": 2,
+      "durationMs": 183,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 18,
+      "longFrames": 0,
+      "fps": 61
+    },
+    {
+      "name": "蓝方步进重排",
+      "samples": 57,
+      "start": 0,
+      "end": -90,
+      "range": 90,
+      "intermediates": 2,
+      "durationMs": 150,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 18,
+      "longFrames": 0,
+      "fps": 61
+    },
+    {
+      "name": "重排按钮按压硬跳",
+      "samples": [
+        {
+          "t": 13,
+          "v": 0
+        },
+        {
+          "t": 30,
+          "v": 0
+        },
+        {
+          "t": 47,
+          "v": 0
+        },
+        {
+          "t": 63,
+          "v": 2
+        },
+        {
+          "t": 80,
+          "v": 2
+        },
+        {
+          "t": 97,
+          "v": 2
+        },
+        {
+          "t": 113,
+          "v": 2
+        },
+        {
+          "t": 130,
+          "v": 2
+        },
+        {
+          "t": 147,
+          "v": 2
+        },
+        {
+          "t": 164,
+          "v": 2
+        },
+        {
+          "t": 180,
+          "v": 2
+        },
+        {
+          "t": 197,
+          "v": 2
+        },
+        {
+          "t": 213,
+          "v": 2
+        },
+        {
+          "t": 230,
+          "v": 2
+        },
+        {
+          "t": 247,
+          "v": 2
+        },
+        {
+          "t": 263,
+          "v": 2
+        },
+        {
+          "t": 280,
+          "v": 2
+        },
+        {
+          "t": 297,
+          "v": 2
+        },
+        {
+          "t": 313,
+          "v": 2
+        },
+        {
+          "t": 330,
+          "v": 2
+        },
+        {
+          "t": 347,
+          "v": 2
+        },
+        {
+          "t": 364,
+          "v": 2
+        },
+        {
+          "t": 380,
+          "v": 2
+        },
+        {
+          "t": 397,
+          "v": 2
+        },
+        {
+          "t": 413,
+          "v": 2
+        },
+        {
+          "t": 430,
+          "v": 2
+        },
+        {
+          "t": 447,
+          "v": 2
+        },
+        {
+          "t": 463,
+          "v": 2
+        }
+      ],
+      "start": 0,
+      "end": 2,
+      "range": 2,
+      "intermediates": 0,
+      "durationMs": 0,
+      "overshoot": 0,
+      "slopeRatio": null,
+      "maxFrameMs": 17,
+      "longFrames": 0,
+      "fps": 61
+    }
+  ],
+  "attempts": [
+    {
+      "name": "红圆步进重排",
+      "attempt": 1,
+      "summary": {
+        "name": "红圆步进重排",
+        "samples": 57,
+        "start": 0,
+        "end": 120,
+        "range": 120,
+        "intermediates": 2,
+        "durationMs": 183,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 18,
+        "longFrames": 0,
+        "fps": 61
+      }
+    },
+    {
+      "name": "蓝方步进重排",
+      "attempt": 1,
+      "summary": {
+        "name": "蓝方步进重排",
+        "samples": 57,
+        "start": 0,
+        "end": -90,
+        "range": 90,
+        "intermediates": 2,
+        "durationMs": 150,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 18,
+        "longFrames": 0,
+        "fps": 61
+      }
+    },
+    {
+      "name": "重排按钮按压硬跳",
+      "attempt": 1,
+      "summary": {
+        "name": "重排按钮按压硬跳",
+        "samples": 28,
+        "start": 0,
+        "end": 2,
+        "range": 2,
+        "intermediates": 0,
+        "durationMs": 0,
+        "overshoot": 0,
+        "slopeRatio": null,
+        "maxFrameMs": 17,
+        "longFrames": 0,
+        "fps": 61
+      }
+    }
+  ]
+}

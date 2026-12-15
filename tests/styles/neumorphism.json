@@ -49,5 +49,126 @@
       "classIncludes": "sig-on",
       "textIncludes": "内凹"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "凸起按钮按下凹陷双影翻转",
+      "trigger": {
+        "type": "click",
+        "selector": ".neu-btn"
+      },
+      "target": ".neu-btn",
+      "property": "shadowX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          100,
+          500
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.25s ease双影量测后定区间(修前量测:inset与outset不插值,全程只有2个离散阴影值=瞬间翻转;已改四层阴影真插值)"
+    },
+    {
+      "name": "圆形开关凹陷",
+      "trigger": {
+        "type": "click",
+        "selector": ".neu-round"
+      },
+      "target": ".neu-round",
+      "property": "shadowX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          100,
+          500
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.25s ease双影量测后定区间(修前同为离散翻转,已改四层阴影)"
+    },
+    {
+      "name": "清单勾选进度条",
+      "trigger": {
+        "type": "click",
+        "selector": ".fp-checklist li"
+      },
+      "target": ".fp-cp-fill",
+      "property": "width",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          200,
+          700
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.45s width ease量测后定区间(实测364/364ms,中间位置22)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "凸起按钮",
+      "selector": ".neu-btn",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "圆形凸起开关",
+      "selector": ".neu-round",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "凹陷轨道滑杆",
+      "selector": ".neu-range",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约20ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".neu-btn"
 }

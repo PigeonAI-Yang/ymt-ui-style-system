@@ -274,13 +274,14 @@
       "evidence_files": [],
       "fix_records": [
         {
-          "failed_state": "contrast_audit",
-          "root_cause": "手绘标题渐变 3.34、指标数字 3.81-4.01 压纸面",
-          "change_made": "标题渐变与指标数字加深至 #b91c1c/#9a3412",
+          "failed_state": "motion",
+          "root_cause": "动画护栏量测: 涂鸦箭头基础dashoffset:340靠forwards动画显形,reduced-motion关动画后箭头不可见;便利贴active与hover同形selected仅描边",
+          "change_made": "选择器改箭头基础dashoffset:0+keyframes from 340入场描边(reduced下直接可见);补便利贴selected上浮-5px深影/active贴回;复测178-184ms中间位置10-11",
           "states_rerun": [
-            "contrast_audit",
-            "signature_check",
-            "deliver"
+            "motion",
+            "components",
+            "render",
+            "contrast_audit"
           ]
         }
       ]
@@ -294,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(hand-drawn): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 26/26 全过, 证据包齐全交付"
+        "前端测试 36/36 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -317,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 26,
-        "passed": 26,
+        "total": 36,
+        "passed": 36,
         "failed": 0
       }
     }

@@ -1,0 +1,91 @@
+{
+  "style": "y2k",
+  "ranAt": "2026-12-15T11:19:37.976Z",
+  "controls": [
+    {
+      "name": "果冻开关按钮",
+      "selector": ".y2k-btn[data-sig-toggle]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "transform",
+          "outline",
+          "pressed"
+        ],
+        "active": [
+          "transform",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"flow\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "color",
+          "outline",
+          "cls"
+        ]
+      }
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed",
+          "cls"
+        ]
+      }
+    }
+  ]
+}

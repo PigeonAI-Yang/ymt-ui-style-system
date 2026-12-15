@@ -157,7 +157,8 @@
       ],
       "outputs_produced": [
         "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
-        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡",
+        "动画护栏第3批(2026-12-15): motionChecks3条(故障抖动循环1592ms/range2px/中间4,关扫描线淡出233ms/中间14,卡hover167ms/中间10)+interactionMatrix4控件+perfBudget(maxFrame19ms,minFps60)+regression基线;真问题:关故障时扫描线opacity瞬切0中间位置、HUD按钮无:active,已补.cyber-scan transition opacity .3s+.cyber-btn:active brightness(.92)"
       ],
       "checked_at_widths": [
         1180,
@@ -294,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(cyberpunk): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 26/26 全过, 证据包齐全交付"
+        "前端测试 36/36 全过(含动画护栏motion/matrix/perf/regression), 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -317,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 26,
-        "passed": 26,
+        "total": 36,
+        "passed": 36,
         "failed": 0
       }
     }

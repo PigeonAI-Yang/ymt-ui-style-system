@@ -1,0 +1,96 @@
+{
+  "style": "skeuomorphism",
+  "ranAt": "2026-12-15T12:18:26.979Z",
+  "controls": [
+    {
+      "name": "黄铜按钮",
+      "selector": ".skeuo-btn[data-sig-toggle]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "transform",
+          "filter",
+          "outline",
+          "shadow",
+          "pressed"
+        ],
+        "active": [
+          "transform",
+          "filter",
+          "outline",
+          "shadow",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "皮革按钮",
+      "selector": ".skeuo-btn.leather",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "active": [
+          "transform",
+          "filter",
+          "outline",
+          "shadow"
+        ]
+      }
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "shadow"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed",
+          "cls"
+        ]
+      }
+    }
+  ]
+}

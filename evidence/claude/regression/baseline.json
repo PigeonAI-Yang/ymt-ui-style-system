@@ -1,0 +1,23 @@
+{
+  "style": "claude",
+  "screenshotHash": "911667099528f32c",
+  "motion": [
+    {
+      "name": "发送钮三态切换",
+      "durationMs": 117,
+      "intermediates": 7
+    },
+    {
+      "name": "发送钮按压缩放",
+      "durationMs": 167,
+      "intermediates": 9
+    },
+    {
+      "name": "星标悬停旋转",
+      "durationMs": 166,
+      "intermediates": 11
+    }
+  ],
+  "updatedAt": "2026-12-15T10:56:10.278Z",
+  "reason": "initial baseline"
+}

@@ -51,5 +51,127 @@
       "selector": "[data-sig-status]",
       "textIncludes": "便利贴三"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "便利贴hover扶正上浮",
+      "trigger": {
+        "type": "hover",
+        "selector": ".drawn-note.n2"
+      },
+      "target": ".drawn-note.n2",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          90,
+          340
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 5
+      },
+      "source": "推定: 无动画录屏样本,按定义贴纸微旋转hover量测现实现transform .25s ease rotate(0) translateY(-3px)(实测184/181ms中间位置11);涂鸦箭头1.6s描边为入场动画,已修reduced-motion下dashoffset停340不可见"
+    },
+    {
+      "name": "便利贴选中再上浮",
+      "trigger": {
+        "type": "click",
+        "selector": ".drawn-note.n3"
+      },
+      "target": ".drawn-note.n3",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          90,
+          340
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 5
+      },
+      "source": "推定: 无动画录屏样本,补选中translateY(-5px)+深影后量测(补前selected仅描边;实测184/183ms中间位置11)"
+    },
+    {
+      "name": "便利贴按压贴回",
+      "trigger": {
+        "type": "press",
+        "selector": ".drawn-note.n2"
+      },
+      "target": ".drawn-note.n2",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          90,
+          340
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 5
+      },
+      "source": "推定: 无动画录屏样本,补active translateY(1px) scale(.98)后量测(补前active与hover同形;实测179/178ms中间位置10-11)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "便利贴",
+      "selector": ".drawn-note.n2",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约60fps、最大帧间隔约37ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".drawn-arrow path"
 }

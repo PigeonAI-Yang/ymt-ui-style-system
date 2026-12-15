@@ -1,0 +1,91 @@
+{
+  "style": "bauhaus",
+  "ranAt": "2026-12-15T11:57:21.581Z",
+  "controls": [
+    {
+      "name": "重排构成按钮",
+      "selector": ".bau-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed"
+        ],
+        "active": [
+          "bg",
+          "transform",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "原色块导航",
+      "selector": ".bau-nav button",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "active": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed",
+          "cls"
+        ]
+      }
+    }
+  ]
+}

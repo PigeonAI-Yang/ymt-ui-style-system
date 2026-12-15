@@ -525,7 +525,12 @@ async function sampleMotion(page, mc){
     window.__motionSamples=[]; const t0=performance.now();
     const val=()=>{const cs=getComputedStyle(el);
       if(prop==='transformY') return new DOMMatrixReadOnly(cs.transform).f;
+      if(prop==='transformX') return new DOMMatrixReadOnly(cs.transform).e;
       if(prop==='scale') return new DOMMatrixReadOnly(cs.transform).a;
+      // shadowX: x-offset of the first box-shadow layer (neumorphism
+      // raised->inset flip). Inset/outset layers do not interpolate, so a
+      // discrete flip yields 0 intermediates and fails as it should.
+      if(prop==='shadowX'){const m=cs.boxShadow.match(/(-?[\d.]+)px/);return m?parseFloat(m[1]):0;}
       if(prop==='opacity') return parseFloat(cs.opacity);
       if(prop==='width') return el.getBoundingClientRect().width;
       if(prop==='backgroundColor'){const m=cs.backgroundColor.match(/[\d.]+/g).map(Number);const a=m.length>3?m[3]:1;return ((m[0]+m[1]+m[2])/3)*a+255*(1-a);}

@@ -155,5 +155,102 @@
     "greeting": ".sig-chatgpt .gpt-thread",
     "composer": ".gpt-composer",
     "body": ".gpt-msg-assistant p"
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "发送钮三态切换",
+      "trigger": {
+        "type": "type",
+        "selector": ".gpt-composer input",
+        "text": "你好"
+      },
+      "target": ".gpt-send .send-face",
+      "property": "backgroundColor",
+      "width": 390,
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间(2026-12-15实测时长116/116ms,中间位置7,过冲0)"
+    },
+    {
+      "name": "发送钮按压缩放",
+      "trigger": {
+        "type": "press",
+        "selector": ".gpt-send"
+      },
+      "target": ".gpt-send",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          40,
+          450
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.12s transform scale(.92)量测后定区间(实测时长67/67ms,中间位置5,过冲0)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".gpt-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "会话行",
+      "selector": ".gpt-session[data-q^=\"主提示词\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".gpt-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "工具钮",
+      "selector": ".gpt-tool",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔24ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".gpt-send"
 }

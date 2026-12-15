@@ -1,0 +1,23 @@
+{
+  "style": "notion",
+  "screenshotHash": "36f37abf3dd76453",
+  "motion": [
+    {
+      "name": "块拖拽柄hover淡入",
+      "durationMs": 134,
+      "intermediates": 8
+    },
+    {
+      "name": "数据库看板按钮选中底色",
+      "durationMs": 105,
+      "intermediates": 7
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 367,
+      "intermediates": 22
+    }
+  ],
+  "updatedAt": "2026-12-15T11:33:42.838Z",
+  "reason": "initial baseline"
+}

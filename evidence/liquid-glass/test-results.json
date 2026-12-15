@@ -1,9 +1,9 @@
 {
   "style": "liquid-glass",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-14T13:26:36.697Z",
-  "total": 26,
-  "passed": 26,
+  "ranAt": "2026-12-15T10:42:31.283Z",
+  "total": 36,
+  "passed": 36,
   "failed": 0,
   "results": [
     {
@@ -147,46 +147,116 @@
       "detail": "checked=24 minW=65.2 minH=44 lights= all width&height >=44px"
     },
     {
+      "id": "motion-胶囊弹簧滑动形变",
+      "state": "motion",
+      "name": "动画逐帧采样: 胶囊弹簧滑动形变",
+      "pass": true,
+      "detail": "duration=461ms intermediates=5 range=603.954 overshoot=50.642 slope=60.12 maxFrame=125ms attempts=1"
+    },
+    {
+      "id": "motion-分段按钮按压缩放",
+      "state": "motion",
+      "name": "动画逐帧采样: 分段按钮按压缩放",
+      "pass": true,
+      "detail": "duration=77ms intermediates=2 range=0.06 overshoot=0 slope=0 maxFrame=117ms attempts=1"
+    },
+    {
+      "id": "motion-玻璃卡hover上浮",
+      "state": "motion",
+      "name": "动画逐帧采样: 玻璃卡hover上浮",
+      "pass": true,
+      "detail": "duration=180ms intermediates=2 range=3 overshoot=0 slope=0 maxFrame=207ms attempts=2"
+    },
+    {
+      "id": "motion-reduced",
+      "state": "motion",
+      "name": "reduced-motion: 动画关停且内容可见",
+      "pass": true,
+      "detail": "animation=none visible=true"
+    },
+    {
+      "id": "motion-perf",
+      "state": "motion",
+      "name": "性能门槛: 长帧/最长帧/有效帧率",
+      "pass": true,
+      "detail": "maxFrame=207ms longFrames=4 minFps=18"
+    },
+    {
+      "id": "matrix-胶囊分段按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 胶囊分段按钮 [default/hover/focus-visible/selected/active]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline selected:bg+outline+pressed active:bg+transform+outline+pressed"
+    },
+    {
+      "id": "matrix-液态玻璃按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 液态玻璃按钮 [default/hover/active/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:transform active:transform focus-visible:transform+outline"
+    },
+    {
+      "id": "matrix-主按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 主按钮 [default/hover/active/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:filter active:filter focus-visible:filter+outline"
+    },
+    {
+      "id": "matrix-侧边栏章节行",
+      "state": "components",
+      "name": "交互状态矩阵: 侧边栏章节行 [default/hover/focus-visible/selected]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline selected:bg+color+outline+cls"
+    },
+    {
+      "id": "motion-regression",
+      "state": "motion",
+      "name": "回归基线: 动画数值与截图哈希对比",
+      "pass": true,
+      "detail": "baseline updated hash=ad259e55ba6af9ca"
+    },
+    {
       "id": "contrast-light-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=277 min=4.52"
+      "detail": "checked=277 min=4.59"
     },
     {
       "id": "contrast-light-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=271 min=4.52"
+      "detail": "checked=271 min=4.59"
     },
     {
       "id": "contrast-light-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=265 min=4.52"
+      "detail": "checked=265 min=4.59"
     },
     {
       "id": "contrast-dark-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=277 min=4.52"
+      "detail": "checked=277 min=4.59"
     },
     {
       "id": "contrast-dark-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=271 min=4.52"
+      "detail": "checked=271 min=4.59"
     },
     {
       "id": "contrast-dark-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=265 min=4.52"
+      "detail": "checked=265 min=4.59"
     }
   ]
 }

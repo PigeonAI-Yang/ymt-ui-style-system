@@ -43,5 +43,127 @@
       "classIncludes": "sig-on",
       "textIncludes": "已按下"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "黄铜钮按下深度锁定",
+      "trigger": {
+        "type": "click",
+        "selector": ".skeuo-btn[data-sig-toggle]"
+      },
+      "target": ".skeuo-btn[data-sig-toggle]",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          70,
+          300
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按定义按压深度变化量测现实现transform/box-shadow .18s ease translateY(4px)(实测133/133ms中间位置8过冲0)"
+    },
+    {
+      "name": "黄铜钮物理按压下沉",
+      "trigger": {
+        "type": "press",
+        "selector": ".skeuo-btn[data-sig-toggle]"
+      },
+      "target": ".skeuo-btn[data-sig-toggle]",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          70,
+          300
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,补:active下沉后量测(补前物理按压range=0只有toggle后才下沉;实测134/133ms中间位置8)"
+    },
+    {
+      "name": "皮革钮物理按压下沉",
+      "trigger": {
+        "type": "press",
+        "selector": ".skeuo-btn.leather"
+      },
+      "target": ".skeuo-btn.leather",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          70,
+          300
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,补皮革钮:active下沉后量测(补前hover/active均无差异;实测134/133ms中间位置8)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "黄铜按钮",
+      "selector": ".skeuo-btn[data-sig-toggle]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "皮革按钮",
+      "selector": ".skeuo-btn.leather",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约20ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".skeuo-btn[data-sig-toggle]"
 }

@@ -1,9 +1,9 @@
 {
   "style": "chatgpt",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T03:34:01.560Z",
-  "total": 37,
-  "passed": 37,
+  "ranAt": "2026-12-15T10:52:58.082Z",
+  "total": 46,
+  "passed": 46,
   "failed": 0,
   "results": [
     {
@@ -123,7 +123,7 @@
       "state": "motion",
       "name": "标志性动效计算样式",
       "pass": true,
-      "detail": "transitionDuration=0.12s"
+      "detail": "transitionDuration=0.12s, 0.12s"
     },
     {
       "id": "numeric-.gpt-composer-borderRadius",
@@ -222,6 +222,69 @@
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
       "detail": "checked=30 minW=44 minH=44 lights= all width&height >=44px"
+    },
+    {
+      "id": "motion-发送钮三态切换",
+      "state": "motion",
+      "name": "动画逐帧采样: 发送钮三态切换",
+      "pass": true,
+      "detail": "duration=117ms intermediates=7 range=204 overshoot=0 slope=2.37 maxFrame=17ms attempts=1"
+    },
+    {
+      "id": "motion-发送钮按压缩放",
+      "state": "motion",
+      "name": "动画逐帧采样: 发送钮按压缩放",
+      "pass": true,
+      "detail": "duration=66ms intermediates=5 range=0.08 overshoot=0 slope=0 maxFrame=19ms attempts=1"
+    },
+    {
+      "id": "motion-reduced",
+      "state": "motion",
+      "name": "reduced-motion: 动画关停且内容可见",
+      "pass": true,
+      "detail": "animation=none visible=true"
+    },
+    {
+      "id": "motion-perf",
+      "state": "motion",
+      "name": "性能门槛: 长帧/最长帧/有效帧率",
+      "pass": true,
+      "detail": "maxFrame=19ms longFrames=0 minFps=61"
+    },
+    {
+      "id": "matrix-发送钮",
+      "state": "components",
+      "name": "交互状态矩阵: 发送钮 [default/hover/active/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:filter active:transform+filter focus-visible:filter+outline"
+    },
+    {
+      "id": "matrix-会话行",
+      "state": "components",
+      "name": "交互状态矩阵: 会话行 [default/hover/focus-visible/selected]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline selected:bg+outline+cls"
+    },
+    {
+      "id": "matrix-输入框",
+      "state": "components",
+      "name": "交互状态矩阵: 输入框 [default/focus-visible]",
+      "pass": true,
+      "detail": "default:visible focus-visible:outline"
+    },
+    {
+      "id": "matrix-工具钮",
+      "state": "components",
+      "name": "交互状态矩阵: 工具钮 [default/hover/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:bg focus-visible:outline"
+    },
+    {
+      "id": "motion-regression",
+      "state": "motion",
+      "name": "回归基线: 动画数值与截图哈希对比",
+      "pass": true,
+      "detail": "no regression vs baseline hash=17f4cbdbfa9a9ae3"
     },
     {
       "id": "contrast-light-1180",

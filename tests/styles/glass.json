@@ -49,5 +49,127 @@
       "classIncludes": "sig-on",
       "textIncludes": "霜面加深"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "玻璃胶囊按钮hover上浮",
+      "trigger": {
+        "type": "hover",
+        "selector": ".glass-btn[data-sig-toggle]"
+      },
+      "target": ".glass-btn[data-sig-toggle]",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          60,
+          600
+        ],
+        "overshoot": [
+          0,
+          1
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按定义hover_lift=3px修正后.3s ease量测后定区间(2026-12-15实测196/201ms至-3px,中间位置3;修正前仅-2px)"
+    },
+    {
+      "name": "霜面加深面板底色",
+      "trigger": {
+        "type": "click",
+        "selector": ".glass-btn[data-sig-toggle]"
+      },
+      "target": ".glass-panel",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          60,
+          650
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.3s ease底色+模糊过渡量测后定区间(实测205/269ms,中间位置3-4)"
+    },
+    {
+      "name": "清单勾选进度条",
+      "trigger": {
+        "type": "click",
+        "selector": ".fp-checklist li"
+      },
+      "target": ".fp-cp-fill",
+      "property": "width",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          150,
+          800
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.45s ease宽度过渡量测后定区间(实测314/315ms,中间位置3-4,模糊页面帧间隔大)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "霜面切换按钮",
+      "selector": ".glass-btn[data-sig-toggle]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 400,
+    "maxLongFrames": 2,
+    "minFps": 10,
+    "reason": "深色霜面backdrop-filter模糊重页面无头Chromium实测最大帧间隔352ms、约29-41fps,按实测放宽;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".fp-titlebar"
 }
