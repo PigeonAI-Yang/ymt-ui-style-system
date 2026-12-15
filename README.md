@@ -38,6 +38,12 @@
 
 > 一句话说清：ymt-ui-style-system 是羊毛团维护的一套 AI UI 风格技能（agent skill），给 AI 一份内容、选一种风格，它就按那种风格把页面做出来，现成 29 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
 
+## v1.2.0 更新亮点
+
+- **四家主流 AI 大厂风现成选**：GPT风格、Claude风格、Gemini风格、Muse风格。它们为什么看着高级、你的 AI 做出来为什么一股廉价味？差的不是配色，是字号、图标线宽、间距、按钮形状这些细节没人教给它。现在这些细节都量成了数值、写成了规矩。
+- **风格蒸馏，越用越大**：29 种只是现成的。看到任何好看的设计，给个名字、网址或截图，AI 先全网搜集真界面样本（官网图、应用商店截图、媒体实拍、用户晒图），交叉比对是不是最新版，再把设计语言一条条量出来入库。以后一句话就能用，风格库越用越大，不用每次重新教。
+- **动画和交互也查，不只查长相**：29 种全部上了动画交互护栏。动画逐帧采样，量时长、曲线、过冲；每个按钮的悬停、按下、选中、禁用状态真点一遍；掉帧和改坏了的回归对比也拦。以前查长得对不对，现在动得对不对、点得对不对一起查，不过关不许交。
+
 ## 29 种风格长什么样
 
 下面每一张都是真做出来的页面截图，图下是名字。看中哪张，记住它的英文名字，用的时候告诉 AI 就行。
@@ -52,8 +58,8 @@
 | ![孟菲斯风](docs/gallery/memphis.jpg)<br>**孟菲斯风** `memphis`<br>活动页、年轻化产品、封面 | ![Y2K 千禧风](docs/gallery/y2k.jpg)<br>**Y2K 千禧风** `y2k`<br>封面、社交产品、潮流 | ![蒸汽波风](docs/gallery/vaporwave.jpg)<br>**蒸汽波风** `vaporwave`<br>音乐、艺术、AI 生成类 |
 | ![黏土拟态风](docs/gallery/claymorphism.jpg)<br>**黏土拟态风** `claymorphism`<br>轻量工具、生活类、可爱界面 | ![拟物化风](docs/gallery/skeuomorphism.jpg)<br>**拟物化风** `skeuomorphism`<br>怀旧、工具类、复古 | ![扁平化风](docs/gallery/flat-design.jpg)<br>**扁平化风** `flat-design`<br>后台、工具、耐看 |
 | ![装饰艺术风](docs/gallery/art-deco.jpg)<br>**装饰艺术风** `art-deco`<br>品牌、高端产品、封面 | ![侘寂风](docs/gallery/wabi-sabi.jpg)<br>**侘寂风** `wabi-sabi`<br>内容、品牌、生活方式 | ![像素风](docs/gallery/pixel-art.jpg)<br>**像素风** `pixel-art`<br>游戏、极客产品、封面 |
-| ![手绘涂鸦风](docs/gallery/hand-drawn.jpg)<br>**手绘涂鸦风** `hand-drawn`<br>个人品牌、newsletter、封面 | ![GPT风格](docs/gallery/chatgpt.jpg)<br>**GPT风格** `chatgpt`<br>AI产品、对话界面、工具 |
-| ![Claude风格](docs/gallery/claude.jpg)<br>**Claude风格** `claude`<br>长文、AI产品、阅读 | ![Gemini风格](docs/gallery/gemini.jpg)<br>**Gemini风格** `gemini`<br>AI产品、封面、生成类工具 | ![Muse风格](docs/gallery/muse.jpg)<br>**Muse风格** `muse`<br>AI产品、个人助手、对话界面 |
+| ![手绘涂鸦风](docs/gallery/hand-drawn.jpg)<br>**手绘涂鸦风** `hand-drawn`<br>个人品牌、newsletter、封面 | ![GPT风格](docs/gallery/chatgpt.jpg)<br>**GPT风格** `chatgpt`<br>AI产品、对话界面、工具 | ![Claude风格](docs/gallery/claude.jpg)<br>**Claude风格** `claude`<br>长文、AI产品、阅读 |
+| ![Gemini风格](docs/gallery/gemini.jpg)<br>**Gemini风格** `gemini`<br>AI产品、封面、生成类工具 | ![Muse风格](docs/gallery/muse.jpg)<br>**Muse风格** `muse`<br>AI产品、个人助手、对话界面 |  |
 
 一张图看全 29 种：
 
@@ -98,7 +104,7 @@ GPT风格、Claude风格、Gemini风格、Muse风格就是这样蒸馏出来的�
 - **字体是真的**：每种风格该用什么字体，页面就真加载什么字体，包括中文。不是写个字体名字，实际显示的还是默认字。
 - **质感是真的**：玻璃要有光透过来的感觉，拟物要有皮革和金属的纹路，黏土要鼓起来。不是拉个渐变就说这是玻璃。
 - **图标是画出来的**：每种风格有自己的图标画法，不拿文字和表情符号凑数。
-- **动起来也不一样**：水波纹、故障闪烁、打字机、弹簧回弹，该是哪种是哪种。不是所有风格都同一个慢慢浮现。
+- **动起来也不一样**：水波纹、故障闪烁、打字机、弹簧回弹，该是哪种是哪种。不是所有风格都同一个慢慢浮现。动画时长和曲线还会逐帧采样检查，假装在动的过不了。
 
 遮住名字，你也能认出这是哪种风格，这才算做到。
 
@@ -110,6 +116,7 @@ AI 最爱说“做完了”，其实手机上字都挤没了。这个 skill 不�
 - 电脑、平板、手机三种宽度，浅色深色，都真打开看一遍：字有没有被挡住、有没有被截断、页面有没有横着溢出、手机上按钮够不够大能点中。
 - 字和底色够不够清楚，用程序算，太淡看不清的一处都不许留。
 - 按钮、清单、复制这些，都真点一遍。点不动，就是没做完。
+- 动画逐帧采样量时长、曲线和过冲，悬停、按下、选中、禁用每个状态都真操作，掉帧和回归改坏也拦。假动画、死按钮、缺状态，一样打回。
 - 最后跑一遍自动检查，全部通过才许交付。有一项不过，回去重做。
 
 ## 怎么用
