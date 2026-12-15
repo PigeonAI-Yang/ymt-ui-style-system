@@ -163,6 +163,12 @@ def main():
         ref = f"docs/gallery/{name}.jpg"
         if ref not in readme or ref not in readme_en:
             fail(f"gallery {ref} not referenced in both READMEs")
+    for shot in ("same-product-6-styles", "three-scenes", "distill-before-after"):
+        ref = f"docs/showcase/{shot}.jpg"
+        if not (ROOT / ref).is_file():
+            fail(f"showcase {ref} missing")
+        if ref not in readme or ref not in readme_en:
+            fail(f"showcase {ref} not referenced in both READMEs (first screen)")
     llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
     for name in names:
         if name not in llms:
