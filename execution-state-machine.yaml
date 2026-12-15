@@ -195,12 +195,14 @@ states:
       - no_text_glyph_emoji_icons
       - not_one_symbol_set_with_changed_stroke_width
       - no_macos_traffic_lights_or_rainbow_icons_outside_macos
+      - icon_stroke_tiers_by_render_size_ratio_capped_new_styles  # 线宽随尺寸分档,小档更细,线宽/字形比≤上限,numericChecks icon-stroke-ratio实测(muse起,老grandfather)
     fail_to: icons
     hard_gate: true
     simplification_failures:
       - 文字/字形/emoji凑图标
       - 一套符号改线宽冒充25套图标系统
       - 非macOS风格出现红黄绿圆点或彩虹侧边栏图标
+      - 小尺寸图标沿用大档线宽/小字形配粗线,缩放显粗糊成一团
 
   motion:
     purpose: 本风格标志性动效,克制且可关

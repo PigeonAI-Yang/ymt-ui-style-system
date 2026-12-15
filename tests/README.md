@@ -30,6 +30,11 @@ Results + screenshots land in `../evidence/<style>/` (`test-results.json`,
 - intake: complete 12-chapter content, not simplified.
 - signature_check/components/layout/icons: per-style signature elements
   from `tests/styles/<style>.json`; icons are SVG, no emoji-as-icons.
+  `icon-stroke-ratio` numericChecks measure render width, glyph bbox,
+  effective stroke (strokeWidth/viewBox x render) and cap
+  stroke/glyph ratio per size tier — a small icon keeping a large-tier
+  stroke (or a tiny glyph in a big box) fails. Required for muse-onwards
+  styles (checker-enforced); older styles grandfathered.
 - typography: fonts really loaded (`document.fonts`), not merely named.
 - material: backdrop-filter actually applied (per-style selector).
 - components: checklist toggle + progress, search filter, search

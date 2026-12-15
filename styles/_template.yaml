@@ -17,7 +17,7 @@ reference_evidence:
   sample_manifest: "reference/sample-manifest.md 每张出处URL+日期+版本判断+页面状态,旧版剔除理由,缺口逐项"
   samples: ["reference/桌面.jpg","reference/手机空.jpg","reference/手机有字.jpg","reference/第二页面.jpg"]
   sources: ["来源1:用户/官方截图出处+日期", "来源2:官网/应用商店/报道/本地文档出处"]
-  measurement: "量测方法:截图尺寸/换算比例/取色方式"
+  measurement: "量测方法:截图尺寸/换算比例/取色方式;图标线宽分档量测:样本字形px+线宽px+线宽/字形比,案例每档渲染px→网格线宽→有效线宽→比例上限"
   comparison: "evidence/<id>/reference/comparison-checklist.md"
   inferred: "推定项:查不到的数值逐条标注推定,不得当事实"
 reference_source: "填查证日期+出处,如 2026-12 查证: 官方帮助/实机截图出处, 当前界面结构要点"
@@ -73,7 +73,7 @@ material: 填材质做法,如皮革颗粒SVG滤镜/玻璃折射边缘/手绘抖�
 
 # 图标系统:本风格自己的SVG图标语言
 send_icon_path: 填发送图标SVG path原文(品牌风必填,checker与已入库品牌比对同形fail)
-icon_system: 填网格/描边或填充/处理方式,如24px网格描边双态;禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充
+icon_system: 填网格/描边或填充/处理方式+线宽分档表(渲染尺寸档→网格线宽→有效线宽,小档更细,线宽/字形比上限,字形占网格单位数),如24网格≥24px档1.5/≤22px档1.35/预览档1.3比≤0.09;禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充,禁止小字形配粗线缩放显粗;numericChecks须含icon-stroke-ratio断言
 
 components:
   card: 填卡片怎么画(无卡片风格写用什么代替,如细线分节)

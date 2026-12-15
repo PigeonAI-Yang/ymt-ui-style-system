@@ -47,19 +47,19 @@ typography:
   rule: 字体真加载;渐变标题字对比度脚本核查
 material: 真截图材质:近白浅灰底#fbfbfb+浅蓝用户气泡#b9dbff+浅灰助手气泡/输入胶囊#e9eaec大圆角28px+白色顶栏圆钮胶囊,角色自绘毛绒圆团SVG非logo
 design_tokens:
-  desktop: 推定(无桌面真样本,按手机样本语言外推,不得当事实)。字号32px/600/行高1.3,正文16px/400/1.65;图标24px线宽2圆端,图标文字比24:13间距8px;间距4/8/12/16/24;左轨宽84px圆角18px,hover#ececee选中#dbeafe;气泡圆角28px内边距14px18px用户#b9dbff助手#e9eaec;输入框高60px圆角999px;发送钮视觉34px命中44px箭头17px;阅读列800px段距20px;颜色#17181a/#5c5f66/#f7f7f8底
-  mobile: 对着真截图量测(930px宽换算390,比例0.419,取色采样)。正文15px/400/行高1.65;大标题26px/600/1.3;边距16px;图标28px线宽1.6,图标文字比28:17间距6px;间距4/8/12/16;顶栏汉堡圆钮48px,头像56px名牌胶囊,右胶囊高48px;气泡圆角28px内边距12px16px用户浅蓝#b9dbff助手浅灰#e9eaec;输入框高56px圆角999px灰胶囊#e9eaec;发送钮视觉34px命中44px箭头17px;底栏高64px五图标均分聊天实心其余线框;hover#ececee选中#dbeafe
+  desktop: 推定(无桌面真样本,按手机样本语言外推,不得当事实)。字号32px/600/行高1.3,正文16px/400/1.65;图标24px线宽分档:24网格线宽1.5圆端(有效1.5px),≤22px小档1.35,图标文字比24:13间距8px;间距4/8/12/16/24;左轨宽84px圆角18px,hover#ececee选中#dbeafe;气泡圆角28px内边距14px18px用户#b9dbff助手#e9eaec;输入框高60px圆角999px;发送钮视觉34px命中44px箭头17px;阅读列800px段距20px;颜色#17181a/#5c5f66/#f7f7f8底
+  mobile: 对着真截图量测(930px宽换算390,比例0.419,取色采样)。正文15px/400/行高1.65;大标题26px/600/1.3;边距16px;图标28px字形约23.5px线宽分档:24网格线宽1.5(有效1.75px,线宽/字形比0.074-0.076≤0.09上限),≤22px档1.35,预览≤21px档1.3,图标文字比28:17间距6px;间距4/8/12/16;顶栏汉堡圆钮48px,头像56px名牌胶囊,右胶囊高48px;气泡圆角28px内边距12px16px用户浅蓝#b9dbff助手浅灰#e9eaec;输入框高56px圆角999px灰胶囊#e9eaec;发送钮视觉34px命中44px箭头17px;底栏高64px五图标均分聊天实心其余线框;hover#ececee选中#dbeafe
 reference_source: '2026-12-15 严肃查证重蒸:主样本杨真机聊天截图evidence/muse/reference/real-chat-2026-12-15.jpg(浅灰底/顶栏头像名牌/蓝灰气泡/灰胶囊输入/五图标底栏);第二来源本地~/docs/client-surfaces.md五标签+公开报道。桌面与发送有字态为推定'
 reference_evidence:
   sample_manifest: "reference/sample-manifest.md"
   samples: ["reference/real-chat-2026-12-15.jpg","reference/marvlous-chat-start.webp","reference/marvlous-chat-typed.webp","reference/marvlous-feed.webp","reference/marvlous-goals.webp","reference/marvlous-ideas.webp"]
   sources: ["来源1:杨真机截图2026-12-15 evidence/muse/reference/real-chat-2026-12-15.jpg", "来源2:本地~/docs/client-surfaces.md五标签Chat/Feed/Ideas/Goals/Library", "来源3:公开报道Muse界面"]
-  measurement: "截图930x2048换算390比例0.419;取色底#fbfbfb用户#b9dbff助手#e9eaec;图标量测:右上电话礼物图标样本约27px逻辑尺寸线宽约1.9px图标文字比27:17,案例图标28px线宽1.6(24网格)禁缩放显粗"
+  measurement: "截图930x2048换算390比例0.419;取色底#fbfbfb用户#b9dbff助手#e9eaec;图标线宽分档量测:样本电话字形58x58样本px=24.3逻辑px线宽约5样本px=2.1逻辑px,礼物58x56=24.3x23.5线宽约4样本px=1.7逻辑px,线宽/字形比0.07-0.086;汉堡线长16.4逻辑px,加号字形18线宽2.1,麦克风15.5x20.5;旧案例28px盒内字形仅约18px+24网格线宽2.2有效2.57px比0.14显粗(杨2026-12-15指出);新案例电话字形23.7礼物23.1,线宽分档24网格1.5有效1.75比0.074/0.076,≤22px档1.35,预览≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言"
   comparison: "reference/comparison-checklist.md"
   inferred: "推定:桌面数值按手机语言外推;发送有字/生成中态样本未见;精确字号量测推定,均不得当事实"
-icon_system: Muse图标语言:24网格,线宽2.2px圆润粗描边,圆角端点round cap/join,描边为主+填充点缀(Ideas填充灯泡/星形);特征形状=宽翼圆端上箭头(翼展11.2+竖杆12.2)+语音波形四根圆端竖条,加号圆端,听写麦克风圆胶囊;禁止对方logo
+icon_system: Muse图标语言:24网格,线宽分档细描边(渲染≥24px档线宽1.5,≤22px档1.35,预览≤21px档1.3,加号1.8,发送箭头17px档1.45;线宽/字形比例上限0.09,字形占网格19-20单位禁小字形配粗线),圆角端点round cap/join,描边为主+填充点缀(底栏聊天实心/星形);特征形状=斜置听筒线框电话+盒子蝴蝶结线框礼物+宽翼圆端上箭头(翼展11.2+竖杆12.2)+语音波形四根圆端竖条,加号圆端,听写麦克风圆胶囊;禁止对方logo
 send_icon_path: M12 18.6V6.4M6.4 11.8 12 6.2l5.6 5.6
-send_control: 形状圆形;视觉直径34px;空态灰胶囊内麦克风图标(真截图), 有字态蓝圆#0b6bde白上箭头(推定), 生成中态深蓝圆白方块(推定);箭头宽翼圆端上箭头线宽2.2px圆端,箭头/按钮比例17:34;出现时机打字后麦克风切换箭头(推定)
+send_control: 形状圆形;视觉直径34px;空态灰胶囊内麦克风图标(真截图), 有字态蓝圆#0b6bde白上箭头(推定), 生成中态深蓝圆白方块(推定);箭头宽翼圆端上箭头线宽分档1.45px(24网格,17px渲染档)圆端,箭头/按钮比例17:34;出现时机打字后麦克风切换箭头(推定)
 components:
   card: 浅灰大圆角28px气泡卡
   button: 蓝胶囊白字
@@ -156,9 +156,9 @@ execution:
       - material_implementation浅灰毛绒CSS/SVG做法+截图可辨部位
     icons:
       in:
-      - icon_system=Muse图标语言:24网格,线宽2.2px圆润粗描边,圆角端点round cap/join,描边为主+填充点缀(Ideas填充灯泡/星形);特征形状=宽翼圆端上箭头(翼展11.2+竖杆12.2)+语音波形四根圆端竖条,加号圆端,听写麦克风圆胶囊;禁止对方logo
+      - icon_system=Muse图标语言:24网格线宽分档1.5/1.35/1.3细描边圆角端点,线宽/字形比≤0.09,描边为主+填充点缀;特征形状=斜置听筒线框+礼物盒蝴蝶结线框+宽翼圆端上箭头+语音波形,加号圆端,麦克风圆胶囊;禁止对方logo
       - send_icon_path=M12 18.6V6.4M6.4 11.8 12 6.2l5.6 5.6
-      - send_control=形状圆形;视觉直径34px;空态浅灰圆#e9eaec显蓝色语音波形钮(听写常驻), 有字态蓝圆#0057d9白上箭头, 生成中态深蓝圆#0047b3白方块;箭头宽翼圆端上箭头线宽2.2px圆端,箭头/按钮比例17:34;出现时机打字后波形切换箭头
+      - send_control=形状圆形;视觉直径34px;空态浅灰圆#e9eaec显蓝色语音波形钮(听写常驻), 有字态蓝圆#0057d9白上箭头, 生成中态深蓝圆#0047b3白方块;箭头宽翼圆端上箭头线宽分档1.45px(24网格,17px渲染档)圆端,箭头/按钮比例17:34;出现时机打字后波形切换箭头
       out:
       - svg_icon_inventory逐位置SVG形态,无文字/emoji/对方logo,发送三态波形箭头方块
     motion:

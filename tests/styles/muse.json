@@ -139,7 +139,7 @@
       "selector": ".muse-send",
       "property": "iconHash",
       "kind": "icon-distinct",
-      "hash": "d2746cb6b3529a0e",
+      "hash": "06bf86438fc44086",
       "notHashes": [
         "d697763d49ef217f",
         "73cb2775b86360a8",
@@ -165,6 +165,70 @@
         26,
         30
       ],
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "右上电话线宽分档比例",
+      "selector": ".muse-top-actions .muse-top-btn:nth-of-type(1) .ico-svg",
+      "property": "strokeRatio",
+      "kind": "icon-stroke-ratio",
+      "maxRatio": 0.09,
+      "maxEffective": 1.9,
+      "minGlyph": 21,
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "右上礼物线宽分档比例",
+      "selector": ".muse-top-actions .muse-top-btn:nth-of-type(2) .ico-svg",
+      "property": "strokeRatio",
+      "kind": "icon-stroke-ratio",
+      "maxRatio": 0.095,
+      "maxEffective": 1.9,
+      "minGlyph": 20,
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "顶栏汉堡线宽分档比例",
+      "selector": ".muse-burger .ico-svg",
+      "property": "strokeRatio",
+      "kind": "icon-stroke-ratio",
+      "maxRatio": 0.105,
+      "maxEffective": 1.7,
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "输入框加号线宽分档比例",
+      "selector": ".muse-composer .muse-tool .ico-svg",
+      "property": "strokeRatio",
+      "kind": "icon-stroke-ratio",
+      "maxRatio": 0.115,
+      "maxEffective": 2.1,
+      "minGlyph": 17,
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "输入框麦克风线宽分档比例",
+      "selector": ".muse-send-mic .ico-svg",
+      "property": "strokeRatio",
+      "kind": "icon-stroke-ratio",
+      "maxRatio": 0.095,
+      "maxEffective": 1.8,
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "底栏文档线宽分档比例",
+      "selector": ".muse-bottombar .muse-nav-item:nth-of-type(2) .ico-svg",
+      "property": "strokeRatio",
+      "kind": "icon-stroke-ratio",
+      "maxRatio": 0.095,
+      "maxEffective": 1.85,
+      "minGlyph": 19,
       "width": 390,
       "state": "icons"
     }

@@ -452,6 +452,15 @@ def check(style, evidence_path, ci=False):
                 gate.fail("reference", "measurement must record icon "
                           "线宽+尺寸+图标文字比例 measured on samples; "
                           "scaled-down icons with thick lines = fail")
+            # Icon stroke tiers (2026-12-15, muse phone/gift too thick at
+            # small size): measurement + icon_system must state tiered
+            # stroke widths and a stroke/glyph ratio cap.
+            meas = str(rev.get("measurement") or "")
+            if "线宽分档" not in meas or "比例" not in meas:
+                gate.fail("reference", "measurement must record icon "
+                          "线宽分档+线宽/字形比例上限 (stroke tiers by "
+                          "render size, smaller = thinner); one stroke "
+                          "width for all sizes = fail")
         raw_dt = spec.get("design_tokens")
         # Tiered guardrail (2026-12-15): desktop numbers must not be
         # scaled into mobile. design_tokens must be {desktop, mobile}.
@@ -548,6 +557,15 @@ def check(style, evidence_path, ci=False):
         kinds = {str(n.get("kind") or "") for n in ncs}
         need_kinds = {"send-diameter", "composer-height",
                       "mobile-body-font", "arrow-icon", "icon-distinct", "send-states"}
+        if style not in REFERENCE_GRANDFATHERED:
+            # muse onwards: executable stroke-ratio assertion + tiered
+            # icon_system (older styles grandfathered, CI unbroken).
+            need_kinds = need_kinds | {"icon-stroke-ratio"}
+            if "分档" not in icon_sys or "比例" not in icon_sys:
+                gate.fail("icons", "icon_system must state 线宽分档 "
+                          "(stroke tiers by render size) + 线宽/字形比例"
+                          "上限; small icons keeping large-tier stroke "
+                          "= fail")
         if not need_kinds.issubset(kinds):
             gate.fail("render", "numericChecks must include kinds "
                       f"{sorted(need_kinds)} measured at 390; "

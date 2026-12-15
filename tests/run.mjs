@@ -214,12 +214,13 @@ for (const nc of cfg.numericChecks || []) {
     try {
       if (nc.kind === 'arrow-icon') {
         const m = await fp(page).locator(nc.selector).first().evaluate(e => {
-          const svg = e.querySelector('svg'), path = svg && svg.querySelector('path');
+          const svg = e.querySelector('[class*="arrow"] svg') || e.querySelector('svg'), path = svg && svg.querySelector('path');
           const r = svg ? svg.getBoundingClientRect() : null;
+          const cw = svg ? parseFloat(getComputedStyle(svg).width) : 0;
           return { has: !!path, d: path && path.getAttribute('d'),
             stroke: path && getComputedStyle(path).stroke,
             color: svg && getComputedStyle(svg).color,
-            w: r && Math.round(r.width), h: r && Math.round(r.height) };
+            w: r && Math.round(r.width || cw), h: r && Math.round(r.height || cw) };
         });
         assert(m.has && m.d, `send button has no arrow SVG path: ${JSON.stringify(m)}`);
         assert(m.w >= 12 && m.w <= 22, `arrow icon width=${m.w} outside 12-22`);
@@ -237,6 +238,37 @@ for (const nc of cfg.numericChecks || []) {
         assert(!(nc.notHashes||[]).includes(hash), `send icon hash ${hash} same as another brand style`);
         assert(hash === nc.hash, `send icon hash ${hash} != expected ${nc.hash} (icon changed without updating guardrail)`);
         return `send icon hash=${hash} distinct`;
+      }
+      if (nc.kind === 'icon-stroke-ratio') {
+        // Stroke must tier down with render size: effective stroke =
+        // strokeWidth/viewBox*renderWidth; ratio vs glyph bbox width capped.
+        // A thick stroke on a small glyph (scaled-down icon) fails here.
+        const m = await fp(page).locator(nc.selector).first().evaluate(e => {
+          const svg = e.tagName === 'svg' ? e : e.querySelector('svg');
+          const shapes = svg ? [...svg.querySelectorAll('path,rect,circle')] : [];
+          const r = svg ? svg.getBoundingClientRect() : null;
+          const vb = svg && svg.viewBox && svg.viewBox.baseVal.width || 24;
+          let glyph = 0, stroke = 0, x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+          for (const sh of shapes) {
+            try { const b = sh.getBBox();
+              x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y);
+              x1 = Math.max(x1, b.x + b.width); y1 = Math.max(y1, b.y + b.height);
+            } catch {}
+            stroke = Math.max(stroke, parseFloat(getComputedStyle(sh).strokeWidth) || 0);
+          }
+          if (x1 > x0) glyph = Math.max(x1 - x0, y1 - y0);
+          const scale = r ? r.width / vb : 0;
+          return { render: r && +r.width.toFixed(1), glyphPx: +(glyph * scale).toFixed(1),
+            effStroke: +(stroke * scale).toFixed(2), ratio: glyph ? +(stroke / glyph).toFixed(3) : null,
+            fill: shapes[0] && getComputedStyle(shapes[0]).fill };
+        });
+        assert(m.ratio !== null && m.ratio <= (nc.maxRatio ?? 0.1),
+          `icon stroke/glyph ratio=${m.ratio} > ${nc.maxRatio ?? 0.1} (render=${m.render}px glyph=${m.glyphPx}px effStroke=${m.effStroke}px): small icon line too thick, tier stroke down / enlarge glyph`);
+        if (nc.maxEffective) assert(m.effStroke <= nc.maxEffective,
+          `effective stroke=${m.effStroke}px > ${nc.maxEffective}px at render=${m.render}px`);
+        if (nc.minGlyph) assert(m.glyphPx >= nc.minGlyph,
+          `glyph=${m.glyphPx}px < ${nc.minGlyph}px inside render=${m.render}px (glyph too small in its box)`);
+        return `render=${m.render} glyph=${m.glyphPx} effStroke=${m.effStroke} ratio=${m.ratio}`;
       }
       if (nc.kind === 'send-states') {
         const loc = fp(page).locator(nc.selector).first();

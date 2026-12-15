@@ -306,6 +306,18 @@
             "contrast_audit",
             "signature_check"
           ]
+        },
+        {
+          "failed_state": "icons",
+          "root_cause": "杨2026-12-15指出右上角电话/礼物小尺寸线条太粗:28px盒内字形仅约18px+24网格线宽2.2有效2.57px,线宽/字形比0.14,真样本比0.07-0.086;护栏缺线宽随尺寸分档一格",
+          "change_made": "电话/礼物等字形放大占网格19-20单位,线宽分档≥24px档1.5/≤22px档1.35/预览≤21px档1.3(加号1.8,箭头1.45),麦克风恢复26px;新增icon-stroke-ratio numericChecks六条+checker强制线宽分档/比例上限(muse起,老grandfather)",
+          "states_rerun": [
+            "icons",
+            "render",
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
         }
       ]
     },
@@ -341,8 +353,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 40,
-        "passed": 40,
+        "total": 46,
+        "passed": 46,
         "failed": 0
       }
     }
