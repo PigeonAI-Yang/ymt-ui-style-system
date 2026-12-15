@@ -9,7 +9,7 @@
    - `feat/style-solarized` 加新风格
    - `docs/readme-install` 改文档
 2. 在分支上改，改完提 Pull Request（PR），把模板里的问题填完：改了什么、为什么、怎么验的、没验到的写明。
-3. GitHub 会自动跑检查（CI）：25 个风格的定义文件、注册表、测试配置、每个风格的证据包。**检查不过，PR 不能合并。** 红了先修，不要绕过，不要改检查来迁就页面。
+3. GitHub 会自动跑检查（CI）：全部风格的定义文件、README/画廊/版本一致性、注册表、测试配置、每个风格的证据包。**检查不过，PR 不能合并。** 红了先修，不要绕过，不要改检查来迁就页面。
 4. 维护者看过、点头，才合并进 `main`。
 5. 合并后在 `CHANGELOG.md` 记一笔（见下面），攒够了打版本号发 Release。
 
@@ -39,7 +39,7 @@ node tests/run.mjs --style <风格>
 2. 在 `styles/registry.yaml` 加一行：名字、中文名、文件、适合场景、关键词。顺序加在最后，不要改已有风格的顺序和名字。
 3. 写测试配置 `tests/styles/<新风格>.json`，照现有风格的格式。
 4. 按状态机一步一步做案例，每一步留记录，证据包放 `evidence/<新风格>/evidence.json`，三档截图、对比度报告、前端测试结果齐全，完整检查门退出码 0。
-5. README 画廊表加一格图和名字，`llms.txt` 风格名单加上它。
+5. 按 `MAINTENANCE.md` 统一更新清单同步：README 中英文（风格数、画廊、亮点）、画廊单图、overview 总览图、`llms.txt`、`docs/seo.md`（About/topics）、CHANGELOG。漏一项 CI 会拦。
 6. 提 PR，模板里写清怎么验的。
 
 ## 改已有风格
@@ -51,7 +51,7 @@ node tests/run.mjs --style <风格>
 ## 更新日志规则
 
 - 每次合并进 `main` 的改动，在 `CHANGELOG.md` 的「未发布」下面加一行，说人话：加了什么、改了什么、修了什么。
-- 发新版本时，把「未发布」改成版本号加日期，`VERSION` 文件同步改，在 GitHub 打 tag 发 Release。
+- 发新版本时按 `MAINTENANCE.md` 发版清单逐项同步（VERSION、CHANGELOG、README 亮点、About、llms、Release），CI 查版本一致。
 - 版本号三段：大改动涨第一段（1.0.0 → 2.0.0），加风格/加功能涨第二段（1.0.0 → 1.1.0），修问题涨第三段（1.0.0 → 1.0.1）。
 
 ## 说话规矩

@@ -15,6 +15,13 @@
 - [ ] 三种宽度（电脑 1180 / 平板 768 / 手机 390）都打开看过，没截断、没遮挡
 - [ ] 没验到的写在这里，不许藏着：
 
+## 统一更新（加风格/发版必填，见 MAINTENANCE.md）
+
+- [ ] README 中英文：风格数、画廊、更新亮点已同步
+- [ ] 画廊单图 + overview 总览图已更新（中文标签可读、无口口）
+- [ ] llms.txt、docs/seo.md（About 描述/topics）已同步，仓库 About 已手动改
+- [ ] VERSION / CHANGELOG / Release 版本一致
+
 ## 更新日志
 
 - [ ] 已在 `CHANGELOG.md` 的「未发布」下面加了一行

@@ -9,6 +9,12 @@ What this checks, on every push and pull request:
 3. tests/styles/<style>.json exists and parses for every style.
 4. Every style's evidence package passes
    scripts/check_state_machine.py --ci.
+5. GitHub maintenance consistency (MAINTENANCE.md): style count in
+   README/README.en/llms.txt/docs/seo.md matches registry, gallery
+   images exist and are referenced, llms lists every style, and
+   VERSION == CHANGELOG latest == README highlights version.
+   Repo About text and the Release page cannot be checked from the
+   repo; those stay manual checklist items in MAINTENANCE.md.
 
 Honest limit: evidence screenshots are not committed to the repo
 (binary, large), so --ci skips only screenshot/image file existence.
@@ -21,6 +27,7 @@ Usage: python3 scripts/ci_check.py
 Exit 0 = all CI checks passed; non-zero = merge forbidden.
 """
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -128,6 +135,56 @@ def main():
             fail(f"{name}: state-machine CI gate failed\n{proc.stdout}")
     print("evidence: state-machine gate (CI mode, screenshots not in "
           "repo and NOT verified here)")
+
+    # 5. GitHub maintenance consistency: count / gallery / version.
+    n = len(names)
+    count_pats = [r"(\d+)\s*种风格", r"(\d+)\s*种现成", r"现成\s*(\d+)\s*种",
+                  r"(\d+)\s*种都在", r"(\d+)种UI风格", r"(\d+) styles",
+                  r"Styles-(\d+)", r"%E9%A3%8E%E6%A0%BC-(\d+)"]
+    for rel in ("README.md", "README.en.md", "llms.txt", "docs/seo.md"):
+        text = (ROOT / rel).read_text(encoding="utf-8")
+        if str(n) not in text:
+            fail(f"{rel}: current style count {n} not mentioned")
+        for line in text.splitlines():
+            if "最开始" in line or "started out" in line:
+                continue  # historical narrative, explicitly marked
+            for pat in count_pats:
+                for m in re.finditer(pat, line):
+                    if int(m.group(1)) != n:
+                        fail(f"{rel}: stale style count {m.group(1)} "
+                             f"(registry={n}): {line.strip()[:80]}")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    readme_en = (ROOT / "README.en.md").read_text(encoding="utf-8")
+    gallery = {p.stem for p in (ROOT / "docs" / "gallery").glob("*.jpg")}
+    if gallery != set(names) | {"overview"}:
+        fail(f"gallery mismatch: extra={sorted(gallery - set(names) - {'overview'})} "
+             f"missing={sorted(set(names) | {'overview'} - gallery)}")
+    for name in names + ["overview"]:
+        ref = f"docs/gallery/{name}.jpg"
+        if ref not in readme or ref not in readme_en:
+            fail(f"gallery {ref} not referenced in both READMEs")
+    llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+    for name in names:
+        if name not in llms:
+            fail(f"llms.txt: style {name} missing from list")
+    version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
+    if not re.fullmatch(r"\d+\.\d+\.\d+", version):
+        fail(f"VERSION not semver: {version!r}")
+    changelog = (ROOT / "CHANGELOG.md").read_text(encoding="utf-8")
+    m = re.search(r"^## (\d+\.\d+\.\d+) - ", changelog, re.M)
+    if not m or m.group(1) != version:
+        fail(f"CHANGELOG latest {m.group(1) if m else None} != VERSION {version}")
+    for rel, text in (("README.md", readme), ("README.en.md", readme_en)):
+        if f"v{version}" not in text:
+            fail(f"{rel}: highlights version v{version} missing")
+    seo = (ROOT / "docs" / "seo.md").read_text(encoding="utf-8")
+    topics = re.search(r"## Topics[^\n]*\n\n([^\n]+)", seo)
+    topic_list = [t.strip() for t in topics.group(1).split(",")] if topics else []
+    if not topic_list or len(topic_list) > 20:
+        fail(f"docs/seo.md topics must be 1-20, got {len(topic_list)}")
+    if not (ROOT / "MAINTENANCE.md").is_file():
+        fail("MAINTENANCE.md missing (unified-update checklist)")
+    print(f"maintenance: count={n} gallery/llms/version={version} consistent")
 
     if failures:
         print(f"\nCI FAILED: {len(failures)} failure(s). Merge forbidden.")
