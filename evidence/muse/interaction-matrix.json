@@ -1,0 +1,79 @@
+{
+  "style": "muse",
+  "ranAt": "2026-12-15T10:24:08.210Z",
+  "controls": [
+    {
+      "name": "审批卡选项",
+      "selector": ".muse-approve-opt[data-muse-approve=\"先改一改\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "active": [
+          "bg",
+          "transform"
+        ],
+        "focus-visible": [
+          "bg",
+          "outline",
+          "pressed"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "发送钮",
+      "selector": ".muse-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".muse-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "shadow"
+        ]
+      }
+    },
+    {
+      "name": "建议chip",
+      "selector": ".muse-chip",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

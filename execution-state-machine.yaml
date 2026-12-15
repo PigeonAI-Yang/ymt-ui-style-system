@@ -215,6 +215,9 @@ states:
     outputs:
       - motion_inventory: 每处动效的触发/时长/缓动,及与定义token一致性
       - reduced_motion_evidence: prefers-reduced-motion下内容完整可见
+      - motion_samples: motionChecks>=2真触发逐帧采样(时长/曲线/过冲/中间位置/帧间隔),阈值先量后定带source
+      - interaction_matrix: >=3控件声明状态逐个真操作,无可测差异=fail
+      - perf_and_regression: 长帧预算+回归基线,变化须人工确认
     entry: icons_passed
     exit_pass:
       - signature_motion_present_or_explicitly_none_by_definition

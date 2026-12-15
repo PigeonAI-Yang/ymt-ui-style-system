@@ -237,5 +237,120 @@
     "greeting": ".sig-muse .muse-greeting",
     "composer": ".muse-composer",
     "body": ".muse-msg-assistant p"
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "发送钮三态切换",
+      "trigger": {
+        "type": "type",
+        "selector": ".muse-composer input",
+        "text": "你好"
+      },
+      "target": ".muse-send .send-face",
+      "property": "backgroundColor",
+      "width": 390,
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "curve": "ease-out",
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间"
+    },
+    {
+      "name": "审批选项按压",
+      "trigger": {
+        "type": "press",
+        "selector": ".muse-approve-opt[data-muse-approve=\"先改一改\"]"
+      },
+      "target": ".muse-approve-opt[data-muse-approve=\"先改一改\"]",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          80,
+          600
+        ],
+        "minIntermediates": 2,
+        "overshoot": [
+          0,
+          0.02
+        ]
+      },
+      "source": "推定: 样本无动画录屏,按现实现.24s transform量测后定区间"
+    },
+    {
+      "name": "Jolly呼吸",
+      "kind": "loop",
+      "trigger": {
+        "type": "none"
+      },
+      "target": ".muse-identity .muse-blob",
+      "property": "transformY",
+      "width": 1180,
+      "windowMs": 1700,
+      "expect": {
+        "durationMs": [
+          2200,
+          3800
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 样本无动画录屏,按现实现3s ease-in-out bob量测后定区间"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "审批卡选项",
+      "selector": ".muse-approve-opt[data-muse-approve=\"先改一改\"]",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "发送钮",
+      "selector": ".muse-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".muse-composer input",
+      "snapshotSelector": ".muse-composer",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "建议chip",
+      "selector": ".muse-chip",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 250,
+    "maxLongFrames": 2,
+    "minFps": 8,
+    "reason": "无头Chromium帧率低,按实测放宽;真机走站立豁免"
+  },
+  "reducedMotionSelector": ".muse-identity .muse-blob"
 }

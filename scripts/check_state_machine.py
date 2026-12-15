@@ -589,6 +589,53 @@ def check(style, evidence_path, ci=False):
                                   "proven in computed styles)")
                 except Exception:
                     pass
+    # Motion guardrail (2026-12-15): muse onwards must prove animation
+    # process + interaction states + perf + regression, not just declare
+    # transitions. Older styles grandfathered until promoted in batches.
+    if style not in REFERENCE_GRANDFATHERED:
+        cfgp2 = SKILL_ROOT / "tests" / "styles" / f"{style}.json"
+        try:
+            cfg2 = json.loads(cfgp2.read_text(encoding="utf-8"))
+        except Exception:
+            cfg2 = {}
+        mcs = cfg2.get("motionChecks") or []
+        if len(mcs) < 2:
+            gate.fail("motion", "motionChecks must be >=2 (signature + "
+                      "state-switch animation, per-frame sampled)")
+        for mc in mcs:
+            if not str(mc.get("source") or "").strip():
+                gate.fail("motion", f"motionCheck {mc.get('name')!r} "
+                          "missing source (sample measurement or 推定)")
+            if not (mc.get("expect") or {}).get("durationMs"):
+                gate.fail("motion", f"motionCheck {mc.get('name')!r} "
+                          "missing expect.durationMs measured range")
+        matrix = cfg2.get("interactionMatrix") or []
+        if len(matrix) < 3:
+            gate.fail("components", "interactionMatrix must cover >=3 "
+                      "controls with declared states really operated")
+        if not cfg2.get("perfBudget"):
+            gate.fail("motion", "perfBudget missing (long-frame budget)")
+        elif cfg2["perfBudget"].get("maxLongFrameMs", 0) > 250 and \
+                not str(cfg2["perfBudget"].get("reason") or "").strip():
+            gate.fail("motion", "perfBudget loosened without reason")
+        for fname, label in (("motion-samples.json", "motion samples"),
+                             ("interaction-matrix.json", "interaction matrix"),
+                             ("regression/baseline.json", "regression baseline")):
+            check_file(gate, "motion", fname, evidence_dir, label)
+        trp2 = resolve_path((rec.get("test_results") or {}).get("file", ""),
+                            evidence_dir)
+        if trp2.is_file():
+            try:
+                data2 = json.loads(trp2.read_text(encoding="utf-8"))
+                ids = [r.get("id", "") for r in data2.get("results", [])
+                       if r.get("pass")]
+                for prefix, label in (("motion-", "motion sampling"),
+                                      ("matrix-", "interaction matrix")):
+                    if not any(i.startswith(prefix) for i in ids):
+                        gate.fail("motion", f"test results lack passing "
+                                  f"{label} cases ({prefix}*)")
+            except Exception:
+                pass
     return gate.report(style)
 
 

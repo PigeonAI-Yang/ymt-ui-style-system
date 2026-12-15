@@ -1,0 +1,23 @@
+{
+  "style": "muse",
+  "screenshotHash": "5ca139e2d7882233",
+  "motion": [
+    {
+      "name": "发送钮三态切换",
+      "durationMs": 116,
+      "intermediates": 7
+    },
+    {
+      "name": "审批选项按压",
+      "durationMs": 91,
+      "intermediates": 6
+    },
+    {
+      "name": "Jolly呼吸",
+      "durationMs": 2582,
+      "intermediates": 70
+    }
+  ],
+  "updatedAt": "2026-12-15T10:24:08.238Z",
+  "reason": "initial baseline"
+}
