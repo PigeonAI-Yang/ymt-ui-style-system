@@ -37,7 +37,7 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 9. `donts` — hard constraints, not flavour: a no-gradient style gets no gradient anywhere (headline, badges, phase cards included); a no-cards style gets ruled sections; a don't-fill-the-page style (wabi-sabi) must not become a dense dashboard.
 10. `acceptance` — including the name-hidden test (below).
 11. `reference_source` — **查证来源必填（新风格强制）**: before defining a style that imitates a real product/brand, research that product's *current* interface (official help/docs, dated screenshots/reviews) and record source + check date (e.g. `2026-12 查证: <url/出处>, 界面结构…`). Memory/impression of an old version is a reference-state failure. 扩展新品牌风（如 WorkBuddy）第一步就是查它最新界面，不是凭印象画。
-12. `design_tokens` — **设计语言数值必填（新风格强制）**: quantifiable numbers, not atmosphere words: 字号层级/字重/行高 (title/body/sidebar/label px+weight+line-height), 图标尺寸与图标-文字比例+间距, 间距系统, 圆角/边框 (px+colour), 图标线宽/填充, 颜色层级, hover/selected 态底色, 阅读列宽/段距. 案例必须按这些数值还原, and `tests/styles/<id>.json` must carry `numericChecks` (>=3) asserting key computed values (font-size, border-radius, icon/button size, spacing) really apply. Checker enforces both for new styles; the original 25 are grandfathered (see checker GRANDFATHERED) and must not be retro-broken.
+12. `design_tokens` — **设计语言数值必填且分档（新风格强制）**: quantifiable numbers, not atmosphere words, written as `design_tokens: {desktop: "...", mobile: "..."}` — 两套数值，**禁止桌面数值直接缩放/硬塞手机** (2026-12-15 杨手机实测: 桌面输入框+44px黑圆发送钮塞进390 = 输入框巨大、发送钮大黑圈无箭头). 每档必填: 字号层级/字重/行高, 图标尺寸与图标-文字比例+间距, 间距系统, 圆角/边框, 图标线宽/填充, 颜色层级, hover/selected 态, 阅读列宽/段距; 对话类风格另必填 输入框高/圆角、发送钮视觉直径+命中区+箭头图标尺寸. Mobile hard ranges (checker-enforced): 正文 15–16px, 大标题 ≤28px, 行高 ≥1.6, 边距 14–20px, 输入框高 48–72px, 图标按钮**视觉直径 ≤40px 但命中区 ≥44px** (视觉小圆+透明命中区, 不许把命中区画成实心大圆), 发送钮必须有可见箭头 SVG. `tests/styles/<id>.json` `numericChecks` must include kinds `send-diameter`, `composer-height`, `mobile-body-font`, `arrow-icon` measured at 390 (plus desktop checks). Checker enforces all for new styles; original 25 grandfathered, must not be retro-broken.
 
 ## Execution state machine (mandatory, no skipping)
 
@@ -155,6 +155,7 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - [ ] Name-hidden test passes vs original and vs neighbouring styles.
 - [ ] Contrast script audit zero groups <4.5:1 across tiers/schemes/states/previews.
 - [ ] No occlusion, truncation, wrapping mess, horizontal overflow; mobile auto-tier; targets ≥44px in both dimensions.
+- [ ] Mobile tier uses its own `design_tokens.mobile` numbers (not desktop scaled): body ≤16px, title ≤28px, line-height ≥1.6, composer height/send visual diameter/arrow icon measured by numericChecks at 390; selector phone top description collapsed so case gets first screen.
 - [ ] Copy/checklist/width-switch interactions exercised; donts honoured everywhere.
 - [ ] Checked by opening 1180/768/390 and looking; unchecked items reported plainly, not implied passed.
 

@@ -45,7 +45,9 @@ typography:
   body_size: 16px
   rule: 字体必须真加载;回退可读
 material: 无材质:纯白面+浅灰气泡,靠留白与细线分层,输入框轻阴影
-design_tokens: 字号字重行高:正文16px/400/1.75,侧栏14px/400/1.4,分组标签12px/600,标题28px/600/1.25;图标20px线宽1.8圆角端点,图标文字比20:14,图标文字间距8px;间距系统4/8/12/16/24;侧栏行高36px圆角10px内边距8px12px,hover底#f0f0f0,选中#ececec;气泡圆角24px内边距10px16px底#f4f4f4;输入框圆角28px边框1px#e5e5e5内边距12px16px;发送钮视觉32px命中44px黑圆白箭头16px;阅读列760px段距24px;颜色层级#0d0d0d/#5d5d5d/#f9f9f9侧栏/#ffffff主区
+design_tokens:
+  desktop: "字号字重行高:正文16px/400/1.75,侧栏14px/400/1.4,分组标签12px/600,标题28px/600/1.25;图标20px线宽1.8圆角端点,图标文字比20:14,图标文字间距8px;间距系统4/8/12/16/24;侧栏行高36px圆角10px内边距8px12px,hover底#f0f0f0,选中#ececec;气泡圆角24px内边距10px16px底#f4f4f4;输入框圆角28px边框1px#e5e5e5内边距12px16px;发送钮视觉32px命中44px黑圆白箭头16px;阅读列760px段距24px;颜色层级#0d0d0d/#5d5d5d/#f9f9f9侧栏/#ffffff主区;输入框高68px"
+  mobile: "正文15px/400/行高1.65;大标题25px/600/1.3;边距16px;图标20px线宽1.8,图标文字比20:15间距6px;间距4/8/12/16;输入框高52px圆角26px;发送钮视觉32px命中44px箭头16px;气泡圆角20px内边距8px14px;hover底#f0f0f0选中#ececec"
 reference_source: '2026-12 查证: 父代理查证最新ChatGPT桌面端结构(左上ChatGPT/Codex切换/对话工作分页/最左图标列/侧栏置顶项目最近/输入框加号推理听写语音/左下头像)'
 icon_system: 细线SVG:1.8px描边圆角端点,黑灰单色,圆形按钮内箭头;禁止文字/emoji图标,禁止对方logo
 components:

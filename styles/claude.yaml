@@ -45,7 +45,9 @@ typography:
   body_size: 16px
   rule: 衬线标题必须真加载;回退可读
 material: 纸感:暖米底+细微噪点纹理+柔和边缘,非纯色平涂
-design_tokens: 字号字重行高:衬线标题32px/500/1.2,正文16px/400/1.7,侧栏14px/400/1.45,标签12px/600;图标18px线宽1.7,图标文字比18:14间距10px;间距4/8/12/20/28;侧栏行高38px圆角10px,hover#f0e9dc选中#e9dfcd;输入框圆角20px边框1px#e0d5c0内边距14px18px;发送钮36px命中44px陶土橙#c15f3c;阅读列720px段距28px;颜色#2b2620/#6b5f4f/#faf9f5底/#f5f0e8面
+design_tokens:
+  desktop: "字号字重行高:衬线标题32px/500/1.2,正文16px/400/1.7,侧栏14px/400/1.45,标签12px/600;图标18px线宽1.7,图标文字比18:14间距10px;间距4/8/12/20/28;侧栏行高38px圆角10px,hover#f0e9dc选中#e9dfcd;输入框圆角20px边框1px#e0d5c0内边距14px18px;发送钮36px命中44px陶土橙#c15f3c;阅读列720px段距28px;颜色#2b2620/#6b5f4f/#faf9f5底/#f5f0e8面;输入框高72px"
+  mobile: "正文15px/400/行高1.65;大标题25px/500/1.3;边距16px;图标18px线宽1.7,图标文字比18:15间距8px;间距4/8/12/16;输入框高56px圆角20px;发送钮视觉36px命中44px箭头18px;气泡圆角18px内边距8px14px;hover底#f0e9dc选中#e9dfcd"
 reference_source: '2026-12 查证: support.claude.com新界面说明+2026-11 Claude tour(侧栏Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,框下模型与思考强度)'
 icon_system: 暖棕细线SVG:1.7px描边圆角,陶土橙仅点缀;禁止文字/emoji图标,禁止对方logo
 components:

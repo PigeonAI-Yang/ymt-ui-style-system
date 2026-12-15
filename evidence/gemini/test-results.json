@@ -1,9 +1,9 @@
 {
   "style": "gemini",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T02:17:46.609Z",
-  "total": 32,
-  "passed": 32,
+  "ranAt": "2026-12-15T02:49:54.921Z",
+  "total": 36,
+  "passed": 36,
   "failed": 0,
   "results": [
     {
@@ -137,28 +137,56 @@
       "state": "layout",
       "name": "设计数值: 输入框圆角32",
       "pass": true,
-      "detail": "borderRadius=32px"
+      "detail": "borderRadius=32px @1180"
     },
     {
       "id": "numeric-.gemini-nav-item-fontSize",
       "state": "typography",
       "name": "设计数值: 侧栏行字号14",
       "pass": true,
-      "detail": "fontSize=14px"
+      "detail": "fontSize=14px @1180"
     },
     {
       "id": "numeric-.gemini-greeting-fontSize",
       "state": "typography",
       "name": "设计数值: 问候标题36",
       "pass": true,
-      "detail": "fontSize=36px"
+      "detail": "fontSize=36px @1180"
     },
     {
-      "id": "numeric-.gemini-send-width",
+      "id": "numeric-send-diameter-width",
       "state": "components",
-      "name": "设计数值: 发送钮命中44",
+      "name": "设计数值: 手机发送钮视觉直径",
       "pass": true,
-      "detail": "width=44px"
+      "detail": "width=36px @390"
+    },
+    {
+      "id": "numeric-composer-height-height",
+      "state": "layout",
+      "name": "设计数值: 手机输入框高度",
+      "pass": true,
+      "detail": "height=56px @390"
+    },
+    {
+      "id": "numeric-mobile-body-font-fontSize",
+      "state": "typography",
+      "name": "设计数值: 手机正文字号",
+      "pass": true,
+      "detail": "fontSize=15px @390"
+    },
+    {
+      "id": "numeric-arrow-icon-arrow",
+      "state": "icons",
+      "name": "设计数值: 发送箭头图标存在",
+      "pass": true,
+      "detail": "arrow 18x18 stroke=rgb(255, 255, 255)"
+    },
+    {
+      "id": "mobile-first-screen",
+      "state": "layout",
+      "name": "390首屏不局促: 问候+输入框可见/标题≤2层/正文行高≥1.6",
+      "pass": true,
+      "detail": "greetingTop=420 composerTop=833 heads=0 body=15/24.75"
     },
     {
       "id": "checklist-toggle",
@@ -186,7 +214,7 @@
       "state": "render",
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
-      "detail": "checked=43 minW=44 minH=44 lights= all width&height >=44px"
+      "detail": "checked=31 minW=44 minH=44 lights= all width&height >=44px"
     },
     {
       "id": "contrast-light-1180",
@@ -207,7 +235,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=284 min=4.66"
+      "detail": "checked=270 min=4.66"
     },
     {
       "id": "contrast-dark-1180",
@@ -228,7 +256,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=284 min=6.01"
+      "detail": "checked=270 min=6.01"
     }
   ]
 }

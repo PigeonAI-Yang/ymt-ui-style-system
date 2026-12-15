@@ -1,11 +1,143 @@
-{"style":"gemini","cardSelector":".card[data-id=\"gemini\"]","fpClass":"p-gemini","fonts":["Inter","JetBrains Mono","Noto Sans SC"],
-"signature":[{"name":"Ask胶囊输入框","selector":".gemini-composer input","min":1,"state":"components"},{"name":"渐变发送钮","selector":".gemini-send","min":1,"state":"components"},{"name":"建议chips","selector":".gemini-chip","min":3,"state":"components"},{"name":"侧栏导航行","selector":".gemini-nav-item","min":3,"state":"layout"},{"name":"渐变问候标题","selector":".gemini-greeting","min":1,"state":"typography"}],
-"neighbours":"与玻璃拟态区别在四角星与chips和侧栏库/笔记本,与蒸汽波区别在白底清爽无落日网格",
-"material":{"selector":".sig-gemini","property":"backgroundColor","contains":"rgb(255, 255, 255)"},
-"motionCheck":{"selector":".gemini-send","property":"transitionDuration","contains":"0.24s"},
-"sigTest":{"name":"输入框发送生成回复","steps":[{"fill":[".gemini-composer input","帮我验收"]},{"click":".gemini-send"}],"expect":{"selector":".gemini-sent","textIncludes":"帮我验收"}},
-"numericChecks":[
- {"name":"输入框圆角32","selector":".gemini-composer","property":"borderRadius","contains":"32px","state":"layout"},
- {"name":"侧栏行字号14","selector":".gemini-nav-item","property":"fontSize","contains":"14px","state":"typography"},
- {"name":"问候标题36","selector":".gemini-greeting","property":"fontSize","contains":"36px","state":"typography"},
- {"name":"发送钮命中44","selector":".gemini-send","property":"width","contains":"44px","state":"components"}]}
+{
+  "style": "gemini",
+  "cardSelector": ".card[data-id=\"gemini\"]",
+  "fpClass": "p-gemini",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "Ask胶囊输入框",
+      "selector": ".gemini-composer input",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "渐变发送钮",
+      "selector": ".gemini-send",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "建议chips",
+      "selector": ".gemini-chip",
+      "min": 3,
+      "state": "components"
+    },
+    {
+      "name": "侧栏导航行",
+      "selector": ".gemini-nav-item",
+      "min": 3,
+      "state": "layout"
+    },
+    {
+      "name": "渐变问候标题",
+      "selector": ".gemini-greeting",
+      "min": 1,
+      "state": "typography"
+    }
+  ],
+  "neighbours": "与玻璃拟态区别在四角星与chips和侧栏库/笔记本,与蒸汽波区别在白底清爽无落日网格",
+  "material": {
+    "selector": ".sig-gemini",
+    "property": "backgroundColor",
+    "contains": "rgb(255, 255, 255)"
+  },
+  "motionCheck": {
+    "selector": ".gemini-send",
+    "property": "transitionDuration",
+    "contains": "0.24s"
+  },
+  "sigTest": {
+    "name": "输入框发送生成回复",
+    "steps": [
+      {
+        "fill": [
+          ".gemini-composer input",
+          "帮我验收"
+        ]
+      },
+      {
+        "click": ".gemini-send"
+      }
+    ],
+    "expect": {
+      "selector": ".gemini-sent",
+      "textIncludes": "帮我验收"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "输入框圆角32",
+      "selector": ".gemini-composer",
+      "property": "borderRadius",
+      "contains": "32px",
+      "state": "layout"
+    },
+    {
+      "name": "侧栏行字号14",
+      "selector": ".gemini-nav-item",
+      "property": "fontSize",
+      "contains": "14px",
+      "state": "typography"
+    },
+    {
+      "name": "问候标题36",
+      "selector": ".gemini-greeting",
+      "property": "fontSize",
+      "contains": "36px",
+      "state": "typography"
+    },
+    {
+      "name": "手机发送钮视觉直径",
+      "kind": "send-diameter",
+      "selector": ".gemini-send .send-face",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "width": 390,
+      "state": "components"
+    },
+    {
+      "name": "手机输入框高度",
+      "kind": "composer-height",
+      "selector": ".gemini-composer",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "width": 390,
+      "state": "layout"
+    },
+    {
+      "name": "手机正文字号",
+      "kind": "mobile-body-font",
+      "selector": ".gemini-msg-assistant p",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "width": 390,
+      "state": "typography"
+    },
+    {
+      "name": "发送箭头图标存在",
+      "kind": "arrow-icon",
+      "selector": ".gemini-send",
+      "property": "arrow",
+      "width": 390,
+      "state": "icons"
+    }
+  ],
+  "mobile": {
+    "greeting": ".sig-gemini .gemini-greeting",
+    "composer": ".gemini-composer",
+    "body": ".gemini-msg-assistant p"
+  }
+}

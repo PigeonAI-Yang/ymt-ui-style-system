@@ -380,18 +380,70 @@ def check(style, evidence_path, ci=False):
             gate.fail("reference", "reference_source missing or without "
                       "check date (YYYY-MM): research the product's "
                       "current interface first, record source + date")
-        dt = str(spec.get("design_tokens") or "")
+        raw_dt = spec.get("design_tokens")
+        # Tiered guardrail (2026-12-15): desktop numbers must not be
+        # scaled into mobile. design_tokens must be {desktop, mobile}.
+        if not isinstance(raw_dt, dict) or not raw_dt.get("desktop") \
+                or not raw_dt.get("mobile"):
+            gate.fail("reference", "design_tokens must be tiered "
+                      "{desktop: ..., mobile: ...} with separate numeric "
+                      "values; desktop values scaled into mobile = fail")
+            dt = str(raw_dt or "")
+            mob = ""
+        else:
+            dt = str(raw_dt.get("desktop")) + " " + str(raw_dt.get("mobile"))
+            mob = str(raw_dt.get("mobile"))
         missing = [k for k in DESIGN_TOKEN_KEYS if k not in dt]
         if missing or len(re.findall(r"\d+(?:\.\d+)?px", dt)) < 8:
             gate.fail("reference", "design_tokens incomplete: need numeric "
                       f"字号/图标/间距/圆角/hover values (>=8 px values); "
                       f"missing keys={missing}")
+        # Mobile detail ranges: composer/send/arrow/body/title/line-height.
+        def _num(pat, s):
+            m = re.search(pat, s)
+            return float(m.group(1)) if m else None
+        detail_missing = [k for k in ("输入框高", "发送钮", "箭头", "边距",
+                                      "行高") if k not in mob]
+        if detail_missing:
+            gate.fail("reference", "design_tokens.mobile missing detail "
+                      f"values {detail_missing}: need 输入框高/发送钮视觉直径"
+                      "+命中区/箭头图标/边距/行高 numeric values")
+        checks = [
+            ("mobile body font", _num(r"正文(\d+(?:\.\d+)?)px", mob),
+             lambda v: 15 <= v <= 16, "15-16px"),
+            ("mobile title font", _num(r"大标题(\d+(?:\.\d+)?)px", mob),
+             lambda v: v <= 28, "<=28px"),
+            ("mobile line-height", _num(r"行高(\d+(?:\.\d+)?)", mob),
+             lambda v: v >= 1.6, ">=1.6"),
+            ("mobile margin", _num(r"边距(\d+(?:\.\d+)?)px", mob),
+             lambda v: 14 <= v <= 20, "14-20px"),
+            ("composer height", _num(r"输入框高(\d+(?:\.\d+)?)px", mob),
+             lambda v: 48 <= v <= 72, "48-72px"),
+            ("send visual diameter",
+             _num(r"发送钮视觉(\d+(?:\.\d+)?)px", mob),
+             lambda v: 28 <= v <= 40, "28-40px visual (hit area >=44)"),
+            ("send hit area", _num(r"命中(\d+(?:\.\d+)?)px", mob),
+             lambda v: v >= 44, ">=44px"),
+            ("arrow icon", _num(r"箭头(\d+(?:\.\d+)?)px", mob),
+             lambda v: 12 <= v <= 22, "12-22px visible arrow SVG"),
+        ]
+        for label, val, ok, want in checks:
+            if val is None or not ok(val):
+                gate.fail("reference", f"design_tokens.mobile {label}="
+                          f"{val} outside guardrail range {want}")
         cfgp = SKILL_ROOT / "tests" / "styles" / f"{style}.json"
         try:
             cfg = json.loads(cfgp.read_text(encoding="utf-8"))
         except Exception:
             cfg = {}
         ncs = cfg.get("numericChecks") or []
+        kinds = {str(n.get("kind") or "") for n in ncs}
+        need_kinds = {"send-diameter", "composer-height",
+                      "mobile-body-font", "arrow-icon"}
+        if not need_kinds.issubset(kinds):
+            gate.fail("render", "numericChecks must include kinds "
+                      f"{sorted(need_kinds)} measured at 390; "
+                      f"missing {sorted(need_kinds - kinds)}")
         if len(ncs) < 3:
             gate.fail("render", f"numericChecks in tests/styles/{style}.json "
                       f"must be >=3 (assert design numbers really apply); "
@@ -405,8 +457,8 @@ def check(style, evidence_path, ci=False):
                     numeric_pass = [r for r in data.get("results", [])
                                     if str(r.get("id","")).startswith("numeric-")
                                     and r.get("pass")]
-                    if len(numeric_pass) < 3:
-                        gate.fail("render", "test results lack >=3 passing "
+                    if len(numeric_pass) < 4:
+                        gate.fail("render", "test results lack >=4 passing "
                                   "numeric-* cases (design numbers not "
                                   "proven in computed styles)")
                 except Exception:

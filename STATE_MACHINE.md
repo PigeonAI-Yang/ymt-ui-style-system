@@ -132,6 +132,6 @@ SVG 图标、标志性元素、无截断/遮挡/溢出、完整内容）不豁�
 
 扩展任何新风格（尤其品牌风，如 WorkBuddy）只靠本技能也要到同一颗粒度：
 1. **先查最新界面**：reference 状态必须有 `reference_source`（出处+查证日期），凭记忆画旧版 = reference 失败。
-2. **设计数值必填**：定义 yaml 的 `design_tokens` 写清字号/字重/行高、图标尺寸与图标-文字比例、间距系统、圆角边框、图标线宽/填充、颜色层级、hover/selected 态。
-3. **数值真生效**：`tests/styles/<id>.json` 必须有 `numericChecks`（≥3 条），前端测试断言计算样式数值；检查脚本校验 design_tokens 完整性 + numericChecks 存在且测试结果含 numeric 用例通过。
+2. **设计数值分档必填**：`design_tokens: {desktop, mobile}` 两套数值，禁止桌面缩放手机；写清字号/字重/行高、图标尺寸与比例、间距、圆角边框、线宽/填充、颜色层级、hover/selected，对话类另写输入框高/圆角、发送钮视觉直径+命中区+箭头。mobile 硬区间：正文15–16px、大标题≤28px、行高≥1.6、边距14–20px、输入框高48–72px、图标钮视觉≤40px命中≥44px。
+3. **数值真生效**：`numericChecks` 必须含 send-diameter/composer-height/mobile-body-font/arrow-icon 四类并在390实测；检查脚本校验 design_tokens 分档完整性+mobile数值区间+numericChecks种类与通过记录。
 老 25 种在检查脚本 GRANDFATHERED 名单内，不追溯、不破坏 CI；名单外新风格一律强制。

@@ -85,11 +85,53 @@
       "state": "typography"
     },
     {
-      "name": "发送钮命中44",
-      "selector": ".gpt-send",
+      "name": "手机发送钮视觉直径",
+      "kind": "send-diameter",
+      "selector": ".gpt-send .send-face",
       "property": "width",
-      "contains": "44px",
+      "range": [
+        28,
+        40
+      ],
+      "width": 390,
       "state": "components"
+    },
+    {
+      "name": "手机输入框高度",
+      "kind": "composer-height",
+      "selector": ".gpt-composer",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "width": 390,
+      "state": "layout"
+    },
+    {
+      "name": "手机正文字号",
+      "kind": "mobile-body-font",
+      "selector": ".gpt-msg-assistant p",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "width": 390,
+      "state": "typography"
+    },
+    {
+      "name": "发送箭头图标存在",
+      "kind": "arrow-icon",
+      "selector": ".gpt-send",
+      "property": "arrow",
+      "width": 390,
+      "state": "icons"
     }
-  ]
+  ],
+  "mobile": {
+    "greeting": ".sig-chatgpt .gpt-thread",
+    "composer": ".gpt-composer",
+    "body": ".gpt-msg-assistant p"
+  }
 }

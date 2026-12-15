@@ -293,6 +293,21 @@
             "contrast_audit",
             "signature_check"
           ]
+        },
+        {
+          "failed_state": "layout",
+          "root_cause": "护栏未覆盖细节层:桌面数值硬塞手机,输入框巨大发送钮44px实心大黑圈",
+          "states_rerun": [
+            "layout",
+            "components",
+            "typography",
+            "icons",
+            "render",
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ],
+          "change_made": "design_tokens分档+mobile硬区间;发送钮视觉小圆+44命中区+箭头;手机输入框/字号/首屏重排;numericChecks四类390实测"
         }
       ]
     },
@@ -328,8 +343,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 31,
-        "passed": 31,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }
