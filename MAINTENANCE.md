@@ -13,7 +13,7 @@
 - [ ] `docs/seo.md`：About 描述里的风格数；topics 需要时增删（≤20）
 - [ ] 仓库 About 描述手动同步（GitHub 页面改，CI 查不了，PR 里勾选确认）
 - [ ] `CHANGELOG.md`「未发布」加一行
-- [ ] 门面图 `docs/showcase/` 三张（同产品多风格对比/三场景/蒸馏前后）与本版一致，中文标签可读无口口，打开看过；README 中英文第一屏都引用（CI 查存在+引用）
+- [ ] 门面图 `docs/showcase/` 三张用 `python3 scripts/make_showcase.py` 重生成（不许手拼）：小圆角（≤12px）只切卡片底、截图内缩安全边距 ≥12px 不许圆角切字；三场景真尺寸——工作台/网站桌面 1180 横图、App 手机 390 竖图，标注与来源一致；中文标签可读无口口，打开三张图并放大看边缘确认无切字；README 中英文第一屏都引用（CI 查存在+引用+`scripts/check_showcase.py` 护栏）
 
 ## 发版时同步
 
@@ -31,5 +31,6 @@
 3. llms.txt 名单含全部风格 id。
 4. 版本一致：VERSION = CHANGELOG 最新版本标题 = README 中英文更新亮点版本号。
 5. docs/seo.md About 含当前风格数，topics 非空且 ≤20。
+6. 门面图护栏（check_showcase.py 按 showcase.json 清单查）：圆角 ≤12px、截图安全边距 ≥12px、面板不贴画布边、截图不变形、App 必须是手机竖图/工作台网站必须是桌面横图、图片实际尺寸与清单一致。
 
 CI 查不了的：仓库 About 实际文字、Release 是否已发、overview 图里标签是否乱码——靠上面清单 + PR 模板勾选 + 打开图看一眼，不许跳过。

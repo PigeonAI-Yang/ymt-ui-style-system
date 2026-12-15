@@ -19,6 +19,7 @@
 
 - [ ] README 中英文：风格数、画廊、更新亮点已同步
 - [ ] 画廊单图 + overview 总览图已更新（中文标签可读、无口口）
+- [ ] 门面图三张已重生成并放大看过边缘：小圆角不切字、App 是手机竖图、工作台/网站是桌面横图（check_showcase.py 过）
 - [ ] llms.txt、docs/seo.md（About 描述/topics）已同步，仓库 About 已手动改
 - [ ] VERSION / CHANGELOG / Release 版本一致
 
