@@ -68,6 +68,12 @@ GRANDFATHERED = {"macos","linear-dark","notion","stripe","fluent","material",
  "claymorphism","skeuomorphism","flat-design","art-deco","wabi-sabi",
  "pixel-art","hand-drawn"}
 DESIGN_TOKEN_KEYS = ["字号","图标","间距","圆角","hover"]
+# Serious-distillation guardrail (2026-12-15): styles distilled before it
+# (original 25 + first brand batch) are grandfathered for reference
+# evidence; muse and every later style must prove real-interface samples,
+# >=2 cross sources, measurement method, side-by-side comparison checklist,
+# and inferred values labelled as inferred (never as fact).
+REFERENCE_GRANDFATHERED = GRANDFATHERED | {"chatgpt","claude","gemini"}
 
 
 def load_yaml(path):
@@ -380,6 +386,81 @@ def check(style, evidence_path, ci=False):
             gate.fail("reference", "reference_source missing or without "
                       "check date (YYYY-MM): research the product's "
                       "current interface first, record source + date")
+        # Serious distillation: real sample + cross sources + measurement
+        # + comparison checklist + inferred labelling (muse onwards).
+        if style not in REFERENCE_GRANDFATHERED:
+            rev = spec.get("reference_evidence") or {}
+            samples = rev.get("samples") or []
+            if not samples:
+                gate.fail("reference", "reference_evidence.samples missing: "
+                          "distillation requires a real-interface screenshot "
+                          "sample (user or official) saved under "
+                          "evidence/<style>/reference/")
+            for sp in samples:
+                check_file(gate, "reference", str(sp), evidence_dir,
+                           "reference sample")
+            sources = rev.get("sources") or []
+            if len([x for x in sources if str(x).strip()]) < 2:
+                gate.fail("reference", "reference_evidence.sources must "
+                          "cross-check >=2 sources (official/store/report/"
+                          "local docs); single-source distillation = fail")
+            if not str(rev.get("measurement") or "").strip():
+                gate.fail("reference", "reference_evidence.measurement "
+                          "missing: record how numbers were measured "
+                          "against the sample")
+            comp = str(rev.get("comparison") or "")
+            if not comp:
+                gate.fail("reference", "reference_evidence.comparison "
+                          "missing: side-by-side sample-vs-case checklist "
+                          "(bubble colour/radius/topbar/bottombar/composer)")
+            else:
+                check_file(gate, "reference", comp, evidence_dir,
+                           "comparison checklist")
+            if "推定" not in str(rev.get("inferred") or "") and \
+                    not rev.get("inferred"):
+                gate.fail("reference", "reference_evidence.inferred "
+                          "missing: values that could not be verified must "
+                          "be labelled 推定, never presented as fact")
+            # Sample-collection guardrail (2026-12-15): manifest with
+            # provenance per sample + coverage thresholds or named gaps.
+            man = str(rev.get("sample_manifest") or "")
+            if not man:
+                gate.fail("reference", "reference_evidence.sample_manifest "
+                          "missing: collect real-interface samples web-wide "
+                          "before distilling (official/store/posts/reviews/"
+                          "user shots/changelog), list provenance+date+"
+                          "version per sample")
+            else:
+                check_file(gate, "reference", man, evidence_dir,
+                           "sample manifest")
+                mp = evidence_dir / man
+                if mp.exists():
+                    mt = mp.read_text(encoding="utf-8", errors="ignore")
+                    for kw in ("桌面", "手机", "空", "有字", "生成中"):
+                        if kw not in mt:
+                            gate.fail("reference", f"sample manifest "
+                                      f"missing coverage {kw}: need "
+                                      "desktop+mobile, empty/typed/"
+                                      "generating, two pages, or named gap")
+                    if "http" not in mt and "用户截图" not in mt:
+                        gate.fail("reference", "sample manifest has no "
+                                  "provenance URL or user-screenshot source")
+                    if len(samples) < 4 and "缺口" not in mt:
+                        gate.fail("reference", "samples <4 without named "
+                                  "缺口: thresholds unmet, do not distil")
+            if "线宽" not in str(rev.get("measurement") or ""):
+                gate.fail("reference", "measurement must record icon "
+                          "线宽+尺寸+图标文字比例 measured on samples; "
+                          "scaled-down icons with thick lines = fail")
+            # Icon stroke tiers (2026-12-15, muse phone/gift too thick at
+            # small size): measurement + icon_system must state tiered
+            # stroke widths and a stroke/glyph ratio cap.
+            meas = str(rev.get("measurement") or "")
+            if "线宽分档" not in meas or "比例" not in meas:
+                gate.fail("reference", "measurement must record icon "
+                          "线宽分档+线宽/字形比例上限 (stroke tiers by "
+                          "render size, smaller = thinner); one stroke "
+                          "width for all sizes = fail")
         raw_dt = spec.get("design_tokens")
         # Tiered guardrail (2026-12-15): desktop numbers must not be
         # scaled into mobile. design_tokens must be {desktop, mobile}.
@@ -476,6 +557,15 @@ def check(style, evidence_path, ci=False):
         kinds = {str(n.get("kind") or "") for n in ncs}
         need_kinds = {"send-diameter", "composer-height",
                       "mobile-body-font", "arrow-icon", "icon-distinct", "send-states"}
+        if style not in REFERENCE_GRANDFATHERED:
+            # muse onwards: executable stroke-ratio assertion + tiered
+            # icon_system (older styles grandfathered, CI unbroken).
+            need_kinds = need_kinds | {"icon-stroke-ratio"}
+            if "分档" not in icon_sys or "比例" not in icon_sys:
+                gate.fail("icons", "icon_system must state 线宽分档 "
+                          "(stroke tiers by render size) + 线宽/字形比例"
+                          "上限; small icons keeping large-tier stroke "
+                          "= fail")
         if not need_kinds.issubset(kinds):
             gate.fail("render", "numericChecks must include kinds "
                       f"{sorted(need_kinds)} measured at 390; "

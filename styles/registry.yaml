@@ -143,3 +143,8 @@ styles:
     file: styles/gemini.yaml
     best_for: [AI产品, 封面, 生成类工具]
     keywords: [Gemini, 蓝紫渐变, 星光, 星形]
+  - name: muse
+    label: Muse风格
+    file: styles/muse.yaml
+    best_for: [AI产品, 个人助手, 对话界面]
+    keywords: [Muse, 暖奶油, 审批卡, 五标签, Jolly]

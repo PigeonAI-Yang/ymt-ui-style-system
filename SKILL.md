@@ -1,6 +1,6 @@
 ---
 name: ymt-ui-style-system
-description: 给任意内容套上28种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
+description: 给任意内容套上29种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
 ---
 
 # YMT Infinite UI Style System
@@ -31,7 +31,7 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 3. `signature_components` — at least one, preferably three, signature components with real interaction and states (normal/hover/pressed/selected/disabled/empty/error). No dead buttons, no checklist that cannot be ticked, no button that is only text.
 4. `typography` — display/body/mono fonts **with loading method** (Google Fonts link, system stack, or self-hosted) and a distinguishable Chinese counterpart. Writing a font-family name without loading it is a simplification failure: Roboto/Segoe UI/Futura/Comic Sans/Georgia named-but-not-loaded, and all-Chinese-falling-back-to-one-font, were audit findings. Pixel style needs a pixel font; hand-drawn needs a handwriting font (incl. Chinese handwriting); newspaper/deco/wabi need real serif loading.
 5. `material` — how the material is implemented, not approximated: glass needs orbs/scene behind to refract; liquid glass needs refractive edges/highlights distinct from glassmorphism's deep frost; skeuomorphism needs leather/wood/metal texture + stitching; hand-drawn needs jittered strokes; clay needs inner-highlight volume; neumorphism needs same-colour dual shadows. Gradient+shadow+blur alone is not a material.
-6. `icon_system` — this style's own SVG icon language (grid, stroke/fill, treatment): SF-Symbols-like coloured tiles for macOS, Fluent icons, Material Symbols, Bauhaus geometry, pixel blocks, terminal command symbols. **Forbidden:** text/glyph/emoji as icons; one symbol set redrawn with different stroke widths passed off as 25 icon systems; **brand styles: send/plus/mic/voice/search/new-chat icons must be distilled per brand (线宽/端点/描边或填充/特征形状 in `icon_system`, `send_icon_path` recorded) — checker fails identical send-icon path vs other brand styles (colour-only difference = same shape = fail), tests assert `icon-distinct` path hash differs from the other brands; `send_control` signature required (shape/diameter/empty-typed-generating three states/line width/arrow-button ratio/timing) — fingerprint comparison ignoring colours, colour-only difference = same mould = fail; do NOT invent different arrow directions (all three originals use up-arrow; distil line width/proportion/shape/three states, never fake a paper plane); tests assert `send-states` empty/typed/generating;** macOS traffic lights or rainbow sidebar icons in non-macOS styles.
+6. `icon_system` — this style's own SVG icon language (grid, stroke/fill, treatment; 图标线宽随尺寸自适应分档（2026-12-15 Muse右上角电话/礼物教训：28px盒内字形仅18px+线宽2.2有效2.57px、线宽/字形比0.14，小尺寸显粗）：自适应不只是缩放尺寸——渲染尺寸越小，线宽档位越细，且字形要占满网格（约19-20/24单位），禁止小字形配粗线、禁止靠缩放凑小图标。量测与定义必须写清每档：渲染px→24网格线宽→有效线宽（线宽/网格×渲染）→线宽/字形比及上限（Muse样本比0.07-0.086，上限0.09；分档≥24px:1.5、≤22px:1.35、预览≤21px:1.3）。`numericChecks` 必须含 `icon-stroke-ratio` 断言（实测渲染宽/字形bbox/有效线宽/比例上限，muse起新风格强制，老风格grandfather），checker校验 measurement/icon_system 写明线宽分档+比例上限。) : SF-Symbols-like coloured tiles for macOS, Fluent icons, Material Symbols, Bauhaus geometry, pixel blocks, terminal command symbols. **Forbidden:** text/glyph/emoji as icons; one symbol set redrawn with different stroke widths passed off as 25 icon systems; **brand styles: send/plus/mic/voice/search/new-chat icons must be distilled per brand (线宽/端点/描边或填充/特征形状 in `icon_system`, `send_icon_path` recorded) — checker fails identical send-icon path vs other brand styles (colour-only difference = same shape = fail), tests assert `icon-distinct` path hash differs from the other brands; `send_control` signature required (shape/diameter/empty-typed-generating three states/line width/arrow-button ratio/timing) — fingerprint comparison ignoring colours, colour-only difference = same mould = fail; do NOT invent different arrow directions (all three originals use up-arrow; distil line width/proportion/shape/three states, never fake a paper plane); tests assert `send-states` empty/typed/generating;** macOS traffic lights or rainbow sidebar icons in non-macOS styles.
 7. `motion.signature` — this style's own motion (ripple, glitch, typing, spring morph, hard cut, slow fade…). Reusing one fade-in renamed per style is forbidden. Follow motion tokens exactly (no hover lift if defined 0, no count-up if off) and always respect `prefers-reduced-motion`, with content fully visible without JS/animation.
 8. `tokens` — every visible token from this style only: surface, border, radius, shadow, section number, sidebar icon, chart palette, phase card, pill, code block, callout, checklist box, button, window chrome, background decoration, `accent_ink` (contrast-checked text on accent). Never reuse a light style's card token on a dark/saturated style; never white text on a near-white card; shared blue-purple gradients across styles are a failure.
 9. `donts` — hard constraints, not flavour: a no-gradient style gets no gradient anywhere (headline, badges, phase cards included); a no-cards style gets ruled sections; a don't-fill-the-page style (wabi-sabi) must not become a dense dashboard.
@@ -122,18 +122,18 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - Responsive in three tiers with style-specific forms (desktop sidebar / tablet icon rail / mobile style-own navigation), verified by switching width.
 - Every component defined with states; acceptance on real mobile width before delivery.
 
-## 蒸馏一个新风格 (distill a new style — core capability)
+## 蒸馏一个新风格 (distill a new style — core capability, serious research)
 
-看到别人设计好，想把那种感觉变成自己的？给 AI 一个**名字、网址或截图**，按下面确定性流程把风格蒸馏入库。判断力用在看懂风格，流程保证不糊弄：
+蒸馏是严肃查证，不是临场发挥（2026-12-15 教训：Muse 风拿二手报道量数值差特别大；只拿一张截图、右上角图标线条太粗被缩放，护栏都没拦）。给 AI 一个**名字、网址或截图**，按下面确定性流程入库；**样本搜集是能力考验：全网找不到真界面样本是搜集没做够，不是借口。**
 
-1. **输入**：风格名称 / 产品网址 / 界面截图（任一即可；有截图先量截图，有网址先打开看，只有名字先查）。
-2. **查证最新界面**（reference 硬门）：查该产品当前界面结构，`reference_source` 写出处+查证日期；凭印象画旧版 = 失败。
-3. **量设计语言数值**：字号层级/字重/行高、图标尺寸与图标-文字比例、间距系统、圆角边框、图标线宽/填充、颜色层级、hover/selected 态——写进 `design_tokens`，禁止氛围词。
-4. **写定义**：照 `_template.yaml` 填满 signature layer + execution 契约，registry 加一行；模仿风格不冒充官网、不放对方 logo。
-5. **做案例**：同内容完整案例（不简化），标志性布局/组件/动效，三档 1180/768/390。
-6. **测试**：`tests/styles/<id>.json` 含 signature + `numericChecks`≥3 断言数值真生效，跑通前端测试。
-7. **checker 入库**：`check_state_machine.py` exit 0 才算入库；走分支+PR+CI，人点头才合并。
-首批示范：GPT风格 / Claude风格 / Gemini风格（第26-28种）就是这样蒸馏出来的。
+1. **全网搜集真界面样本（蒸馏前，凑不齐不许开始）**：渠道逐个搜：官网产品图、应用商店截图、官方发布帖/视频帧、媒体评测实拍、用户晒图、更新日志配图、截图库（如 Marvlous 真机屏库）。样本存 `evidence/<id>/reference/`，清单 `sample-manifest.md` 每张写出处 URL+日期+版本判断（最新/旧版）+页面/状态；旧版剔除并写理由。数量门槛：至少桌面+手机两档、空/有字/生成中三状态、两个不同页面；凑不齐逐项标缺口请用户截图，或标注推定降级（降级项不得当事实），缺口未标=reference 失败。
+2. **多来源交叉**：至少两源互证，`reference_evidence.sources` 逐条记录；单源 = 失败。
+3. **数值对着样本量**：量测方法写进 `reference_evidence.measurement`（截图尺寸、换算比例、取色）；图标必填线宽+尺寸+图标文字比例（线宽/图标尺寸比），小图标禁止靠缩放凑（缩放使线条显粗=失败）；字号/间距/圆角/颜色写分档 `design_tokens`。图标线宽随尺寸自适应分档（2026-12-15 Muse右上角电话/礼物教训：28px盒内字形仅18px+线宽2.2有效2.57px、线宽/字形比0.14，小尺寸显粗）：自适应不只是缩放尺寸——渲染尺寸越小，线宽档位越细，且字形要占满网格（约19-20/24单位），禁止小字形配粗线、禁止靠缩放凑小图标。量测与定义必须写清每档：渲染px→24网格线宽→有效线宽（线宽/网格×渲染）→线宽/字形比及上限（Muse样本比0.07-0.086，上限0.09；分档≥24px:1.5、≤22px:1.35、预览≤21px:1.3）。`numericChecks` 必须含 `icon-stroke-ratio` 断言（实测渲染宽/字形bbox/有效线宽/比例上限，muse起新风格强制，老风格grandfather），checker校验 measurement/icon_system 写明线宽分档+比例上限。
+4. **推定标注**：查不到写 `reference_evidence.inferred` 标推定，不得当事实。
+5. **并排比对清单**：案例与样本逐项对（气泡/顶栏/底栏/输入框/图标粗细与尺寸），存 `comparison-checklist.md`。
+6. **写定义**：照 `_template.yaml` 填 signature layer + execution + `reference_evidence`（含 `sample_manifest`），registry 加一行；不冒充官网、不放 logo。
+7. **做案例+测试+checker**：`numericChecks` 断言数值与图标线宽区间真生效，checker 强制样本清单文件/数量门槛/出处/线宽，exit 0 才入库（muse 起新风格适用，老风格 grandfather）；分支+PR+CI，人点头才合并。
+示范：GPT/Claude/Gemini（26-28）；Muse（29）全网样本补齐重蒸。
 
 ## Add a new style
 
