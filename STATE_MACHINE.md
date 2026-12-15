@@ -136,4 +136,4 @@ SVG 图标、标志性元素、无截断/遮挡/溢出、完整内容）不豁�
 3. **数值真生效**：`numericChecks` 必须含 send-diameter/composer-height/mobile-body-font/arrow-icon 四类并在390实测；检查脚本校验 design_tokens 分档完整性+mobile数值区间+numericChecks种类与通过记录。
 老 25 种在检查脚本 GRANDFATHERED 名单内，不追溯、不破坏 CI；名单外新风格一律强制。
 
-蒸馏严肃查证（2026-12-15）：reference 状态另需真界面样本存 evidence/<id>/reference/、多来源≥2交叉、量测方法、案例与样本并排比对清单、查不到数值标注推定；checker 强制（muse 起，老风格 grandfather）。
+蒸馏严肃查证+样本搜集（2026-12-15）：蒸馏前全网搜集真界面样本（官网产品图/应用商店/官方发布帖/媒体实拍/用户晒图/更新日志/截图库），清单 sample-manifest.md 每张出处+日期+版本判断、旧版剔除理由；数量门槛桌面+手机、空/有字/生成中、两个不同页面，凑不齐标缺口请用户截图或推定降级且不许开始；图标量线宽+尺寸+图标文字比例、禁缩放凑小图标显粗，案例与样本并排比图标粗细，测试断言线宽区间；checker 强制清单/数量/出处（muse 起，老风格 grandfather）。

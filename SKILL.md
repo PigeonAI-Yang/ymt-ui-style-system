@@ -124,16 +124,16 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 
 ## 蒸馏一个新风格 (distill a new style — core capability, serious research)
 
-蒸馏是严肃查证，不是临场发挥（2026-12-15 教训：Muse 风拿二手报道量数值，做成暖奶油底，与真界面浅灰底蓝/灰气泡差特别大，护栏还放行）。看到别人设计好，给 AI 一个**名字、网址或截图**，按下面确定性流程入库：
+蒸馏是严肃查证，不是临场发挥（2026-12-15 教训：Muse 风拿二手报道量数值差特别大；只拿一张截图、右上角图标线条太粗被缩放，护栏都没拦）。给 AI 一个**名字、网址或截图**，按下面确定性流程入库；**样本搜集是能力考验：全网找不到真界面样本是搜集没做够，不是借口。**
 
-1. **真界面样本必填**：用户截图或官方截图存 `evidence/<id>/reference/`；没有真样本不许蒸馏，只有名字先去找官方/应用商店截图。
-2. **多来源交叉**：官网/应用商店/报道/本地文档至少两源互证，`reference_evidence.sources` 逐条记录；单源 = reference 失败。
-3. **数值对着样本量**：量测方法写进 `reference_evidence.measurement`（截图尺寸、换算比例、取色方式）；字号/图标/间距/圆角/颜色写进分档 `design_tokens`，禁止氛围词。
-4. **推定标注**：查不到的数值写进 `reference_evidence.inferred` 并标注推定，不得当事实呈现；桌面无样本时按手机语言外推必须标注。
-5. **并排比对清单**：案例与样本逐项对（气泡颜色/圆角/顶栏/底栏/输入框/图标），清单存 `evidence/<id>/reference/comparison-checklist.md`，`reference_evidence.comparison` 指向它。
-6. **写定义**：照 `_template.yaml` 填满 signature layer + execution 契约 + `reference_evidence`，registry 加一行；模仿风格不冒充官网、不放对方 logo。
-7. **做案例+测试+checker**：同内容完整案例三档，`numericChecks` 断言数值真生效，`check_state_machine.py` exit 0 才算入库（checker 强制样本文件存在+来源≥2+量测+比对清单+推定标注，muse 起新风格适用，老风格 grandfather）；走分支+PR+CI，人点头才合并。
-示范：GPT/Claude/Gemini（26-28）为首批；Muse（29）按严肃查证重蒸。
+1. **全网搜集真界面样本（蒸馏前，凑不齐不许开始）**：渠道逐个搜：官网产品图、应用商店截图、官方发布帖/视频帧、媒体评测实拍、用户晒图、更新日志配图、截图库（如 Marvlous 真机屏库）。样本存 `evidence/<id>/reference/`，清单 `sample-manifest.md` 每张写出处 URL+日期+版本判断（最新/旧版）+页面/状态；旧版剔除并写理由。数量门槛：至少桌面+手机两档、空/有字/生成中三状态、两个不同页面；凑不齐逐项标缺口请用户截图，或标注推定降级（降级项不得当事实），缺口未标=reference 失败。
+2. **多来源交叉**：至少两源互证，`reference_evidence.sources` 逐条记录；单源 = 失败。
+3. **数值对着样本量**：量测方法写进 `reference_evidence.measurement`（截图尺寸、换算比例、取色）；图标必填线宽+尺寸+图标文字比例（线宽/图标尺寸比），小图标禁止靠缩放凑（缩放使线条显粗=失败）；字号/间距/圆角/颜色写分档 `design_tokens`。
+4. **推定标注**：查不到写 `reference_evidence.inferred` 标推定，不得当事实。
+5. **并排比对清单**：案例与样本逐项对（气泡/顶栏/底栏/输入框/图标粗细与尺寸），存 `comparison-checklist.md`。
+6. **写定义**：照 `_template.yaml` 填 signature layer + execution + `reference_evidence`（含 `sample_manifest`），registry 加一行；不冒充官网、不放 logo。
+7. **做案例+测试+checker**：`numericChecks` 断言数值与图标线宽区间真生效，checker 强制样本清单文件/数量门槛/出处/线宽，exit 0 才入库（muse 起新风格适用，老风格 grandfather）；分支+PR+CI，人点头才合并。
+示范：GPT/Claude/Gemini（26-28）；Muse（29）全网样本补齐重蒸。
 
 ## Add a new style
 

@@ -421,6 +421,37 @@ def check(style, evidence_path, ci=False):
                 gate.fail("reference", "reference_evidence.inferred "
                           "missing: values that could not be verified must "
                           "be labelled 推定, never presented as fact")
+            # Sample-collection guardrail (2026-12-15): manifest with
+            # provenance per sample + coverage thresholds or named gaps.
+            man = str(rev.get("sample_manifest") or "")
+            if not man:
+                gate.fail("reference", "reference_evidence.sample_manifest "
+                          "missing: collect real-interface samples web-wide "
+                          "before distilling (official/store/posts/reviews/"
+                          "user shots/changelog), list provenance+date+"
+                          "version per sample")
+            else:
+                check_file(gate, "reference", man, evidence_dir,
+                           "sample manifest")
+                mp = evidence_dir / man
+                if mp.exists():
+                    mt = mp.read_text(encoding="utf-8", errors="ignore")
+                    for kw in ("桌面", "手机", "空", "有字", "生成中"):
+                        if kw not in mt:
+                            gate.fail("reference", f"sample manifest "
+                                      f"missing coverage {kw}: need "
+                                      "desktop+mobile, empty/typed/"
+                                      "generating, two pages, or named gap")
+                    if "http" not in mt and "用户截图" not in mt:
+                        gate.fail("reference", "sample manifest has no "
+                                  "provenance URL or user-screenshot source")
+                    if len(samples) < 4 and "缺口" not in mt:
+                        gate.fail("reference", "samples <4 without named "
+                                  "缺口: thresholds unmet, do not distil")
+            if "线宽" not in str(rev.get("measurement") or ""):
+                gate.fail("reference", "measurement must record icon "
+                          "线宽+尺寸+图标文字比例 measured on samples; "
+                          "scaled-down icons with thick lines = fail")
         raw_dt = spec.get("design_tokens")
         # Tiered guardrail (2026-12-15): desktop numbers must not be
         # scaled into mobile. design_tokens must be {desktop, mobile}.

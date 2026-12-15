@@ -1,9 +1,9 @@
 {
   "style": "muse",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T08:50:20.474Z",
-  "total": 39,
-  "passed": 39,
+  "ranAt": "2026-12-15T09:02:58.499Z",
+  "total": 40,
+  "passed": 40,
   "failed": 0,
   "results": [
     {
@@ -201,6 +201,13 @@
       "name": "设计数值: 发送三态空/有字/生成中",
       "pass": true,
       "detail": "states empty=rgba(0, 0, 0, 0) typed=rgb(11, 94, 215) gen=generating"
+    },
+    {
+      "id": "numeric-.muse-top-btn .ico-svg-width",
+      "state": "icons",
+      "name": "设计数值: 右上图标尺寸28",
+      "pass": true,
+      "detail": "width=28px @390"
     },
     {
       "id": "mobile-first-screen",

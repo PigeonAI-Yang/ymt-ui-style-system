@@ -156,6 +156,17 @@
       "input": ".muse-composer input",
       "width": 390,
       "state": "components"
+    },
+    {
+      "name": "右上图标尺寸28",
+      "selector": ".muse-top-btn .ico-svg",
+      "property": "width",
+      "range": [
+        26,
+        30
+      ],
+      "width": 390,
+      "state": "icons"
     }
   ],
   "mobile": {

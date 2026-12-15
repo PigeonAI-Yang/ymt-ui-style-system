@@ -11,8 +11,11 @@ keywords: [填关键词, 如极简]
 
 # 查证来源(新风格必填):扩展前先查该产品最新界面,写出处+查证日期;凭印象画旧版=reference失败
 # 严肃查证(新风格必填,checker强制):真界面样本+多来源+量测方法+并排比对+推定标注
+# 样本搜集(蒸馏前全网搜:官网产品图/应用商店/官方发布帖/媒体实拍/用户晒图/更新日志/截图库)
+# 数量门槛:桌面+手机、空/有字/生成中、两个不同页面;凑不齐标缺口请用户截图或推定降级,不许开始
 reference_evidence:
-  samples: ["evidence/<id>/reference/真界面截图.jpg"]
+  sample_manifest: "reference/sample-manifest.md 每张出处URL+日期+版本判断+页面状态,旧版剔除理由,缺口逐项"
+  samples: ["reference/桌面.jpg","reference/手机空.jpg","reference/手机有字.jpg","reference/第二页面.jpg"]
   sources: ["来源1:用户/官方截图出处+日期", "来源2:官网/应用商店/报道/本地文档出处"]
   measurement: "量测方法:截图尺寸/换算比例/取色方式"
   comparison: "evidence/<id>/reference/comparison-checklist.md"
