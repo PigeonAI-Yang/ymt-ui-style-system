@@ -1,0 +1,188 @@
+name: gemini
+label: Gemini风格
+best_for:
+- AI产品
+- 封面
+- 生成类工具
+keywords:
+- Gemini
+- 蓝紫渐变
+- 星光
+- 星形
+original_reference:
+- 2026-10~12查证Gemini网页版:侧栏搜索/新对话/库/图片/已排程/自定义/笔记本,底部账号+设置
+- 主页问候渐变字+Ask输入框,+上传与工具(Canvas/Deep Research/图片)
+- 框右模型选择+思考级别+语音,右上临时聊天,框下聊天/任务切换
+- 蓝紫渐变星光+四角星SVG自绘非logo
+signature_layout: 桌面1180:还原Gemini网页版,左侧浅蓝灰侧栏(搜索/新对话/库/图片/已排程/自定义/笔记本,底部设置)+主区渐变问候标题,居中Ask胶囊输入框(+工具/模型思考/语音/发送),建议chips,右上临时聊天;平板768:侧栏收窄;手机390:单列,chips换行,输入框正文流不遮挡
+signature_components:
+- Ask胶囊输入框:+工具菜单(Canvas/Deep Research/图片)+模型/思考选择+语音/渐变发送
+- 建议chips点击填入并发送,聊天/任务切换
+- 侧栏新对话/库/图片/已排程/笔记本可点,四角星SVG+星光
+tokens:
+  background: '#ffffff'
+  surface: '#f0f4f9'
+  border: '1px solid #dbe4f0'
+  text: '#1f1f1f'
+  muted: '#5f6368'
+  accent: '#4285f4'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#4285f4'
+  - '#9b72cb'
+  - '#d96570'
+  radius: 28px
+  shadow: 0 2px 16px rgba(66,133,244,.14)
+  chrome: 无窗口圆点:细线顶栏+星形标记,不放对方logo
+  background_decoration: 蓝紫粉渐变光晕+四角星SVG
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 36px
+  body_size: 16px
+  rule: 字体真加载;渐变标题字对比度脚本核查
+material: 星光渐变:蓝紫粉光晕垫底+白面卡,星形标记发光
+design_tokens:
+  desktop: "字号字重行高:问候36px/500/1.2渐变字,正文16px/400/1.65,侧栏14px/500/1.4,标签12px/600;星形24px渐变填充,功能图标20px线宽1.8,图标文字比20:14间距10px;间距4/8/12/16/24;侧栏行高40px全胶囊圆角20px,hover#e8f0fe选中#d3e3fd;输入框圆角32px边框1px#dbe4f0内边距12px20px;发送钮40px命中44px蓝紫渐变;chips高36px圆角18px内边距8px16px;阅读列800px段距24px;颜色#1f1f1f/#5f6368/#f0f4f9面;输入框高68px"
+  mobile: "正文15px/400/行高1.65;大标题25px/500/1.3;边距16px;图标20px线宽1.8,图标文字比20:15间距8px;间距4/8/12/16;输入框高56px圆角28px;发送钮视觉36px命中44px箭头18px;chips高44px圆角22px;hover底#e8f0fe选中#d3e3fd"
+reference_source: '2026-12 查证: 2026-10-30实机界面确认+2026-12-14指南(侧栏搜索新对话库图片已排程笔记本,+工具Canvas/Deep
+  Research,模型思考选择,临时聊天)'
+icon_system: Gemini图标语言:24网格,线宽2.6px粗描边圆角端点round cap,Material Symbols式圆润;特征形状=短粗上箭头(非纸飞机)+四角星渐变,加号粗圆端,麦克风填充胶囊,搜索粗描边;禁止对方logo
+send_icon_path: "M12 19V7M7 12l5-5 5 5"
+send_control: "形状圆形;视觉直径36px;空态无发送钮只麦克风, 有字态蓝#4285f4圆白上箭头, 生成中态蓝圆白方块;箭头短粗上箭头线宽2.6px圆端,箭头/按钮比例18:36;出现时机打字后麦克风切换发送"
+components:
+  card: 白面大圆角轻蓝影
+  button: 蓝紫渐变胶囊白字
+  chart: 蓝紫粉渐变条
+  checklist: 蓝边方框渐变勾选
+  navigation: 左侧窄栏星形标记
+  mobile_navigation: 单列+chips行+胶囊输入框
+  section_number: 渐变数字
+  phase_card: 浅蓝紫分档面
+  pill: 浅蓝底深蓝字chips
+  code_block: 深蓝灰底浅字
+motion:
+  signature: 星光微闪+渐变光晕缓慢漂移,发送钮按压缩放
+  fade_in: 240ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关闪烁
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要黑白极简冒充
+- 不要放对方logo或冒充官网
+- 不要渐变压正文导致对比度不足
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看蓝紫渐变星光+四角星+胶囊输入框认出Gemini风格;与玻璃拟态区别在星形与chips,与蒸汽波区别在白底清爽无落日网格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,星光材质实现
+- 对比度脚本审计清零≥4.5:1含渐变字
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:gemini;按intake→brief→reference→layout→components→typography→material→icons→motion→render→contrast_audit→signature_check→deliver顺序,失败经fix_loop回退重跑下游
+  states:
+    intake:
+      in:
+      - 完整12章手册内容(不删减)+唯一风格gemini(Gemini风格)+styles/gemini.yaml全文
+      out:
+      - 'intake_record: style=gemini, 12章清单, 选择器完整案例交付面'
+    brief:
+      in:
+      - intake_record+best_for=['AI产品', '封面', '生成类工具']+donts=['不要黑白极简冒充', '不要放对方logo或冒充官网',
+        '不要渐变压正文导致对比度不足', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - 'design_brief六件事: AI产品用户/对话式手册/gemini/三档1180-768-390/对比度脚本+遮名辨识验收'
+    reference:
+      in:
+      - original_reference=['2026-10~12查证Gemini网页版:侧栏搜索/新对话/库/图片/已排程/自定义/笔记本,底部账号+设置',
+        '主页问候渐变字+Ask输入框,+上传与工具(Canvas/Deep Research/图片)', '框右模型选择+思考级别+语音,右上临时聊天,框下聊天/任务切换',
+        '蓝紫渐变星光+四角星SVG自绘非logo']
+      out:
+      - 'reference_checklist: 每条原版特征落点映射+最易混邻居区别(见acceptance)'
+    layout:
+      in:
+      - signature_layout=桌面1180:还原Gemini网页版,左侧浅蓝灰侧栏(搜索/新对话/库/图片/已排程/自定义/笔记本,底部设置)+主区渐变问候标题,居中Ask胶囊输入框(+工具/模型思考/语音/发送),建议chips,右上临时聊天;平板768:侧栏收窄;手机390:单列,chips换行,输入框正文流不遮挡
+      out:
+      - 'layout_spec_1180/768/390: gemini自有对话结构逐档+与共享骨架差异'
+    components:
+      in:
+      - signature_components=['Ask胶囊输入框:+工具菜单(Canvas/Deep Research/图片)+模型/思考选择+语音/渐变发送',
+        '建议chips点击填入并发送,聊天/任务切换', '侧栏新对话/库/图片/已排程/笔记本可点,四角星SVG+星光']
+      - 'components={''card'': ''白面大圆角轻蓝影'', ''button'': ''蓝紫渐变胶囊白字'', ''chart'':
+        ''蓝紫粉渐变条'', ''checklist'': ''蓝边方框渐变勾选'', ''navigation'': ''左侧窄栏星形标记'', ''mobile_navigation'':
+        ''单列+chips行+胶囊输入框'', ''section_number'': ''渐变数字'', ''phase_card'': ''浅蓝紫分档面'',
+        ''pill'': ''浅蓝底深蓝字chips'', ''code_block'': ''深蓝灰底浅字''}'
+      out:
+      - component_inventory+输入框发送真交互证明,无死按钮
+    typography:
+      in:
+      - display=Inter;font=Inter;loading=Google Fonts真加载Inter+JetBrains Mono;chinese=Noto
+        Sans SC(Google Fonts真加载)
+      out:
+      - font_loading_evidence真加载+中文可区分+回退说明
+    material:
+      in:
+      - material=星光渐变:蓝紫粉光晕垫底+白面卡,星形标记发光
+      - 'tokens={''background'': ''#ffffff'', ''surface'': ''#f0f4f9'', ''border'':
+        ''1px solid #dbe4f0'', ''text'': ''#1f1f1f'', ''muted'': ''#5f6368'', ''accent'':
+        ''#4285f4'', ''accent_ink'': ''#ffffff'', ''chart_palette'': [''#4285f4'',
+        ''#9b72cb'', ''#d96570''], ''radius'': ''28px'', ''shadow'': ''0 2px 16px
+        rgba(66,133,244,.14)'', ''chrome'': ''无窗口圆点:细线顶栏+星形标记,不放对方logo'', ''background_decoration'':
+        ''蓝紫粉渐变光晕+四角星SVG''}'
+      out:
+      - material_implementation具体CSS/SVG做法+截图可辨部位
+    icons:
+      in:
+      - icon_system=蓝紫渐变填充SVG星形+细线功能图标;禁止文字/emoji图标,禁止对方logo
+      out:
+      - svg_icon_inventory逐位置SVG形态,无文字/emoji/对方logo
+    motion:
+      in:
+      - motion.signature=星光微闪+渐变光晕缓慢漂移,发送钮按压缩放
+      out:
+      - motion_inventory+reduced-motion内容完整证据
+    render:
+      in:
+      - gemini前序全部输出+tokens+donts
+      out:
+      - screenshot_1180/768/390 gemini三档打开+交互日志+专属类名生效证明
+    contrast_audit:
+      in:
+      - '三档截图+tokens={''background'': ''#ffffff'', ''surface'': ''#f0f4f9'', ''border'':
+        ''1px solid #dbe4f0'', ''text'': ''#1f1f1f'', ''muted'': ''#5f6368'', ''accent'':
+        ''#4285f4'', ''accent_ink'': ''#ffffff'', ''chart_palette'': [''#4285f4'',
+        ''#9b72cb'', ''#d96570''], ''radius'': ''28px'', ''shadow'': ''0 2px 16px
+        rgba(66,133,244,.14)'', ''chrome'': ''无窗口圆点:细线顶栏+星形标记,不放对方logo'', ''background_decoration'':
+        ''蓝紫粉渐变光晕+四角星SVG''} min_contrast=4.5'
+      out:
+      - contrast_report gemini三档深浅脚本审计failing_groups=0
+    signature_check:
+      in:
+      - reference_checklist+acceptance=['遮住名字能认出原版:遮名看蓝紫渐变星光+四角星+胶囊输入框认出Gemini风格;与玻璃拟态区别在星形与chips,与蒸汽波区别在白底清爽无落日网格',
+        '桌面1180/平板768/手机390逐个打开看过', '至少一个标志性组件真实可交互', '字体真加载,图标SVG,星光材质实现', '对比度脚本审计清零≥4.5:1含渐变字',
+        '导航不遮挡无截断溢出,手机自动档,触控≥44px', '完整内容不简化,预览同token']+donts=['不要黑白极简冒充', '不要放对方logo或冒充官网',
+        '不要渐变压正文导致对比度不足', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - name_hidden_verdict遮名认出gemini+neighbour_distinction+donts逐条核查
+    fix_loop:
+      in:
+      - gemini任一状态fail证据
+      out:
+      - fix_record failed_state/root_cause/change/states_rerun回退重做
+    deliver:
+      in:
+      - gemini全部前序pass证据
+      out:
+      - delivery_evidence_package(gemini)全清单缺一未完成未验项明说

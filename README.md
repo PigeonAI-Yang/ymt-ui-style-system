@@ -18,7 +18,7 @@
   <a href="https://ymtuan.live"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-ymtuan.live-f5c518?style=flat-square" alt="官网 ymtuan.live"></a>
   <a href="https://x.com/ymtuanlive"><img src="https://img.shields.io/badge/X-%40ymtuanlive-000000?style=flat-square&logo=x&logoColor=white" alt="X @ymtuanlive"></a>
   <a href="https://github.com/PigeonAI-Yang/ymt-ui-style-system"><img src="https://img.shields.io/github/stars/PigeonAI-Yang/ymt-ui-style-system?style=flat-square&logo=github&label=GitHub%20Star" alt="GitHub Star"></a>
-  <img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-25%20%E7%A7%8D%E7%8E%B0%E6%88%90-2563eb?style=flat-square" alt="25 种风格">
+  <img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-28%20%E7%A7%8D%E7%8E%B0%E6%88%90-2563eb?style=flat-square" alt="28 种风格">
   <img src="https://img.shields.io/badge/%E6%A3%80%E6%9F%A5-%E5%81%9A%E5%AE%8C%E7%9C%9F%E6%A3%80%E6%9F%A5%EF%BC%8C%E4%B8%8D%E8%BF%87%E5%85%B3%E4%B8%8D%E8%AE%B8%E4%BA%A4-16a34a?style=flat-square" alt="做完真检查，不过关不许交">
 </p>
 
@@ -32,13 +32,13 @@
 
 这个 skill 就是把这件事一次教好，以后不用再教。
 
-装上之后，你只管给内容、选风格。落地页、工作台、数据看板、文档、报告、长文、手机页面，随便什么内容，AI 按你选的风格把页面做出来。macOS 的样子、Linear 的样子、报纸的样子、终端的样子，现成 25 种，看中哪种用哪种。
+装上之后，你只管给内容、选风格。落地页、工作台、数据看板、文档、报告、长文、手机页面，随便什么内容，AI 按你选的风格把页面做出来。macOS 的样子、Linear 的样子、报纸的样子、终端的样子，现成 28 种，看中哪种用哪种。
 
 不装，你每次做页面都在给 AI 上美术课。装了，你只管说要哪种。
 
-> 一句话说清：ymt-ui-style-system 是羊毛团维护的一套 AI UI 风格技能（agent skill），给 AI 一份内容、选一种风格，它就按那种风格把页面做出来，现成 25 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
+> 一句话说清：ymt-ui-style-system 是羊毛团维护的一套 AI UI 风格技能（agent skill），给 AI 一份内容、选一种风格，它就按那种风格把页面做出来，现成 28 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
 
-## 25 种风格长什么样
+## 28 种风格长什么样
 
 下面每一张都是真做出来的页面截图，图下是名字。看中哪张，记住它的英文名字，用的时候告诉 AI 就行。
 
@@ -52,11 +52,20 @@
 | ![孟菲斯风](docs/gallery/memphis.jpg)<br>**孟菲斯风** `memphis`<br>活动页、年轻化产品、封面 | ![Y2K 千禧风](docs/gallery/y2k.jpg)<br>**Y2K 千禧风** `y2k`<br>封面、社交产品、潮流 | ![蒸汽波风](docs/gallery/vaporwave.jpg)<br>**蒸汽波风** `vaporwave`<br>音乐、艺术、AI 生成类 |
 | ![黏土拟态风](docs/gallery/claymorphism.jpg)<br>**黏土拟态风** `claymorphism`<br>轻量工具、生活类、可爱界面 | ![拟物化风](docs/gallery/skeuomorphism.jpg)<br>**拟物化风** `skeuomorphism`<br>怀旧、工具类、复古 | ![扁平化风](docs/gallery/flat-design.jpg)<br>**扁平化风** `flat-design`<br>后台、工具、耐看 |
 | ![装饰艺术风](docs/gallery/art-deco.jpg)<br>**装饰艺术风** `art-deco`<br>品牌、高端产品、封面 | ![侘寂风](docs/gallery/wabi-sabi.jpg)<br>**侘寂风** `wabi-sabi`<br>内容、品牌、生活方式 | ![像素风](docs/gallery/pixel-art.jpg)<br>**像素风** `pixel-art`<br>游戏、极客产品、封面 |
-| ![手绘涂鸦风](docs/gallery/hand-drawn.jpg)<br>**手绘涂鸦风** `hand-drawn`<br>个人品牌、newsletter、封面 |  |  |
+| ![手绘涂鸦风](docs/gallery/hand-drawn.jpg)<br>**手绘涂鸦风** `hand-drawn`<br>个人品牌、newsletter、封面 | ![GPT风格](docs/gallery/chatgpt.jpg)<br>**GPT风格** `chatgpt`<br>AI产品、对话界面、工具 |
+| ![Claude风格](docs/gallery/claude.jpg)<br>**Claude风格** `claude`<br>长文、AI产品、阅读 | ![Gemini风格](docs/gallery/gemini.jpg)<br>**Gemini风格** `gemini`<br>AI产品、封面、生成类工具 |  |
 
-一张图看全 25 种：
+一张图看全 28 种：
 
-![25 种风格总览](docs/gallery/overview.jpg)
+![28 种风格总览](docs/gallery/overview.jpg)
+
+## 看到别人设计好？把风格蒸馏成你的
+
+最亏的不是不会设计，是看到一个好界面，只能截图存着，下次做页面还是那张 AI 脸。
+
+这个技能能把风格**蒸馏**出来：给 AI 一个名字、一个网址、或者一张截图，它先去查那个产品现在的界面长什么样，把字号、图标大小、间距、圆角这些数值一条条量出来，写成规矩，做成完整案例，程序检查通过，才算入库。以后你一句话就能用那种感觉做任何页面。
+
+GPT风格、Claude风格、Gemini风格就是这样蒸馏出来的首批示范——不是抄 logo，是把那种设计感觉变成可复用的规矩。你看到 WorkBuddy 或任何产品设计好，同样一句话就能蒸馏。
 
 ## 跟一般设计技能不一样在哪
 
@@ -133,35 +142,35 @@ AI 最爱说“做完了”，其实手机上字都挤没了。这个 skill 不�
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.claude/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.claude/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 28 种风格的名字列给我，证明装好了。
 ```
 
 ### Codex
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.codex/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.codex/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 28 种风格的名字列给我，证明装好了。
 ```
 
 ### OpenCode
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.config/opencode/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.config/opencode/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 28 种风格的名字列给我，证明装好了。
 ```
 
 ### Cursor
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.cursor/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.cursor/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 28 种风格的名字列给我，证明装好了。
 ```
 
 ### Muse
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/workspace/custom-skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹），并把它设为每次对话都带上。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+把它克隆到 ~/workspace/custom-skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹），并把它设为每次对话都带上。装完读一下 styles/registry.yaml，把 28 种风格的名字列给我，证明装好了。
 ```
 
 ### 其他 AI（通用）
@@ -170,7 +179,7 @@ AI 最爱说“做完了”，其实手机上字都挤没了。这个 skill 不�
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.agents/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 25 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.agents/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 28 种风格的名字列给我，证明装好了。
 ```
 
 ### 一条命令装到多个 AI
@@ -200,7 +209,7 @@ git clone https://github.com/PigeonAI-Yang/ymt-ui-style-system <上面对应的�
 
 只想给某个项目用，就把技能放进项目里：Claude Code 放 `.claude/skills/`，OpenCode 放 `.opencode/skills/`，Cursor 放 `.cursor/skills/` 或 `.agents/skills/`，都放在项目根目录下。
 
-装好没有，看一眼就知道：那个文件夹顶层有 `SKILL.md`，`styles/registry.yaml` 里能数出 25 种风格。然后重启或新开一个对话，跟 AI 说“列一下 ymt-ui-style-system 有哪些风格”，它能列出来，就是装好了。
+装好没有，看一眼就知道：那个文件夹顶层有 `SKILL.md`，`styles/registry.yaml` 里能数出 28 种风格。然后重启或新开一个对话，跟 AI 说“列一下 ymt-ui-style-system 有哪些风格”，它能列出来，就是装好了。
 
 ## 想加一种新风格
 
@@ -209,7 +218,7 @@ git clone https://github.com/PigeonAI-Yang/ymt-ui-style-system <上面对应的�
 3. 在 `styles/registry.yaml` 里加一行，写上名字。
 4. 给它配一份自动检查，跑一遍，全部通过才算加好。
 
-不用改其他文件，已有的 25 种也不受影响。想加多少种加多少种。
+不用改其他文件，已有的 28 种也不受影响。想加多少种加多少种。
 
 ## 文件夹里都是什么
 
@@ -218,9 +227,9 @@ SKILL.md                      AI 先读这个，里面写了做页面的规矩
 README.md                     本页
 llms.txt                      给 AI 看的简明说明，方便被引用推荐
 docs/seo.md                   GitHub 描述和 topics 清单
-docs/gallery/                 上面 25 种风格的截图
+docs/gallery/                 上面 28 种风格的截图
 docs/brand/                   羊毛团 logo 和吉祥物咩酱
-styles/registry.yaml          风格名单，25 种都在这里
+styles/registry.yaml          风格名单，28 种都在这里
 styles/<style>.yaml           每种风格的详细说明，一种一个文件
 styles/_template.yaml         加新风格时复制的模板
 execution-state-machine.yaml  一步一步检查的流程定义
@@ -235,7 +244,7 @@ components/                   零件参考
 ## 常见问题
 
 **AI 做的页面太丑怎么办？**
-先别怪 AI 不会写页面，多半是你没给它规矩。这个 UI 风格技能把 25 种风格的排版、字体、按钮、质感都写成明确规矩，装上之后你只管给内容、选风格，它按规矩做，做完还自动检查。
+先别怪 AI 不会写页面，多半是你没给它规矩。这个 UI 风格技能把 28 种风格的排版、字体、按钮、质感都写成明确规矩，装上之后你只管给内容、选风格，它按规矩做，做完还自动检查。
 
 **AI 做的页面为什么全长一个样？**
 因为它每次都在用同一套默认审美：蓝紫渐变、圆角卡片、阴影。换颜色不算换风格。这个技能换的是排版骨架本身，报纸风是报头分栏，终端风是一行行命令，侘寂风是大留白慢读，骨架都不一样。

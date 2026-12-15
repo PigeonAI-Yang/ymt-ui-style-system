@@ -59,6 +59,15 @@ PLACEHOLDER_RE = re.compile(
     r"(TODO|TBD|XXX|placeholder|lorem|待填|待补|填本风格|填原版|填标志性|"
     r"填桌面|填材质|填网格|填正文|同上|复制粘贴|example\.com)", re.I)
 GENERIC = ["generic", "same as other styles", "与其它风格相同", "与其它风格雷同"]
+# Original 25 styles predate the 2026-12-15 numeric/reference upgrade and are
+# grandfathered: they need no reference_source/design_tokens/numericChecks.
+# Every style added after them is forced (brand styles included).
+GRANDFATHERED = {"macos","linear-dark","notion","stripe","fluent","material",
+ "terminal","brutalist","glass","neumorphism","cyberpunk","liquid-glass",
+ "retro-newspaper","bauhaus","swiss","memphis","y2k","vaporwave",
+ "claymorphism","skeuomorphism","flat-design","art-deco","wabi-sabi",
+ "pixel-art","hand-drawn"}
+DESIGN_TOKEN_KEYS = ["字号","图标","间距","圆角","hover"]
 
 
 def load_yaml(path):
@@ -361,6 +370,135 @@ def check(style, evidence_path, ci=False):
                     gate.fail("deliver",
                               f"test_results.{field}={tr.get(field)!r} "
                               f"does not match test file {data.get(field)!r}")
+    # 2026-12-15 upgrade: new styles must prove researched reference +
+    # numeric design tokens + numeric test assertions. Grandfathered
+    # original 25 skip this (no retroactive CI breakage).
+    if style not in GRANDFATHERED:
+        spec = load_yaml(SKILL_ROOT / "styles" / f"{style}.yaml") or {}
+        src = str(spec.get("reference_source") or "")
+        if not src or not re.search(r"20\d\d-\d\d", src):
+            gate.fail("reference", "reference_source missing or without "
+                      "check date (YYYY-MM): research the product's "
+                      "current interface first, record source + date")
+        raw_dt = spec.get("design_tokens")
+        # Tiered guardrail (2026-12-15): desktop numbers must not be
+        # scaled into mobile. design_tokens must be {desktop, mobile}.
+        if not isinstance(raw_dt, dict) or not raw_dt.get("desktop") \
+                or not raw_dt.get("mobile"):
+            gate.fail("reference", "design_tokens must be tiered "
+                      "{desktop: ..., mobile: ...} with separate numeric "
+                      "values; desktop values scaled into mobile = fail")
+            dt = str(raw_dt or "")
+            mob = ""
+        else:
+            dt = str(raw_dt.get("desktop")) + " " + str(raw_dt.get("mobile"))
+            mob = str(raw_dt.get("mobile"))
+        missing = [k for k in DESIGN_TOKEN_KEYS if k not in dt]
+        if missing or len(re.findall(r"\d+(?:\.\d+)?px", dt)) < 8:
+            gate.fail("reference", "design_tokens incomplete: need numeric "
+                      f"字号/图标/间距/圆角/hover values (>=8 px values); "
+                      f"missing keys={missing}")
+        # Mobile detail ranges: composer/send/arrow/body/title/line-height.
+        def _num(pat, s):
+            m = re.search(pat, s)
+            return float(m.group(1)) if m else None
+        detail_missing = [k for k in ("输入框高", "发送钮", "箭头", "边距",
+                                      "行高") if k not in mob]
+        if detail_missing:
+            gate.fail("reference", "design_tokens.mobile missing detail "
+                      f"values {detail_missing}: need 输入框高/发送钮视觉直径"
+                      "+命中区/箭头图标/边距/行高 numeric values")
+        checks = [
+            ("mobile body font", _num(r"正文(\d+(?:\.\d+)?)px", mob),
+             lambda v: 15 <= v <= 16, "15-16px"),
+            ("mobile title font", _num(r"大标题(\d+(?:\.\d+)?)px", mob),
+             lambda v: v <= 28, "<=28px"),
+            ("mobile line-height", _num(r"行高(\d+(?:\.\d+)?)", mob),
+             lambda v: v >= 1.6, ">=1.6"),
+            ("mobile margin", _num(r"边距(\d+(?:\.\d+)?)px", mob),
+             lambda v: 14 <= v <= 20, "14-20px"),
+            ("composer height", _num(r"输入框高(\d+(?:\.\d+)?)px", mob),
+             lambda v: 48 <= v <= 72, "48-72px"),
+            ("send visual diameter",
+             _num(r"发送钮视觉(\d+(?:\.\d+)?)px", mob),
+             lambda v: 28 <= v <= 40, "28-40px visual (hit area >=44)"),
+            ("send hit area", _num(r"命中(\d+(?:\.\d+)?)px", mob),
+             lambda v: v >= 44, ">=44px"),
+            ("arrow icon", _num(r"箭头(\d+(?:\.\d+)?)px", mob),
+             lambda v: 12 <= v <= 22, "12-22px visible arrow SVG"),
+        ]
+        for label, val, ok, want in checks:
+            if val is None or not ok(val):
+                gate.fail("reference", f"design_tokens.mobile {label}="
+                          f"{val} outside guardrail range {want}")
+        # Icon guardrail (2026-12-15): brand icons must not be same-shape.
+        icon_sys = str(spec.get("icon_system") or "")
+        for kw in ("线宽", "端点", "特征"):
+            if kw not in icon_sys or not ("描边" in icon_sys or "填充" in icon_sys):
+                gate.fail("icons", f"icon_system must state 线宽/端点/描边或填充/特征形状; missing {kw}")
+                break
+        send_path = str(spec.get("send_icon_path") or "").strip()
+        if not send_path:
+            gate.fail("icons", "send_icon_path missing: record the send icon SVG path")
+        else:
+            for other in ("chatgpt", "claude", "gemini"):
+                if other == style:
+                    continue
+                op = SKILL_ROOT / "styles" / f"{other}.yaml"
+                if op.is_file():
+                    ospec = load_yaml(op) or {}
+                    opath = str(ospec.get("send_icon_path") or "").strip()
+                    if opath and opath == send_path:
+                        gate.fail("icons", f"send icon same shape as {other} (identical path, colour-only diff = fail)")
+        # Send-control signature fingerprint: colour-only diff = same mould.
+        ctrl = str(spec.get("send_control") or "")
+        for kw in ("形状", "视觉直径", "空态", "有字态", "生成中态", "线宽", "比例", "出现时机"):
+            if kw not in ctrl:
+                gate.fail("icons", f"send_control signature missing {kw} (shape/diameter/three states/line width/ratio/timing required)")
+                break
+        def _fp(c):
+            # fingerprint without colours: shape+diameter+line width+ratio+timing
+            return re.sub(r"#[0-9a-fA-F]{3,8}|黑圆|陶土[^,;]*|蓝圆|灰圆|白箭头|白方块", "", c)
+        if ctrl:
+            for other in ("chatgpt", "claude", "gemini"):
+                if other == style: continue
+                op = SKILL_ROOT / "styles" / f"{other}.yaml"
+                if op.is_file():
+                    octrl = str((load_yaml(op) or {}).get("send_control") or "")
+                    if octrl and _fp(ctrl) == _fp(octrl):
+                        gate.fail("icons", f"send control same mould as {other} (only colour differs)")
+        cfgp = SKILL_ROOT / "tests" / "styles" / f"{style}.json"
+        try:
+            cfg = json.loads(cfgp.read_text(encoding="utf-8"))
+        except Exception:
+            cfg = {}
+        ncs = cfg.get("numericChecks") or []
+        kinds = {str(n.get("kind") or "") for n in ncs}
+        need_kinds = {"send-diameter", "composer-height",
+                      "mobile-body-font", "arrow-icon", "icon-distinct", "send-states"}
+        if not need_kinds.issubset(kinds):
+            gate.fail("render", "numericChecks must include kinds "
+                      f"{sorted(need_kinds)} measured at 390; "
+                      f"missing {sorted(need_kinds - kinds)}")
+        if len(ncs) < 3:
+            gate.fail("render", f"numericChecks in tests/styles/{style}.json "
+                      f"must be >=3 (assert design numbers really apply); "
+                      f"got {len(ncs)}")
+        else:
+            trp = resolve_path((rec.get("test_results") or {}).get("file",""),
+                               evidence_dir)
+            if trp.is_file():
+                try:
+                    data = json.loads(trp.read_text(encoding="utf-8"))
+                    numeric_pass = [r for r in data.get("results", [])
+                                    if str(r.get("id","")).startswith("numeric-")
+                                    and r.get("pass")]
+                    if len(numeric_pass) < 6:
+                        gate.fail("render", "test results lack >=6 passing "
+                                  "numeric-* cases (design numbers not "
+                                  "proven in computed styles)")
+                except Exception:
+                    pass
     return gate.report(style)
 
 

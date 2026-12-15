@@ -68,6 +68,8 @@ states:
     purpose: 原版标志性特征清单,作为后面每一状态的对照系
     inputs:
       - style.original_reference
+      - style.reference_source   # 新风格必填:查证出处+日期,凭印象画旧版=fail(老25 grandfather)
+      - style.design_tokens      # 新风格必填且分档{desktop,mobile}:字号/图标/间距/圆角/线宽/输入框高/发送钮视觉直径+箭头等数值,桌面缩放手机/氛围词=fail
       - style.acceptance
       - neighbouring_styles_named_in_acceptance
     outputs:
@@ -75,6 +77,9 @@ states:
       - neighbour_confusion_pairs: 最易混邻居及区别点清单
     entry: brief_passed
     exit_pass:
+      - reference_source_has_source_and_check_date_new_styles
+      - design_tokens_tiered_numeric_complete_new_styles  # mobile区间:正文≤16/标题≤28/行高≥1.6/输入框高48-72/发送视觉≤40命中≥44/箭头必填
+      - numeric_checks_in_test_config_at_least_3_new_styles
       - every_original_reference_item_has_a_planned_landing_spot
       - neighbour_pairs_named_with_distinguishing_features
     fail_to: reference

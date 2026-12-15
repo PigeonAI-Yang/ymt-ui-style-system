@@ -1,0 +1,160 @@
+{
+  "style": "claude",
+  "cardSelector": ".card[data-id=\"claude\"]",
+  "fpClass": "p-claude",
+  "fonts": [
+    "Inter",
+    "Source Serif 4",
+    "Noto Serif SC",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "纸面输入框",
+      "selector": ".claude-composer input",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "陶土橙发送钮",
+      "selector": ".claude-send",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "侧栏项目行",
+      "selector": ".claude-nav-item",
+      "min": 3,
+      "state": "layout"
+    },
+    {
+      "name": "衬线问候标题",
+      "selector": ".claude-greeting",
+      "min": 1,
+      "state": "typography"
+    }
+  ],
+  "neighbours": "与侘寂区别在侧栏Create/Projects/Artifacts与输入框框下模型选择,与报纸区别在无刊头分栏",
+  "material": {
+    "selector": ".sig-claude",
+    "property": "backgroundColor",
+    "contains": "rgb(250, 249, 245)"
+  },
+  "motionCheck": {
+    "selector": ".claude-send",
+    "property": "transitionDuration",
+    "contains": "0.32s"
+  },
+  "sigTest": {
+    "name": "输入框发送生成轮次",
+    "steps": [
+      {
+        "fill": [
+          ".claude-composer input",
+          "帮我验收"
+        ]
+      },
+      {
+        "click": ".claude-send"
+      }
+    ],
+    "expect": {
+      "selector": ".claude-sent",
+      "textIncludes": "帮我验收"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "输入框圆角20",
+      "selector": ".claude-composer",
+      "property": "borderRadius",
+      "contains": "20px",
+      "state": "layout"
+    },
+    {
+      "name": "侧栏行字号14",
+      "selector": ".claude-nav-item",
+      "property": "fontSize",
+      "contains": "14px",
+      "state": "typography"
+    },
+    {
+      "name": "问候标题32",
+      "selector": ".claude-greeting",
+      "property": "fontSize",
+      "contains": "32px",
+      "state": "typography"
+    },
+    {
+      "name": "手机发送钮视觉直径",
+      "kind": "send-diameter",
+      "selector": ".claude-send .send-face",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "width": 390,
+      "state": "components"
+    },
+    {
+      "name": "手机输入框高度",
+      "kind": "composer-height",
+      "selector": ".claude-composer",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "width": 390,
+      "state": "layout"
+    },
+    {
+      "name": "手机正文字号",
+      "kind": "mobile-body-font",
+      "selector": ".claude-msg-assistant p",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "width": 390,
+      "state": "typography"
+    },
+    {
+      "name": "发送箭头图标存在",
+      "kind": "arrow-icon",
+      "selector": ".claude-send",
+      "property": "arrow",
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送图标与另两家不同形",
+      "kind": "icon-distinct",
+      "selector": ".claude-send",
+      "property": "iconHash",
+      "hash": "73cb2775b86360a8",
+      "notHashes": [
+        "d697763d49ef217f",
+        "b4bd22b9d394c681"
+      ],
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送三态空/有字/生成中",
+      "kind": "send-states",
+      "selector": ".claude-send",
+      "input": ".claude-composer input",
+      "property": "states",
+      "width": 390,
+      "state": "components"
+    }
+  ],
+  "mobile": {
+    "greeting": ".sig-claude .claude-greeting",
+    "composer": ".claude-composer",
+    "body": ".claude-msg-assistant p"
+  }
+}

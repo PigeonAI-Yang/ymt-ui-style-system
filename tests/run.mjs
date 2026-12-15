@@ -81,7 +81,7 @@ for (const scheme of ['light', 'dark']) {
           const title = fp.querySelector('.fp-tb-title');
           const h1 = fp.querySelector('h1');
           let occluded = false;
-          if (h1) { const r = h1.getBoundingClientRect(); const el = document.elementFromPoint(r.left + r.width / 2, Math.min(r.top + 10, innerHeight - 5)); occluded = !!el && el !== h1 && !h1.contains(el) && !el.contains(h1); }
+          if (h1) { const r = h1.getBoundingClientRect(); const el = (r.top >= 0 && r.top < innerHeight) ? document.elementFromPoint(r.left + r.width / 2, r.top + 10) : h1; occluded = !!el && el !== h1 && !h1.contains(el) && !el.contains(h1); }
           const clipped = [...fp.querySelectorAll('h1,h2,.fp-tb-title,button')].filter(e => e.scrollWidth > e.clientWidth + 2 && getComputedStyle(e).overflowX === 'visible').map(e => e.className + ':' + e.innerText.trim().slice(0, 20));
           return {
             docOverflow: document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -203,6 +203,99 @@ if (cfg.motionCheck) await check('signature-motion', 'motion', '标志性动效�
     assert(v && !/^(none|0s|0ms)$/.test(String(v).trim()), `${cfg.motionCheck.property}=${v}`);
     if (cfg.motionCheck.contains) assert(String(v).includes(cfg.motionCheck.contains), `${cfg.motionCheck.property}=${v} missing ${cfg.motionCheck.contains}`);
     return `${cfg.motionCheck.property}=${v}`;
+  } finally { await ctx.close(); }
+});
+
+
+// ---------- numeric design tokens (brand styles) ----------
+for (const nc of cfg.numericChecks || []) {
+  await check(`numeric-${nc.kind || nc.selector}-${nc.property}`, nc.state || 'layout', `设计数值: ${nc.name}`, async () => {
+    const { ctx, page } = await openCase(nc.width || 1180);
+    try {
+      if (nc.kind === 'arrow-icon') {
+        const m = await fp(page).locator(nc.selector).first().evaluate(e => {
+          const svg = e.querySelector('svg'), path = svg && svg.querySelector('path');
+          const r = svg ? svg.getBoundingClientRect() : null;
+          return { has: !!path, d: path && path.getAttribute('d'),
+            stroke: path && getComputedStyle(path).stroke,
+            color: svg && getComputedStyle(svg).color,
+            w: r && Math.round(r.width), h: r && Math.round(r.height) };
+        });
+        assert(m.has && m.d, `send button has no arrow SVG path: ${JSON.stringify(m)}`);
+        assert(m.w >= 12 && m.w <= 22, `arrow icon width=${m.w} outside 12-22`);
+        assert(m.stroke && m.stroke !== 'none', `arrow stroke invisible: ${m.stroke}`);
+        return `arrow ${m.w}x${m.h} stroke=${m.stroke}`;
+      }
+      if (nc.kind === 'icon-distinct') {
+        const crypto = await import('node:crypto');
+        const d = await fp(page).locator(nc.selector).first().evaluate(e => {
+          const paths=[...e.querySelectorAll('svg path')].map(p=>p.getAttribute('d')||'');
+          return paths.join('|');
+        });
+        const hash = crypto.createHash('sha256').update(d).digest('hex').slice(0,16);
+        assert(d, 'send icon path empty');
+        assert(!(nc.notHashes||[]).includes(hash), `send icon hash ${hash} same as another brand style`);
+        assert(hash === nc.hash, `send icon hash ${hash} != expected ${nc.hash} (icon changed without updating guardrail)`);
+        return `send icon hash=${hash} distinct`;
+      }
+      if (nc.kind === 'send-states') {
+        const loc = fp(page).locator(nc.selector).first();
+        const snap = () => loc.evaluate(e => { const f=e.querySelector('.send-face')||e; const cs=getComputedStyle(f);
+          return {state:e.dataset.state||'', bg:cs.backgroundColor, op:cs.opacity, disp:cs.display,
+            d:(e.querySelector('svg path')||{}).getAttribute?.('d')||''}; });
+        const empty = await snap();
+        await fp(page).locator(nc.input).first().fill('测试三态');
+        await page.waitForTimeout(250);
+        const typed = await snap();
+        await loc.click(); await page.waitForTimeout(250);
+        const gen = await snap();
+        assert(empty.state==='empty' && typed.state==='typed', `send states empty/typed wrong: ${JSON.stringify({empty,typed})}`);
+        assert(gen.state==='generating', `send generating state wrong: ${JSON.stringify(gen)}`);
+        assert(empty.bg!==typed.bg || empty.op!==typed.op || empty.disp!==typed.disp, 'empty vs typed send look identical');
+        return `states empty=${empty.bg} typed=${typed.bg} gen=${gen.state}`;
+      }
+      const v = await fp(page).locator(nc.selector).first().evaluate((e, pr) => {
+        if (pr === 'width' || pr === 'height') return Math.round(e.getBoundingClientRect()[pr]) + 'px';
+        return getComputedStyle(e)[pr];
+      }, nc.property);
+      if (nc.range) {
+        const num = parseFloat(v);
+        assert(num >= nc.range[0] && num <= nc.range[1],
+          `${nc.property}=${v} outside guardrail ${nc.range[0]}-${nc.range[1]}`);
+      } else {
+        assert(v && String(v).includes(nc.contains), `${nc.property}=${v}, expected contains ${nc.contains}`);
+      }
+      return `${nc.property}=${v} @${nc.width || 1180}`;
+    } finally { await ctx.close(); }
+  });
+}
+
+// ---------- mobile first screen (brand styles, 2026-12-15 杨反馈局促) ----------
+if (cfg.mobile) await check('mobile-first-screen', 'layout', '390首屏不局促: 问候+输入框可见/标题≤2层/正文行高≥1.6', async () => {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  try {
+    await page.goto(url); await page.waitForTimeout(600);
+    await page.locator(`${cfg.cardSelector} .view-btn`).click(); await page.waitForTimeout(600);
+    const m = await page.evaluate(({g, c, b}) => {
+      const q = s => document.querySelector(s);
+      const rect = e => e ? e.getBoundingClientRect() : null;
+      const gr = rect(q(g)), cr = rect(q(c));
+      const heads = [...document.querySelectorAll('.fp h1,.fp h2')].filter(e => {
+        const r = e.getBoundingClientRect(), fs = parseFloat(getComputedStyle(e).fontSize);
+        return r.top >= 0 && r.top < 844 && r.height > 0 && fs > 20;
+      }).map(e => ({t: e.innerText.slice(0,20), fs: parseFloat(getComputedStyle(e).fontSize), top: Math.round(e.getBoundingClientRect().top)}));
+      const be = q(b), bs = be ? getComputedStyle(be) : null;
+      return {gTop: gr && Math.round(gr.top), cTop: cr && Math.round(cr.top), heads,
+        bodyFs: bs && parseFloat(bs.fontSize), bodyLh: bs && parseFloat(bs.lineHeight)};
+    }, {g: `.fp ${cfg.mobile.greeting}`, c: `.fp ${cfg.mobile.composer}`, b: `.fp ${cfg.mobile.body}`});
+    assert(m.gTop !== null && m.gTop < 844, `greeting top=${m.gTop} not in first screen`);
+    assert(m.cTop !== null && m.cTop < 844, `composer top=${m.cTop} not in first screen`);
+    assert(m.heads.length <= 2, `big headings in first screen=${JSON.stringify(m.heads)}`);
+    assert(m.heads.every(h => h.fs <= 28), `title >28px: ${JSON.stringify(m.heads)}`);
+    assert(m.bodyFs >= 15 && m.bodyFs <= 16, `body font=${m.bodyFs}`);
+    assert(m.bodyLh >= m.bodyFs * 1.6, `body line-height=${m.bodyLh} < 1.6x${m.bodyFs}`);
+    return `greetingTop=${m.gTop} composerTop=${m.cTop} heads=${m.heads.length} body=${m.bodyFs}/${m.bodyLh}`;
   } finally { await ctx.close(); }
 });
 

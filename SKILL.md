@@ -1,6 +1,6 @@
 ---
 name: ymt-ui-style-system
-description: 给任意内容套上25种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
+description: 给任意内容套上28种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
 ---
 
 # YMT Infinite UI Style System
@@ -31,11 +31,13 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 3. `signature_components` — at least one, preferably three, signature components with real interaction and states (normal/hover/pressed/selected/disabled/empty/error). No dead buttons, no checklist that cannot be ticked, no button that is only text.
 4. `typography` — display/body/mono fonts **with loading method** (Google Fonts link, system stack, or self-hosted) and a distinguishable Chinese counterpart. Writing a font-family name without loading it is a simplification failure: Roboto/Segoe UI/Futura/Comic Sans/Georgia named-but-not-loaded, and all-Chinese-falling-back-to-one-font, were audit findings. Pixel style needs a pixel font; hand-drawn needs a handwriting font (incl. Chinese handwriting); newspaper/deco/wabi need real serif loading.
 5. `material` — how the material is implemented, not approximated: glass needs orbs/scene behind to refract; liquid glass needs refractive edges/highlights distinct from glassmorphism's deep frost; skeuomorphism needs leather/wood/metal texture + stitching; hand-drawn needs jittered strokes; clay needs inner-highlight volume; neumorphism needs same-colour dual shadows. Gradient+shadow+blur alone is not a material.
-6. `icon_system` — this style's own SVG icon language (grid, stroke/fill, treatment): SF-Symbols-like coloured tiles for macOS, Fluent icons, Material Symbols, Bauhaus geometry, pixel blocks, terminal command symbols. **Forbidden:** text/glyph/emoji as icons; one symbol set redrawn with different stroke widths passed off as 25 icon systems; macOS traffic lights or rainbow sidebar icons in non-macOS styles.
+6. `icon_system` — this style's own SVG icon language (grid, stroke/fill, treatment): SF-Symbols-like coloured tiles for macOS, Fluent icons, Material Symbols, Bauhaus geometry, pixel blocks, terminal command symbols. **Forbidden:** text/glyph/emoji as icons; one symbol set redrawn with different stroke widths passed off as 25 icon systems; **brand styles: send/plus/mic/voice/search/new-chat icons must be distilled per brand (线宽/端点/描边或填充/特征形状 in `icon_system`, `send_icon_path` recorded) — checker fails identical send-icon path vs other brand styles (colour-only difference = same shape = fail), tests assert `icon-distinct` path hash differs from the other brands; `send_control` signature required (shape/diameter/empty-typed-generating three states/line width/arrow-button ratio/timing) — fingerprint comparison ignoring colours, colour-only difference = same mould = fail; do NOT invent different arrow directions (all three originals use up-arrow; distil line width/proportion/shape/three states, never fake a paper plane); tests assert `send-states` empty/typed/generating;** macOS traffic lights or rainbow sidebar icons in non-macOS styles.
 7. `motion.signature` — this style's own motion (ripple, glitch, typing, spring morph, hard cut, slow fade…). Reusing one fade-in renamed per style is forbidden. Follow motion tokens exactly (no hover lift if defined 0, no count-up if off) and always respect `prefers-reduced-motion`, with content fully visible without JS/animation.
 8. `tokens` — every visible token from this style only: surface, border, radius, shadow, section number, sidebar icon, chart palette, phase card, pill, code block, callout, checklist box, button, window chrome, background decoration, `accent_ink` (contrast-checked text on accent). Never reuse a light style's card token on a dark/saturated style; never white text on a near-white card; shared blue-purple gradients across styles are a failure.
 9. `donts` — hard constraints, not flavour: a no-gradient style gets no gradient anywhere (headline, badges, phase cards included); a no-cards style gets ruled sections; a don't-fill-the-page style (wabi-sabi) must not become a dense dashboard.
 10. `acceptance` — including the name-hidden test (below).
+11. `reference_source` — **查证来源必填（新风格强制）**: before defining a style that imitates a real product/brand, research that product's *current* interface (official help/docs, dated screenshots/reviews) and record source + check date (e.g. `2026-12 查证: <url/出处>, 界面结构…`). Memory/impression of an old version is a reference-state failure. 扩展新品牌风（如 WorkBuddy）第一步就是查它最新界面，不是凭印象画。
+12. `design_tokens` — **设计语言数值必填且分档（新风格强制）**: quantifiable numbers, not atmosphere words, written as `design_tokens: {desktop: "...", mobile: "..."}` — 两套数值，**禁止桌面数值直接缩放/硬塞手机** (2026-12-15 杨手机实测: 桌面输入框+44px黑圆发送钮塞进390 = 输入框巨大、发送钮大黑圈无箭头). 每档必填: 字号层级/字重/行高, 图标尺寸与图标-文字比例+间距, 间距系统, 圆角/边框, 图标线宽/填充, 颜色层级, hover/selected 态, 阅读列宽/段距; 对话类风格另必填 输入框高/圆角、发送钮视觉直径+命中区+箭头图标尺寸. Mobile hard ranges (checker-enforced): 正文 15–16px, 大标题 ≤28px, 行高 ≥1.6, 边距 14–20px, 输入框高 48–72px, 图标按钮**视觉直径 ≤40px 但命中区 ≥44px** (视觉小圆+透明命中区, 不许把命中区画成实心大圆), 发送钮必须有可见箭头 SVG. `tests/styles/<id>.json` `numericChecks` must include kinds `send-diameter`, `composer-height`, `mobile-body-font`, `arrow-icon` measured at 390 (plus desktop checks). Checker enforces all for new styles; original 25 grandfathered, must not be retro-broken.
 
 ## Execution state machine (mandatory, no skipping)
 
@@ -47,7 +49,7 @@ State flow, in order, each a hard gate:
 
 - **intake** — in: complete content (never pre-simplified) + one registry style + its definition file read in full. Out: intake record (style, content sections, count/hash, surface).
 - **brief** — in: intake record + best_for + donts. Out: six-item design brief incl. tiers 1180/768/390 and how it will be checked.
-- **reference** — in: `original_reference` + acceptance. Out: checklist mapping every original feature to a landing spot + neighbour confusion pairs.
+- **reference** — in: `original_reference` + `reference_source`（查证来源/日期，新风格必填）+ `design_tokens`（数值必填）+ acceptance. Out: checklist mapping every original feature to a landing spot + neighbour confusion pairs. No dated source, or design_tokens without numbers = fail here.
 - **layout** — in: `signature_layout`. Out: 1180/768/390 layout specs in this style's own structure + diff vs shared skeleton. Same DOM recoloured, generic mobile pill nav, or occluding dock = fail here.
 - **components** — in: `signature_components` + `components`. Out: component inventory with states + proof ≥1 signature component really interacts. Dead/text-only buttons = fail.
 - **typography** — in: display/body/mono/loading/chinese. Out: font-loading evidence + distinguishable Chinese evidence. Named-but-not-loaded fonts, all-Chinese-one-fallback = fail.
@@ -120,9 +122,22 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - Responsive in three tiers with style-specific forms (desktop sidebar / tablet icon rail / mobile style-own navigation), verified by switching width.
 - Every component defined with states; acceptance on real mobile width before delivery.
 
+## 蒸馏一个新风格 (distill a new style — core capability)
+
+看到别人设计好，想把那种感觉变成自己的？给 AI 一个**名字、网址或截图**，按下面确定性流程把风格蒸馏入库。判断力用在看懂风格，流程保证不糊弄：
+
+1. **输入**：风格名称 / 产品网址 / 界面截图（任一即可；有截图先量截图，有网址先打开看，只有名字先查）。
+2. **查证最新界面**（reference 硬门）：查该产品当前界面结构，`reference_source` 写出处+查证日期；凭印象画旧版 = 失败。
+3. **量设计语言数值**：字号层级/字重/行高、图标尺寸与图标-文字比例、间距系统、圆角边框、图标线宽/填充、颜色层级、hover/selected 态——写进 `design_tokens`，禁止氛围词。
+4. **写定义**：照 `_template.yaml` 填满 signature layer + execution 契约，registry 加一行；模仿风格不冒充官网、不放对方 logo。
+5. **做案例**：同内容完整案例（不简化），标志性布局/组件/动效，三档 1180/768/390。
+6. **测试**：`tests/styles/<id>.json` 含 signature + `numericChecks`≥3 断言数值真生效，跑通前端测试。
+7. **checker 入库**：`check_state_machine.py` exit 0 才算入库；走分支+PR+CI，人点头才合并。
+首批示范：GPT风格 / Claude风格 / Gemini风格（第26-28种）就是这样蒸馏出来的。
+
 ## Add a new style
 
-- Copy `styles/_template.yaml`, fill **every** field including the full signature layer and the `execution.states` input/output contract for every state, add one registry row. Do not edit SKILL.md or existing style files to add a style.
+- **First research the product's current interface** and record `reference_source` (source + date); then copy `styles/_template.yaml`, fill **every** field including `design_tokens` numeric values, the full signature layer and the `execution.states` contract, add one registry row, and add `numericChecks` (>=3) to its test config. Checker rejects new styles missing any of these. Do not edit SKILL.md or existing style files to add a style.
 - A new style whose definition is only colour tokens, or whose execution contract is generic copy-paste, is not finished. Test by running one full state-machine instance on an existing content model, then run the delivery checklist.
 
 ## Delivery checklist (per style, all must pass)
@@ -140,6 +155,7 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - [ ] Name-hidden test passes vs original and vs neighbouring styles.
 - [ ] Contrast script audit zero groups <4.5:1 across tiers/schemes/states/previews.
 - [ ] No occlusion, truncation, wrapping mess, horizontal overflow; mobile auto-tier; targets ≥44px in both dimensions.
+- [ ] Mobile tier uses its own `design_tokens.mobile` numbers (not desktop scaled): body ≤16px, title ≤28px, line-height ≥1.6, composer height/send visual diameter/arrow icon measured by numericChecks at 390; selector phone top description collapsed so case gets first screen.
 - [ ] Copy/checklist/width-switch interactions exercised; donts honoured everywhere.
 - [ ] Checked by opening 1180/768/390 and looking; unchecked items reported plainly, not implied passed.
 
