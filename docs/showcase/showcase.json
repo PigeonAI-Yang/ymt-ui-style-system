@@ -32,7 +32,7 @@
             521,
             312
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -59,7 +59,7 @@
             521,
             312
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -86,7 +86,7 @@
             521,
             312
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -113,7 +113,7 @@
             521,
             312
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -140,7 +140,7 @@
             521,
             312
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -167,7 +167,7 @@
             521,
             312
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         }
       ]
@@ -203,7 +203,7 @@
             572,
             343
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -230,7 +230,7 @@
             572,
             343
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -257,7 +257,7 @@
             344,
             536
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         }
       ]
@@ -288,7 +288,7 @@
             732,
             475
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         },
         {
@@ -315,7 +315,7 @@
             792,
             475
           ],
-          "radius": 10,
+          "radius": 4,
           "safe_margin": 14
         }
       ]
