@@ -322,8 +322,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 36,
-        "passed": 36,
+        "total": 38,
+        "passed": 38,
         "failed": 0
       }
     }

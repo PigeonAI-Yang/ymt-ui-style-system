@@ -1,9 +1,9 @@
 {
   "style": "claude",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T02:45:03.175Z",
-  "total": 35,
-  "passed": 35,
+  "ranAt": "2026-12-15T03:37:24.098Z",
+  "total": 37,
+  "passed": 37,
   "failed": 0,
   "results": [
     {
@@ -175,11 +175,25 @@
       "detail": "arrow 18x18 stroke=rgb(255, 255, 255)"
     },
     {
+      "id": "numeric-icon-distinct-iconHash",
+      "state": "icons",
+      "name": "设计数值: 发送图标与另两家不同形",
+      "pass": true,
+      "detail": "send icon hash=73cb2775b86360a8 distinct"
+    },
+    {
+      "id": "numeric-send-states-states",
+      "state": "components",
+      "name": "设计数值: 发送三态空/有字/生成中",
+      "pass": true,
+      "detail": "states empty=rgb(232, 201, 184) typed=rgb(193, 95, 60) gen=generating"
+    },
+    {
       "id": "mobile-first-screen",
       "state": "layout",
       "name": "390首屏不局促: 问候+输入框可见/标题≤2层/正文行高≥1.6",
       "pass": true,
-      "detail": "greetingTop=835 composerTop=648 heads=0 body=15/24.75"
+      "detail": "greetingTop=358 composerTop=648 heads=0 body=15/24.75"
     },
     {
       "id": "checklist-toggle",

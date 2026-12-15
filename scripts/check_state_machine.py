@@ -431,6 +431,42 @@ def check(style, evidence_path, ci=False):
             if val is None or not ok(val):
                 gate.fail("reference", f"design_tokens.mobile {label}="
                           f"{val} outside guardrail range {want}")
+        # Icon guardrail (2026-12-15): brand icons must not be same-shape.
+        icon_sys = str(spec.get("icon_system") or "")
+        for kw in ("线宽", "端点", "特征"):
+            if kw not in icon_sys or not ("描边" in icon_sys or "填充" in icon_sys):
+                gate.fail("icons", f"icon_system must state 线宽/端点/描边或填充/特征形状; missing {kw}")
+                break
+        send_path = str(spec.get("send_icon_path") or "").strip()
+        if not send_path:
+            gate.fail("icons", "send_icon_path missing: record the send icon SVG path")
+        else:
+            for other in ("chatgpt", "claude", "gemini"):
+                if other == style:
+                    continue
+                op = SKILL_ROOT / "styles" / f"{other}.yaml"
+                if op.is_file():
+                    ospec = load_yaml(op) or {}
+                    opath = str(ospec.get("send_icon_path") or "").strip()
+                    if opath and opath == send_path:
+                        gate.fail("icons", f"send icon same shape as {other} (identical path, colour-only diff = fail)")
+        # Send-control signature fingerprint: colour-only diff = same mould.
+        ctrl = str(spec.get("send_control") or "")
+        for kw in ("形状", "视觉直径", "空态", "有字态", "生成中态", "线宽", "比例", "出现时机"):
+            if kw not in ctrl:
+                gate.fail("icons", f"send_control signature missing {kw} (shape/diameter/three states/line width/ratio/timing required)")
+                break
+        def _fp(c):
+            # fingerprint without colours: shape+diameter+line width+ratio+timing
+            return re.sub(r"#[0-9a-fA-F]{3,8}|黑圆|陶土[^,;]*|蓝圆|灰圆|白箭头|白方块", "", c)
+        if ctrl:
+            for other in ("chatgpt", "claude", "gemini"):
+                if other == style: continue
+                op = SKILL_ROOT / "styles" / f"{other}.yaml"
+                if op.is_file():
+                    octrl = str((load_yaml(op) or {}).get("send_control") or "")
+                    if octrl and _fp(ctrl) == _fp(octrl):
+                        gate.fail("icons", f"send control same mould as {other} (only colour differs)")
         cfgp = SKILL_ROOT / "tests" / "styles" / f"{style}.json"
         try:
             cfg = json.loads(cfgp.read_text(encoding="utf-8"))
@@ -439,7 +475,7 @@ def check(style, evidence_path, ci=False):
         ncs = cfg.get("numericChecks") or []
         kinds = {str(n.get("kind") or "") for n in ncs}
         need_kinds = {"send-diameter", "composer-height",
-                      "mobile-body-font", "arrow-icon"}
+                      "mobile-body-font", "arrow-icon", "icon-distinct", "send-states"}
         if not need_kinds.issubset(kinds):
             gate.fail("render", "numericChecks must include kinds "
                       f"{sorted(need_kinds)} measured at 390; "
@@ -457,8 +493,8 @@ def check(style, evidence_path, ci=False):
                     numeric_pass = [r for r in data.get("results", [])
                                     if str(r.get("id","")).startswith("numeric-")
                                     and r.get("pass")]
-                    if len(numeric_pass) < 4:
-                        gate.fail("render", "test results lack >=4 passing "
+                    if len(numeric_pass) < 6:
+                        gate.fail("render", "test results lack >=6 passing "
                                   "numeric-* cases (design numbers not "
                                   "proven in computed styles)")
                 except Exception:

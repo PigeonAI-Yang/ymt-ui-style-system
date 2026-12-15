@@ -62,6 +62,7 @@ typography:
 material: 填材质做法,如皮革颗粒SVG滤镜/玻璃折射边缘/手绘抖动线/黏土内高光体积;纯色风格写明无材质及理由
 
 # 图标系统:本风格自己的SVG图标语言
+send_icon_path: 填发送图标SVG path原文(品牌风必填,checker与已入库品牌比对同形fail)
 icon_system: 填网格/描边或填充/处理方式,如24px网格描边双态;禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充
 
 components:

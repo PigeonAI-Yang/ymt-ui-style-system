@@ -50,7 +50,9 @@ design_tokens:
   mobile: "正文15px/400/行高1.65;大标题25px/500/1.3;边距16px;图标20px线宽1.8,图标文字比20:15间距8px;间距4/8/12/16;输入框高56px圆角28px;发送钮视觉36px命中44px箭头18px;chips高44px圆角22px;hover底#e8f0fe选中#d3e3fd"
 reference_source: '2026-12 查证: 2026-10-30实机界面确认+2026-12-14指南(侧栏搜索新对话库图片已排程笔记本,+工具Canvas/Deep
   Research,模型思考选择,临时聊天)'
-icon_system: 蓝紫渐变填充SVG星形+细线功能图标;禁止文字/emoji图标,禁止对方logo
+icon_system: Gemini图标语言:24网格,线宽2.6px粗描边圆角端点round cap,Material Symbols式圆润;特征形状=短粗上箭头(非纸飞机)+四角星渐变,加号粗圆端,麦克风填充胶囊,搜索粗描边;禁止对方logo
+send_icon_path: "M12 19V7M7 12l5-5 5 5"
+send_control: "形状圆形;视觉直径36px;空态无发送钮只麦克风, 有字态蓝#4285f4圆白上箭头, 生成中态蓝圆白方块;箭头短粗上箭头线宽2.6px圆端,箭头/按钮比例18:36;出现时机打字后麦克风切换发送"
 components:
   card: 白面大圆角轻蓝影
   button: 蓝紫渐变胶囊白字

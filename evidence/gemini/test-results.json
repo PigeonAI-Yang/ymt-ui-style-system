@@ -1,9 +1,9 @@
 {
   "style": "gemini",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T02:49:54.921Z",
-  "total": 36,
-  "passed": 36,
+  "ranAt": "2026-12-15T03:40:30.543Z",
+  "total": 38,
+  "passed": 38,
   "failed": 0,
   "results": [
     {
@@ -130,7 +130,7 @@
       "state": "motion",
       "name": "标志性动效计算样式",
       "pass": true,
-      "detail": "transitionDuration=0.24s, 0.24s"
+      "detail": "transitionDuration=0.24s, 0.24s, 0.15s"
     },
     {
       "id": "numeric-.gemini-composer-borderRadius",
@@ -180,6 +180,20 @@
       "name": "设计数值: 发送箭头图标存在",
       "pass": true,
       "detail": "arrow 18x18 stroke=rgb(255, 255, 255)"
+    },
+    {
+      "id": "numeric-icon-distinct-iconHash",
+      "state": "icons",
+      "name": "设计数值: 发送图标与另两家不同形",
+      "pass": true,
+      "detail": "send icon hash=b4bd22b9d394c681 distinct"
+    },
+    {
+      "id": "numeric-send-states-states",
+      "state": "components",
+      "name": "设计数值: 发送三态空/有字/生成中",
+      "pass": true,
+      "detail": "states empty=rgb(211, 227, 253) typed=rgb(66, 133, 244) gen=generating"
     },
     {
       "id": "mobile-first-screen",

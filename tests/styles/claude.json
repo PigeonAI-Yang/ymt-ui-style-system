@@ -128,6 +128,28 @@
       "property": "arrow",
       "width": 390,
       "state": "icons"
+    },
+    {
+      "name": "发送图标与另两家不同形",
+      "kind": "icon-distinct",
+      "selector": ".claude-send",
+      "property": "iconHash",
+      "hash": "73cb2775b86360a8",
+      "notHashes": [
+        "d697763d49ef217f",
+        "b4bd22b9d394c681"
+      ],
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送三态空/有字/生成中",
+      "kind": "send-states",
+      "selector": ".claude-send",
+      "input": ".claude-composer input",
+      "property": "states",
+      "width": 390,
+      "state": "components"
     }
   ],
   "mobile": {

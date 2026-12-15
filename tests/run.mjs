@@ -226,6 +226,34 @@ for (const nc of cfg.numericChecks || []) {
         assert(m.stroke && m.stroke !== 'none', `arrow stroke invisible: ${m.stroke}`);
         return `arrow ${m.w}x${m.h} stroke=${m.stroke}`;
       }
+      if (nc.kind === 'icon-distinct') {
+        const crypto = await import('node:crypto');
+        const d = await fp(page).locator(nc.selector).first().evaluate(e => {
+          const paths=[...e.querySelectorAll('svg path')].map(p=>p.getAttribute('d')||'');
+          return paths.join('|');
+        });
+        const hash = crypto.createHash('sha256').update(d).digest('hex').slice(0,16);
+        assert(d, 'send icon path empty');
+        assert(!(nc.notHashes||[]).includes(hash), `send icon hash ${hash} same as another brand style`);
+        assert(hash === nc.hash, `send icon hash ${hash} != expected ${nc.hash} (icon changed without updating guardrail)`);
+        return `send icon hash=${hash} distinct`;
+      }
+      if (nc.kind === 'send-states') {
+        const loc = fp(page).locator(nc.selector).first();
+        const snap = () => loc.evaluate(e => { const f=e.querySelector('.send-face')||e; const cs=getComputedStyle(f);
+          return {state:e.dataset.state||'', bg:cs.backgroundColor, op:cs.opacity, disp:cs.display,
+            d:(e.querySelector('svg path')||{}).getAttribute?.('d')||''}; });
+        const empty = await snap();
+        await fp(page).locator(nc.input).first().fill('测试三态');
+        await page.waitForTimeout(250);
+        const typed = await snap();
+        await loc.click(); await page.waitForTimeout(250);
+        const gen = await snap();
+        assert(empty.state==='empty' && typed.state==='typed', `send states empty/typed wrong: ${JSON.stringify({empty,typed})}`);
+        assert(gen.state==='generating', `send generating state wrong: ${JSON.stringify(gen)}`);
+        assert(empty.bg!==typed.bg || empty.op!==typed.op || empty.disp!==typed.disp, 'empty vs typed send look identical');
+        return `states empty=${empty.bg} typed=${typed.bg} gen=${gen.state}`;
+      }
       const v = await fp(page).locator(nc.selector).first().evaluate((e, pr) => {
         if (pr === 'width' || pr === 'height') return Math.round(e.getBoundingClientRect()[pr]) + 'px';
         return getComputedStyle(e)[pr];

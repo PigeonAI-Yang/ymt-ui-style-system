@@ -127,6 +127,28 @@
       "property": "arrow",
       "width": 390,
       "state": "icons"
+    },
+    {
+      "name": "发送图标与另两家不同形",
+      "kind": "icon-distinct",
+      "selector": ".gpt-send",
+      "property": "iconHash",
+      "hash": "d697763d49ef217f",
+      "notHashes": [
+        "73cb2775b86360a8",
+        "b4bd22b9d394c681"
+      ],
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送三态空/有字/生成中",
+      "kind": "send-states",
+      "selector": ".gpt-send",
+      "input": ".gpt-composer input",
+      "property": "states",
+      "width": 390,
+      "state": "components"
     }
   ],
   "mobile": {
