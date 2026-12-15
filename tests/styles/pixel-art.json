@@ -49,5 +49,128 @@
       "selector": "[data-sig-status]",
       "textIncludes": "关卡三"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "像素条填充循环",
+      "kind": "loop",
+      "trigger": {
+        "type": "none"
+      },
+      "target": ".pixel-bar",
+      "property": "backgroundPositionX",
+      "width": 1180,
+      "windowMs": 1300,
+      "expect": {
+        "durationMs": [
+          700,
+          1600
+        ],
+        "overshoot": [
+          0,
+          13
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现1.2s steps(6) alternate background-position 0->26px量测后定区间(实测峰值时长1056/1098ms,range13px,离散值13/8.667/4.333/0中间位置2;steps离散跳变是像素签名,中间位置按离散档计)"
+    },
+    {
+      "name": "关卡菜单选中底色步进",
+      "trigger": {
+        "type": "click",
+        "selector": ".pixel-menu button[data-sig-choice=\"accept\"]"
+      },
+      "target": ".pixel-menu button[data-sig-choice=\"accept\"]",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.24s steps(4) background-color量测后定区间(修复前选中仅边框/字色瞬变,补选中底色#123524+steps过渡后复测)"
+    },
+    {
+      "name": "清单勾选进度条",
+      "trigger": {
+        "type": "click",
+        "selector": ".fp-checklist li"
+      },
+      "target": ".fp-cp-fill",
+      "property": "width",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          700
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.45s width ease量测后定区间(实测366/364ms,中间位置22)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "关卡菜单按钮",
+      "selector": ".pixel-menu button[data-sig-choice=\"rules\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约21ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".pixel-bar"
 }

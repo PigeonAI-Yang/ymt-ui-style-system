@@ -94,6 +94,7 @@ motion:
   bar_expand: true
   count_up: true
   rule: 动效按本定义执行;尊重prefers-reduced-motion;无JS时内容完整可见
+  guardrail: tests配置必填motionChecks>=2(逐帧采样量时长/曲线/过冲,阈值先量后定带source)+interactionMatrix>=3控件(声明状态真操作)+perfBudget+回归基线;muse起checker强制
 
 readability:
   min_body_size_mobile: 14px

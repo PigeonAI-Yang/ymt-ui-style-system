@@ -1,0 +1,23 @@
+{
+  "style": "y2k",
+  "screenshotHash": "c5394f0e597013ec",
+  "motion": [
+    {
+      "name": "星芒闪烁循环",
+      "durationMs": 2248,
+      "intermediates": 39
+    },
+    {
+      "name": "果冻按钮按压回弹",
+      "durationMs": 66,
+      "intermediates": 7
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 363,
+      "intermediates": 7
+    }
+  ],
+  "updatedAt": "2026-12-15T11:17:53.692Z",
+  "reason": "initial baseline"
+}

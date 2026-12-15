@@ -164,7 +164,8 @@
         "尊重prefers-reduced-motion"
       ],
       "outputs_produced": [
-        "motion_inventory: 弹簧滑动蓝底过程逐帧采样(spring-animation-process用例,原始数据spring-samples.json): 真实点击切换到三段流程, rAF采样18帧, ty 54->203.74->309.47->过冲328.32->326.52->319.62->318, 行程264px, 5个不同中间位置, 单调趋近至峰值, 过冲10.32px, 终态与目标行对齐误差0px; hover微抬2px, reduced-motion关闭过渡内容完整"
+        "motion_inventory: 弹簧滑动蓝底过程逐帧采样(spring-animation-process用例,原始数据spring-samples.json): 真实点击切换到三段流程, rAF采样18帧, ty 54->203.74->309.47->过冲328.32->326.52->319.62->318, 行程264px, 5个不同中间位置, 单调趋近至峰值, 过冲10.32px, 终态与目标行对齐误差0px; hover微抬2px, reduced-motion关闭过渡内容完整",
+        "动画护栏第1批(2026-12-15): motionChecks3条逐帧采样(选中蓝底弹簧294ms/过冲7.3px/中间3,搜索聚焦81ms/中间2,清单进度347ms/中间6)+interactionMatrix4控件+perfBudget(maxFrame145ms)+regression基线;真问题:主按钮/复制钮按压无transition瞬间切换,已补.15s ease"
       ],
       "checked_at_widths": [
         1180,
@@ -172,7 +173,10 @@
         390
       ],
       "evidence_files": [
-        "spring-samples.json"
+        "spring-samples.json",
+        "motion-samples.json",
+        "interaction-matrix.json",
+        "regression/baseline.json"
       ]
     },
     {
@@ -386,8 +390,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 30,
-        "passed": 30,
+        "total": 40,
+        "passed": 40,
         "failed": 0
       },
       "waivers": [

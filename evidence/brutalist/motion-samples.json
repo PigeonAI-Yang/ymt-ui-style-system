@@ -1,0 +1,221 @@
+{
+  "style": "brutalist",
+  "ranAt": "2026-12-15T11:46:52.587Z",
+  "checks": [
+    {
+      "name": "跑马灯横滚循环",
+      "samples": 103,
+      "start": -59.115,
+      "end": -118.228,
+      "range": 59.113,
+      "intermediates": 97,
+      "durationMs": 3404,
+      "overshoot": 0,
+      "slopeRatio": 67.65,
+      "maxFrameMs": 18,
+      "longFrames": 0,
+      "fps": 61
+    },
+    {
+      "name": "粗野按钮hover硬跳",
+      "samples": 29,
+      "start": 0,
+      "end": 2,
+      "range": 2,
+      "intermediates": 0,
+      "durationMs": 0,
+      "overshoot": 0,
+      "slopeRatio": null,
+      "maxFrameMs": 19,
+      "longFrames": 0,
+      "fps": 63
+    },
+    {
+      "name": "粗野按钮按压硬切",
+      "samples": [
+        {
+          "t": 5,
+          "v": 0
+        },
+        {
+          "t": 22,
+          "v": 0
+        },
+        {
+          "t": 38,
+          "v": 0
+        },
+        {
+          "t": 57,
+          "v": 2
+        },
+        {
+          "t": 71,
+          "v": 4
+        },
+        {
+          "t": 88,
+          "v": 4
+        },
+        {
+          "t": 105,
+          "v": 4
+        },
+        {
+          "t": 121,
+          "v": 4
+        },
+        {
+          "t": 138,
+          "v": 4
+        },
+        {
+          "t": 155,
+          "v": 4
+        },
+        {
+          "t": 171,
+          "v": 4
+        },
+        {
+          "t": 188,
+          "v": 4
+        },
+        {
+          "t": 205,
+          "v": 4
+        },
+        {
+          "t": 221,
+          "v": 4
+        },
+        {
+          "t": 238,
+          "v": 4
+        },
+        {
+          "t": 255,
+          "v": 4
+        },
+        {
+          "t": 271,
+          "v": 4
+        },
+        {
+          "t": 288,
+          "v": 4
+        },
+        {
+          "t": 305,
+          "v": 4
+        },
+        {
+          "t": 321,
+          "v": 4
+        },
+        {
+          "t": 338,
+          "v": 4
+        },
+        {
+          "t": 355,
+          "v": 4
+        },
+        {
+          "t": 371,
+          "v": 4
+        },
+        {
+          "t": 388,
+          "v": 4
+        },
+        {
+          "t": 405,
+          "v": 4
+        },
+        {
+          "t": 421,
+          "v": 4
+        },
+        {
+          "t": 438,
+          "v": 4
+        },
+        {
+          "t": 455,
+          "v": 4
+        },
+        {
+          "t": 471,
+          "v": 4
+        }
+      ],
+      "start": 0,
+      "end": 4,
+      "range": 4,
+      "intermediates": 1,
+      "durationMs": 14,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 19,
+      "longFrames": 0,
+      "fps": 63
+    }
+  ],
+  "attempts": [
+    {
+      "name": "跑马灯横滚循环",
+      "attempt": 1,
+      "summary": {
+        "name": "跑马灯横滚循环",
+        "samples": 103,
+        "start": -59.115,
+        "end": -118.228,
+        "range": 59.113,
+        "intermediates": 97,
+        "durationMs": 3404,
+        "overshoot": 0,
+        "slopeRatio": 67.65,
+        "maxFrameMs": 18,
+        "longFrames": 0,
+        "fps": 61
+      }
+    },
+    {
+      "name": "粗野按钮hover硬跳",
+      "attempt": 1,
+      "summary": {
+        "name": "粗野按钮hover硬跳",
+        "samples": 29,
+        "start": 0,
+        "end": 2,
+        "range": 2,
+        "intermediates": 0,
+        "durationMs": 0,
+        "overshoot": 0,
+        "slopeRatio": null,
+        "maxFrameMs": 19,
+        "longFrames": 0,
+        "fps": 63
+      }
+    },
+    {
+      "name": "粗野按钮按压硬切",
+      "attempt": 1,
+      "summary": {
+        "name": "粗野按钮按压硬切",
+        "samples": 29,
+        "start": 0,
+        "end": 4,
+        "range": 4,
+        "intermediates": 1,
+        "durationMs": 14,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 19,
+        "longFrames": 0,
+        "fps": 63
+      }
+    }
+  ]
+}

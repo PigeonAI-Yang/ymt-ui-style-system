@@ -1,0 +1,237 @@
+{
+  "style": "swiss",
+  "ranAt": "2026-12-15T12:00:27.055Z",
+  "checks": [
+    {
+      "name": "显示网格按钮hover红切",
+      "samples": 33,
+      "start": 0,
+      "end": 84,
+      "range": 84,
+      "intermediates": 2,
+      "durationMs": 33,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 18,
+      "longFrames": 0,
+      "fps": 61
+    },
+    {
+      "name": "网格显形选中反白",
+      "samples": 33,
+      "start": 0,
+      "end": 255,
+      "range": 255,
+      "intermediates": 2,
+      "durationMs": 33,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 17,
+      "longFrames": 0,
+      "fps": 61
+    },
+    {
+      "name": "显示网格按钮按压深红",
+      "samples": [
+        {
+          "t": 15,
+          "v": 0
+        },
+        {
+          "t": 31,
+          "v": 0
+        },
+        {
+          "t": 49,
+          "v": 0
+        },
+        {
+          "t": 65,
+          "v": 24
+        },
+        {
+          "t": 81,
+          "v": 48.667
+        },
+        {
+          "t": 98,
+          "v": 72.667
+        },
+        {
+          "t": 115,
+          "v": 72.667
+        },
+        {
+          "t": 131,
+          "v": 72.667
+        },
+        {
+          "t": 148,
+          "v": 72.667
+        },
+        {
+          "t": 165,
+          "v": 72.667
+        },
+        {
+          "t": 181,
+          "v": 72.667
+        },
+        {
+          "t": 198,
+          "v": 72.667
+        },
+        {
+          "t": 215,
+          "v": 72.667
+        },
+        {
+          "t": 231,
+          "v": 72.667
+        },
+        {
+          "t": 248,
+          "v": 72.667
+        },
+        {
+          "t": 265,
+          "v": 72.667
+        },
+        {
+          "t": 281,
+          "v": 72.667
+        },
+        {
+          "t": 298,
+          "v": 72.667
+        },
+        {
+          "t": 315,
+          "v": 72.667
+        },
+        {
+          "t": 331,
+          "v": 72.667
+        },
+        {
+          "t": 348,
+          "v": 72.667
+        },
+        {
+          "t": 365,
+          "v": 72.667
+        },
+        {
+          "t": 381,
+          "v": 72.667
+        },
+        {
+          "t": 398,
+          "v": 72.667
+        },
+        {
+          "t": 415,
+          "v": 72.667
+        },
+        {
+          "t": 431,
+          "v": 72.667
+        },
+        {
+          "t": 448,
+          "v": 72.667
+        },
+        {
+          "t": 465,
+          "v": 72.667
+        },
+        {
+          "t": 481,
+          "v": 72.667
+        },
+        {
+          "t": 498,
+          "v": 72.667
+        },
+        {
+          "t": 515,
+          "v": 72.667
+        },
+        {
+          "t": 531,
+          "v": 72.667
+        },
+        {
+          "t": 548,
+          "v": 72.667
+        }
+      ],
+      "start": 0,
+      "end": 72.667,
+      "range": 72.667,
+      "intermediates": 2,
+      "durationMs": 33,
+      "overshoot": 0,
+      "slopeRatio": 0,
+      "maxFrameMs": 18,
+      "longFrames": 0,
+      "fps": 61
+    }
+  ],
+  "attempts": [
+    {
+      "name": "显示网格按钮hover红切",
+      "attempt": 1,
+      "summary": {
+        "name": "显示网格按钮hover红切",
+        "samples": 33,
+        "start": 0,
+        "end": 84,
+        "range": 84,
+        "intermediates": 2,
+        "durationMs": 33,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 18,
+        "longFrames": 0,
+        "fps": 61
+      }
+    },
+    {
+      "name": "网格显形选中反白",
+      "attempt": 1,
+      "summary": {
+        "name": "网格显形选中反白",
+        "samples": 33,
+        "start": 0,
+        "end": 255,
+        "range": 255,
+        "intermediates": 2,
+        "durationMs": 33,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 17,
+        "longFrames": 0,
+        "fps": 61
+      }
+    },
+    {
+      "name": "显示网格按钮按压深红",
+      "attempt": 1,
+      "summary": {
+        "name": "显示网格按钮按压深红",
+        "samples": 33,
+        "start": 0,
+        "end": 72.667,
+        "range": 72.667,
+        "intermediates": 2,
+        "durationMs": 33,
+        "overshoot": 0,
+        "slopeRatio": 0,
+        "maxFrameMs": 18,
+        "longFrames": 0,
+        "fps": 61
+      }
+    }
+  ]
+}

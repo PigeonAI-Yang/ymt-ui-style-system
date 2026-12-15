@@ -44,5 +44,128 @@
       "classIncludes": "sig-on",
       "textIncludes": "金线已展开"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "金线扇形描边展开",
+      "trigger": {
+        "type": "click",
+        "selector": ".deco-btn[data-sig-toggle]"
+      },
+      "target": ".deco-fan path",
+      "property": "strokeDashoffset",
+      "width": 1180,
+      "windowMs": 1600,
+      "expect": {
+        "durationMs": [
+          500,
+          1100
+        ],
+        "overshoot": [
+          0,
+          1
+        ],
+        "minIntermediates": 10
+      },
+      "source": "推定: 无动画录屏样本,按定义金线描边展开量测(补前dashoffset 0到0为死过渡仅瞬时辉光;改默认300半展开到0的1s ease真过渡,实测783/784ms中间位置47)"
+    },
+    {
+      "name": "展开按钮hover金底",
+      "trigger": {
+        "type": "hover",
+        "selector": ".deco-btn[data-sig-toggle]"
+      },
+      "target": ".deco-btn[data-sig-toggle]",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          120,
+          400
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 5
+      },
+      "source": "推定: 无动画录屏样本,按现实现background-color .3s ease量测(实测233/233ms中间位置14过冲0)"
+    },
+    {
+      "name": "展开按钮按压深金",
+      "trigger": {
+        "type": "press",
+        "selector": ".deco-btn[data-sig-toggle]"
+      },
+      "target": ".deco-btn[data-sig-toggle]",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          120,
+          400
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 5
+      },
+      "source": "推定: 无动画录屏样本,补active深金后量测(补前active与hover同形且规则被hover覆盖;实测233/233ms中间位置14)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "展开金线按钮",
+      "selector": ".deco-btn[data-sig-toggle]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约21ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".deco-fan path"
 }

@@ -157,14 +157,19 @@
       ],
       "outputs_produced": [
         "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
-        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡",
+        "动画护栏(2026-12-15补): motionChecks3(Issue行hover133ms/命令面板入口hover133ms/清单进度367ms)+matrix4控件+perf maxFrame17ms minFps60; 真问题: cmdk-open原无hover态、cmdk打开无淡入,已修选择器; motion-samples.json/interaction-matrix.json/regression/baseline.json 已生成, reduced-motion关停且内容可见, perf门槛通过"
       ],
       "checked_at_widths": [
         1180,
         768,
         390
       ],
-      "evidence_files": []
+      "evidence_files": [
+        "motion-samples.json",
+        "interaction-matrix.json",
+        "regression/baseline.json"
+      ]
     },
     {
       "state": "render",
@@ -283,7 +288,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(linear-dark): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 26/26 全过, 证据包齐全交付"
+        "前端测试 36/36 全过(含动画护栏motion/matrix/perf/regression), 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -306,8 +311,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 26,
-        "passed": 26,
+        "total": 36,
+        "passed": 36,
         "failed": 0
       }
     }

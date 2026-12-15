@@ -28,6 +28,8 @@ const outDir = path.resolve(opt('--out', path.join(skillRoot, 'evidence', style)
 const cfgPath = path.join(here, 'styles', `${style}.json`);
 if (!fs.existsSync(cfgPath)) { console.error(`No per-style test config: ${cfgPath}. Add tests/styles/${style}.json first (signature selectors/search/window buttons/fonts).`); process.exit(2); }
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+const onlyPrefixes=(opt('--only','')||'').split(',').filter(Boolean);
+const updateBaseline=args.includes('--update-baseline');
 fs.mkdirSync(outDir, { recursive: true });
 
 const exe = process.env.CHROMIUM_PATH || process.env.PUPPETEER_EXECUTABLE_PATH ||
@@ -39,6 +41,7 @@ function record(id, state, name, pass, detail) {
   console.log(`${pass ? 'PASS' : 'FAIL'} [${state}] ${id} ${name}${detail ? ' — ' + detail : ''}`);
 }
 async function check(id, state, name, fn) {
+  if (onlyPrefixes.length && !onlyPrefixes.some(p=>id.startsWith(p))) return;
   try { const d = await fn(); record(id, state, name, true, d); }
   catch (e) { record(id, state, name, false, e.message); }
 }
@@ -508,6 +511,165 @@ if (cfg.spring) await check('spring-animation-process', 'motion', '弹簧选中�
     return `samples=${s.length} travel=${summary.travel}px intermediates=${intermediates.length} overshoot=${overshoot}px monotonicToPeak=${monotonicToPeak} finalDelta=${data.finalDelta.dx},${data.finalDelta.dy} active=${data.activeText} raw=spring-samples.json`;
   } finally { await ctx.close(); }
 });
+
+
+// ---------- motion guardrail: generic per-frame sampler + matrix + perf + regression ----------
+// Generalised from the macOS spring sampler: real trigger, rAF sampling,
+// measured duration/curve/overshoot/frame intervals. Declaring a transition
+// in CSS is not evidence it moves; an instant swap yields 0 intermediates.
+const motionSummaries=[]; const matrixResults=[]; const motionAttempts=[];
+async function sampleMotion(page, mc){
+  const windowMs = mc.windowMs || Math.min(2000,(mc.expect?.durationMs?.[1]||400)*2+300);
+  await page.evaluate(({sel,prop,windowMs})=>{
+    const el=document.querySelector(`#fpWrapPage .fp ${sel}`);
+    window.__motionSamples=[]; const t0=performance.now();
+    const val=()=>{const cs=getComputedStyle(el);
+      if(prop==='transformY') return new DOMMatrixReadOnly(cs.transform).f;
+      if(prop==='transformX') return new DOMMatrixReadOnly(cs.transform).e;
+      if(prop==='scale') return new DOMMatrixReadOnly(cs.transform).a;
+      // shadowX: x-offset of the first box-shadow layer (neumorphism
+      // raised->inset flip). Inset/outset layers do not interpolate, so a
+      // discrete flip yields 0 intermediates and fails as it should.
+      if(prop==='shadowX'){const m=cs.boxShadow.match(/(-?[\d.]+)px/);return m?parseFloat(m[1]):0;}
+      if(prop==='opacity') return parseFloat(cs.opacity);
+      if(prop==='width') return el.getBoundingClientRect().width;
+      if(prop==='backgroundColor'){const m=cs.backgroundColor.match(/[\d.]+/g).map(Number);const a=m.length>3?m[3]:1;return ((m[0]+m[1]+m[2])/3)*a+255*(1-a);}
+      return parseFloat(cs[prop])||0;};
+    const tick=()=>{window.__motionSamples.push({t:Math.round(performance.now()-t0),v:Math.round(val()*1000)/1000});
+      if(performance.now()-t0<windowMs) requestAnimationFrame(tick);};
+    requestAnimationFrame(tick);
+  },{sel:mc.target,prop:mc.property,windowMs});
+  const trig=mc.trigger||{type:'none'};
+  if(trig.type==='type') await fp(page).locator(trig.selector).first().fill(trig.text||'你好');
+  else if(trig.type==='click'){const el=fp(page).locator(trig.selector).first();await el.scrollIntoViewIfNeeded();await el.click();}
+  else if(trig.type==='hover'){const el=fp(page).locator(trig.selector).first();await el.scrollIntoViewIfNeeded();await el.hover();}
+  else if(trig.type==='press'){const el=fp(page).locator(trig.selector).first();await el.scrollIntoViewIfNeeded();const b=await el.boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();}
+  await page.waitForTimeout(windowMs+150);
+  if(trig.type==='press') await page.mouse.up();
+  const samples=await page.evaluate(()=>window.__motionSamples||[]);
+  const vs=samples.map(x=>x.v), start=vs[0], end=vs[vs.length-1];
+  const range=Math.max(...vs)-Math.min(...vs);
+  const intermediates=[...new Set(vs.map(v=>Math.round(v*200)/200))].filter(v=>Math.abs(v-start)>range*0.02&&Math.abs(v-end)>range*0.02);
+  let durationMs=null;
+  if(mc.kind==='loop'){const peak=samples.reduce((a,x)=>Math.abs(x.v-start)>Math.abs(a.v-start)?x:a,samples[0]);durationMs=peak.t*2;}
+  else{const first=samples.find(x=>Math.abs(x.v-start)>range*0.02);
+    const settle=samples.find((x,i)=>i>0&&Math.abs(x.v-end)<=Math.max(range*0.02,0.01)&&samples.slice(i,i+3).every(y=>Math.abs(y.v-end)<=Math.max(range*0.02,0.01)));
+    if(first&&settle) durationMs=settle.t-first.t;}
+  const dir=Math.sign(end-start)||1;
+  const overshoot=Math.round(Math.max(0,...vs.map(v=>dir*(v-end)))*1000)/1000;
+  const gaps=samples.slice(1).map((x,i)=>x.t-samples[i].t);
+  // curve: progress in first vs last third of measured duration
+  let slopeRatio=null;
+  if(durationMs&&range>0){const tEnd=(samples.find(x=>Math.abs(x.v-start)>range*0.02)?.t||0)+durationMs;
+    const at=f=>{const x=samples.reduce((a,y)=>Math.abs(y.t-f*tEnd)<Math.abs(a.t-f*tEnd)?y:a,samples[0]);return Math.abs(x.v-start)/range;};
+    const p1=at(1/3),p2=at(2/3); slopeRatio=Math.round((p1/Math.max(1-p2,0.01))*100)/100;}
+  const summary={name:mc.name,samples:samples.length,start,end,range:Math.round(range*1000)/1000,
+    intermediates:intermediates.length,durationMs,overshoot,slopeRatio,
+    maxFrameMs:gaps.length?Math.max(...gaps):0,longFrames:gaps.filter(g=>g>100).length,
+    fps:Math.round(samples.length/(windowMs/1000))};
+  return {summary,samples};
+}
+function assertMotion(mc,sum){
+  const ex=mc.expect||{};
+  assert(sum.samples>=8,`only ${sum.samples} frames sampled`);
+  assert(sum.range>0.001,`no motion observed range=${sum.range} (instant swap / dead transition?)`);
+  assert(sum.intermediates>=(ex.minIntermediates??3),`intermediates=${sum.intermediates} < ${ex.minIntermediates??3}: animation process not observed`);
+  if(ex.durationMs) assert(sum.durationMs!==null&&sum.durationMs>=ex.durationMs[0]&&sum.durationMs<=ex.durationMs[1],
+    `measured duration=${sum.durationMs}ms outside ${ex.durationMs[0]}-${ex.durationMs[1]}ms`);
+  if(ex.overshoot) assert(sum.overshoot>=ex.overshoot[0]&&sum.overshoot<=ex.overshoot[1],
+    `overshoot=${sum.overshoot} outside ${ex.overshoot[0]}-${ex.overshoot[1]}`);
+  if(ex.curve==='ease-out') assert(sum.slopeRatio>1.2,`curve not ease-out slopeRatio=${sum.slopeRatio}`);
+  if(ex.curve==='linear') assert(sum.slopeRatio>=0.6&&sum.slopeRatio<=1.7,`curve not linear slopeRatio=${sum.slopeRatio}`);
+  if(ex.curve==='ease-in-out') assert(sum.slopeRatio>=0.5&&sum.slopeRatio<=2.2,`curve not ease-in-out slopeRatio=${sum.slopeRatio}`);
+}
+for(const mc of cfg.motionChecks||[]){
+  await check(`motion-${mc.name}`,'motion',`动画逐帧采样: ${mc.name}`,async()=>{
+    let lastErr,attempts=[];
+    for(let attempt=1;attempt<=2;attempt++){
+      const {ctx,page}=await openCase(mc.width||1180);
+      try{await page.waitForTimeout(400);
+        await fp(page).locator(mc.target).first().evaluate(e=>e.scrollIntoView({block:'center'})); await page.waitForTimeout(250);
+        const {summary,samples}=await sampleMotion(page,mc);
+        attempts.push({attempt,summary}); motionAttempts.push({name:mc.name,attempt,summary});
+        fs.writeFileSync(path.join(outDir,'motion-samples.json'),JSON.stringify({style,ranAt:new Date().toISOString(),checks:motionSummaries.concat([{...summary,samples}]),attempts:motionAttempts},null,2)+'\n');
+        assertMotion(mc,summary);
+        motionSummaries.push(summary);
+        return `duration=${summary.durationMs}ms intermediates=${summary.intermediates} range=${summary.range} overshoot=${summary.overshoot} slope=${summary.slopeRatio} maxFrame=${summary.maxFrameMs}ms attempts=${attempt}`;
+      }catch(e){lastErr=e;}finally{await ctx.close();}
+    }
+    throw lastErr;
+  });
+}
+if((cfg.motionChecks||[]).length){
+  await check('motion-reduced','motion','reduced-motion: 动画关停且内容可见',async()=>{
+    const {ctx,page}=await openCase(1180);
+    try{await page.emulateMedia({reducedMotion:'reduce'});await page.waitForTimeout(300);
+      const m=await fp(page).locator(cfg.reducedMotionSelector||'.muse-blob').first().evaluate(e=>({anim:getComputedStyle(e).animationName,visible:e.offsetParent!==null}));
+      assert(m.anim==='none',`reduced-motion animationName=${m.anim}`);
+      assert(m.visible,'content hidden under reduced-motion');
+      return `animation=${m.anim} visible=${m.visible}`;
+    }finally{await ctx.close();}
+  });
+  await check('motion-perf','motion','性能门槛: 长帧/最长帧/有效帧率',async()=>{
+    assert(motionSummaries.length>0,'no motion summaries (motion checks failed first)');
+    const b=cfg.perfBudget||{maxLongFrameMs:200,maxLongFrames:2,minFps:10};
+    const maxFrame=Math.max(...motionSummaries.map(s=>s.maxFrameMs));
+    const longFrames=motionSummaries.reduce((a,s)=>a+s.longFrames,0);
+    const minFps=Math.min(...motionSummaries.map(s=>s.fps));
+    assert(maxFrame<=b.maxLongFrameMs,`maxFrame=${maxFrame}ms > ${b.maxLongFrameMs}ms`);
+    assert(longFrames<=b.maxLongFrames* motionSummaries.length,`longFrames=${longFrames}`);
+    assert(minFps>=b.minFps,`fps=${minFps} < ${b.minFps}`);
+    return `maxFrame=${maxFrame}ms longFrames=${longFrames} minFps=${minFps}`;
+  });
+}
+// interaction state matrix: declared states must really differ
+for(const ctl of cfg.interactionMatrix||[]){
+  await check(`matrix-${ctl.name}`,'components',`交互状态矩阵: ${ctl.name} [${ctl.states.join('/')}]`,async()=>{
+    const {ctx,page}=await openCase(ctl.width||1180);
+    try{
+      const el=fp(page).locator(ctl.selector).first(); await el.evaluate(e=>e.scrollIntoView({block:'center'})); await page.waitForTimeout(250);
+      const snap=()=>fp(page).locator(ctl.snapshotSelector||ctl.selector).first().evaluate(e=>{const cs=getComputedStyle(e);
+        return {bg:cs.backgroundColor,color:cs.color,transform:cs.transform,filter:cs.filter,outline:cs.outlineStyle+'/'+cs.outlineWidth,shadow:cs.boxShadow,opacity:cs.opacity,pressed:e.getAttribute('aria-pressed'),cls:String(e.className)};});
+      const base=await snap(); const diffs={};
+      const differs=(a,b)=>Object.keys(a).filter(k=>a[k]!==b[k]);
+      for(const st of ctl.states){
+        if(st==='default'){diffs.default=['visible'];continue;}
+        if(st==='hover'){await el.hover();await page.waitForTimeout(350);diffs.hover=differs(base,await snap());await page.mouse.move(5,5);}
+        else if(st==='active'){const b=await el.boundingBox();await page.mouse.move(b.x+b.width/2,b.y+b.height/2);await page.mouse.down();await page.waitForTimeout(350);diffs.active=differs(base,await snap());await page.mouse.up();}
+        else if(st==='focus-visible'){await el.focus();await page.keyboard.press('Shift+Tab');await page.keyboard.press('Tab');await page.waitForTimeout(250);diffs['focus-visible']=differs(base,await snap());}
+        else if(st==='selected'){await el.click();await page.waitForTimeout(350);const s=await snap();diffs.selected=differs(base,s);assert(s.pressed==='true'||/on|selected|active/.test(s.cls),`selected state not marked pressed=${s.pressed} cls=${s.cls}`);}
+        else if(st==='keyboard'){await el.focus();await page.keyboard.press('Enter');await page.waitForTimeout(350);diffs.keyboard=differs(base,await snap());}
+        else if(st==='disabled'){const d=await el.evaluate(e=>e.disabled||e.getAttribute('aria-disabled'));assert(d,'declared disabled but control is enabled');diffs.disabled=['disabled'];}
+        else throw new Error(`unknown matrix state ${st}`);
+        assert(diffs[st].length>0,`state ${st} has no measurable difference from default (declared but not implemented)`);
+      }
+      matrixResults.push({name:ctl.name,selector:ctl.selector,diffs});
+      fs.writeFileSync(path.join(outDir,'interaction-matrix.json'),JSON.stringify({style,ranAt:new Date().toISOString(),controls:matrixResults},null,2)+'\n');
+      return Object.entries(diffs).map(([k,v])=>`${k}:${v.join('+')}`).join(' ');
+    }finally{await ctx.close();}
+  });
+}
+if((cfg.motionChecks||[]).length){
+  await check('motion-regression','motion','回归基线: 动画数值与截图哈希对比',async()=>{
+    const crypto=await import('node:crypto');
+    const shotPath=path.join(outDir,'test-screenshot-light-1180.png');
+    const hash=fs.existsSync(shotPath)?crypto.createHash('sha256').update(fs.readFileSync(shotPath)).digest('hex').slice(0,16):null;
+    const current={style,screenshotHash:hash,motion:motionSummaries.map(s=>({name:s.name,durationMs:s.durationMs,intermediates:s.intermediates}))};
+    const dir=path.join(outDir,'regression'); fs.mkdirSync(dir,{recursive:true});
+    const basePath=path.join(dir,'baseline.json');
+    if(updateBaseline||!fs.existsSync(basePath)){
+      fs.writeFileSync(basePath,JSON.stringify({...current,updatedAt:new Date().toISOString(),reason:updateBaseline?'explicit --update-baseline':'initial baseline'},null,2)+'\n');
+      return `baseline ${updateBaseline?'updated':'created'} hash=${hash}`;
+    }
+    const base=JSON.parse(fs.readFileSync(basePath,'utf8'));
+    const changes=[];
+    if(base.screenshotHash&&hash&&base.screenshotHash!==hash) changes.push('screenshot hash changed');
+    for(const m of current.motion){const b=(base.motion||[]).find(x=>x.name===m.name);
+      if(b&&b.durationMs&&m.durationMs&&Math.abs(m.durationMs-b.durationMs)/b.durationMs>0.3) changes.push(`${m.name} duration ${b.durationMs}->${m.durationMs}ms (>30%)`);}
+    if(changes.length&&!cfg.regressionReview) throw new Error(`regression-review required: ${changes.join('; ')} (confirm in config regressionReview or --update-baseline with reason)`);
+    return changes.length?`reviewed changes: ${changes.join('; ')}`:`no regression vs baseline hash=${hash}`;
+  });
+}
 
 // ---------- contrast audit (scripted, composited backgrounds) ----------
 const contrastFn = () => {

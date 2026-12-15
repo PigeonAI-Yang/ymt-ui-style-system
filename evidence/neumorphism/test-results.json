@@ -1,9 +1,9 @@
 {
   "style": "neumorphism",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-14T13:16:34.441Z",
-  "total": 26,
-  "passed": 26,
+  "ranAt": "2026-12-15T10:44:27.777Z",
+  "total": 36,
+  "passed": 36,
   "failed": 0,
   "results": [
     {
@@ -116,7 +116,7 @@
       "state": "motion",
       "name": "标志性动效计算样式",
       "pass": true,
-      "detail": "transitionDuration=0.25s"
+      "detail": "transitionDuration=0.25s, 0.25s"
     },
     {
       "id": "checklist-toggle",
@@ -145,6 +145,76 @@
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
       "detail": "checked=23 minW=56 minH=44 lights= all width&height >=44px"
+    },
+    {
+      "id": "motion-凸起按钮按下凹陷双影翻转",
+      "state": "motion",
+      "name": "动画逐帧采样: 凸起按钮按下凹陷双影翻转",
+      "pass": true,
+      "detail": "duration=200ms intermediates=12 range=6 overshoot=0 slope=0 maxFrame=18ms attempts=1"
+    },
+    {
+      "id": "motion-圆形开关凹陷",
+      "state": "motion",
+      "name": "动画逐帧采样: 圆形开关凹陷",
+      "pass": true,
+      "detail": "duration=200ms intermediates=12 range=6 overshoot=0 slope=0 maxFrame=18ms attempts=1"
+    },
+    {
+      "id": "motion-清单勾选进度条",
+      "state": "motion",
+      "name": "动画逐帧采样: 清单勾选进度条",
+      "pass": true,
+      "detail": "duration=361ms intermediates=22 range=102.188 overshoot=0 slope=0.52 maxFrame=23ms attempts=1"
+    },
+    {
+      "id": "motion-reduced",
+      "state": "motion",
+      "name": "reduced-motion: 动画关停且内容可见",
+      "pass": true,
+      "detail": "animation=none visible=true"
+    },
+    {
+      "id": "motion-perf",
+      "state": "motion",
+      "name": "性能门槛: 长帧/最长帧/有效帧率",
+      "pass": true,
+      "detail": "maxFrame=23ms longFrames=0 minFps=61"
+    },
+    {
+      "id": "matrix-凸起按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 凸起按钮 [default/hover/focus-visible/selected/active]",
+      "pass": true,
+      "detail": "default:visible hover:shadow focus-visible:outline selected:color+outline+shadow+pressed active:color+outline+shadow+pressed"
+    },
+    {
+      "id": "matrix-圆形凸起开关",
+      "state": "components",
+      "name": "交互状态矩阵: 圆形凸起开关 [default/hover/focus-visible/selected/active]",
+      "pass": true,
+      "detail": "default:visible hover:shadow focus-visible:outline selected:outline+shadow+pressed active:outline+shadow+pressed"
+    },
+    {
+      "id": "matrix-主按钮",
+      "state": "components",
+      "name": "交互状态矩阵: 主按钮 [default/hover/active/focus-visible]",
+      "pass": true,
+      "detail": "default:visible hover:filter active:shadow focus-visible:filter+outline"
+    },
+    {
+      "id": "matrix-凹陷轨道滑杆",
+      "state": "components",
+      "name": "交互状态矩阵: 凹陷轨道滑杆 [default/focus-visible]",
+      "pass": true,
+      "detail": "default:visible focus-visible:outline"
+    },
+    {
+      "id": "motion-regression",
+      "state": "motion",
+      "name": "回归基线: 动画数值与截图哈希对比",
+      "pass": true,
+      "detail": "baseline updated hash=43f9d0eca8495609"
     },
     {
       "id": "contrast-light-1180",

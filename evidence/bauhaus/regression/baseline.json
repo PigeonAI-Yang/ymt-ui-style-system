@@ -1,0 +1,23 @@
+{
+  "style": "bauhaus",
+  "screenshotHash": "7f00e91741cf59be",
+  "motion": [
+    {
+      "name": "红圆步进重排",
+      "durationMs": 183,
+      "intermediates": 2
+    },
+    {
+      "name": "蓝方步进重排",
+      "durationMs": 150,
+      "intermediates": 2
+    },
+    {
+      "name": "重排按钮按压硬跳",
+      "durationMs": 0,
+      "intermediates": 0
+    }
+  ],
+  "updatedAt": "2026-12-15T11:57:21.649Z",
+  "reason": "explicit --update-baseline"
+}

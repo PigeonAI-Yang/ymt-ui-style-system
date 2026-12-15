@@ -156,5 +156,124 @@
     "greeting": ".sig-claude .claude-greeting",
     "composer": ".claude-composer",
     "body": ".claude-msg-assistant p"
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "发送钮三态切换",
+      "trigger": {
+        "type": "type",
+        "selector": ".claude-composer input",
+        "text": "你好"
+      },
+      "target": ".claude-send .send-face",
+      "property": "backgroundColor",
+      "width": 390,
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间(2026-12-15实测时长117/123ms,中间位置7,过冲0)"
+    },
+    {
+      "name": "发送钮按压缩放",
+      "trigger": {
+        "type": "press",
+        "selector": ".claude-send"
+      },
+      "target": ".claude-send",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          80,
+          600
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.32s transform scale(.94)量测后定区间(实测时长167/167ms,中间位置9,过冲0)"
+    },
+    {
+      "name": "星标悬停旋转",
+      "trigger": {
+        "type": "hover",
+        "selector": ".claude-home"
+      },
+      "target": ".claude-home .claude-star .ico-svg",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          80,
+          600
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 样本无动画录屏,按现实现.32s transform rotate(24deg)量测后定区间(实测时长168/165ms,中间位置12/11,过冲0;scale为旋转矩阵a分量cos24°≈0.914)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".claude-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "会话行",
+      "selector": ".claude-session[data-q^=\"主提示词\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".claude-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "加号钮",
+      "selector": ".claude-plus",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约58-61fps、最大帧间隔45ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".claude-home .claude-star .ico-svg"
 }

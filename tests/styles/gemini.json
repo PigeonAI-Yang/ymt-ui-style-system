@@ -161,5 +161,121 @@
     "greeting": ".sig-gemini .gemini-greeting",
     "composer": ".gemini-composer",
     "body": ".gemini-msg-assistant p"
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "发送钮三态切换",
+      "trigger": {
+        "type": "type",
+        "selector": ".gemini-composer input",
+        "text": "你好"
+      },
+      "target": ".gemini-send .send-face",
+      "property": "backgroundColor",
+      "width": 390,
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间(2026-12-15实测时长116/111ms,中间位置7,过冲0)"
+    },
+    {
+      "name": "发送钮按压缩放",
+      "trigger": {
+        "type": "press",
+        "selector": ".gemini-send"
+      },
+      "target": ".gemini-send",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.24s transform scale(.94)量测后定区间(实测时长113/116ms,中间位置9,过冲0)"
+    },
+    {
+      "name": "星光呼吸",
+      "kind": "loop",
+      "trigger": {
+        "type": "none"
+      },
+      "target": ".gemini-star",
+      "property": "scale",
+      "width": 1180,
+      "windowMs": 1700,
+      "expect": {
+        "durationMs": [
+          1700,
+          3400
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 样本无动画录屏,按现实现2.6s ease-in-out twinkle量测后定区间(实测峰值法时长2178/2128ms,采样起点在周期中段故低于名义2.6s,中间位置20)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".gemini-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "临时聊天钮",
+      "selector": ".gemini-temp",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "建议chip",
+      "selector": ".gemini-chip",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".gemini-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔20ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".gemini-star"
 }

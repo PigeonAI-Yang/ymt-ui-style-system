@@ -44,5 +44,127 @@
       "classIncludes": "sig-on",
       "textIncludes": "网格已显形"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "显示网格按钮hover红切",
+      "trigger": {
+        "type": "hover",
+        "selector": ".swiss-btn"
+      },
+      "target": ".swiss-btn",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          10,
+          120
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 1
+      },
+      "source": "推定: 无动画录屏样本,按定义瞬时切换与现实现background-color .05s linear量测(补前hover无差异为死过渡;补后实测33/33ms,中间位置2,过冲0)"
+    },
+    {
+      "name": "网格显形选中反白",
+      "trigger": {
+        "type": "click",
+        "selector": ".swiss-btn"
+      },
+      "target": ".swiss-btn",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          10,
+          120
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 1
+      },
+      "source": "推定: 无动画录屏样本,网格背景图瞬时显形不可插值,量测按钮选中反白.05s过渡(实测33/33ms,黑到白,中间位置2)"
+    },
+    {
+      "name": "显示网格按钮按压深红",
+      "trigger": {
+        "type": "press",
+        "selector": ".swiss-btn"
+      },
+      "target": ".swiss-btn",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          10,
+          120
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 1
+      },
+      "source": "推定: 无动画录屏样本,按定义瞬时切换量测active深红.05s过渡(实测33/33ms,中间位置2,过冲0)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "显示网格按钮",
+      "selector": ".swiss-btn",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约21ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".swiss-btn"
 }

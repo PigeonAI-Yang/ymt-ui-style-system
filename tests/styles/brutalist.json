@@ -50,5 +50,128 @@
       "classIncludes": "sig-on",
       "textIncludes": "已暂停"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "跑马灯横滚循环",
+      "kind": "loop",
+      "trigger": {
+        "type": "none"
+      },
+      "target": ".brutal-track",
+      "property": "transformX",
+      "width": 1180,
+      "windowMs": 1700,
+      "expect": {
+        "durationMs": [
+          2400,
+          4400
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 10
+      },
+      "source": "推定: 无动画录屏样本,按现实现9s linear无限横滚在1.7s窗口量测后定区间(2026-12-15实测位移59.1px/窗口,中间位置97)"
+    },
+    {
+      "name": "粗野按钮hover硬跳",
+      "trigger": {
+        "type": "hover",
+        "selector": ".brutal-btn"
+      },
+      "target": ".brutal-btn",
+      "property": "transformX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          0,
+          80
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 0
+      },
+      "source": "推定: 无动画录屏样本,按定义hover阴影位移硬跳补齐后量测(实测0ms硬切至2px,0中间位置即硬切证据;补前hover无差异)"
+    },
+    {
+      "name": "粗野按钮按压硬切",
+      "trigger": {
+        "type": "press",
+        "selector": ".brutal-btn"
+      },
+      "target": ".brutal-btn",
+      "property": "transformX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          0,
+          80
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 0
+      },
+      "source": "推定: 无动画录屏样本,按定义0ms硬切与现实现transition:none量测(实测0ms硬切至4px且硬阴影归零,0中间位置)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "暂停跑马灯按钮",
+      "selector": ".brutal-btn",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "原始链接",
+      "selector": ".brutal-link",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约21ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".brutal-track"
 }

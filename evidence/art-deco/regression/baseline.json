@@ -1,0 +1,23 @@
+{
+  "style": "art-deco",
+  "screenshotHash": "e1c8ce7eb9594ce2",
+  "motion": [
+    {
+      "name": "金线扇形描边展开",
+      "durationMs": 783,
+      "intermediates": 47
+    },
+    {
+      "name": "展开按钮hover金底",
+      "durationMs": 233,
+      "intermediates": 14
+    },
+    {
+      "name": "展开按钮按压深金",
+      "durationMs": 233,
+      "intermediates": 14
+    }
+  ],
+  "updatedAt": "2026-12-15T12:11:33.418Z",
+  "reason": "explicit --update-baseline"
+}

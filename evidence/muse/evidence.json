@@ -164,14 +164,19 @@
       ],
       "outputs_produced": [
         "motion_inventory+reduced-motion内容完整证据",
-        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡",
+        "动画交互护栏示范: motionChecks三条逐帧采样(发送116ms/按压91ms/Jolly呼吸2582ms) motion-samples.json; interactionMatrix四控件 interaction-matrix.json; 性能长帧maxFrame25ms; 回归基线 regression/baseline.json; 故意弄坏三处(transition改none/删hover/bob改.6s linear)全被拦"
       ],
       "checked_at_widths": [
         1180,
         768,
         390
       ],
-      "evidence_files": []
+      "evidence_files": [
+        "motion-samples.json",
+        "interaction-matrix.json",
+        "regression/baseline.json"
+      ]
     },
     {
       "state": "render",
@@ -318,6 +323,17 @@
             "signature_check",
             "deliver"
           ]
+        },
+        {
+          "failed_state": "components",
+          "root_cause": "审批卡选项缺hover态,状态矩阵实测hover与default无差异",
+          "change_made": "选择器补.muse-approve-opt hover明暗四组合;另修采样器背景透明插值与动画元素滚动稳定性两处测试问题",
+          "states_rerun": [
+            "components",
+            "motion",
+            "render",
+            "contrast_audit"
+          ]
         }
       ]
     },
@@ -353,8 +369,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 46,
-        "passed": 46,
+        "total": 56,
+        "passed": 56,
         "failed": 0
       }
     }

@@ -1,0 +1,23 @@
+{
+  "style": "glass",
+  "screenshotHash": "99d5698c8911831f",
+  "motion": [
+    {
+      "name": "玻璃胶囊按钮hover上浮",
+      "durationMs": 186,
+      "intermediates": 2
+    },
+    {
+      "name": "霜面加深面板底色",
+      "durationMs": 210,
+      "intermediates": 3
+    },
+    {
+      "name": "清单勾选进度条",
+      "durationMs": 344,
+      "intermediates": 5
+    }
+  ],
+  "updatedAt": "2026-12-15T11:50:23.461Z",
+  "reason": "initial baseline"
+}

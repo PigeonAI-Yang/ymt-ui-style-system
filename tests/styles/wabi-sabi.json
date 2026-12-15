@@ -43,5 +43,127 @@
       "classIncludes": "sig-on",
       "textIncludes": "已盖印"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "陶土印慢盖落印",
+      "trigger": {
+        "type": "click",
+        "selector": ".wabi-btn"
+      },
+      "target": ".wabi-seal",
+      "property": "opacity",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          520
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 8
+      },
+      "source": "推定: 无动画录屏样本,按定义400ms慢淡入量测现实现opacity/transform .4s ease(实测320/317ms中间位置19过冲0,scale同步1.489到0.993)"
+    },
+    {
+      "name": "盖印按钮hover慢染",
+      "trigger": {
+        "type": "hover",
+        "selector": ".wabi-btn"
+      },
+      "target": ".wabi-btn",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          520
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 8
+      },
+      "source": "推定: 无动画录屏样本,按现实现background-color .4s ease量测(实测317/316ms中间位置19)"
+    },
+    {
+      "name": "盖印按钮按压深染",
+      "trigger": {
+        "type": "press",
+        "selector": ".wabi-btn"
+      },
+      "target": ".wabi-btn",
+      "property": "backgroundColor",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          180,
+          520
+        ],
+        "overshoot": [
+          0,
+          0.5
+        ],
+        "minIntermediates": 8
+      },
+      "source": "推定: 无动画录屏样本,补active深染与选中陶土底后量测(补前active与hover同形selected无视觉;实测317/317ms中间位置19)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "盖印按钮",
+      "selector": ".wabi-btn",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约21ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".wabi-seal"
 }

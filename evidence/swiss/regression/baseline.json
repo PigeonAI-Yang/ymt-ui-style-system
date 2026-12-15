@@ -1,0 +1,23 @@
+{
+  "style": "swiss",
+  "screenshotHash": "9150721c49a68145",
+  "motion": [
+    {
+      "name": "显示网格按钮hover红切",
+      "durationMs": 33,
+      "intermediates": 2
+    },
+    {
+      "name": "网格显形选中反白",
+      "durationMs": 33,
+      "intermediates": 2
+    },
+    {
+      "name": "显示网格按钮按压深红",
+      "durationMs": 33,
+      "intermediates": 2
+    }
+  ],
+  "updatedAt": "2026-12-15T12:00:45.239Z",
+  "reason": "explicit --update-baseline"
+}

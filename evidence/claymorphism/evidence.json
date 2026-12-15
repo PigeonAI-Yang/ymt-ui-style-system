@@ -157,14 +157,19 @@
       ],
       "outputs_produced": [
         "motion_inventory: 上列标志性动效的触发/时长/缓动与token一致性; reduced-motion下内容完整证据",
-        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡",
+        "动画护栏第1批(2026-12-15): motionChecks3条(果冻按压84ms/过冲0.008/中间8,压扁选中66ms/过冲0.006/中间7,卡hover166ms/中间10)+interactionMatrix4控件+perfBudget(maxFrame19ms)+regression基线;真问题:黏土按钮无hover、压扁内影层数不匹配不插值,已补果冻hover上浮+三层阴影真插值"
       ],
       "checked_at_widths": [
         1180,
         768,
         390
       ],
-      "evidence_files": []
+      "evidence_files": [
+        "motion-samples.json",
+        "interaction-matrix.json",
+        "regression/baseline.json"
+      ]
     },
     {
       "state": "render",
@@ -317,8 +322,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 25,
-        "passed": 25,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }

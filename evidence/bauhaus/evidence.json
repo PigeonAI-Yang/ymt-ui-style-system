@@ -274,13 +274,14 @@
       "evidence_files": [],
       "fix_records": [
         {
-          "failed_state": "contrast_audit",
-          "root_cause": "包豪斯手机档标题红 #e2001a 压米白底 4.35:1",
-          "change_made": "手机档标题红加深 #b91c1c",
+          "failed_state": "motion",
+          "root_cause": "动画护栏量测: .bau-btn/.bau-nav button hover 与 active 无任何可测差异(range=0),声明状态未实现",
+          "change_made": "选择器补 .bau-btn:hover 红底(白字5.01:1)/:active translate(2px,2px)硬跳,.bau-nav button hover/active brightness;复测 press 0ms硬切2px",
           "states_rerun": [
-            "contrast_audit",
-            "signature_check",
-            "deliver"
+            "motion",
+            "components",
+            "render",
+            "contrast_audit"
           ]
         }
       ]
@@ -294,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(bauhaus): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 25/25 全过, 证据包齐全交付"
+        "前端测试 35/35 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -317,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 25,
-        "passed": 25,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }

@@ -47,6 +47,16 @@ Results + screenshots land in `../evidence/<style>/` (`test-results.json`,
   `evidence/<style>/spring-samples.json`). Animation process is
   automatable — never list it as a waivable unchecked item, and never
   assert only the end state.
+- motion guardrail (muse onwards, checker-enforced): `motionChecks`
+  >=2 real-trigger rAF per-frame sampling (measured duration / curve /
+  overshoot / intermediates / frame intervals; thresholds measured first,
+  each with `source`), `interactionMatrix` >=3 controls (declared states
+  really operated; no measurable difference = declared-but-not-implemented
+  = fail), perf budget (long frames), regression baseline
+  (`evidence/<style>/regression/baseline.json`, explicit
+  `--update-baseline` only). Evidence: `motion-samples.json`,
+  `interaction-matrix.json`. `--only motion-,matrix- --out /tmp/...`
+  runs just these for break-validation without overwriting evidence.
 - contrast_audit: scripted contrast over composited backgrounds
   (ancestor chain + opacity + absolutely-positioned background layers such
   as the macOS sliding selection pill), 3 tiers x light/dark, >=4.5:1.

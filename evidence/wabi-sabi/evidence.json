@@ -264,7 +264,7 @@
       ],
       "outputs_produced": [
         "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
-        "本轮无硬门失败, fix_records 为空属实"
+        "修复记录 1 条, 见 fix_records"
       ],
       "checked_at_widths": [
         1180,
@@ -272,7 +272,19 @@
         390
       ],
       "evidence_files": [],
-      "fix_records": []
+      "fix_records": [
+        {
+          "failed_state": "components",
+          "root_cause": "动画护栏量测: 盖印按钮active与hover同形,selected仅aria-pressed无视觉差异(印章慢盖与hover慢染本身为真动效)",
+          "change_made": "选择器补active深染#e2d9c6、选中陶土底白字(5.45:1);复测按压317ms中间位置19",
+          "states_rerun": [
+            "motion",
+            "components",
+            "render",
+            "contrast_audit"
+          ]
+        }
+      ]
     },
     {
       "state": "deliver",
@@ -283,7 +295,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(wabi-sabi): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 25/25 全过, 证据包齐全交付"
+        "前端测试 35/35 全过, 证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -306,8 +318,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 25,
-        "passed": 25,
+        "total": 35,
+        "passed": 35,
         "failed": 0
       }
     }

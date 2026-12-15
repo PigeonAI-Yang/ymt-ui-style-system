@@ -1,0 +1,23 @@
+{
+  "style": "flat-design",
+  "screenshotHash": "9e569b492a9fd3a6",
+  "motion": [
+    {
+      "name": "绿磁贴hover深一档",
+      "durationMs": 134,
+      "intermediates": 8
+    },
+    {
+      "name": "绿磁贴选中深档",
+      "durationMs": 133,
+      "intermediates": 8
+    },
+    {
+      "name": "绿磁贴按压再深一档",
+      "durationMs": 134,
+      "intermediates": 8
+    }
+  ],
+  "updatedAt": "2026-12-15T12:07:27.387Z",
+  "reason": "explicit --update-baseline"
+}

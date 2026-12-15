@@ -48,5 +48,128 @@
       "selector": "[data-sig-status]",
       "textIncludes": "手机档"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "胶囊弹簧滑动形变",
+      "trigger": {
+        "type": "click",
+        "selector": ".liquid-seg button[data-sig-choice=\"phone\"]"
+      },
+      "target": ".liquid-pill",
+      "property": "transformX",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          220,
+          800
+        ],
+        "curve": "spring",
+        "overshoot": [
+          10,
+          90
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.55s cubic-bezier(.34,1.56,.64,1)量测后定区间(2026-12-15实测396/402ms,行程553px,过冲53/54px,中间位置5/6;过冲溢出轨道已用overflow:hidden收住)"
+    },
+    {
+      "name": "分段按钮按压缩放",
+      "trigger": {
+        "type": "press",
+        "selector": ".liquid-seg button[data-sig-choice=\"tablet\"]"
+      },
+      "target": ".liquid-seg button[data-sig-choice=\"tablet\"]",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          30,
+          400
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.3s ease scale(.94)量测后定区间(.2s时实测中间位置仅1-2不稳定,放慢至.3s与液态形变一致)"
+    },
+    {
+      "name": "玻璃卡hover上浮",
+      "trigger": {
+        "type": "hover",
+        "selector": ".fp-card"
+      },
+      "target": ".fp-card",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          60,
+          450
+        ],
+        "overshoot": [
+          0,
+          1
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 无动画录屏样本,按现实现.22s ease translateY(-3px)量测后定区间(实测155/155ms,中间位置2)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "胶囊分段按钮",
+      "selector": ".liquid-seg button[data-sig-choice=\"tablet\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "液态玻璃按钮",
+      "selector": ".liquid-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 250,
+    "maxLongFrames": 2,
+    "minFps": 8,
+    "reason": "折射模糊重页面无头Chromium实测最大帧间隔162ms,按实测放宽;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".liquid-pill"
 }

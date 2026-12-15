@@ -1,0 +1,23 @@
+{
+  "style": "hand-drawn",
+  "screenshotHash": "0470554a8b595f22",
+  "motion": [
+    {
+      "name": "便利贴hover扶正上浮",
+      "durationMs": 200,
+      "intermediates": 12
+    },
+    {
+      "name": "便利贴选中再上浮",
+      "durationMs": 200,
+      "intermediates": 12
+    },
+    {
+      "name": "便利贴按压贴回",
+      "durationMs": 183,
+      "intermediates": 11
+    }
+  ],
+  "updatedAt": "2026-12-15T12:21:59.747Z",
+  "reason": "explicit --update-baseline"
+}

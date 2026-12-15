@@ -44,5 +44,127 @@
       "classIncludes": "sig-on",
       "textIncludes": "已对齐"
     }
-  }
+  },
+  "motionChecks": [
+    {
+      "name": "贴纸对齐弹跳上跳",
+      "trigger": {
+        "type": "click",
+        "selector": ".memphis-btn"
+      },
+      "target": ".memphis-tags .mt1",
+      "property": "transformY",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          120,
+          450
+        ],
+        "overshoot": [
+          0.1,
+          1.5
+        ],
+        "minIntermediates": 5
+      },
+      "source": "推定: 无动画录屏样本,按现实现.3s cubic-bezier(.34,1.56,.64,1)量测(补前仅rotate(-4deg到0)scale量程0.002不可测,补translateY(-6px);实测250/249ms过冲0.583px中间位置14)"
+    },
+    {
+      "name": "对齐按钮hover弹跳",
+      "trigger": {
+        "type": "hover",
+        "selector": ".memphis-btn"
+      },
+      "target": ".memphis-btn",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          20,
+          200
+        ],
+        "overshoot": [
+          0.001,
+          0.02
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,按现实现.25s弹簧rotate(-2deg)scale(1.04)量测(实测50/50ms到稳态阈值,过冲0.004,中间位置6)"
+    },
+    {
+      "name": "对齐按钮按压压扁",
+      "trigger": {
+        "type": "press",
+        "selector": ".memphis-btn"
+      },
+      "target": ".memphis-btn",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          20,
+          300
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 3
+      },
+      "source": "推定: 无动画录屏样本,补active scale(.96)后量测(补前active与hover同形;实测50/50ms,中间位置5)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "对齐贴纸按钮",
+      "selector": ".memphis-btn",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected",
+        "active"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "主按钮",
+      "selector": ".fp-plan-btn",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "验收清单项",
+      "selector": ".fp-checklist li",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "侧边栏章节行",
+      "selector": ".fp-sidebar .fp-nav a[data-goto=\"brief\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔约25ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".memphis-btn"
 }
