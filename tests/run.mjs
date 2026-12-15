@@ -206,6 +206,22 @@ if (cfg.motionCheck) await check('signature-motion', 'motion', '标志性动效�
   } finally { await ctx.close(); }
 });
 
+
+// ---------- numeric design tokens (brand styles) ----------
+for (const nc of cfg.numericChecks || []) {
+  await check(`numeric-${nc.selector}-${nc.property}`, nc.state || 'layout', `设计数值: ${nc.name}`, async () => {
+    const { ctx, page } = await openCase(1180);
+    try {
+      const v = await fp(page).locator(nc.selector).first().evaluate((e, pr) => {
+        if (pr === 'width' || pr === 'height') return e.getBoundingClientRect()[pr] + 'px';
+        return getComputedStyle(e)[pr];
+      }, nc.property);
+      assert(v && String(v).includes(nc.contains), `${nc.property}=${v}, expected contains ${nc.contains}`);
+      return `${nc.property}=${v}`;
+    } finally { await ctx.close(); }
+  });
+}
+
 // ---------- interactions ----------
 await check('checklist-toggle', 'components', '清单勾选与进度更新', async () => {
   const { ctx, page } = await openCase(1180);

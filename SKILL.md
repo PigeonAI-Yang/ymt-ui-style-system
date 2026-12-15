@@ -1,6 +1,6 @@
 ---
 name: ymt-ui-style-system
-description: 给任意内容套上25种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
+description: 给任意内容套上28种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
 ---
 
 # YMT Infinite UI Style System
@@ -36,6 +36,8 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 8. `tokens` — every visible token from this style only: surface, border, radius, shadow, section number, sidebar icon, chart palette, phase card, pill, code block, callout, checklist box, button, window chrome, background decoration, `accent_ink` (contrast-checked text on accent). Never reuse a light style's card token on a dark/saturated style; never white text on a near-white card; shared blue-purple gradients across styles are a failure.
 9. `donts` — hard constraints, not flavour: a no-gradient style gets no gradient anywhere (headline, badges, phase cards included); a no-cards style gets ruled sections; a don't-fill-the-page style (wabi-sabi) must not become a dense dashboard.
 10. `acceptance` — including the name-hidden test (below).
+11. `reference_source` — **查证来源必填（新风格强制）**: before defining a style that imitates a real product/brand, research that product's *current* interface (official help/docs, dated screenshots/reviews) and record source + check date (e.g. `2026-12 查证: <url/出处>, 界面结构…`). Memory/impression of an old version is a reference-state failure. 扩展新品牌风（如 WorkBuddy）第一步就是查它最新界面，不是凭印象画。
+12. `design_tokens` — **设计语言数值必填（新风格强制）**: quantifiable numbers, not atmosphere words: 字号层级/字重/行高 (title/body/sidebar/label px+weight+line-height), 图标尺寸与图标-文字比例+间距, 间距系统, 圆角/边框 (px+colour), 图标线宽/填充, 颜色层级, hover/selected 态底色, 阅读列宽/段距. 案例必须按这些数值还原, and `tests/styles/<id>.json` must carry `numericChecks` (>=3) asserting key computed values (font-size, border-radius, icon/button size, spacing) really apply. Checker enforces both for new styles; the original 25 are grandfathered (see checker GRANDFATHERED) and must not be retro-broken.
 
 ## Execution state machine (mandatory, no skipping)
 
@@ -47,7 +49,7 @@ State flow, in order, each a hard gate:
 
 - **intake** — in: complete content (never pre-simplified) + one registry style + its definition file read in full. Out: intake record (style, content sections, count/hash, surface).
 - **brief** — in: intake record + best_for + donts. Out: six-item design brief incl. tiers 1180/768/390 and how it will be checked.
-- **reference** — in: `original_reference` + acceptance. Out: checklist mapping every original feature to a landing spot + neighbour confusion pairs.
+- **reference** — in: `original_reference` + `reference_source`（查证来源/日期，新风格必填）+ `design_tokens`（数值必填）+ acceptance. Out: checklist mapping every original feature to a landing spot + neighbour confusion pairs. No dated source, or design_tokens without numbers = fail here.
 - **layout** — in: `signature_layout`. Out: 1180/768/390 layout specs in this style's own structure + diff vs shared skeleton. Same DOM recoloured, generic mobile pill nav, or occluding dock = fail here.
 - **components** — in: `signature_components` + `components`. Out: component inventory with states + proof ≥1 signature component really interacts. Dead/text-only buttons = fail.
 - **typography** — in: display/body/mono/loading/chinese. Out: font-loading evidence + distinguishable Chinese evidence. Named-but-not-loaded fonts, all-Chinese-one-fallback = fail.
@@ -120,9 +122,22 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - Responsive in three tiers with style-specific forms (desktop sidebar / tablet icon rail / mobile style-own navigation), verified by switching width.
 - Every component defined with states; acceptance on real mobile width before delivery.
 
+## 蒸馏一个新风格 (distill a new style — core capability)
+
+看到别人设计好，想把那种感觉变成自己的？给 AI 一个**名字、网址或截图**，按下面确定性流程把风格蒸馏入库。判断力用在看懂风格，流程保证不糊弄：
+
+1. **输入**：风格名称 / 产品网址 / 界面截图（任一即可；有截图先量截图，有网址先打开看，只有名字先查）。
+2. **查证最新界面**（reference 硬门）：查该产品当前界面结构，`reference_source` 写出处+查证日期；凭印象画旧版 = 失败。
+3. **量设计语言数值**：字号层级/字重/行高、图标尺寸与图标-文字比例、间距系统、圆角边框、图标线宽/填充、颜色层级、hover/selected 态——写进 `design_tokens`，禁止氛围词。
+4. **写定义**：照 `_template.yaml` 填满 signature layer + execution 契约，registry 加一行；模仿风格不冒充官网、不放对方 logo。
+5. **做案例**：同内容完整案例（不简化），标志性布局/组件/动效，三档 1180/768/390。
+6. **测试**：`tests/styles/<id>.json` 含 signature + `numericChecks`≥3 断言数值真生效，跑通前端测试。
+7. **checker 入库**：`check_state_machine.py` exit 0 才算入库；走分支+PR+CI，人点头才合并。
+首批示范：GPT风格 / Claude风格 / Gemini风格（第26-28种）就是这样蒸馏出来的。
+
 ## Add a new style
 
-- Copy `styles/_template.yaml`, fill **every** field including the full signature layer and the `execution.states` input/output contract for every state, add one registry row. Do not edit SKILL.md or existing style files to add a style.
+- **First research the product's current interface** and record `reference_source` (source + date); then copy `styles/_template.yaml`, fill **every** field including `design_tokens` numeric values, the full signature layer and the `execution.states` contract, add one registry row, and add `numericChecks` (>=3) to its test config. Checker rejects new styles missing any of these. Do not edit SKILL.md or existing style files to add a style.
 - A new style whose definition is only colour tokens, or whose execution contract is generic copy-paste, is not finished. Test by running one full state-machine instance on an existing content model, then run the delivery checklist.
 
 ## Delivery checklist (per style, all must pass)

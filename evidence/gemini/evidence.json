@@ -1,0 +1,315 @@
+{
+  "style": "gemini",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector Gemini风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整12章手册内容(不删减)+唯一风格gemini(Gemini风格)+styles/gemini.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=gemini, 12章清单, 选择器完整案例交付面",
+        "实测: gemini 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record+best_for=['AI产品', '封面', '生成类工具']+donts=['不要黑白极简冒充', '不要放对方logo或冒充官网', '不要渐变压正文导致对比度不足', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: AI产品用户/对话式手册/gemini/三档1180-768-390/对比度脚本+遮名辨识验收",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/gemini/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['2026-10~12查证Gemini网页版:侧栏搜索/新对话/库/图片/已排程/自定义/笔记本,底部账号+设置', '主页问候渐变字+Ask输入框,+上传与工具(Canvas/Deep Research/图片)', '框右模型选择+思考级别+语音,右上临时聊天,框下聊天/任务切换', '蓝紫渐变星光+四角星SVG自绘非logo']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 每条原版特征落点映射+最易混邻居区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.gemini-composer input, signature-.gemini-send, signature-.gemini-chip, signature-.gemini-nav-item, signature-.gemini-greeting, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=桌面1180:还原Gemini网页版,左侧浅蓝灰侧栏(搜索/新对话/库/图片/已排程/自定义/笔记本,底部设置)+主区渐变问候标题,居中Ask胶囊输入框(+工具/模型思考/语音/发送),建议chips,右上临时聊天;平板768:侧栏收窄;手机390:单列,chips换行,输入框正文流不遮挡"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: gemini自有对话结构逐档+与共享骨架差异",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['Ask胶囊输入框:+工具菜单(Canvas/Deep Research/图片)+模型/思考选择+语音/渐变发送', '建议chips点击填入并发送,聊天/任务切换', '侧栏新对话/库/图片/已排程/笔记本可点,四角星SVG+星光']",
+        "components={'card': '白面大圆角轻蓝影', 'button': '蓝紫渐变胶囊白字', 'chart': '蓝紫粉渐变条', 'checklist': '蓝边方框渐变勾选', 'navigation': '左侧窄栏星形标记', 'mobile_navigation': '单列+chips行+胶囊输入框', 'section_number': '渐变数字', 'phase_card': '浅蓝紫分档面', 'pill': '浅蓝底深蓝字chips', 'code_block': '深蓝灰底浅字'}"
+      ],
+      "outputs_produced": [
+        "component_inventory+输入框发送真交互证明,无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Inter;font=Inter;loading=Google Fonts真加载Inter+JetBrains Mono;chinese=Noto Sans SC(Google Fonts真加载)"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence真加载+中文可区分+回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=星光渐变:蓝紫粉光晕垫底+白面卡,星形标记发光",
+        "tokens={'background': '#ffffff', 'surface': '#f0f4f9', 'border': '1px solid #dbe4f0', 'text': '#1f1f1f', 'muted': '#5f6368', 'accent': '#4285f4', 'accent_ink': '#ffffff', 'chart_palette': ['#4285f4', '#9b72cb', '#d96570'], 'radius': '28px', 'shadow': '0 2px 16px rgba(66,133,244,.14)', 'chrome': '无窗口圆点:细线顶栏+星形标记,不放对方logo', 'background_decoration': '蓝紫粉渐变光晕+四角星SVG'}"
+      ],
+      "outputs_produced": [
+        "material_implementation具体CSS/SVG做法+截图可辨部位",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=蓝紫渐变填充SVG星形+细线功能图标;禁止文字/emoji图标,禁止对方logo"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory逐位置SVG形态,无文字/emoji/对方logo",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=星光微闪+渐变光晕缓慢漂移,发送钮按压缩放"
+      ],
+      "outputs_produced": [
+        "motion_inventory+reduced-motion内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "gemini前序全部输出+tokens+donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390 gemini三档打开+交互日志+专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.gemini-composer input: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图+tokens={'background': '#ffffff', 'surface': '#f0f4f9', 'border': '1px solid #dbe4f0', 'text': '#1f1f1f', 'muted': '#5f6368', 'accent': '#4285f4', 'accent_ink': '#ffffff', 'chart_palette': ['#4285f4', '#9b72cb', '#d96570'], 'radius': '28px', 'shadow': '0 2px 16px rgba(66,133,244,.14)', 'chrome': '无窗口圆点:细线顶栏+星形标记,不放对方logo', 'background_decoration': '蓝紫粉渐变光晕+四角星SVG'} min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report gemini三档深浅脚本审计failing_groups=0",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.66"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.66,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist+acceptance=['遮住名字能认出原版:遮名看蓝紫渐变星光+四角星+胶囊输入框认出Gemini风格;与玻璃拟态区别在星形与chips,与蒸汽波区别在白底清爽无落日网格', '桌面1180/平板768/手机390逐个打开看过', '至少一个标志性组件真实可交互', '字体真加载,图标SVG,星光材质实现', '对比度脚本审计清零≥4.5:1含渐变字', '导航不遮挡无截断溢出,手机自动档,触控≥44px', '完整内容不简化,预览同token']+donts=['不要黑白极简冒充', '不要放对方logo或冒充官网', '不要渐变压正文导致对比度不足', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict遮名认出gemini+neighbour_distinction+donts逐条核查",
+        "遮名结论: 遮住名字能认出原版:遮名看蓝紫渐变星光+四角星+胶囊输入框认出Gemini风格;与玻璃拟态区别在星形与chips,与蒸汽波区别在白底清爽无落日网格"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看蓝紫渐变星光+四角星+胶囊输入框认出Gemini风格;与玻璃拟态区别在星形与chips,与蒸汽波区别在白底清爽无落日网格",
+      "neighbour_verdict": "与玻璃拟态区别在四角星与chips和侧栏库/笔记本,与蒸汽波区别在白底清爽无落日网格",
+      "donts_audit": [
+        "不要黑白极简冒充: pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo或冒充官网: pass — 三档截图与标志性用例核查未见违反",
+        "不要渐变压正文导致对比度不足: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "gemini任一状态fail证据"
+      ],
+      "outputs_produced": [
+        "fix_record failed_state/root_cause/change/states_rerun回退重做",
+        "本轮无硬门失败, fix_records 为空属实"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": []
+    },
+    {
+      "state": "deliver",
+      "style": "gemini",
+      "verdict": "pass",
+      "inputs_used": [
+        "gemini全部前序pass证据"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(gemini)全清单缺一未完成未验项明说",
+        "前端测试 32/32 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 32,
+        "passed": 32,
+        "failed": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,181 @@
+name: claude
+label: Claude风格
+best_for:
+- 长文
+- AI产品
+- 阅读
+keywords:
+- Claude
+- 暖米色
+- 衬线
+- 纸感
+original_reference:
+- 2026-11/12查证Claude新界面:侧栏Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,顶部Chat/Code模式
+- 暖米纸面+衬线标题+陶土橙点缀,大行高慢读
+- 主页问候+居中输入框,框下项目/模型+思考强度/权限
+- 输入框+加文件与连接器,左下头像菜单
+signature_layout: 桌面1180:还原Claude新界面,左侧暖灰侧栏(Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,顶部Chat/Code切换,左下头像)+右侧居中纸面列(≤720px)衬线问候标题,居中输入框框下项目/模型强度;平板768:侧栏收窄;手机390:单列纸面慢读,输入框正文流内
+signature_components:
+- 纸面输入框:+加文件/连接器,框下项目/模型+思考强度选择,陶土橙发送生成轮次
+- 侧栏Create/Search/Projects/Artifacts/Pinned/Recents可点切换
+- 衬线问候标题+陶土橙星形小标记(SVG非logo)
+tokens:
+  background: '#faf9f5'
+  surface: '#f5f0e8'
+  border: '1px solid #e8e0d0'
+  text: '#2b2620'
+  muted: '#6b5f4f'
+  accent: '#c15f3c'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#c15f3c'
+  - '#8a7a63'
+  - '#5f7161'
+  radius: 16px
+  shadow: 0 1px 4px rgba(60,45,25,.08)
+  chrome: 无窗口圆点:暖灰细线顶栏,不放对方logo
+  background_decoration: 纸纹:细微噪点SVG滤镜低透明度
+typography:
+  font: Inter
+  display_font: Source Serif 4
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Source Serif 4+Inter+JetBrains Mono
+  chinese: Noto Serif SC标题+Noto Sans SC正文(Google Fonts真加载)
+  title_size: 34px
+  body_size: 16px
+  rule: 衬线标题必须真加载;回退可读
+material: 纸感:暖米底+细微噪点纹理+柔和边缘,非纯色平涂
+design_tokens: 字号字重行高:衬线标题32px/500/1.2,正文16px/400/1.7,侧栏14px/400/1.45,标签12px/600;图标18px线宽1.7,图标文字比18:14间距10px;间距4/8/12/20/28;侧栏行高38px圆角10px,hover#f0e9dc选中#e9dfcd;输入框圆角20px边框1px#e0d5c0内边距14px18px;发送钮36px命中44px陶土橙#c15f3c;阅读列720px段距28px;颜色#2b2620/#6b5f4f/#faf9f5底/#f5f0e8面
+reference_source: '2026-12 查证: support.claude.com新界面说明+2026-11 Claude tour(侧栏Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,框下模型与思考强度)'
+icon_system: 暖棕细线SVG:1.7px描边圆角,陶土橙仅点缀;禁止文字/emoji图标,禁止对方logo
+components:
+  card: 暖白纸面卡细边框轻影
+  button: 陶土橙胶囊主按钮白字,按下加深
+  chart: 陶土/棕灰/鼠尾草绿细条
+  checklist: 暖边方框,勾选陶土橙
+  navigation: 左侧暖灰历史栏
+  mobile_navigation: 单列纸面+顶部细线栏
+  section_number: 衬线数字+陶土橙小点
+  phase_card: 暖米分档面
+  pill: 暖灰底棕字
+  code_block: 深棕底暖白字
+motion:
+  signature: 缓慢淡入上移如翻页,星形标记轻转,无弹跳
+  fade_in: 320ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: false
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要冷白底和蓝紫渐变
+- 不要放对方logo或冒充官网
+- 不要无衬线大标题冒充
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看暖米纸面+衬线标题+陶土橙点缀认出Claude风格;与侘寂区别在对话输入框与历史栏,与报纸区别在无刊头分栏
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载且中文有区分,图标SVG,纸纹材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:claude;按intake→brief→reference→layout→components→typography→material→icons→motion→render→contrast_audit→signature_check→deliver顺序,失败经fix_loop回退重跑下游
+  states:
+    intake:
+      in:
+      - 完整12章手册内容(不删减)+唯一风格claude(Claude风格)+styles/claude.yaml全文
+      out:
+      - 'intake_record: style=claude, 12章清单, 选择器完整案例交付面'
+    brief:
+      in:
+      - intake_record+best_for=['长文', 'AI产品', '阅读']+donts=['不要冷白底和蓝紫渐变', '不要放对方logo或冒充官网',
+        '不要无衬线大标题冒充', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - 'design_brief六件事: AI产品用户/对话式手册/claude/三档1180-768-390/对比度脚本+遮名辨识验收'
+    reference:
+      in:
+      - original_reference=['2026-11/12查证Claude新界面:侧栏Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,顶部Chat/Code模式',
+        '暖米纸面+衬线标题+陶土橙点缀,大行高慢读', '主页问候+居中输入框,框下项目/模型+思考强度/权限', '输入框+加文件与连接器,左下头像菜单']
+      out:
+      - 'reference_checklist: 每条原版特征落点映射+最易混邻居区别(见acceptance)'
+    layout:
+      in:
+      - signature_layout=桌面1180:还原Claude新界面,左侧暖灰侧栏(Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,顶部Chat/Code切换,左下头像)+右侧居中纸面列(≤720px)衬线问候标题,居中输入框框下项目/模型强度;平板768:侧栏收窄;手机390:单列纸面慢读,输入框正文流内
+      out:
+      - 'layout_spec_1180/768/390: claude自有对话结构逐档+与共享骨架差异'
+    components:
+      in:
+      - signature_components=['纸面输入框:+加文件/连接器,框下项目/模型+思考强度选择,陶土橙发送生成轮次', '侧栏Create/Search/Projects/Artifacts/Pinned/Recents可点切换',
+        '衬线问候标题+陶土橙星形小标记(SVG非logo)']
+      - 'components={''card'': ''暖白纸面卡细边框轻影'', ''button'': ''陶土橙胶囊主按钮白字,按下加深'', ''chart'':
+        ''陶土/棕灰/鼠尾草绿细条'', ''checklist'': ''暖边方框,勾选陶土橙'', ''navigation'': ''左侧暖灰历史栏'',
+        ''mobile_navigation'': ''单列纸面+顶部细线栏'', ''section_number'': ''衬线数字+陶土橙小点'',
+        ''phase_card'': ''暖米分档面'', ''pill'': ''暖灰底棕字'', ''code_block'': ''深棕底暖白字''}'
+      out:
+      - component_inventory+输入框发送真交互证明,无死按钮
+    typography:
+      in:
+      - display=Source Serif 4;font=Inter;loading=Google Fonts真加载Source Serif 4+Inter+JetBrains
+        Mono;chinese=Noto Serif SC标题+Noto Sans SC正文(Google Fonts真加载)
+      out:
+      - font_loading_evidence真加载+中文可区分+回退说明
+    material:
+      in:
+      - material=纸感:暖米底+细微噪点纹理+柔和边缘,非纯色平涂
+      - 'tokens={''background'': ''#faf9f5'', ''surface'': ''#f5f0e8'', ''border'':
+        ''1px solid #e8e0d0'', ''text'': ''#2b2620'', ''muted'': ''#6b5f4f'', ''accent'':
+        ''#c15f3c'', ''accent_ink'': ''#ffffff'', ''chart_palette'': [''#c15f3c'',
+        ''#8a7a63'', ''#5f7161''], ''radius'': ''16px'', ''shadow'': ''0 1px 4px rgba(60,45,25,.08)'',
+        ''chrome'': ''无窗口圆点:暖灰细线顶栏,不放对方logo'', ''background_decoration'': ''纸纹:细微噪点SVG滤镜低透明度''}'
+      out:
+      - material_implementation具体CSS/SVG做法+截图可辨部位
+    icons:
+      in:
+      - icon_system=暖棕细线SVG:1.7px描边圆角,陶土橙仅点缀;禁止文字/emoji图标,禁止对方logo
+      out:
+      - svg_icon_inventory逐位置SVG形态,无文字/emoji/对方logo
+    motion:
+      in:
+      - motion.signature=缓慢淡入上移如翻页,星形标记轻转,无弹跳
+      out:
+      - motion_inventory+reduced-motion内容完整证据
+    render:
+      in:
+      - claude前序全部输出+tokens+donts
+      out:
+      - screenshot_1180/768/390 claude三档打开+交互日志+专属类名生效证明
+    contrast_audit:
+      in:
+      - '三档截图+tokens={''background'': ''#faf9f5'', ''surface'': ''#f5f0e8'', ''border'':
+        ''1px solid #e8e0d0'', ''text'': ''#2b2620'', ''muted'': ''#6b5f4f'', ''accent'':
+        ''#c15f3c'', ''accent_ink'': ''#ffffff'', ''chart_palette'': [''#c15f3c'',
+        ''#8a7a63'', ''#5f7161''], ''radius'': ''16px'', ''shadow'': ''0 1px 4px rgba(60,45,25,.08)'',
+        ''chrome'': ''无窗口圆点:暖灰细线顶栏,不放对方logo'', ''background_decoration'': ''纸纹:细微噪点SVG滤镜低透明度''}
+        min_contrast=4.5'
+      out:
+      - contrast_report claude三档深浅脚本审计failing_groups=0
+    signature_check:
+      in:
+      - reference_checklist+acceptance=['遮住名字能认出原版:遮名看暖米纸面+衬线标题+陶土橙点缀认出Claude风格;与侘寂区别在对话输入框与历史栏,与报纸区别在无刊头分栏',
+        '桌面1180/平板768/手机390逐个打开看过', '至少一个标志性组件真实可交互', '字体真加载且中文有区分,图标SVG,纸纹材质实现',
+        '对比度脚本审计清零≥4.5:1', '导航不遮挡无截断溢出,手机自动档,触控≥44px', '完整内容不简化,预览同token']+donts=['不要冷白底和蓝紫渐变',
+        '不要放对方logo或冒充官网', '不要无衬线大标题冒充', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']
+      out:
+      - name_hidden_verdict遮名认出claude+neighbour_distinction+donts逐条核查
+    fix_loop:
+      in:
+      - claude任一状态fail证据
+      out:
+      - fix_record failed_state/root_cause/change/states_rerun回退重做
+    deliver:
+      in:
+      - claude全部前序pass证据
+      out:
+      - delivery_evidence_package(claude)全清单缺一未完成未验项明说

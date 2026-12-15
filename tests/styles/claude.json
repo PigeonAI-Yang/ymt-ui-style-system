@@ -1,0 +1,11 @@
+{"style":"claude","cardSelector":".card[data-id=\"claude\"]","fpClass":"p-claude","fonts":["Inter","Source Serif 4","Noto Serif SC","Noto Sans SC"],
+"signature":[{"name":"纸面输入框","selector":".claude-composer input","min":1,"state":"components"},{"name":"陶土橙发送钮","selector":".claude-send","min":1,"state":"components"},{"name":"侧栏项目行","selector":".claude-nav-item","min":3,"state":"layout"},{"name":"衬线问候标题","selector":".claude-greeting","min":1,"state":"typography"}],
+"neighbours":"与侘寂区别在侧栏Create/Projects/Artifacts与输入框框下模型选择,与报纸区别在无刊头分栏",
+"material":{"selector":".sig-claude","property":"backgroundColor","contains":"rgb(250, 249, 245)"},
+"motionCheck":{"selector":".claude-send","property":"transitionDuration","contains":"0.32s"},
+"sigTest":{"name":"输入框发送生成轮次","steps":[{"fill":[".claude-composer input","帮我验收"]},{"click":".claude-send"}],"expect":{"selector":".claude-sent","textIncludes":"帮我验收"}},
+"numericChecks":[
+ {"name":"输入框圆角20","selector":".claude-composer","property":"borderRadius","contains":"20px","state":"layout"},
+ {"name":"侧栏行字号14","selector":".claude-nav-item","property":"fontSize","contains":"14px","state":"typography"},
+ {"name":"问候标题32","selector":".claude-greeting","property":"fontSize","contains":"32px","state":"typography"},
+ {"name":"发送钮命中44","selector":".claude-send","property":"width","contains":"44px","state":"components"}]}

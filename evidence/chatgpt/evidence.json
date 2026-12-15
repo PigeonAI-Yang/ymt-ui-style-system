@@ -1,0 +1,337 @@
+{
+  "style": "chatgpt",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector GPT风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整12章手册内容(不删减)+唯一风格chatgpt(GPT风格)+styles/chatgpt.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=chatgpt, 12章清单, 选择器完整案例交付面",
+        "实测: chatgpt 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record+best_for=['AI产品', '对话界面', '工具']+donts=['不要彩色渐变和彩色装饰', '不要放对方logo或冒充官网', '不要卡片墙和重阴影', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: AI产品用户/对话式手册/chatgpt/三档1180-768-390/对比度脚本+遮名辨识验收",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/chatgpt/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['2026-12查证ChatGPT桌面端:左上ChatGPT/Codex切换+顶部对话/工作分页+最左图标列(首页/空间/已排程/插件/更多)', '侧边栏新对话/置顶/项目/最近+左下头像菜单,主区居中窄阅读列大留白', '用户浅灰气泡右对齐,助手无气泡纯文本', '输入框左加号+推理强度/听写/语音/发送,极克制黑白灰细边框']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 每条原版特征落点映射+最易混邻居区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.gpt-composer input, signature-.gpt-send, signature-.gpt-user-bubble, signature-.gpt-session, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=桌面1180:还原2026-12 ChatGPT桌面端,最左图标列(首页/空间/已排程/插件/更多)+侧边栏(左上ChatGPT/Codex切换,新对话/置顶/项目/最近,左下头像菜单)+主区顶部对话/工作分页与模型选择器,居中窄阅读列大留白,底部大圆角输入框(左加号/推理强度/听写/语音/发送);平板768:图标列保留侧栏收窄;手机390:顶部细线栏+单列对话流,气泡靠右,输入框正文流不遮挡"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: chatgpt自有对话结构逐档+与共享骨架差异",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['桌面端输入框:大圆角框内附件+/工具按钮+语音/发送圆形按钮,发送生成用户气泡并回复', '用户浅灰气泡右对齐/助手无气泡纯文本轮次', '左侧窄侧栏:新建对话/搜索/历史列表/底部用户区+顶部模型选择器']",
+        "components={'card': '无卡片墙:对话轮次+细线分节,用户气泡浅灰圆角', 'button': '黑色圆形发送按钮/黑色胶囊主按钮,按下变灰', 'chart': '黑灰细条,绿色仅作数据点缀', 'checklist': '细线方框勾选,黑底白勾', 'navigation': '左侧会话列表,选中浅灰底', 'mobile_navigation': '顶部细线栏+单列对话流,底部输入框', 'section_number': '小号灰字编号无底色', 'phase_card': '浅灰圆角面无阴影', 'pill': '浅灰底深字胶囊', 'code_block': '近黑底浅字圆角'}"
+      ],
+      "outputs_produced": [
+        "component_inventory+输入框发送真交互证明,无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Inter;font=Inter;loading=Google Fonts真加载Inter+JetBrains Mono(display=swap);chinese=Noto Sans SC(Google Fonts真加载),行高1.7"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence真加载+中文可区分+回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=无材质:纯白面+浅灰气泡,靠留白与细线分层,输入框轻阴影",
+        "tokens={'background': '#ffffff', 'surface': '#f9f9f9', 'border': '1px solid #e5e5e5', 'text': '#0d0d0d', 'muted': '#5d5d5d', 'accent': '#0d0d0d', 'accent_ink': '#ffffff', 'chart_palette': ['#0d0d0d', '#5d5d5d', '#10a37f'], 'radius': '24px', 'shadow': '0 2px 12px rgba(0,0,0,.08)', 'chrome': '无窗口圆点:细线顶栏+模型名文字,不放对方logo', 'background_decoration': 'none纯白,无渐变无光斑'}"
+      ],
+      "outputs_produced": [
+        "material_implementation具体CSS/SVG做法+截图可辨部位",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=细线SVG:1.8px描边圆角端点,黑灰单色,圆形按钮内箭头;禁止文字/emoji图标,禁止对方logo"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory逐位置SVG形态,无文字/emoji/对方logo",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=打字机式逐字显现回复+发送按钮按压缩放,无彩色动效"
+      ],
+      "outputs_produced": [
+        "motion_inventory+reduced-motion内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "chatgpt前序全部输出+tokens+donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390 chatgpt三档打开+交互日志+专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.gpt-composer input: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图+tokens={'background': '#ffffff', 'surface': '#f9f9f9', 'border': '1px solid #e5e5e5', 'text': '#0d0d0d', 'muted': '#5d5d5d', 'accent': '#0d0d0d', 'accent_ink': '#ffffff', 'chart_palette': ['#0d0d0d', '#5d5d5d', '#10a37f'], 'radius': '24px', 'shadow': '0 2px 12px rgba(0,0,0,.08)', 'chrome': '无窗口圆点:细线顶栏+模型名文字,不放对方logo', 'background_decoration': 'none纯白,无渐变无光斑'} min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report chatgpt三档深浅脚本审计failing_groups=0",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=5.99"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 5.99,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist+acceptance=['遮住名字能认出原版:遮名看黑白对话流+底部圆角输入框+圆形发送钮认出GPT风格;与Notion区别在对话气泡与输入框,与Linear区别在白底而非近黑面板', '桌面1180/平板768/手机390逐个打开看过,版式是本风格自己的', '至少一个标志性组件真实可交互,无死按钮/死清单', '字体真加载且中文有区分,图标为本风格SVG系统,材质有对应实现', '正文/muted/标签/按钮文字在实际背景上对比度≥4.5:1,脚本审计清零', '导航不悬浮遮挡,无截断/溢出,手机自动切手机档,触控≥44px', '完整内容不简化,小预览与完整案例同token同标志性层']+donts=['不要彩色渐变和彩色装饰', '不要放对方logo或冒充官网', '不要卡片墙和重阴影', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict遮名认出chatgpt+neighbour_distinction+donts逐条核查",
+        "遮名结论: 遮住名字能认出原版:遮名看黑白对话流+底部圆角输入框+圆形发送钮认出GPT风格;与Notion区别在对话气泡与输入框,与Linear区别在白底而非近黑面板"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看黑白对话流+底部圆角输入框+圆形发送钮认出GPT风格;与Notion区别在对话气泡与输入框,与Linear区别在白底而非近黑面板",
+      "neighbour_verdict": "与Notion区别在对话气泡与底部输入框,与Linear区别在白底黑白而非近黑面板",
+      "donts_audit": [
+        "不要彩色渐变和彩色装饰: pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo或冒充官网: pass — 三档截图与标志性用例核查未见违反",
+        "不要卡片墙和重阴影: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "chatgpt任一状态fail证据"
+      ],
+      "outputs_produced": [
+        "fix_record failed_state/root_cause/change/states_rerun回退重做",
+        "修复记录 2 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "typography",
+          "root_cause": ".gpt-session字号16px非定义14px",
+          "change_made": "侧栏行改14px/400",
+          "states_rerun": [
+            "typography",
+            "render",
+            "contrast_audit",
+            "signature_check"
+          ]
+        },
+        {
+          "failed_state": "render",
+          "root_cause": "手机档gpt-new/search/session高36px<44",
+          "change_made": "手机档命中区min-height44桌面36不变",
+          "states_rerun": [
+            "render",
+            "contrast_audit",
+            "signature_check"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "chatgpt全部前序pass证据"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(chatgpt)全清单缺一未完成未验项明说",
+        "前端测试 31/31 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 31,
+        "passed": 31,
+        "failed": 0
+      }
+    }
+  ]
+}

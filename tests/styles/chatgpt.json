@@ -1,0 +1,95 @@
+{
+  "style": "chatgpt",
+  "cardSelector": ".card[data-id=\"chatgpt\"]",
+  "fpClass": "p-chatgpt",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "对话输入框",
+      "selector": ".gpt-composer input",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "圆形发送按钮",
+      "selector": ".gpt-send",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "用户气泡",
+      "selector": ".gpt-user-bubble",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "会话列表",
+      "selector": ".gpt-session",
+      "min": 2,
+      "state": "layout"
+    }
+  ],
+  "neighbours": "与Notion区别在对话气泡与底部输入框,与Linear区别在白底黑白而非近黑面板",
+  "material": {
+    "selector": ".sig-chatgpt",
+    "property": "backgroundColor",
+    "contains": "rgb(255, 255, 255)"
+  },
+  "motionCheck": {
+    "selector": ".gpt-send",
+    "property": "transitionDuration",
+    "contains": "0.12s"
+  },
+  "sigTest": {
+    "name": "输入框发送生成气泡",
+    "steps": [
+      {
+        "fill": [
+          ".gpt-composer input",
+          "验收怎么做"
+        ]
+      },
+      {
+        "click": ".gpt-send"
+      }
+    ],
+    "expect": {
+      "selector": ".gpt-sent",
+      "textIncludes": "验收怎么做"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "输入框圆角28",
+      "selector": ".gpt-composer",
+      "property": "borderRadius",
+      "contains": "28px",
+      "state": "layout"
+    },
+    {
+      "name": "用户气泡圆角24",
+      "selector": ".gpt-user-bubble",
+      "property": "borderRadius",
+      "contains": "24px",
+      "state": "layout"
+    },
+    {
+      "name": "侧栏行字号14",
+      "selector": ".gpt-session",
+      "property": "fontSize",
+      "contains": "14px",
+      "state": "typography"
+    },
+    {
+      "name": "发送钮命中44",
+      "selector": ".gpt-send",
+      "property": "width",
+      "contains": "44px",
+      "state": "components"
+    }
+  ]
+}

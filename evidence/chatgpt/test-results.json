@@ -1,0 +1,227 @@
+{
+  "style": "chatgpt",
+  "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
+  "ranAt": "2026-12-15T02:03:38.985Z",
+  "total": 31,
+  "passed": 31,
+  "failed": 0,
+  "results": [
+    {
+      "id": "render-light-1180",
+      "state": "render",
+      "name": "light 1180px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-1180.png widthValue=1180"
+    },
+    {
+      "id": "render-light-768",
+      "state": "render",
+      "name": "light 768px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-768.png widthValue=768"
+    },
+    {
+      "id": "render-light-390",
+      "state": "render",
+      "name": "light 390px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-light-390.png widthValue=390"
+    },
+    {
+      "id": "render-dark-1180",
+      "state": "render",
+      "name": "dark 1180px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-1180.png widthValue=1180"
+    },
+    {
+      "id": "render-dark-768",
+      "state": "render",
+      "name": "dark 768px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-768.png widthValue=768"
+    },
+    {
+      "id": "render-dark-390",
+      "state": "render",
+      "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
+      "pass": true,
+      "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "mobile-auto-tier",
+      "state": "render",
+      "name": "手机视口打开自动切390档",
+      "pass": true,
+      "detail": "widthValue=390"
+    },
+    {
+      "id": "content-12-chapters",
+      "state": "intake",
+      "name": "完整12章内容未简化",
+      "pass": true,
+      "detail": "sections=12"
+    },
+    {
+      "id": "signature-.gpt-composer input",
+      "state": "components",
+      "name": "标志性元素: 对话输入框",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.gpt-send",
+      "state": "components",
+      "name": "标志性元素: 圆形发送按钮",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.gpt-user-bubble",
+      "state": "components",
+      "name": "标志性元素: 用户气泡",
+      "pass": true,
+      "detail": "count=1"
+    },
+    {
+      "id": "signature-.gpt-session",
+      "state": "layout",
+      "name": "标志性元素: 会话列表",
+      "pass": true,
+      "detail": "count=4"
+    },
+    {
+      "id": "icons-svg",
+      "state": "icons",
+      "name": "图标为SVG且无emoji凑图标",
+      "pass": true,
+      "detail": "svg=55 emoji=0"
+    },
+    {
+      "id": "fonts-loaded",
+      "state": "typography",
+      "name": "字体真加载(非只写名字)",
+      "pass": true,
+      "detail": "Inter:loaded JetBrains Mono:loaded Noto Sans SC:loaded"
+    },
+    {
+      "id": "material",
+      "state": "material",
+      "name": "材质实现(计算样式)",
+      "pass": true,
+      "detail": "backgroundColor=rgb(255, 255, 255)"
+    },
+    {
+      "id": "signature-interaction",
+      "state": "components",
+      "name": "标志性组件真交互: 输入框发送生成气泡",
+      "pass": true,
+      "detail": "steps=2 expect .gpt-sent ok text=\"验收怎么做\""
+    },
+    {
+      "id": "signature-motion",
+      "state": "motion",
+      "name": "标志性动效计算样式",
+      "pass": true,
+      "detail": "transitionDuration=0.12s"
+    },
+    {
+      "id": "numeric-.gpt-composer-borderRadius",
+      "state": "layout",
+      "name": "设计数值: 输入框圆角28",
+      "pass": true,
+      "detail": "borderRadius=28px"
+    },
+    {
+      "id": "numeric-.gpt-user-bubble-borderRadius",
+      "state": "layout",
+      "name": "设计数值: 用户气泡圆角24",
+      "pass": true,
+      "detail": "borderRadius=24px"
+    },
+    {
+      "id": "numeric-.gpt-session-fontSize",
+      "state": "typography",
+      "name": "设计数值: 侧栏行字号14",
+      "pass": true,
+      "detail": "fontSize=14px"
+    },
+    {
+      "id": "numeric-.gpt-send-width",
+      "state": "components",
+      "name": "设计数值: 发送钮命中44",
+      "pass": true,
+      "detail": "width=44px"
+    },
+    {
+      "id": "checklist-toggle",
+      "state": "components",
+      "name": "清单勾选与进度更新",
+      "pass": true,
+      "detail": "progress=练习进度 1 / 7"
+    },
+    {
+      "id": "copy-clipboard",
+      "state": "components",
+      "name": "复制按钮真复制到剪贴板",
+      "pass": true,
+      "detail": "clipboard 181 chars"
+    },
+    {
+      "id": "hover-focus",
+      "state": "motion",
+      "name": "悬停/聚焦状态",
+      "pass": true,
+      "detail": "hover symbol visible, focus outline=solid/2px"
+    },
+    {
+      "id": "touch-targets-390",
+      "state": "render",
+      "name": "手机档触控目标宽高均≥44px",
+      "pass": true,
+      "detail": "checked=45 minW=44 minH=44 lights= all width&height >=44px"
+    },
+    {
+      "id": "contrast-light-1180",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 1180px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=307 min=5.99"
+    },
+    {
+      "id": "contrast-light-768",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 768px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=291 min=5.99"
+    },
+    {
+      "id": "contrast-light-390",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 light 390px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=279 min=5.99"
+    },
+    {
+      "id": "contrast-dark-1180",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 1180px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=307 min=6.46"
+    },
+    {
+      "id": "contrast-dark-768",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 768px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=291 min=6.46"
+    },
+    {
+      "id": "contrast-dark-390",
+      "state": "contrast_audit",
+      "name": "对比度脚本审计 dark 390px ≥4.5:1",
+      "pass": true,
+      "detail": "checked=279 min=6.46"
+    }
+  ]
+}

@@ -1,0 +1,315 @@
+{
+  "style": "claude",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector Claude风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整12章手册内容(不删减)+唯一风格claude(Claude风格)+styles/claude.yaml全文"
+      ],
+      "outputs_produced": [
+        "intake_record: style=claude, 12章清单, 选择器完整案例交付面",
+        "实测: claude 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record+best_for=['长文', 'AI产品', '阅读']+donts=['不要冷白底和蓝紫渐变', '不要放对方logo或冒充官网', '不要无衬线大标题冒充', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "design_brief六件事: AI产品用户/对话式手册/claude/三档1180-768-390/对比度脚本+遮名辨识验收",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/claude/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "original_reference=['2026-11/12查证Claude新界面:侧栏Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,顶部Chat/Code模式', '暖米纸面+衬线标题+陶土橙点缀,大行高慢读', '主页问候+居中输入框,框下项目/模型+思考强度/权限', '输入框+加文件与连接器,左下头像菜单']"
+      ],
+      "outputs_produced": [
+        "reference_checklist: 每条原版特征落点映射+最易混邻居区别(见acceptance)",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.claude-composer input, signature-.claude-send, signature-.claude-nav-item, signature-.claude-greeting, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout=桌面1180:还原Claude新界面,左侧暖灰侧栏(Create/Search/Projects/Artifacts/Scheduled/Design/Pinned/Recents,顶部Chat/Code切换,左下头像)+右侧居中纸面列(≤720px)衬线问候标题,居中输入框框下项目/模型强度;平板768:侧栏收窄;手机390:单列纸面慢读,输入框正文流内"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180/768/390: claude自有对话结构逐档+与共享骨架差异",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components=['纸面输入框:+加文件/连接器,框下项目/模型+思考强度选择,陶土橙发送生成轮次', '侧栏Create/Search/Projects/Artifacts/Pinned/Recents可点切换', '衬线问候标题+陶土橙星形小标记(SVG非logo)']",
+        "components={'card': '暖白纸面卡细边框轻影', 'button': '陶土橙胶囊主按钮白字,按下加深', 'chart': '陶土/棕灰/鼠尾草绿细条', 'checklist': '暖边方框,勾选陶土橙', 'navigation': '左侧暖灰历史栏', 'mobile_navigation': '单列纸面+顶部细线栏', 'section_number': '衬线数字+陶土橙小点', 'phase_card': '暖米分档面', 'pill': '暖灰底棕字', 'code_block': '深棕底暖白字'}"
+      ],
+      "outputs_produced": [
+        "component_inventory+输入框发送真交互证明,无死按钮",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Source Serif 4;font=Inter;loading=Google Fonts真加载Source Serif 4+Inter+JetBrains Mono;chinese=Noto Serif SC标题+Noto Sans SC正文(Google Fonts真加载)"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence真加载+中文可区分+回退说明",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=纸感:暖米底+细微噪点纹理+柔和边缘,非纯色平涂",
+        "tokens={'background': '#faf9f5', 'surface': '#f5f0e8', 'border': '1px solid #e8e0d0', 'text': '#2b2620', 'muted': '#6b5f4f', 'accent': '#c15f3c', 'accent_ink': '#ffffff', 'chart_palette': ['#c15f3c', '#8a7a63', '#5f7161'], 'radius': '16px', 'shadow': '0 1px 4px rgba(60,45,25,.08)', 'chrome': '无窗口圆点:暖灰细线顶栏,不放对方logo', 'background_decoration': '纸纹:细微噪点SVG滤镜低透明度'}"
+      ],
+      "outputs_produced": [
+        "material_implementation具体CSS/SVG做法+截图可辨部位",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "icon_system=暖棕细线SVG:1.7px描边圆角,陶土橙仅点缀;禁止文字/emoji图标,禁止对方logo"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory逐位置SVG形态,无文字/emoji/对方logo",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=缓慢淡入上移如翻页,星形标记轻转,无弹跳"
+      ],
+      "outputs_produced": [
+        "motion_inventory+reduced-motion内容完整证据",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "claude前序全部输出+tokens+donts"
+      ],
+      "outputs_produced": [
+        "screenshot_1180/768/390 claude三档打开+交互日志+专属类名生效证明",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.claude-composer input: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图+tokens={'background': '#faf9f5', 'surface': '#f5f0e8', 'border': '1px solid #e8e0d0', 'text': '#2b2620', 'muted': '#6b5f4f', 'accent': '#c15f3c', 'accent_ink': '#ffffff', 'chart_palette': ['#c15f3c', '#8a7a63', '#5f7161'], 'radius': '16px', 'shadow': '0 1px 4px rgba(60,45,25,.08)', 'chrome': '无窗口圆点:暖灰细线顶栏,不放对方logo', 'background_decoration': '纸纹:细微噪点SVG滤镜低透明度'} min_contrast=4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report claude三档深浅脚本审计failing_groups=0",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.71"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.71,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist+acceptance=['遮住名字能认出原版:遮名看暖米纸面+衬线标题+陶土橙点缀认出Claude风格;与侘寂区别在对话输入框与历史栏,与报纸区别在无刊头分栏', '桌面1180/平板768/手机390逐个打开看过', '至少一个标志性组件真实可交互', '字体真加载且中文有区分,图标SVG,纸纹材质实现', '对比度脚本审计清零≥4.5:1', '导航不遮挡无截断溢出,手机自动档,触控≥44px', '完整内容不简化,预览同token']+donts=['不要冷白底和蓝紫渐变', '不要放对方logo或冒充官网', '不要无衬线大标题冒充', '不要同一骨架换色冒充本风格', '不要文字/emoji凑图标,不要只写字体名不加载']"
+      ],
+      "outputs_produced": [
+        "name_hidden_verdict遮名认出claude+neighbour_distinction+donts逐条核查",
+        "遮名结论: 遮住名字能认出原版:遮名看暖米纸面+衬线标题+陶土橙点缀认出Claude风格;与侘寂区别在对话输入框与历史栏,与报纸区别在无刊头分栏"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看暖米纸面+衬线标题+陶土橙点缀认出Claude风格;与侘寂区别在对话输入框与历史栏,与报纸区别在无刊头分栏",
+      "neighbour_verdict": "与侘寂区别在侧栏Create/Projects/Artifacts与输入框框下模型选择,与报纸区别在无刊头分栏",
+      "donts_audit": [
+        "不要冷白底和蓝紫渐变: pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo或冒充官网: pass — 三档截图与标志性用例核查未见违反",
+        "不要无衬线大标题冒充: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "claude任一状态fail证据"
+      ],
+      "outputs_produced": [
+        "fix_record failed_state/root_cause/change/states_rerun回退重做",
+        "本轮无硬门失败, fix_records 为空属实"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": []
+    },
+    {
+      "state": "deliver",
+      "style": "claude",
+      "verdict": "pass",
+      "inputs_used": [
+        "claude全部前序pass证据"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package(claude)全清单缺一未完成未验项明说",
+        "前端测试 31/31 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 31,
+        "passed": 31,
+        "failed": 0
+      }
+    }
+  ]
+}

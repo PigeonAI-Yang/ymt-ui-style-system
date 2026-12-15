@@ -59,6 +59,15 @@ PLACEHOLDER_RE = re.compile(
     r"(TODO|TBD|XXX|placeholder|lorem|待填|待补|填本风格|填原版|填标志性|"
     r"填桌面|填材质|填网格|填正文|同上|复制粘贴|example\.com)", re.I)
 GENERIC = ["generic", "same as other styles", "与其它风格相同", "与其它风格雷同"]
+# Original 25 styles predate the 2026-12-15 numeric/reference upgrade and are
+# grandfathered: they need no reference_source/design_tokens/numericChecks.
+# Every style added after them is forced (brand styles included).
+GRANDFATHERED = {"macos","linear-dark","notion","stripe","fluent","material",
+ "terminal","brutalist","glass","neumorphism","cyberpunk","liquid-glass",
+ "retro-newspaper","bauhaus","swiss","memphis","y2k","vaporwave",
+ "claymorphism","skeuomorphism","flat-design","art-deco","wabi-sabi",
+ "pixel-art","hand-drawn"}
+DESIGN_TOKEN_KEYS = ["字号","图标","间距","圆角","hover"]
 
 
 def load_yaml(path):
@@ -361,6 +370,47 @@ def check(style, evidence_path, ci=False):
                     gate.fail("deliver",
                               f"test_results.{field}={tr.get(field)!r} "
                               f"does not match test file {data.get(field)!r}")
+    # 2026-12-15 upgrade: new styles must prove researched reference +
+    # numeric design tokens + numeric test assertions. Grandfathered
+    # original 25 skip this (no retroactive CI breakage).
+    if style not in GRANDFATHERED:
+        spec = load_yaml(SKILL_ROOT / "styles" / f"{style}.yaml") or {}
+        src = str(spec.get("reference_source") or "")
+        if not src or not re.search(r"20\d\d-\d\d", src):
+            gate.fail("reference", "reference_source missing or without "
+                      "check date (YYYY-MM): research the product's "
+                      "current interface first, record source + date")
+        dt = str(spec.get("design_tokens") or "")
+        missing = [k for k in DESIGN_TOKEN_KEYS if k not in dt]
+        if missing or len(re.findall(r"\d+(?:\.\d+)?px", dt)) < 8:
+            gate.fail("reference", "design_tokens incomplete: need numeric "
+                      f"字号/图标/间距/圆角/hover values (>=8 px values); "
+                      f"missing keys={missing}")
+        cfgp = SKILL_ROOT / "tests" / "styles" / f"{style}.json"
+        try:
+            cfg = json.loads(cfgp.read_text(encoding="utf-8"))
+        except Exception:
+            cfg = {}
+        ncs = cfg.get("numericChecks") or []
+        if len(ncs) < 3:
+            gate.fail("render", f"numericChecks in tests/styles/{style}.json "
+                      f"must be >=3 (assert design numbers really apply); "
+                      f"got {len(ncs)}")
+        else:
+            trp = resolve_path((rec.get("test_results") or {}).get("file",""),
+                               evidence_dir)
+            if trp.is_file():
+                try:
+                    data = json.loads(trp.read_text(encoding="utf-8"))
+                    numeric_pass = [r for r in data.get("results", [])
+                                    if str(r.get("id","")).startswith("numeric-")
+                                    and r.get("pass")]
+                    if len(numeric_pass) < 3:
+                        gate.fail("render", "test results lack >=3 passing "
+                                  "numeric-* cases (design numbers not "
+                                  "proven in computed styles)")
+                except Exception:
+                    pass
     return gate.report(style)
 
 

@@ -128,3 +128,18 @@ styles:
     file: styles/hand-drawn.yaml
     best_for: [个人品牌, newsletter, 封面]
     keywords: [手写, 涂鸦, 贴纸]
+  - name: chatgpt
+    label: GPT风格
+    file: styles/chatgpt.yaml
+    best_for: [AI产品, 对话界面, 工具]
+    keywords: [ChatGPT, 黑白极简, 对话, 输入框]
+  - name: claude
+    label: Claude风格
+    file: styles/claude.yaml
+    best_for: [长文, AI产品, 阅读]
+    keywords: [Claude, 暖米色, 衬线, 纸感]
+  - name: gemini
+    label: Gemini风格
+    file: styles/gemini.yaml
+    best_for: [AI产品, 封面, 生成类工具]
+    keywords: [Gemini, 蓝紫渐变, 星光, 星形]

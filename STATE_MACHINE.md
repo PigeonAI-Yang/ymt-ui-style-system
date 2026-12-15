@@ -30,7 +30,7 @@ intake → brief → reference → layout → components → typography → mate
 |---|---|---|---|
 | intake | 完整内容、唯一风格、定义文件全文 | intake_record（风格/章节清单/字数或哈希/交付面） | 先删内容成样例、多风格批量、没读定义 |
 | brief | intake_record、best_for、donts | 六件事简报（含三档与验收办法） | 只有风格名、形容词代替 token |
-| reference | original_reference、acceptance | 每条原版特征的落点映射、易混邻居区别 | 只抄颜色、特征无落点 |
+| reference | original_reference、reference_source（查证来源/日期，新风格必填）、design_tokens（数值必填）、acceptance | 每条原版特征的落点映射、易混邻居区别 | 凭印象画旧版界面、无查证来源、design_tokens 只有氛围词没有数值、特征无落点 |
 | layout | signature_layout | 1180/768/390 自有版式规格、与共享骨架差异 | 同一 DOM 换色、通用药丸导航、悬浮遮挡 |
 | components | signature_components、components | 组件清单与状态、标志性组件真实交互证明 | 标志性组件缺席、死按钮、死清单 |
 | typography | display/font/mono/loading/chinese | 字体真加载证据、中文可区分证据 | 只写字体名不加载、中文全回落同一字体 |
@@ -127,3 +127,11 @@ Safari/iOS/Android 渲染、无真实等价的字体子集、权限禁止的剪�
 清单（三档×深浅、对比度、交互、剪贴板写入、悬停/聚焦、字体真加载、
 SVG 图标、标志性元素、无截断/遮挡/溢出、完整内容）不豁免，未验或
 失败必须过不了门、经 fix_loop 回退。
+
+## 新风格强制项（2026-12-15 升级，老25种 grandfather）
+
+扩展任何新风格（尤其品牌风，如 WorkBuddy）只靠本技能也要到同一颗粒度：
+1. **先查最新界面**：reference 状态必须有 `reference_source`（出处+查证日期），凭记忆画旧版 = reference 失败。
+2. **设计数值必填**：定义 yaml 的 `design_tokens` 写清字号/字重/行高、图标尺寸与图标-文字比例、间距系统、圆角边框、图标线宽/填充、颜色层级、hover/selected 态。
+3. **数值真生效**：`tests/styles/<id>.json` 必须有 `numericChecks`（≥3 条），前端测试断言计算样式数值；检查脚本校验 design_tokens 完整性 + numericChecks 存在且测试结果含 numeric 用例通过。
+老 25 种在检查脚本 GRANDFATHERED 名单内，不追溯、不破坏 CI；名单外新风格一律强制。
