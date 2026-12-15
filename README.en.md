@@ -38,6 +38,12 @@ Skip this skill and you'll spend every page giving your AI an art lesson. Instal
 
 > In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 29 ready-made styles, and it builds the page in that style — then runs real checks, and if anything fails, it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor, and Muse.
 
+## What's new in v1.2.0
+
+- **Four mainstream AI styles, ready to use**: GPT, Claude, Gemini, and Muse. Why do their interfaces look premium while your AI's output looks cheap? It is not the palette — it is type sizes, icon stroke widths, spacing, and button shapes nobody taught it. Those details are now measured numbers and written rules.
+- **Style distillation that grows with use**: 29 styles are just the starting set. See a design you love, give a name, URL, or screenshot, and the AI first gathers real interface samples from across the web (official images, app-store screenshots, media photos, user posts), cross-checks recency, then measures the design language into the library. One sentence reuses it ever after.
+- **Motion and interaction are checked too, not just looks**: all 29 styles now carry motion guardrails. Animation is frame-sampled for duration, curve, and overshoot; hover, pressed, selected, and disabled states are really operated; dropped frames and regressions are blocked. It used to check that it looks right — now it also checks that it moves right and clicks right. No pass, no ship.
+
 ## What the 29 styles look like
 
 Every image below is a screenshot of a real page that was actually built, with the style's name underneath. Find one you like, remember its English name, and tell your AI to use it.
@@ -52,8 +58,8 @@ Every image below is a screenshot of a real page that was actually built, with t
 | ![Memphis style](docs/gallery/memphis.jpg)<br>**Memphis** `memphis`<br>Event pages, youthful products, covers | ![Y2K style](docs/gallery/y2k.jpg)<br>**Y2K** `y2k`<br>Covers, social products, trend-driven pages | ![Vaporwave style](docs/gallery/vaporwave.jpg)<br>**Vaporwave** `vaporwave`<br>Music, art, AI-generated products |
 | ![Claymorphism style](docs/gallery/claymorphism.jpg)<br>**Claymorphism** `claymorphism`<br>Lightweight tools, lifestyle, friendly interfaces | ![Skeuomorphism style](docs/gallery/skeuomorphism.jpg)<br>**Skeuomorphism** `skeuomorphism`<br>Nostalgia, tools, retro products | ![Flat design style](docs/gallery/flat-design.jpg)<br>**Flat Design** `flat-design`<br>Admin panels, tools, timeless layouts |
 | ![Art Deco style](docs/gallery/art-deco.jpg)<br>**Art Deco** `art-deco`<br>Brands, premium products, covers | ![Wabi-sabi style](docs/gallery/wabi-sabi.jpg)<br>**Wabi-sabi** `wabi-sabi`<br>Content, brands, lifestyle | ![Pixel art style](docs/gallery/pixel-art.jpg)<br>**Pixel Art** `pixel-art`<br>Games, geek products, covers |
-| ![Hand-drawn style](docs/gallery/hand-drawn.jpg)<br>**Hand-drawn** `hand-drawn`<br>Personal brands, newsletters, covers | ![GPT style](docs/gallery/chatgpt.jpg)<br>**GPT style** `chatgpt`<br>AI products, chat interfaces, tools |
-| ![Claude style](docs/gallery/claude.jpg)<br>**Claude style** `claude`<br>Long-form, AI products, reading | ![Gemini style](docs/gallery/gemini.jpg)<br>**Gemini style** `gemini`<br>AI products, covers, generative tools | ![Muse style](docs/gallery/muse.jpg)<br>**Muse style** `muse`<br>AI products, personal assistants, chat interfaces |
+| ![Hand-drawn style](docs/gallery/hand-drawn.jpg)<br>**Hand-drawn** `hand-drawn`<br>Personal brands, newsletters, covers | ![GPT style](docs/gallery/chatgpt.jpg)<br>**GPT style** `chatgpt`<br>AI products, chat interfaces, tools | ![Claude style](docs/gallery/claude.jpg)<br>**Claude style** `claude`<br>Long-form, AI products, reading |
+| ![Gemini style](docs/gallery/gemini.jpg)<br>**Gemini style** `gemini`<br>AI products, covers, generative tools | ![Muse style](docs/gallery/muse.jpg)<br>**Muse style** `muse`<br>AI products, personal assistants, chat interfaces |  |
 
 All 29 in one image:
 
@@ -98,7 +104,7 @@ Plenty of so-called style switching is just the same page in a different palette
 - **The fonts are real.** Whatever typeface a style calls for, the page actually loads it, Chinese included. No naming a font while quietly rendering in the default.
 - **The materials are real.** Glass has to feel like light passing through it, skeuomorphism needs leather and metal grain, clay has to bulge. A gradient alone doesn't make it glass.
 - **The icons are drawn.** Every style has its own way of drawing icons. No text characters or emoji standing in.
-- **The motion differs too.** Ripples, glitch flicker, typewriter effects, springy bounce — each style moves the way it should. Not the same slow fade-in wearing 25 different names.
+- **The motion differs too.** Ripples, glitch flicker, typewriter effects, springy bounce — each style moves the way it should. Not the same slow fade-in wearing 29 different names.
 
 Cover up the name and you should still know which style you're looking at. That's the bar.
 
@@ -110,6 +116,7 @@ AI loves to say "done" while the text is crushed into oblivion on a phone. This 
 - Desktop, tablet, and phone widths, light and dark, all opened and inspected for real: text hidden or cut off, pages overflowing sideways, phone buttons too small to tap.
 - Text-to-background contrast is measured by a program. If it's too faint to read, it doesn't stay — not one instance.
 - Buttons, checklists, and copy actions are actually clicked. If it doesn't respond, it isn't done.
+- Animation is frame-sampled for duration, curve, and overshoot; hover, pressed, selected, and disabled states are really operated; dropped frames and regressions are blocked. Fake motion, dead buttons, and missing states get sent back too.
 - Finally, the automated checks run. Everything passes, or it goes back for rework.
 
 ## How to use it
