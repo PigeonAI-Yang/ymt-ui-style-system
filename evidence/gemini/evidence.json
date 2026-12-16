@@ -319,8 +319,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 53,
-        "passed": 53,
+        "total": 57,
+        "passed": 57,
         "failed": 0
       },
       "visual_inspection": {
