@@ -205,6 +205,116 @@ await check('table-icons-cross-tier', 'icons', '表格图标列跨档不消失',
   return `tableIcons=${JSON.stringify(counts)}`;
 });
 
+// MD document tab tables obey the same table rules (2026-12-16): the MD
+// pane rendered bare <table> with no wrapper/floors, outside table-layout-*
+// which only measures #fpWrapPage. Measure the MD pane itself per tier.
+for (const w of WIDTHS) {
+  await check(`md-table-layout-${w}`, 'layout', `${w}px MD文档页签表格无竖字单排/列宽下限/手机卡片标签`, async () => {
+    const { ctx, page } = await openCase(w);
+    try {
+      await page.locator('button[data-view="md"]').click();
+      await page.waitForTimeout(400);
+      const m = await page.evaluate(() => {
+        const doc = document.querySelector('#mdDoc');
+        const visible = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+        const lineCount = e => { const range = document.createRange(); range.selectNodeContents(e);
+          return new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top / 3))).size; };
+        const vertical = [], narrowCols = [], tallRows = [];
+        let tables = 0, cells = 0, minColW = Infinity, maxRowH = 0, firstText = '', labels = [];
+        for (const t of doc.querySelectorAll('table')) {
+          if (!visible(t)) continue;
+          tables++;
+          const rows = [...t.querySelectorAll('tbody tr')];
+          if (rows[0]) { firstText = rows[0].innerText.trim().slice(0, 30);
+            labels = [...rows[0].children].map(td => td.dataset.label || ''); }
+          for (const tr of rows) {
+            if (!visible(tr)) continue;
+            const tableMode = getComputedStyle(tr).display === 'table-row';
+            const rh = tr.getBoundingClientRect().height;
+            if (tableMode) { maxRowH = Math.max(maxRowH, rh); if (rh > 96) tallRows.push(`${Math.round(rh)}px:${tr.innerText.trim().slice(0, 24)}`); }
+            for (const td of tr.children) {
+              if (!visible(td)) continue;
+              cells++;
+              const r = td.getBoundingClientRect(), text = td.innerText.trim();
+              if (tableMode && text.length > 2) { minColW = Math.min(minColW, r.width);
+                if (r.width < 72) narrowCols.push(`${Math.round(r.width)}px:${text.slice(0, 16)}`); }
+              const lines = text.length >= 3 ? lineCount(td) : 1;
+              if (lines >= 3 && text.length / lines <= 2.05) vertical.push(`cell ${lines}行:${text.slice(0, 16)}`);
+            }
+          }
+        }
+        return { tables, cells, vertical: vertical.slice(0, 6), narrowCols: narrowCols.slice(0, 6),
+          tallRows: tallRows.slice(0, 4), minColW: minColW === Infinity ? null : Math.round(minColW),
+          maxRowH: Math.round(maxRowH), firstText, labels,
+          wrapped: !!doc.querySelector('.md-tbl-wrap table') };
+      });
+      assert(m.tables > 0, 'MD pane has no table');
+      assert(m.wrapped, 'MD table not inside .md-tbl-wrap scroll wrapper');
+      assert(m.vertical.length === 0, `MD vertical one-char-per-line text: ${m.vertical.join(' | ')}`);
+      assert(m.narrowCols.length === 0, `MD text columns below 72px floor: ${m.narrowCols.join(' | ')}`);
+      assert(m.tallRows.length === 0, `MD data rows over 96px: ${m.tallRows.join(' | ')}`);
+      assert(m.firstText.length > 0, 'MD first data row hidden');
+      assert(m.labels.every(l => l.length > 0), `MD cells missing field labels: ${JSON.stringify(m.labels)}`);
+      return `mdTables=${m.tables} cells=${m.cells} minColW=${m.minColW} maxRowH=${m.maxRowH} firstRow="${m.firstText}"`;
+    } finally { await ctx.close(); }
+  });
+}
+
+// Hidden columns must be discoverable (Yang, 2026-12-16): inject a
+// 14-column table into the case and the MD pane at tablet width; the
+// scroll wrapper must show a hint, columns cap at 320px with ellipsis,
+// and clicking a truncated cell bubbles the full text.
+await check('table-overflow-768', 'layout', '768px 多列表格横滚提示/列宽上限省略号/气泡全文', async () => {
+  const { ctx, page } = await openCase(768);
+  try {
+    const m = await page.evaluate(() => {
+      const heads = ['标题','平台','状态','负责人','排期','渠道','类型','优先级','预算','备注','链接','来源','更新','操作'];
+      const long = '春季新品发布长文完整标题不能被截断看不见全文内容说明';
+      const mk = () => {
+        const wrap = document.createElement('div');
+        wrap.className = 'fp-tbl-wrap md-tbl-wrap';
+        wrap.innerHTML = '<table><thead><tr>' + heads.map(h => `<th>${h}</th>`).join('') +
+          '</tr></thead><tbody><tr>' + heads.map((h, i) =>
+            `<td>${i === 0 ? long : h + '内容字段值'}</td>`).join('') + '</tr></tbody></table>';
+        return wrap;
+      };
+      const fpMain = document.querySelector('#fpWrapPage .fp-main') || document.querySelector('#fpWrapPage .fp');
+      const w1 = mk(); w1.id = 'overflow-probe'; fpMain.appendChild(w1);
+      const md = document.querySelector('#mdDoc');
+      const w2 = mk(); w2.className = 'md-tbl-wrap'; md.appendChild(w2);
+      const pane = md.closest('.pane'); const prevDisplay = pane.style.display;
+      pane.style.display = 'block';  // MD pane hidden until tab click; measure real layout
+      enhanceTables();
+      const probe = w => {
+        const td = w.querySelector('tbody td');
+        const hint = w.parentNode.querySelector(':scope > .tbl-scroll-hint');
+        return { scrollable: w.scrollWidth > w.clientWidth + 2,
+          hint: !!hint && hint.innerText.includes('左右滑动'),
+          colW: Math.round(td.getBoundingClientRect().width),
+          truncated: td.scrollWidth > td.clientWidth + 2,
+          title: td.title || '', full: td.dataset.full || '' };
+      };
+      const out = { fp: probe(w1), md: probe(w2), long };
+      pane.style.display = prevDisplay;
+      return out;
+    });
+    for (const [k, v] of Object.entries({ fp: m.fp, md: m.md })) {
+      assert(v.scrollable, `${k} 14-col table not horizontally scrollable`);
+      assert(v.hint, `${k} scrollable table missing visible scroll hint`);
+      assert(v.colW <= 322, `${k} column exceeds 320px cap: ${v.colW}`);
+      assert(v.truncated && v.title === m.long && v.full === m.long,
+        `${k} truncated cell lacks ellipsis title/full text: ${JSON.stringify(v)}`);
+    }
+    await page.evaluate(() => {
+      document.querySelector('#overflow-probe tbody td').click();
+    });
+    await page.waitForTimeout(200);
+    const bubble = await page.evaluate(() => document.querySelector('.cell-bubble')?.innerText || '');
+    assert(bubble === m.long, `click bubble does not show full text: "${bubble}"`);
+    return `fpColW=${m.fp.colW} mdColW=${m.md.colW} hint+bubble ok`;
+  } finally { await ctx.close(); }
+});
+
 // Mobile navigation: sidebar becomes top bar + bottom bar (390 only).
 await check('mobile-top-bottom-bar', 'layout', '手机侧边栏变顶部栏+底部栏', async () => {
   const { ctx, page } = await openCase(390);

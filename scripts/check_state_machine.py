@@ -660,7 +660,10 @@ def check(style, evidence_path, ci=False):
                           ("卡片", "phone labelled cards"),
                           ("标签", "phone field labels"),
                           ("侧栏", "tablet sidebar collapse"),
-                          ("底部栏", "mobile sidebar becomes top+bottom bars")):
+                          ("底部栏", "mobile sidebar becomes top+bottom bars"),
+                          ("滚动条", "always-visible scrollbar for hidden columns"),
+                          ("省略号", "max column width with ellipsis"),
+                          ("气泡", "hover/click bubble shows full cell text")):
             if kw not in trules_text:
                 gate.fail("layout", f"table_rules missing {label} ({kw})")
     vi = rec.get("visual_inspection") or {}
@@ -685,7 +688,9 @@ def check(style, evidence_path, ci=False):
                     if r.get("pass")]
             for need in ("table-layout-1180", "table-layout-768",
                          "table-layout-390", "table-icons-cross-tier",
-                         "mobile-top-bottom-bar"):
+                         "mobile-top-bottom-bar", "md-table-layout-1180",
+                         "md-table-layout-768", "md-table-layout-390",
+                         "table-overflow-768"):
                 if need not in ids3:
                     gate.fail("layout", f"test results lack passing {need} "
                               "(vertical-text/column-floor/row-height/"

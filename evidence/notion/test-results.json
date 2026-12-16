@@ -1,9 +1,9 @@
 {
   "style": "notion",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-16T06:15:05.815Z",
-  "total": 41,
-  "passed": 41,
+  "ranAt": "2026-12-16T08:39:48.246Z",
+  "total": 45,
+  "passed": 45,
   "failed": 0,
   "results": [
     {
@@ -292,6 +292,34 @@
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
       "detail": "checked=279 min=6.46"
+    },
+    {
+      "id": "md-table-layout-1180",
+      "state": "layout",
+      "name": "1180px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
+      "pass": true,
+      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
+    },
+    {
+      "id": "md-table-layout-768",
+      "state": "layout",
+      "name": "768px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
+      "pass": true,
+      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
+    },
+    {
+      "id": "md-table-layout-390",
+      "state": "layout",
+      "name": "390px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
+      "pass": true,
+      "detail": "mdTables=1 cells=18 minColW=null maxRowH=0 firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+    },
+    {
+      "id": "table-overflow-768",
+      "state": "layout",
+      "name": "768px 多列表格横滚提示/列宽上限省略号/气泡全文",
+      "pass": true,
+      "detail": "fpColW=320 mdColW=320 hint+bubble ok"
     }
   ]
 }

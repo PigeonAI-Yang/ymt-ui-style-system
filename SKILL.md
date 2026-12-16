@@ -133,6 +133,12 @@ grandfathering. Rules for any table in any style:
   wrapper scrolls horizontally (`overflow-x:auto`, table
   `width:max-content;min-width:100%`). Width outside the scroll area is
   not usable width; never compress columns to fit the container.
+- **Hidden columns must be discoverable (Yang, 2026-12-16):** a
+  horizontally scrolling table needs an always-visible scrollbar plus
+  a scroll hint — later columns must never hide silently behind an
+  invisible overlay scrollbar. Every column also has a max width
+  (320px): beyond it, ellipsis, with the full text in a bubble on
+  hover/click/focus (`title` + click bubble, keyboard focusable).
 - **Tablet 768:** sidebar collapses to an icon rail (≤76px) to give the
   table room; many-column tables scroll with floors intact or hide
   secondary columns. Never force 14 columns into 768.
@@ -140,10 +146,19 @@ grandfathering. Rules for any table in any style:
 - **Phone 390:** tables become labelled cards — one card per row, field
   label from the header on every cell. Hide only `thead`; hiding the
   first data row with a `tr:first-child` rule is a known bug.
+- **Markdown/document tables are not exempt:** rendered MD tables
+  (selector MD 文档 tab, doc/report surfaces) get the same wrapper,
+  column floors, scroll-preserves-width and phone labelled cards
+  (`data-label` on every cell, hide only `thead`). A bare `<table>`
+  with `width:100%` and no floors is the same failure in document form.
 - **Guardrail cases (tests/run.mjs, every style):** `table-layout-1180/
   768/390` fail on vertical one-char-per-line text (≤2 chars/line over
   ≥3 lines), text columns <72px, data rows >96px, and inputs/buttons
-  occluded at their centre; `table-icons-cross-tier` fails when table
+  occluded at their centre; `md-table-layout-1180/768/390` measure the
+  MD document pane itself (wrapper, floors, vertical text, first row,
+  labels); `table-overflow-768` injects a 14-column table into case + MD
+  pane and fails without scroll hint, 320px cap, ellipsis title and
+  click bubble; `table-icons-cross-tier` fails when table
   icons vanish at smaller tiers. Checker requires these passing plus
   `deliver.visual_inspection` — all three tier screenshots actually
   opened, looked at, verdict + notes recorded. Test-green never
