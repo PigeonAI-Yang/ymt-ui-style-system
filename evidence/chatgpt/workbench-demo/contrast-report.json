@@ -1,0 +1,41 @@
+{
+  "style": "chatgpt",
+  "surface": "yangmao-workbench-chatgpt demo (direct page)",
+  "ranAt": "2026-12-16T11:15:08+08:00",
+  "failing_groups": 0,
+  "min_ratio": 6.25,
+  "checked_groups": 148,
+  "note": "脚本审计由 tests/run.mjs contrastFn 逐元素合成背景计算，覆盖三档×深浅；本报告汇总六档结果，min_ratio 取六档最小值。",
+  "per_tier": [
+    {
+      "id": "contrast-light-1180",
+      "pass": true,
+      "detail": "checked=148 min=6.25"
+    },
+    {
+      "id": "contrast-light-768",
+      "pass": true,
+      "detail": "checked=148 min=6.25"
+    },
+    {
+      "id": "contrast-light-390",
+      "pass": true,
+      "detail": "checked=100 min=6.58"
+    },
+    {
+      "id": "contrast-dark-1180",
+      "pass": true,
+      "detail": "checked=148 min=6.25"
+    },
+    {
+      "id": "contrast-dark-768",
+      "pass": true,
+      "detail": "checked=148 min=6.25"
+    },
+    {
+      "id": "contrast-dark-390",
+      "pass": true,
+      "detail": "checked=100 min=6.58"
+    }
+  ]
+}

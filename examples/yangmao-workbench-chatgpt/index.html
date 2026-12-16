@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>每日创作清单 · 羊毛团工作台（GPT 风格演示）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#ffffff; --surface:#f9f9f9; --line:#e5e5e5; --ink:#0d0d0d; --muted:#5d5d5d;
+    --chip-bg:#f4f4f4; --ring:rgba(13,13,13,.12); --send-empty:#d9d9d9; --send-stop:#0d0d0d;
+    --sel-bg:#ececec; --hov-bg:#f0f0f0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);
+    font-family:Inter,"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;}
+  button{font-family:inherit;cursor:pointer}
+  .fp{width:100%;background:var(--bg);position:relative}
+  .fp-tb-title{font-size:14px;font-weight:600;color:var(--ink);padding:10px 16px;
+    border-bottom:1px solid var(--line);display:flex;align-items:center;gap:8px}
+  .fp-tb-title .fp-model{color:var(--muted);font-weight:500}
+  .shell{display:flex;min-height:calc(100vh - 41px)}
+  .rail{width:60px;flex:none;background:var(--surface);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;padding:12px 0;gap:6px}
+  .rail .rbtn{width:44px;height:44px;border:0;border-radius:12px;background:transparent;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    transition:background-color .12s ease,color .12s ease}
+  .rail .rbtn:hover{background:var(--hov-bg);color:var(--ink)}
+  .rail .rbtn:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .rail .rbtn svg{width:20px;height:20px}
+  .rail .sp{flex:1}
+  .sidebar{width:260px;flex:none;background:var(--surface);border-right:1px solid var(--line);
+    display:flex;flex-direction:column;padding:12px 8px;gap:2px}
+  .gpt-newchat{height:44px;border:0;border-radius:12px;background:transparent;text-align:left;
+    padding:0 12px;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;
+    transition:background-color .12s ease}
+  .gpt-newchat:hover{background:var(--hov-bg)}
+  .gpt-newchat:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .gpt-newchat svg{width:18px;height:18px;flex:none}
+  .gpt-grp{font-size:12px;font-weight:600;color:var(--muted);padding:14px 12px 4px}
+  .gpt-session{height:36px;border:0;border-radius:10px;background:transparent;text-align:left;
+    padding:0 12px;font-size:14px;line-height:1.4;color:var(--ink);white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis;display:flex;align-items:center;gap:8px;transition:background-color .12s ease}
+  .gpt-session:hover{background:var(--hov-bg)}
+  .gpt-session.on{background:var(--sel-bg)}
+  .gpt-session:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .sp{flex:1}
+  .gpt-user{display:flex;align-items:center;gap:10px;padding:10px 12px;font-size:14px;color:var(--ink)}
+  .gpt-user .ava{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;flex:none}
+  .main{flex:1;min-width:0;display:flex;flex-direction:column}
+  .main-inner{max-width:1180px;width:100%;margin:0 auto;padding:24px 24px 8px}
+  .pg-head h1{font-size:28px;font-weight:600;line-height:1.25;margin:0}
+  .pg-sub{font-size:14px;color:var(--muted);margin-top:6px}
+  .fp-copy-btn{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;
+    background:#fff;font-size:13px;color:var(--ink);transition:background-color .12s ease;white-space:nowrap}
+  .fp-copy-btn:hover{background:var(--surface)}
+  .fp-copy-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .fp-plan-btn{height:44px;padding:0 16px;border:0;border-radius:22px;background:var(--ink);
+    color:#fff;font-size:13px;font-weight:500;transition:background-color .12s ease,transform .12s ease;white-space:nowrap}
+  .fp-plan-btn:hover{background:#2b2b2b}
+  .fp-plan-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .fp-plan-btn:active{transform:scale(.97);background:#2b2b2b}
+  .headrow{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
+  .headrow .acts{display:flex;gap:8px;flex:none;padding-top:4px}
+  .quota{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff}
+  .quota-t{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600}
+  .badge{font-size:12px;font-weight:600;color:var(--ink);background:var(--chip-bg);
+    border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+  .qgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:12px}
+  .qcell{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+  .qcell .k{font-size:12px;color:var(--muted)}
+  .qcell .v{font-size:15px;font-family:"JetBrains Mono",monospace;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qcell.wide{grid-column:span 2}
+  .toolbar{display:flex;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+  .toolbar .op{font-size:14px;color:var(--muted)}
+  .toolbar .who{height:44px;border:1px solid var(--line);border-radius:22px;padding:0 16px;
+    background:#fff;font-size:14px;color:var(--ink);transition:background-color .12s ease}
+  .toolbar .who:hover{background:var(--surface)}
+  .toolbar .who:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .toolbar .who[aria-pressed="true"]{background:var(--chip-bg);font-weight:600}
+  .tablewrap{margin-top:14px;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff}
+  table.cp{width:100%;border-collapse:collapse;table-layout:fixed}
+  table.cp colgroup col:nth-child(1){width:52px}
+  table.cp colgroup col:nth-child(2){width:52px}
+  table.cp colgroup col:nth-child(3){width:44px}
+  table.cp colgroup col:nth-child(4){width:44px}
+  table.cp colgroup col:nth-child(5){width:19%}
+  table.cp colgroup col:nth-child(6){width:15%}
+  table.cp colgroup col:nth-child(7){width:11%}
+  table.cp colgroup col:nth-child(8){width:14%}
+  table.cp colgroup col:nth-child(9){width:52px}
+  table.cp colgroup col:nth-child(10){width:76px}
+  table.cp colgroup col:nth-child(11){width:76px}
+  table.cp colgroup col:nth-child(12){width:76px}
+  table.cp colgroup col:nth-child(13){width:64px}
+  table.cp colgroup col:nth-child(14){width:72px}
+  table.cp th{font-size:12px;font-weight:600;color:var(--muted);text-align:left;
+    padding:10px 12px;border-bottom:1px solid var(--line);background:var(--surface);white-space:nowrap}
+  table.cp td{font-size:14px;line-height:1.5;padding:10px 12px;border-bottom:1px solid var(--line);
+    vertical-align:top;text-align:left}
+  table.cp tbody tr:last-child td{border-bottom:0}
+  table.cp td[data-th]::before{content:attr(data-th);display:none}
+  .mono{font-family:"JetBrains Mono",monospace;font-size:13px}
+  .tag{display:inline-block;font-size:12px;font-weight:500;background:var(--chip-bg);color:var(--ink);
+    border:1px solid var(--line);border-radius:999px;padding:2px 10px;white-space:nowrap}
+  .tag.pri-p0{background:var(--ink);color:#fff;border-color:var(--ink);font-family:"JetBrains Mono",monospace}
+  .tag.pri-p1{font-family:"JetBrains Mono",monospace}
+  .del{height:44px;padding:0 14px;border:1px solid var(--line);border-radius:22px;background:#fff;
+    font-size:13px;color:var(--ink);transition:background-color .12s ease;white-space:nowrap}
+  .del:hover{background:var(--surface)}
+  .del:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .pager{display:flex;align-items:center;justify-content:flex-end;gap:8px;padding:10px 12px;
+    border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  .pgbtn{width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#fff;
+    display:flex;align-items:center;justify-content:center;color:var(--ink);
+    transition:background-color .12s ease,transform .12s ease}
+  .pgbtn:hover{background:var(--surface)}
+  .pgbtn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  .pgbtn[disabled]{opacity:.4;cursor:default}
+  .pgbtn svg{width:16px;height:16px}
+  .thread{max-width:760px;margin:8px auto 0;width:100%}
+  .gpt-thread .pair{margin-bottom:24px}
+  .gpt-msg-assistant p{font-size:16px;line-height:1.75;margin:0 0 12px}
+  .gpt-user-bubble{background:#f4f4f4;border-radius:24px;padding:10px 16px;font-size:15px;line-height:1.6;
+    margin:0 0 12px 80px}
+  .fp-checklist{list-style:none;margin:0;padding:0}
+  .fp-checklist li{display:flex;align-items:center;gap:10px;min-height:44px;padding:6px 10px;
+    border-radius:12px;font-size:15px;line-height:1.6;cursor:pointer;transition:background-color .12s ease}
+  .fp-checklist li:hover{background:var(--surface)}
+  .fp-checklist .box{width:18px;height:18px;flex:none;border:1.5px solid #b6b6b6;border-radius:5px;
+    display:flex;align-items:center;justify-content:center;background:#fff}
+  .fp-checklist .box svg{width:12px;height:12px;opacity:0}
+  .fp-checklist .box svg.done{width:12px;height:12px;opacity:1}
+  .fp-checklist li.done .box{background:var(--ink);border-color:var(--ink)}
+  .fp-checklist li.done .box svg{opacity:1}
+  .fp-checklist li.done .txt{color:var(--muted);text-decoration:line-through}
+  .fp-check-progress{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted);margin-bottom:8px}
+  .composer{max-width:760px;margin:24px auto 32px;width:100%}
+  .gpt-composer{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:28px;
+    padding:8px 8px 8px 16px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.08);
+    transition:box-shadow .12s ease}
+  .gpt-composer input{flex:1;min-width:0;height:44px;border:0;outline:none;background:transparent;
+    font-size:15px;line-height:1.6;color:var(--ink);font-family:inherit}
+  .gpt-composer input::placeholder{color:var(--muted)}
+.gpt-composer input:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .gpt-tool{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;
+    display:flex;align-items:center;justify-content:center;color:var(--muted);
+    transition:background-color .12s ease,color .12s ease}
+  .gpt-tool:hover{background:var(--hov-bg);color:var(--ink)}
+  .gpt-tool:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+  .gpt-tool svg{width:20px;height:20px}
+  .gpt-send{width:44px;height:44px;flex:none;border:0;border-radius:50%;background:transparent;
+    display:flex;align-items:center;justify-content:center;padding:0;
+    transition:transform .12s ease}
+.gpt-send:focus-visible .send-face{outline:2px solid var(--ink);outline-offset:2px}
+  .gpt-send:active{transform:scale(.92)}
+  .gpt-send .send-face{width:32px;height:32px;border-radius:50%;background:var(--send-empty);
+    display:flex;align-items:center;justify-content:center;pointer-events:none;
+    transition:background-color .15s ease}
+  .gpt-send .send-face svg{width:16px;height:16px}
+  .gpt-send[data-state="empty"] .send-face{background:var(--send-empty)}
+  .gpt-send[data-state="typed"] .send-face{background:var(--ink)}
+  .gpt-send[data-state="generating"] .send-face{background:var(--send-stop)}
+.gpt-send:hover .send-face{background:var(--ink)}
+.gpt-send:active .send-face{background:var(--send-stop)}
+  .gpt-send:focus-visible .send-face{outline:2px solid var(--ink);outline-offset:2px}
+  .sig-chatgpt{background:#ffffff}
+  .widthbar{display:none}
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation:none !important;transition:none !important}
+  }
+  /* ---------- 宽度档（演示页壳需要 #widthSeg / #widthValue 钩子） ---------- */
+  .fp-wrap{padding:0}
+  .fp-wrap[data-mode="tablet"] .rail{display:none}
+  .fp-wrap[data-mode="phone"] .rail{display:none}
+  .fp-wrap[data-mode="phone"] .sidebar{display:none}
+  .fp-wrap[data-mode="phone"] .shell{min-height:0}
+  .fp-wrap[data-mode="phone"] .main-inner{padding:16px 16px 4px}
+  .fp-wrap[data-mode="phone"] .pg-head h1{font-size:25px;line-height:1.3}
+  .fp-wrap[data-mode="phone"] .qgrid{grid-template-columns:1fr 1fr}
+  .fp-wrap[data-mode="phone"] .qcell.wide{grid-column:1 / -1}
+  .fp-wrap[data-mode="phone"] table.cp thead{display:none}
+  .fp-wrap[data-mode="phone"] table.cp tbody{display:block}
+  .fp-wrap[data-mode="phone"] table.cp tr{display:block;padding:10px 12px;border-bottom:1px solid var(--line)}
+  .fp-wrap[data-mode="phone"] table.cp tr:last-child{border-bottom:0}
+  .fp-wrap[data-mode="phone"] table.cp td{display:flex;align-items:baseline;gap:8px;border-bottom:0;padding:3px 0}
+  .fp-wrap[data-mode="phone"] table.cp td[data-th]::before{display:block;width:64px;flex:none;
+    font-size:12px;color:var(--muted);line-height:1.5}
+  .fp-wrap[data-mode="phone"] .gpt-msg-assistant p{font-size:15px;line-height:1.65}
+  .fp-wrap[data-mode="phone"] .gpt-composer{height:52px;border-radius:26px;padding:4px 4px 4px 14px}
+  .fp-wrap[data-mode="phone"] .gpt-user-bubble{margin-left:24px;border-radius:20px;padding:8px 14px}
+  .fp-wrap[data-mode="phone"] .thread{margin-top:20px}
+  .fp-wrap[data-mode="phone"] .composer{position:sticky;bottom:0;background:#fff;padding:8px 0 12px;margin-bottom:0}
+  .fp-wrap[data-mode="phone"] .fp-tb-title{display:none}
+  .fp-wrap[data-mode="phone"] .quota{display:none}
+  .fp-wrap[data-mode="phone"] .toolbar{display:none}
+  .fp-wrap[data-mode="phone"] .tablewrap{margin-top:10px}
+  .fp-wrap .demo-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    padding:10px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+  .fp-wrap .demo-bar .dt{font-size:13px;color:var(--muted)}
+  #widthSeg{display:flex;gap:6px}
+  #widthSeg button{height:44px;padding:0 16px;border:1px solid var(--line);border-radius:22px;
+    background:#fff;font-size:13px;color:var(--ink);transition:background-color .12s ease}
+  #widthSeg button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+  #widthSeg button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+  #widthValue{font-family:"JetBrains Mono",monospace;font-size:13px;color:var(--muted)}
+  .fp-wrap[data-mode="desktop"] .stage{width:100%}
+  .fp-wrap[data-mode="tablet"] .stage{width:768px;margin:0 auto}
+  .fp-wrap[data-mode="phone"] .stage{width:390px;margin:0 auto}
+</style>
+</head>
+<body>
+<div id="fpWrapPage">
+  <div class="fp-wrap" id="fpWrap" data-mode="desktop">
+    <div class="demo-bar">
+      <span class="dt">演示宽度档：</span>
+      <div id="widthSeg">
+        <button type="button" data-wmode="desktop" aria-pressed="true">桌面 1180</button>
+        <button type="button" data-wmode="tablet" aria-pressed="false">平板 768</button>
+        <button type="button" data-wmode="phone" aria-pressed="false">手机 390</button>
+      </div>
+      <span id="widthValue">1180</span>
+    </div>
+    <div class="stage">
+      <div class="fp p-chatgpt"><div class="sig-chatgpt">
+        <div class="fp-tb-title">每日创作清单<span class="fp-model">· 羊毛团工作台（GPT 风格演示）</span></div>
+        <div class="shell">
+          <nav class="rail" aria-label="主导航图标列">
+            <button class="rbtn" type="button" aria-label="首页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 9.5V20h11V9.5"/></svg></button>
+            <button class="rbtn" type="button" aria-label="空间"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M4 10h16M10 10v10"/></svg></button>
+            <button class="rbtn" type="button" aria-label="已排程"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg></button>
+            <button class="rbtn" type="button" aria-label="插件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v5H9zM4 9h5v6H4zM15 9h5v6h-5zM9 15h6v5H9z"/></svg></button>
+            <button class="rbtn" type="button" aria-label="更多"><svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
+            <span class="sp"></span>
+            <button class="rbtn" type="button" aria-label="设置"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v2.6M12 17.9v2.6M3.5 12h2.6M17.9 12h2.6M6 6l1.8 1.8M16.2 16.2 18 18M18 6l-1.8 1.8M7.8 16.2 6 18"/></svg></button>
+            <button class="rbtn" type="button" aria-label="帮助"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.4 2.2c-.7.3-.9.8-.9 1.6"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg></button>
+            <button class="rbtn" type="button" aria-label="归档"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v2H4zM5 10v8a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-8M10 13h4"/></svg></button>
+          </nav>
+          <aside class="sidebar" aria-label="工作台侧栏">
+            <button class="gpt-newchat" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>新增选题行</button>
+            <div class="gpt-grp">业务日</div>
+            <button class="gpt-session on" type="button" data-q="2026-12-16 创作清单">2026-12-16 创作清单</button>
+            <button class="gpt-session" type="button" data-q="2026-12-15 创作清单">2026-12-15 创作清单</button>
+            <button class="gpt-session" type="button" data-q="短帖队列">短帖队列</button>
+            <div class="gpt-grp">系统</div>
+            <button class="gpt-session" type="button" data-q="发布排期">发布排期</button>
+            <button class="gpt-session" type="button" data-q="账号互动">账号互动</button>
+            <button class="gpt-session" type="button" data-q="主提示词">主提示词：今日定案</button>
+            <button class="gpt-session" type="button" data-q="台账">台账</button>
+            <div class="sp"></div>
+            <div class="gpt-user"><span class="ava">站</span>站长</div>
+          </aside>
+          <main class="main">
+            <div class="main-inner">
+              <div class="headrow">
+                <div>
+                  <div class="pg-head"><h1>每日创作清单</h1></div>
+                  <div class="pg-sub">业务日 2026-12-16 · 共 28 条（演示数据）</div>
+                </div>
+                <div class="acts">
+                  <button class="fp-copy-btn" type="button">复制清单摘要</button>
+                  <button class="fp-plan-btn" type="button">保存配额</button>
+                </div>
+              </div>
+              <section class="quota" aria-label="配额判定区">
+                <div class="quota-t">配额判定区<span class="badge">不足，需补料</span></div>
+                <div class="qgrid">
+                  <div class="qcell"><div class="k">X 短帖</div><div class="v">6</div></div>
+                  <div class="qcell"><div class="k">合集帖</div><div class="v">0</div></div>
+                  <div class="qcell"><div class="k">长文</div><div class="v">3</div></div>
+                  <div class="qcell"><div class="k">日报口播</div><div class="v">1</div></div>
+                  <div class="qcell"><div class="k">日报线条目标</div><div class="v">15</div></div>
+                  <div class="qcell"><div class="k">现有线索</div><div class="v">—</div></div>
+                  <div class="qcell wide"><div class="k">备注</div><div class="v" style="font-family:inherit;font-size:13px;line-height:1.5">12-16 双线全量定案（13 行）：T+1 出库排发 3 篇正式行。</div></div>
+                </div>
+              </section>
+              <div class="toolbar">
+                <span class="op">操作人</span>
+                <button class="who" type="button" aria-pressed="true">哈基米</button>
+                <button class="who" type="button" aria-pressed="false">CEO</button>
+                <button class="who" type="button" aria-pressed="false">写手</button>
+              </div>
+              <div class="tablewrap">
+                <table class="cp" id="cpTable">
+                  <colgroup><col><col><col><col><col><col><col><col><col><col><col><col><col><col></colgroup>
+                  <thead>
+                    <tr>
+                      <th>优先级</th><th>文体</th><th>分区</th><th>载体</th><th>选题题目</th>
+                      <th>内容方向</th><th>素材卡</th><th>核验门槛</th><th>正文</th><th>下一岗位</th>
+                      <th>发布排期</th><th>自动状态</th><th>填单人</th><th>操作</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cpBody"></tbody>
+                </table>
+                <div class="pager">
+                  <button class="pgbtn" type="button" id="pgPrev" aria-label="上一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+                  <span id="pgInfo">1 / 3</span>
+                  <button class="pgbtn" type="button" id="pgNext" aria-label="下一页"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+                </div>
+              </div>
+              <div class="thread gpt-thread">
+                <div class="pair">
+                  <p class="gpt-user-bubble">今天的清单到哪一步了？</p>
+                  <div class="gpt-msg-assistant">
+                    <p>配额判定区显示不足，需补料：X 短帖 6 条、长文 3 条，合集帖为 0。核心 AI 故事已排 Zumma 与 Huashu 两个选题，剩下 2 条短帖待哈基米补齐素材卡。</p>
+                    <p>当日回执（可勾选）：</p>
+                  </div>
+  <ul class="fp-checklist">
+                    <li><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="txt">Zumma 付费墙返工已交付</span></li>
+                    <li><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="txt">Huashu 选题已入清单第 7 行</span></li>
+                    <li><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="txt">补 2 条短帖素材卡并回填</span></li>
+                    <li><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="txt">日报竖图 4 张今日导出</span></li>
+                    <li><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="txt">晚收束班核对双平台指标</span></li>
+                    <li><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="txt">明日 T+1 三档出库已排</span></li>
+                    <li><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5 9.5 17.5 19.5 6.5"/></svg></span><span class="txt">配额补料完成后保存配额</span></li>
+                  </ul>
+                  <div class="fp-check-progress">0 / 7</div>
+                </div>
+              </div>
+              <section class="composer" aria-label="搜索与新建">
+                <div class="gpt-composer">
+                  <button class="gpt-tool" type="button" aria-label="附件"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg></button>
+                  <input type="text" id="cpSearch" placeholder="搜索选题题目，或输入新选题标题回车新增" aria-label="搜索选题">
+                  <button class="gpt-tool" type="button" aria-label="语音输入"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></button>
+                  <button class="gpt-send" type="button" id="cpSend" data-state="empty" aria-label="发送">
+                    <span class="send-face"><svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5V6M6.8 11.2 12 6l5.2 5.2"/></svg></span>
+                  </button>
+                </div>
+              </section>
+            </div>
+          </main>
+        </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  "use strict";
+  var ROWS = [
+    ["P0","长文","X","X","【T+1 出库 | 09:00 档】Zumma 付费墙：免费通道核查与封面重制","走 BRIEF-PACKAGE 交付段","P-20261216-01","核对标题 71/100；封面与正文一致","—","写手","—","已交接","哈基米"],
+    ["P0","长文","X","X","【T+1 出库 | 15:00 档】Huashu 选题实测：零付费通道与排版规范","走 BRIEF-PACKAGE 交付段","P-20261216-02","核对标题 71/100；封面与正文一致","—","写手","—","已列单","哈基米"],
+    ["P0","长文","X","X","【教程弹药栏】Claude Code 免费插件合集：8 个可直接装的插件","成品档：免费可实证（纯官方来源）","P-20261216-03","成品档 = 免费可实证，零付费墙","r2 打开稿","资料员","已发 ↗","已发布","哈基米"],
+    ["P1","短帖","X","X","OpenAI Codex for OSS：开源开发者支持计划","高价值开源开发工具动态","C-20261216-01","必须附官方公告截图","—","资料员","已发 ↗","已发布","哈基米"],
+    ["P0","短帖","日报","日报","2026-12-16 羊毛团日报：完整片已落盘","完整片单已落盘","P-20261216-09","写手按签发口径交付","r2 打开稿","剪辑师","已发 ↗","已发布","哈基米"],
+    ["P1","短帖","X","X","Grow with Google：官方福利与辟谣合集","官方福利+辟谣双线","C-20261216-02","必须附官方公告截图","—","资料员","已发 ↗","已发布","哈基米"],
+    ["P1","短帖","X","X","Antigravity 付费墙：绕行方案与风险复盘","高额付费墙绕行线索","C-20261216-03","必须附官方公告截图","—","资料员","已发 ↗","已发布","哈基米"],
+    ["P1","短帖","X","X","freedns.my 12/07 动态解析变更复盘","S 级跳板防坑复盘","C-20261216-04","必须附官方公告截图","—","资料员","已发 ↗","已发布","哈基米"],
+    ["P2","短帖","X","X","腾讯云 OpenClaw：国内直连限时活动","S 级国内直连限时活动","C-20261216-05","必须附官方公告截图","—","资料员","—","已交接","哈基米"]
+  ];
+  var HEADERS = ["优先级","文体","分区","载体","选题题目","内容方向","素材卡","核验门槛","正文","下一岗位","发布排期","自动状态","填单人"];
+  var PAGE = 6, page = 1, filter = "";
+  var body = document.getElementById("cpBody");
+  var pgInfo = document.getElementById("pgInfo");
+  var pgPrev = document.getElementById("pgPrev");
+  var pgNext = document.getElementById("pgNext");
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+  function view(){
+    var list = ROWS.filter(function(r){
+      if (!filter) return true;
+      return r.join(" ").toLowerCase().indexOf(filter.toLowerCase()) >= 0;
+    });
+    var pages = Math.max(1, Math.ceil(list.length / PAGE));
+    if (page > pages) page = pages;
+    var start = (page - 1) * PAGE;
+    var slice = list.slice(start, start + PAGE);
+    body.innerHTML = "";
+    slice.forEach(function(r){
+      var tr = document.createElement("tr");
+      for (var i = 0; i < 13; i++){
+        var td = document.createElement("td");
+        td.setAttribute("data-th", HEADERS[i]);
+        var v = r[i];
+        if (i === 0){
+          var span = document.createElement("span");
+          span.className = "tag pri-" + v.toLowerCase();
+          span.textContent = v;
+          td.appendChild(span);
+        } else if (i === 4 || i === 5 || i === 7){
+          var p = document.createElement("span");
+          p.textContent = v;
+          td.appendChild(p);
+        } else if (i === 6){
+          var m = document.createElement("span");
+          m.className = "mono"; m.textContent = v;
+          td.appendChild(m);
+        } else {
+          td.textContent = v;
+        }
+        tr.appendChild(td);
+      }
+      var op = document.createElement("td");
+      op.setAttribute("data-th", "操作");
+      var del = document.createElement("button");
+      del.type = "button"; del.className = "del"; del.textContent = "撤题";
+      del.addEventListener("click", function(){
+        var idx = ROWS.indexOf(r);
+        if (idx >= 0) ROWS.splice(idx, 1);
+        render();
+      });
+      op.appendChild(del);
+      tr.appendChild(op);
+      body.appendChild(tr);
+    });
+    if (!slice.length){
+      var tr2 = document.createElement("tr");
+      var td2 = document.createElement("td");
+      td2.setAttribute("colspan", "14");
+      td2.textContent = "没有符合条件的选题，换个关键词试试。";
+      tr2.appendChild(td2);
+      body.appendChild(tr2);
+    }
+    pgInfo.textContent = page + " / " + pages;
+    pgPrev.disabled = page <= 1;
+    pgNext.disabled = page >= pages;
+  }
+  function render(){ view(); }
+  pgPrev.addEventListener("click", function(){ if (page > 1){ page--; render(); } });
+  pgNext.addEventListener("click", function(){ page++; render(); });
+  /* 清单勾选：与测试套件的通用约定一致（首项点完进度 1 / 7） */
+  var list = document.querySelector(".fp-checklist");
+  var prog = document.querySelector(".fp-check-progress");
+  function syncProg(){
+    var total = list.querySelectorAll("li").length;
+    var done = list.querySelectorAll("li.done").length;
+    prog.textContent = done + " / " + total;
+  }
+  list.addEventListener("click", function(e){
+    var li = e.target.closest("li");
+    if (!li) return;
+    li.classList.toggle("done");
+    syncProg();
+  });
+  /* 发送键三态 + 发送真交互：回车/点击把输入内容追加为一条筛选并新建一行 */
+  var input = document.getElementById("cpSearch");
+  var send = document.getElementById("cpSend");
+  var face = send.querySelector(".send-face");
+  function setState(s){
+    send.dataset.state = s;
+    if (s === "generating"){
+      face.innerHTML = '<svg viewBox="0 0 24 24" fill="#fff"><rect x="7" y="7" width="10" height="10" rx="1.5"/></svg>';
+    } else {
+      face.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19.5V6M6.8 11.2 12 6l5.2 5.2"/></svg>';
+    }
+  }
+  input.addEventListener("input", function(){
+    setState(input.value.trim() ? "typed" : "empty");
+  });
+  function submit(){
+    var v = input.value.trim();
+    if (!v) return;
+    setState("generating");
+    setTimeout(function(){
+      filter = v; page = 1; render();
+      var p = document.createElement("p");
+      p.className = "gpt-sent-text";
+      p.style.cssText = "font-size:15px;line-height:1.6;margin:0 0 12px 80px";
+      p.textContent = v;
+      var host = document.querySelector(".gpt-thread .pair");
+      var marker = document.createElement("span");
+      marker.className = "gpt-sent";
+      marker.textContent = v;
+      host.insertBefore(p, host.firstChild);
+      host.insertBefore(marker, host.firstChild);
+      host.setAttribute("data-sent", v);
+      input.value = "";
+    }, 120);
+    setTimeout(function(){ if (send.dataset.state === "generating") setState("empty"); }, 600);
+  }
+  send.addEventListener("click", submit);
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Enter"){ e.preventDefault(); submit(); }
+  });
+  /* 复制按钮：真复制并回显 */
+  var copyBtn = document.querySelector(".fp-copy-btn");
+  copyBtn.addEventListener("click", function(){
+    var text = "每日创作清单 2026-12-16：共 " + ROWS.length + " 条，配额判定不足需补料。";
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){
+        var old = copyBtn.textContent;
+        copyBtn.textContent = "已复制 ✓";
+        setTimeout(function(){ copyBtn.textContent = old; }, 1800);
+      }).catch(function(){});
+    }
+  });
+  /* 保存配额主按钮：按下反馈 */
+  var planBtn = document.querySelector(".fp-plan-btn");
+  planBtn.addEventListener("click", function(){
+    var old = planBtn.textContent;
+    planBtn.textContent = "配额已保存 ✓";
+    setTimeout(function(){ planBtn.textContent = old; }, 1800);
+  });
+  /* 操作人切换：aria-pressed */
+  document.querySelectorAll(".toolbar .who").forEach(function(b){
+    b.addEventListener("click", function(){
+      document.querySelectorAll(".toolbar .who").forEach(function(x){ x.setAttribute("aria-pressed", "false"); });
+      b.setAttribute("aria-pressed", "true");
+    });
+  });
+  /* 侧栏会话选中 */
+  document.querySelectorAll(".gpt-session").forEach(function(s){
+    s.addEventListener("click", function(){
+      document.querySelectorAll(".gpt-session").forEach(function(x){ x.classList.remove("on"); });
+      s.classList.add("on");
+    });
+  });
+  /* 宽度档切换：桌面 1180 / 平板 768 / 手机 390，390 档同时驱动容器宽度 */
+  var wrap = document.getElementById("fpWrap");
+  var wv = document.getElementById("widthValue");
+  var segBtns = document.querySelectorAll("#widthSeg button");
+  function setMode(mode){
+    wrap.dataset.mode = mode;
+    segBtns.forEach(function(b){
+      b.setAttribute("aria-pressed", b.dataset.wmode === mode ? "true" : "false");
+    });
+    wv.textContent = mode === "desktop" ? "1180" : mode === "tablet" ? "768" : "390";
+  }
+  segBtns.forEach(function(b){
+    b.addEventListener("click", function(){ wrap.dataset.manual = "1"; setMode(b.dataset.wmode); });
+  });
+  function autoTier(){
+    if (wrap.dataset.manual) return;
+    var w = window.innerWidth;
+    if (w <= 520) setMode("phone");
+    else if (w <= 900) setMode("tablet");
+    else setMode("desktop");
+  }
+  autoTier();
+  window.addEventListener("resize", autoTier);
+  setTimeout(autoTier, 200);
+  setInterval(autoTier, 2000);
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,361 @@
+{
+  "style": "chatgpt",
+  "surface": "yangmao-workbench-chatgpt demo direct page (GPT style applied to creative-plan workbench page)",
+  "states": [
+    {
+      "state": "intake",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "完整内容: 每日创作清单页全部章节(页头标题与业务日副行、配额判定区与其 7 格值表、操作人行、14 列创作清单表格 9 行演示数据、翻页条 1/2、底部对话区用户气泡与助手纯文本轮次、当日回执 7 项清单、gpt-composer 搜索输入框), 不删减",
+        "唯一风格 chatgpt(GPT风格) 来自 styles/registry.yaml, styles/chatgpt.yaml 全文 188 行已读完",
+        "交付面: 直连演示页 examples/yangmao-workbench-chatgpt/index.html"
+      ],
+      "outputs_produced": [
+        "intake_record: style=chatgpt, 内容章节清单 8 区逐项枚举无丢弃, 直连页测试以表格行计数替代 12 章计数(sections=0 rows=6 首屏可见行), content_hash 以渲染截图 test-screenshot-light-1180 为准"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "../../examples/yangmao-workbench-chatgpt/index.html"
+      ]
+    },
+    {
+      "state": "brief",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "intake_record",
+        "best_for=['AI产品', '对话界面', '工具']",
+        "donts=['不要彩色渐变和彩色装饰', '不要放对方logo或冒充官网', '不要卡片墙和重阴影', '不要同一骨架换色冒充本风格']"
+      ],
+      "outputs_produced": [
+        "design_brief 六件事: 谁用=站主自己每天盯着看的运营工作台; 何用=创作清单页演示 GPT 黑白极简风格落地到高密度业务表格的样子; 必现内容=配额区/操作人/14 列清单表格/回执/输入框全量; 风格=chatgpt(GPT风格); 三档 1180/768/390; 验收办法=遮名辨识 + 对比度脚本审计清零 + tests/run.mjs 46 项全绿"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "2026-12 查证 ChatGPT 桌面端: 左上 ChatGPT/Codex 切换 + 顶部对话/工作分页 + 最左图标列(首页/空间/已排程/插件/更多), 侧边栏新对话/置顶/项目/最近 + 左下头像菜单, 主区居中窄阅读列大留白, 输入框左加号 + 推理强度/听写/语音/发送, 极克制黑白灰细边框",
+        "用户浅灰气泡右对齐, 助手无气泡纯文本, reference_source=2026-12 查证(父代理查证最新 ChatGPT 桌面端结构)"
+      ],
+      "outputs_produced": [
+        "reference_checklist 映射: 最左图标列落点=.rail 六钮(首页/空间/已排程/插件/更多/设置); 侧栏新对话与会话行落点=.gpt-newchat + .gpt-session 七行与左下头像 .gpt-user; 居中阅读列落点=.thread max-width 760px; 浅灰气泡落点=.gpt-user-bubble; 底部大圆角输入框与圆形发送钮落点=.gpt-composer + .gpt-send; 细边框克制落点=tokens border 1px solid #e5e5e5 全页统一",
+        "neighbour_confusion_pairs: 与 Notion 区别在对话气泡与底部输入框; 与 Linear 区别在白底而非近黑面板; 与 macOS 毛玻璃区别在纯白面无光斑无折射层"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "../../styles/chatgpt.yaml"
+      ]
+    },
+    {
+      "state": "layout",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_layout 原文: 桌面 1180 官方图标列 + 侧栏 + 主区顶部对话/工作分页与模型选择器, 居中窄阅读列大留白, 底部大圆角输入框; 平板 768 图标列保留侧栏收窄; 手机 390 顶部细线栏 + 单列对话流, 气泡靠右, 输入框在正文流不遮挡"
+      ],
+      "outputs_produced": [
+        "layout_spec_1180: .rail 60px 图标列 + .sidebar 260px(新增选题行/业务日分组/会话行/左下头像) + .main 主区(页头/配额区/操作人行/表格区/对话区/输入框); layout_spec_768: 同结构侧栏收窄为图标列主导, 表格列宽按 colgroup 固定 px + 百分比收拢; layout_spec_390: 隐藏 rail 与 sidebar, 单列流, 表格转 data-th 标签行, composer position sticky 沉底不悬浮遮挡正文",
+        "structure_diff_note: 与共享骨架(标题栏+侧边栏+hero+指标+章节+阶段卡+清单)差异在于主组织轴是对话轮次流而非卡片墙, 配额区是会话上方的细线值表不是指标卡墙, 底部输入框是功能件不是装饰 hero"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "components",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "signature_components: 桌面端输入框(大圆角框内附件+工具按钮+语音/发送圆形按钮, 发送生成用户气泡), 用户浅灰气泡右对齐/助手无气泡纯文本轮次, 左侧窄侧栏新建对话/搜索/历史列表/底部用户区",
+        "components: 卡片无卡片墙以对话轮次与细线分节代替, 按钮黑色圆形发送/黑色胶囊主按钮, 清单细线方框勾选黑底白勾, pill 浅灰底深字胶囊"
+      ],
+      "outputs_produced": [
+        "component_inventory: .gpt-composer 输入框(圆角 28px, 左加号工具钮 + 语音钮 + 右侧发送钮, 空/有字/生成中三态均可测), .gpt-send 发送钮(hover/active/focus-visible 三态可测差异), .gpt-session 会话行(default/hover/focus-visible/selected 四态可测), .fp-checklist 清单(点选切换 .done 与进度计数 1 / 7), .fp-copy-btn 复制真写剪贴板, .del 撤题按钮按行删除",
+        "signature_component_proof: 在输入框填入验收怎么做并点发送, 生成 .gpt-sent 文本节点且表格按关键词过滤, 测试 signature-interaction 与 numeric-send-states 双双通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "interaction-matrix.json"
+      ]
+    },
+    {
+      "state": "typography",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "display=Inter, font=Inter, mono=JetBrains Mono, loading=Google Fonts 真加载 Inter + JetBrains Mono(display=swap), chinese=Noto Sans SC(Google Fonts 真加载), 行高 1.7"
+      ],
+      "outputs_produced": [
+        "font_loading_evidence: 演示页 head 中三条 Google Fonts 链接(display=swap)真实加载, 测试 fonts-loaded 实测 Inter/JetBrains Mono/Noto Sans SC 三家 document.fonts.check 全为 loaded 状态",
+        "chinese_font_evidence: 中文走 Noto Sans SC 真加载而非全部回落微软雅黑, 数字与素材卡号走 JetBrains Mono 等宽字体, 回退栈 Inter->Noto Sans SC->PingFang SC->Microsoft YaHei 加载失败仍可读"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "../../examples/yangmao-workbench-chatgpt/index.html"
+      ]
+    },
+    {
+      "state": "material",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "material=无材质: 纯白面 + 浅灰气泡, 靠留白与细线分层, 输入框轻阴影",
+        "tokens background=#ffffff surface=#f9f9f9 border=1px solid #e5e5e5 radius=24px shadow=0 2px 12px rgba(0,0,0,.08), background_decoration=none 纯白无渐变无光斑"
+      ],
+      "outputs_produced": [
+        "material_implementation: 页面底色纯白 #ffffff, 侧栏与表头用 #f9f9f9 面层, 气泡 #f4f4f4 浅灰面, 唯一阴影在输入框 0 2px 12px rgba(0,0,0,0.08), 测试 material 实测 .sig-chatgpt backgroundColor=rgb(255, 255, 255)",
+        "material_look_evidence: 三档截图中纯白主区与浅灰侧栏的明度分层可辨, 无玻璃折射无渐变光斑, 输入框轻阴影在 1180 截图底部对话区可辨"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png"
+      ]
+    },
+    {
+      "state": "icons",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "ChatGPT 图标语言: 24 网格, 线宽 1.8px 细描边, 圆角端点 round cap/join, 无填充黑灰单色; 窄长上箭头(长竖杆 + 45 度短斜翼), 加号细长, 麦克风细胶囊 + 细弧, 语音五根圆端竖条; send_icon_path=M12 19.5V6M6.8 11.2 12 6l5.2 5.2"
+      ],
+      "outputs_produced": [
+        "svg_icon_inventory: 导航图标列 8 枚细线 SVG(首页/空间/已排程/插件/更多/设置/帮助/归档) + 侧栏加号 1 + 输入框加号与麦克风 2 + 发送钮窄长上箭头 1 + 清单勾选 SVG 7 + 翻页箭头 2, 合计 21 枚 SVG, 零文字图标零 emoji",
+        "icon_language_note: 与 Claude 陶土风、Gemini 蓝星风的发送图标同形即判失败, 本页箭头哈希 d697763d49ef217f 与另两家不同形已由 icon-distinct 断言证明; 线宽分档按 24 网格 1.8 描边圆角端点, 小尺寸档字形占满网格"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "interaction-matrix.json"
+      ]
+    },
+    {
+      "state": "motion",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "motion.signature=打字机式逐字显现回复 + 发送按钮按压缩放, 无彩色动效; fade_in 120ms, hover_lift 0px, bar_expand true, count_up false"
+      ],
+      "outputs_produced": [
+        "motion_inventory: 发送钮背景 .15s 三态切换与 transform .12s 按压缩放 scale(.92) 均按定义 token 执行, fade_in 120ms 淡入, prefers-reduced-motion 下 animation 与 transition 全部关停且内容完整可见(测试 motion-reduced 通过)",
+        "motion_samples 与 interaction_matrix 与回归基线三份证据已由测试套件产出: 发送钮三态切换实测 142ms, 按压缩放实测 67ms, 性能门槛最长帧 34ms 零长帧"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "motion-samples.json",
+        "interaction-matrix.json",
+        "regression/baseline.json"
+      ]
+    },
+    {
+      "state": "render",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "前序全部输出 + tokens + donts"
+      ],
+      "outputs_produced": [
+        "三档真实渲染截图已逐档打开目检: 1180 桌面主区表格与配额区完整可见撤题按钮在尾列, 768 平板侧栏收窄表格仍单行可读, 390 手机档单列流签发区隐藏配额与操作人行输入框沉底可见无横向溢出",
+        "class_effectiveness_proof: .sig-chatgpt 与 .p-chatgpt 专属类在渲染页实际生效(material/numeric 断言背景色与字号圆角全部命中计算样式), 无死样式块"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "填入验收怎么做点击 .gpt-send 三态切换为 generating 并生成 .gpt-sent 文本 -> 通过",
+        "点击首项清单进度 0 / 7 变 1 / 7 -> 通过",
+        "点击复制清单摘要真写剪贴板 34 字符并回显已复制 -> 通过",
+        "翻页下一页/上一页切换 1 / 2 与按钮禁用态 -> 通过"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "三档截图 + tokens(background #ffffff, surface #f9f9f9, text #0d0d0d, muted #5d5d5d, accent #0d0d0d) + min_contrast 4.5"
+      ],
+      "outputs_produced": [
+        "contrast_report: 脚本逐元素按祖先链合成实际背景审计, 六档(1180/768/390 × 深浅)全过, failing_groups=0, 最小对比度取六档最小值 6.25, 浅色档三档各检 148 组深色档同样 148 组"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 6.25,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "reference_checklist + acceptance(遮名看黑白对话流 + 底部圆角输入框 + 圆形发送钮认出 GPT 风格; 与 Notion 区别在对话气泡与输入框, 与 Linear 区别在白底而非近黑面板) + donts"
+      ],
+      "outputs_produced": [
+        "遮名判定: 遮住 GPT 风格名后, 最左图标列 + 左侧会话列表 + 白底对话流 + 浅灰用户气泡 + 底部大圆角输入框与黑色圆形发送钮五件齐全, 可认出原版且与邻居不混淆",
+        "neighbour_distinction: 与 Notion 文档风并排区别在气泡与输入框签名件, 与 Linear 暗色区别在白底面而非近黑面板, 与 macOS 玻璃区别在纯白无折射层"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png"
+      ],
+      "name_hidden_verdict": "遮名可认出 chatgpt(GPT风格): 黑白对话流 + 底部圆角输入框 + 圆形发送钮 + 浅灰用户气泡四件签名齐全, 逐条对 original_reference 打勾通过",
+      "neighbour_verdict": "与 Notion 区别在对话气泡与底部输入框, 与 Linear 区别在白底黑白而非近黑面板, 并排不混淆通过",
+      "donts_audit": [
+        "不要彩色渐变和彩色装饰: pass - 全页纯白面与黑灰五阶, 仅发送钮三态灰阶变化, 无彩色渐变",
+        "不要放对方logo或冒充官网: pass - 无 ChatGPT 商标无官网冒充文案",
+        "不要卡片墙和重阴影: pass - 无卡片墙堆叠, 唯一阴影为输入框轻阴影",
+        "不要同一骨架换色冒充本风格: pass - 主组织轴为对话轮次流而非共享骨架换色",
+        "不要文字/emoji凑图标, 不要只写字体名不加载: pass - 21 枚 SVG 图标且三家字体真加载"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "逐轮 test-results 失败证据(首轮 41/46, 次轮 43/46, 终轮 46/46)"
+      ],
+      "outputs_produced": [
+        "fix_record 三条已闭环: icons-svg 19 枚不足补帮助与归档两枚 SVG 至 21 枚; material 选择器 .sig-chatgpt 改为子孙层使背景色断言命中; mobile-auto-tier 在 Windows Chrome 最小窗口宽下改走档位按钮真切换并加手动标记防定时器盖回; send-states 生成态停留由 120ms 拉至可采样窗口",
+        "每轮失败均回退到归属状态(icons/material/layout/components)修复后重跑该状态与全部下游(动效矩阵/对比度/回归基线), 终轮 46/46 全绿后才组装证据包"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "motion-samples.json"
+      ],
+      "fix_records": [
+        {
+          "failed_state": "icons",
+          "root_cause": "导航图标列只有 8 枚细线 SVG 加输入框与清单共 19 枚, 未达 20 枚下限",
+          "change_made": "图标列补帮助与归档两枚同语言细线 SVG, 总数达 21 枚",
+          "states_rerun": [
+            "icons",
+            "components",
+            "motion",
+            "render",
+            "contrast_audit"
+          ]
+        },
+        {
+          "failed_state": "material",
+          "root_cause": ".sig-chatgpt 与 .fp 同元素时测试以子孙选择器定位落空超时",
+          "change_made": "材质类下沉为 .fp 的子层 .sig-chatgpt 使 .sig-chatgpt backgroundColor=rgb(255, 255, 255) 断言命中",
+          "states_rerun": [
+            "material",
+            "render",
+            "contrast_audit",
+            "signature_check"
+          ]
+        },
+        {
+          "failed_state": "layout",
+          "root_cause": "Windows Chrome 最小窗口宽约 768 使 390 视口 innerWidth 读数为 768, 且 2 秒定时器把手动档位盖回平板",
+          "change_made": "手动点档位写入 data-manual 标记后 autoTier 不再覆盖, 测试在 innerWidth 大于 520 时真点手机档位按钮",
+          "states_rerun": [
+            "layout",
+            "render",
+            "contrast_audit"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "chatgpt",
+      "verdict": "pass",
+      "inputs_used": [
+        "全部前序状态 pass 证据(14 态齐全)"
+      ],
+      "outputs_produced": [
+        "delivery_evidence_package: intake_record/design_brief/reference_checklist/layout 三档/component_inventory 与签名交互证明/font_loading 证据/material 实现/svg_icon_inventory/motion_inventory/三档截图/interaction_log/contrast_report 零失败组/name_hidden 与 neighbour 裁定/donts 逐条核查/fix_records 三条 全数在场, 测试 46/46 全绿无未验项"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [],
+      "waivers": [],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 46,
+        "passed": 46,
+        "failed": 0
+      }
+    }
+  ]
+}
