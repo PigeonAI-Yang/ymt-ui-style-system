@@ -48,11 +48,9 @@ Skip this skill and you'll spend every page giving your AI an art lesson. Instal
 
 > In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 29 ready-made styles, and it builds the page in that style — then runs real checks, and if anything fails, it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor, and Muse.
 
-## What's new in v1.2.0
+## What's new in v1.2.1
 
-- **Four mainstream AI styles, ready to use**: GPT, Claude, Gemini, and Muse. Why do their interfaces look premium while your AI's output looks cheap? It is not the palette — it is type sizes, icon stroke widths, spacing, and button shapes nobody taught it. Those details are now measured numbers and written rules.
-- **Style distillation that grows with use**: 29 styles are just the starting set. See a design you love, give a name, URL, or screenshot, and the AI first gathers real interface samples from across the web (official images, app-store screenshots, media photos, user posts), cross-checks recency, then measures the design language into the library. One sentence reuses it ever after.
-- **Motion and interaction are checked too, not just looks**: all 29 styles now carry motion guardrails. Animation is frame-sampled for duration, curve, and overshoot; hover, pressed, selected, and disabled states are really operated; dropped frames and regressions are blocked. It used to check that it looks right — now it also checks that it moves right and clicks right. No pass, no ship.
+Tables no longer collapse into one character per line on tablet and phone. All 29 styles now give columns a minimum width, scroll sideways with a visible scrollbar and swipe hint instead of hiding later columns, cap each column at 320px with an ellipsis and a tap-to-read-full-text bubble, and turn tables into labelled cards on phones without dropping the first row. Mobile sidebars become a top bar plus bottom bar. The checker now fails any one-character-per-line column, verified against a deliberately broken 14-column table.
 
 ## What the 29 styles look like
 
