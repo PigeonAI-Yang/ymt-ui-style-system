@@ -1,0 +1,18 @@
+{
+  "style": "chatgpt",
+  "screenshotHash": "ad13e260acf16268",
+  "motion": [
+    {
+      "name": "发送钮三态切换",
+      "durationMs": 133,
+      "intermediates": 14
+    },
+    {
+      "name": "发送钮按压缩放",
+      "durationMs": 66,
+      "intermediates": 9
+    }
+  ],
+  "updatedAt": "2026-12-16T03:14:31.357Z",
+  "reason": "explicit --update-baseline"
+}

@@ -207,6 +207,7 @@
     {
       "name": "发送钮",
       "selector": ".gpt-send",
+      "snapshotSelector": ".gpt-send .send-face",
       "states": [
         "default",
         "hover",

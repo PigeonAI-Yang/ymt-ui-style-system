@@ -1,0 +1,73 @@
+{
+  "style": "chatgpt",
+  "ranAt": "2026-12-16T03:14:31.287Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "active": [
+          "bg"
+        ],
+        "focus-visible": [
+          "bg",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "会话行",
+      "selector": ".gpt-session[data-q^=\"主提示词\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "cls"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "工具钮",
+      "selector": ".gpt-tool",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg",
+          "color"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}
