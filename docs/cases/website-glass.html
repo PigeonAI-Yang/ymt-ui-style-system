@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>羊毛团 · AI 省钱情报站</title>
+<style>
+:root{
+  --text:#ffffff; --muted:rgba(255,255,255,.93); --faint:rgba(255,255,255,.88);
+  --glass:rgba(34,20,78,.52); --glass-strong:rgba(28,16,68,.66); --glass-soft:rgba(255,255,255,.14);
+  --border:rgba(255,255,255,.42); --radius:20px;
+  --font:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --mono:ui-monospace,"SF Mono","JetBrains Mono","Noto Sans Mono CJK SC",Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);color:var(--text);font-size:15px;line-height:1.65;min-height:100vh;overflow-x:hidden;
+  background:linear-gradient(135deg,#2c1c72 0%,#4a2478 42%,#722d8f 68%,#8f3570 100%);background-attachment:fixed}
+button{font-family:inherit;cursor:pointer;color:inherit;background:none;border:none}
+input{font-family:inherit}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+svg{flex:none;display:block}
+
+/* colourful orbs behind the glass */
+.orbs{position:fixed;inset:0;overflow:hidden;z-index:0;pointer-events:none}
+.orb{position:absolute;border-radius:50%}
+.orb-a{width:520px;height:520px;left:-140px;top:-160px;background:radial-gradient(circle at 35% 35%,#ffd7f2,#ff7ad9 55%,rgba(255,122,217,0) 72%)}
+.orb-b{width:460px;height:460px;right:-120px;top:12%;background:radial-gradient(circle at 35% 35%,#c9f2ff,#4fc3ff 55%,rgba(79,195,255,0) 72%)}
+.orb-c{width:560px;height:560px;left:22%;bottom:-300px;background:radial-gradient(circle at 35% 35%,#ffe9b8,#ffb35c 55%,rgba(255,179,92,0) 72%)}
+.orb-d{width:300px;height:300px;right:16%;bottom:6%;background:radial-gradient(circle at 35% 35%,#d8ffe9,#4fe0a8 55%,rgba(79,224,168,0) 72%)}
+.orb-e{width:220px;height:220px;left:6%;top:52%;background:radial-gradient(circle at 35% 35%,#e6dcff,#9a7bff 55%,rgba(154,123,255,0) 72%)}
+
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);
+  border:1px solid var(--border);border-radius:var(--radius);
+  box-shadow:0 8px 32px rgba(10,4,40,.28),inset 0 1px 0 rgba(255,255,255,.45)}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* nav */
+.nav-shell{position:sticky;top:14px;z-index:40;padding:14px 20px 0;max-width:1120px;margin:0 auto}
+.nav{display:flex;align-items:center;gap:18px;padding:10px 12px 10px 20px;border-radius:999px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px;min-height:44px;white-space:nowrap}
+.logo-mark{width:34px;height:34px;border-radius:11px;background:rgba(255,255,255,.92);color:#4a2478;display:grid;place-items:center}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.06em}
+.nav-links{display:flex;gap:2px;margin-left:auto}
+.nav-links a{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px;border-radius:999px;font-size:14px;color:var(--muted);white-space:nowrap}
+.nav-links a:hover{background:var(--glass-soft);color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:11px 24px;border-radius:999px;font-size:15px;font-weight:700;border:1px solid var(--border);transition:transform .18s ease,background .18s ease;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0)}
+.btn-white{background:#fff;color:#3d1e70;border-color:#fff}
+.btn-white:hover{background:#f3ecff}
+.btn-glass{background:var(--glass-soft);color:#fff;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.btn-glass:hover{background:rgba(255,255,255,.24)}
+.btn-sm{min-height:44px;padding:9px 18px;font-size:14px}
+
+/* hero */
+.hero{padding:64px 0 30px;text-align:center}
+.hero-panel{padding:52px 36px 44px}
+.badge{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:6px 16px;border-radius:999px;background:rgba(20,10,52,.55);border:1px solid var(--border);font-size:13px;font-weight:600;color:#ffe9b8}
+.hero h1{font-size:clamp(40px,6.4vw,68px);line-height:1.12;font-weight:800;letter-spacing:-.01em;margin:22px 0 16px;text-shadow:0 2px 24px rgba(20,6,60,.45)}
+.hero h1 .hl{color:#ffd7f2}
+.hero-sub{max-width:680px;margin:0 auto;color:var(--muted);font-size:17px}
+.hero-cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:32px}
+.hero-note{margin-top:16px;color:var(--faint);font-size:13px}
+.hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:22px}
+.hstat{padding:20px 14px;text-align:center}
+.hstat .num{font-family:var(--mono);font-size:30px;font-weight:750;font-variant-numeric:tabular-nums}
+.hstat .lab{color:var(--muted);font-size:13px;margin-top:2px}
+
+/* sections */
+section.block{padding:44px 0 6px;scroll-margin-top:104px}
+.sec-head{text-align:center;max-width:640px;margin:0 auto 28px;padding:26px 28px}
+.sec-head .kicker{font-size:12.5px;font-weight:700;letter-spacing:.14em;color:#ffd7f2;text-transform:uppercase}
+.sec-head h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;margin:8px 0 8px;line-height:1.25}
+.sec-head p{color:var(--muted)}
+
+/* pricing */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:stretch}
+.plan{padding:28px 24px;display:flex;flex-direction:column;position:relative;transition:transform .18s ease}
+.plan:hover{transform:translateY(-3px)}
+.plan.featured{background:var(--glass-strong);border-color:rgba(255,255,255,.75)}
+.plan .tag{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:#ffd166;color:#4a2c00;font-size:12.5px;font-weight:800;padding:5px 16px;border-radius:999px;white-space:nowrap}
+.plan h3{font-size:18px;font-weight:750}
+.plan .desc{color:var(--muted);font-size:14px;margin-top:6px;min-height:46px}
+.price{display:flex;align-items:baseline;gap:6px;margin:16px 0 4px}
+.price .amt{font-family:var(--mono);font-size:40px;font-weight:800}
+.price .per{color:var(--muted);font-size:14px}
+.plan ul{list-style:none;margin:16px 0 24px;display:grid;gap:11px;flex:1}
+.plan li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.plan li svg{margin-top:3px;color:#8ff5c8}
+.plan .btn{width:100%}
+.plan.selected{outline:2px solid #ffd166;outline-offset:2px}
+.demo-note{text-align:center;color:var(--faint);font-size:12.5px;margin-top:16px;padding:10px 16px;border-radius:14px}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.feature{padding:26px 24px;transition:transform .18s ease}
+.feature:hover{transform:translateY(-3px)}
+.f-icon{width:48px;height:48px;border-radius:14px;background:var(--glass-soft);border:1px solid var(--border);display:grid;place-items:center;color:#fff;margin-bottom:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.feature h3{font-size:17px;font-weight:750;margin-bottom:7px}
+.feature p{color:var(--muted);font-size:14.5px}
+.feature .more{display:none;margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,255,255,.28);color:var(--muted);font-size:14px}
+.feature.open .more{display:block}
+.feature .toggle{margin-top:16px;min-height:44px;display:inline-flex;align-items:center;gap:7px;padding:8px 16px;border-radius:999px;border:1px solid var(--border);background:rgba(20,10,52,.4);font-size:13.5px;font-weight:650}
+.feature .toggle:hover{background:rgba(20,10,52,.6)}
+.feature .toggle svg{transition:transform .18s ease}
+.feature.open .toggle svg{transform:rotate(180deg)}
+
+/* compare table */
+.table-panel{padding:10px 10px 14px}
+.scroll-hint{display:flex;align-items:center;gap:10px;padding:10px 12px;color:var(--muted);font-size:13px}
+.scroll-hint .grow{flex:1;min-width:0}
+.hint-btn{width:44px;height:44px;border:1px solid var(--border);border-radius:12px;display:grid;place-items:center;background:rgba(20,10,52,.4);flex:none}
+.hint-btn:hover{background:rgba(20,10,52,.65)}
+.table-wrap{overflow-x:scroll;overflow-y:hidden;scrollbar-width:auto;scrollbar-color:rgba(255,255,255,.55) rgba(20,10,52,.35);-webkit-overflow-scrolling:touch;border-radius:14px}
+.table-wrap::-webkit-scrollbar{height:12px}
+.table-wrap::-webkit-scrollbar-track{background:rgba(20,10,52,.35);border-radius:6px}
+.table-wrap::-webkit-scrollbar-thumb{background:rgba(255,255,255,.55);border-radius:6px;border:2px solid rgba(34,20,78,.6)}
+table{border-collapse:collapse;width:100%;min-width:900px}
+thead th{text-align:left;font-size:12.5px;font-weight:700;letter-spacing:.04em;color:var(--muted);padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.35);white-space:nowrap;background:rgba(20,10,52,.42)}
+tbody td{padding:12px 14px;border-bottom:1px solid rgba(255,255,255,.22);vertical-align:middle;font-size:14.5px;background:rgba(24,12,60,.30)}
+tbody tr:last-child td{border-bottom:none}
+.col-title{min-width:200px;max-width:320px;font-weight:700}
+.col-text{min-width:110px;max-width:320px}
+.col-note{min-width:190px;max-width:320px}
+.col-note .trunc{max-width:238px}
+.col-short{min-width:88px;max-width:320px;white-space:nowrap}
+.col-time{min-width:120px;max-width:320px;white-space:nowrap;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.trunc{display:block;max-width:320px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:help}
+.score{font-family:var(--mono);font-weight:750}
+.bar{height:7px;border-radius:4px;background:rgba(255,255,255,.25);overflow:hidden;margin-top:6px;min-width:72px}
+.bar i{display:block;height:100%;background:#8ff5c8;border-radius:4px}
+.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:999px;padding:4px 12px;font-size:12.5px;font-weight:650;background:rgba(20,10,52,.45);white-space:nowrap}
+.dot{width:8px;height:8px;border-radius:50%;flex:none}
+.dot.green{background:#4fe0a8}.dot.amber{background:#ffd166}
+.row-btn{min-height:44px;padding:8px 18px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.16);font-size:13.5px;font-weight:700;white-space:nowrap}
+.row-btn:hover{background:rgba(255,255,255,.3)}
+
+.scroll-track{height:12px;background:rgba(20,10,52,.4);border-radius:6px;position:relative;cursor:pointer;margin-top:8px}
+.scroll-track i{position:absolute;top:2px;bottom:2px;left:0;min-width:56px;border-radius:6px;background:rgba(255,255,255,.65);display:block}
+.scroll-track i:hover{background:rgba(255,255,255,.85)}
+/* faq */
+.faq{max-width:820px;margin:0 auto;display:grid;gap:12px}
+.faq-item{overflow:hidden}
+.faq-q{width:100%;min-height:60px;display:flex;align-items:center;gap:14px;text-align:left;padding:16px 22px;font-size:16px;font-weight:700}
+.faq-q .grow{flex:1;min-width:0}
+.faq-q .chev{width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:rgba(20,10,52,.4);display:grid;place-items:center;transition:transform .2s ease}
+.faq-item.open .chev{transform:rotate(180deg)}
+.faq-a{display:none;padding:0 22px 20px;color:var(--muted);font-size:15px}
+.faq-item.open .faq-a{display:block}
+
+/* subscribe */
+.subscribe{padding:44px 36px;text-align:center;margin-bottom:56px}
+.subscribe h2{font-size:clamp(26px,3.6vw,36px);font-weight:800;line-height:1.3}
+.subscribe p{color:var(--muted);max-width:560px;margin:12px auto 0}
+.sub-form{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.sub-form input{min-height:52px;width:min(360px,100%);padding:12px 20px;border-radius:999px;border:1px solid var(--border);background:rgba(20,10,52,.55);color:#fff;font-size:15px}
+.sub-form input::placeholder{color:rgba(255,255,255,.75)}
+.sub-msg{margin-top:16px;font-size:14px;min-height:24px;font-weight:600}
+.sub-msg.ok{color:#8ff5c8}.sub-msg.err{color:#ffc4c4}
+.chosen-plan{margin-top:6px;color:#ffd166;font-size:13.5px;font-weight:650;min-height:22px}
+
+footer{position:relative;z-index:1;padding:0 20px 44px}
+.foot{max-width:1120px;margin:0 auto;padding:26px 28px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;color:var(--muted);font-size:13.5px}
+.foot .grow{flex:1;min-width:200px}
+.foot a{min-height:44px;display:inline-flex;align-items:center;padding:6px 10px;border-radius:10px}
+.foot a:hover{background:var(--glass-soft);color:#fff}
+
+.bubble{position:fixed;z-index:80;max-width:min(340px,calc(100vw - 24px));background:rgba(24,12,60,.94);border:1px solid var(--border);border-radius:14px;padding:11px 14px;font-size:13.5px;line-height:1.6;box-shadow:0 14px 36px rgba(10,4,40,.45);display:none;pointer-events:none}
+.bubble.show{display:block}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,16px);z-index:90;background:rgba(24,12,60,.95);border:1px solid var(--border);border-radius:999px;padding:13px 24px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s ease,transform .2s ease;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 14px 36px rgba(10,4,40,.45)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-top,.bottom-nav{display:none}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.btn:hover,.plan:hover,.feature:hover{transform:none}}
+
+/* tablet 768 */
+@media (max-width:900px){
+  .nav-links a{padding:8px 10px}
+  .nav-links a.hide-tab{display:none}
+  .hero{padding-top:44px}
+  .hero-panel{padding:40px 26px 36px}
+  .hero-stats{grid-template-columns:repeat(2,1fr)}
+  .plans{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  .plan .desc{min-height:0}
+  .features{grid-template-columns:repeat(2,1fr)}
+}
+/* phone 390 */
+@media (max-width:600px){
+  .nav-shell{display:none}
+  .mobile-top{display:flex;align-items:center;gap:10px;position:sticky;top:10px;z-index:40;margin:10px 14px 0;padding:8px 8px 8px 16px;border-radius:999px}
+  .mobile-top .logo{font-size:16px}
+  .mobile-top .spacer{flex:1}
+  .wrap{padding:0 14px}
+  .hero{padding:26px 0 18px}
+  .hero-panel{padding:34px 20px 30px}
+  .hero-sub{font-size:15.5px}
+  .hero-cta .btn{flex:1;min-width:150px}
+  .hero-stats{gap:10px}
+  .hstat{padding:16px 8px}
+  .hstat .num{font-size:25px}
+  section.block{padding-top:32px}
+  .sec-head{padding:22px 18px}
+  .features{grid-template-columns:1fr}
+  .scroll-hint,.scroll-track{display:none}
+  .table-panel{padding:12px}
+  .table-wrap{overflow:visible}
+  table{min-width:0;display:block}
+  thead{display:none}
+  tbody{display:block}
+  tbody tr{display:block;border:1px solid var(--border);border-radius:16px;background:rgba(24,12,60,.42);padding:8px 16px;margin-bottom:12px}
+  tbody td{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.22);min-width:0;max-width:none;text-align:right;background:none}
+  tbody td:last-child{border-bottom:none}
+  tbody td::before{content:attr(data-label);color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.04em;text-align:left;flex:none}
+  tbody td.cell-title{display:block;text-align:left;padding:10px 0;font-size:16px}
+  tbody td.cell-title::before{display:none}
+  .trunc{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;cursor:default;word-break:break-word}
+  .bar{display:none}
+  .subscribe{padding:34px 20px;margin-bottom:24px}
+  .sub-form input,.sub-form .btn{width:100%}
+  footer{padding:0 14px 116px}
+  .foot{padding:20px}
+  .bottom-nav{display:flex;position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:40;border-radius:24px;padding:6px;background:rgba(28,16,68,.72);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);border:1px solid var(--border);box-shadow:0 12px 36px rgba(10,4,40,.4),inset 0 1px 0 rgba(255,255,255,.45)}
+  .bottom-nav button{flex:1;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--muted);font-size:11.5px;font-weight:650;border-radius:18px}
+  .bottom-nav button.active{color:#fff;background:rgba(255,255,255,.18)}
+  .toast{bottom:104px}
+}
+</style>
+</head>
+<body>
+<div class="orbs" aria-hidden="true">
+  <span class="orb orb-a"></span><span class="orb orb-b"></span><span class="orb orb-c"></span><span class="orb orb-d"></span><span class="orb orb-e"></span>
+</div>
+
+<header class="nav-shell">
+  <nav class="nav glass" aria-label="主导航">
+    <a class="logo" href="#top" aria-label="羊毛团首页">
+      <span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6c-4 0-7 2.6-7 6.2 0 1 .2 1.9.6 2.8L4 19h16l-1.6-4c.4-.9.6-1.8.6-2.8C19 8.6 16 6 12 6Z"/><circle cx="9.2" cy="12" r=".7" fill="currentColor"/><circle cx="14.8" cy="12" r=".7" fill="currentColor"/></svg></span>
+      <span>羊毛团<small>YMTUAN.LIVE</small></span>
+    </a>
+    <div class="nav-links">
+      <a href="#plans">今日福利</a>
+      <a href="#features">能帮你省什么</a>
+      <a href="#compare" class="hide-tab">中转站对比</a>
+      <a href="#faq" class="hide-tab">常见问题</a>
+    </div>
+    <button class="btn btn-white btn-sm" type="button" data-goto="subscribe">免费订阅</button>
+  </nav>
+</header>
+
+<header class="mobile-top glass">
+  <a class="logo" href="#top" aria-label="羊毛团首页">
+    <span class="logo-mark"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 6c-4 0-7 2.6-7 6.2 0 1 .2 1.9.6 2.8L4 19h16l-1.6-4c.4-.9.6-1.8.6-2.8C19 8.6 16 6 12 6Z"/><circle cx="9.2" cy="12" r=".7" fill="currentColor"/><circle cx="14.8" cy="12" r=".7" fill="currentColor"/></svg></span>
+    羊毛团
+  </a>
+  <span class="spacer"></span>
+  <button class="btn btn-white btn-sm" type="button" data-goto="subscribe">免费订阅</button>
+</header>
+
+<main class="wrap" id="top">
+  <!-- hero -->
+  <div class="hero">
+    <div class="hero-panel glass">
+      <span class="badge">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5Z"/></svg>
+        今天已更新 · 3 家免费额度 48 小时内到期
+      </span>
+      <h1>AI 省钱<span class="hl">情报站</span></h1>
+      <p class="hero-sub">同一模型，中转站之间差价能到 4 倍；订阅原价续一年，可能多花一台显示器。羊毛团每天核实中转站价格、免费额度和订阅买法，把能省的钱算给你看——推广与变现写在明面上，价格以发布前核实为准。</p>
+      <div class="hero-cta">
+        <button class="btn btn-white" type="button" data-goto="plans">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M7 8c0-1.7 2.2-3 5-3s5 1.3 5 3-2 2.7-5 3.3-5 1.6-5 3.4S9.2 21 12 21s5-1.3 5-3"/></svg>
+          立即看今日福利</button>
+        <button class="btn btn-glass" type="button" data-goto="compare">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+          浏览中转站对比</button>
+      </div>
+      <p class="hero-note">免费情报每日更新，不用绑卡；付费版只是把核实与提醒做得更勤。</p>
+    </div>
+    <div class="hero-stats" aria-label="羊毛团数据">
+      <div class="hstat glass"><p class="num"><span data-count="27">0</span></p><p class="lab">家中转站持续监测</p></div>
+      <div class="hstat glass"><p class="num"><span data-count="147">0</span></p><p class="lab">个开源省钱工具收录</p></div>
+      <div class="hstat glass"><p class="num"><span data-count="365">0</span></p><p class="lab">天每日情报不间断</p></div>
+      <div class="hstat glass"><p class="num">4.2<span style="font-size:17px"> 倍</span></p><p class="lab">同模型渠道最高差价</p></div>
+    </div>
+  </div>
+
+  <!-- plans -->
+  <section class="block" id="plans" aria-label="福利与价格">
+    <div class="sec-head glass">
+      <p class="kicker">福利与价格</p>
+      <h2>先免费薅，再决定要不要花钱</h2>
+      <p>免费版已经包含每日情报和到期提醒；付费版卖的是更勤的核实、更早的预警和一对一算账。</p>
+    </div>
+    <div class="plans" id="planGrid">
+      <article class="plan glass" data-plan="免费情报版">
+        <h3>免费情报版</h3>
+        <p class="desc">适合先看看羊毛团到底能帮你省多少。</p>
+        <p class="price"><span class="amt">¥0</span><span class="per">/ 永久免费</span></p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>每日 AI 省钱包：免费额度与活动汇总</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>27 家中转站价格对比表（每日更新）</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>免费额度到期提醒，不让额度白白过期</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>147 个开源省钱工具清单</li>
+        </ul>
+        <button class="btn btn-glass" type="button" data-choose-plan>就用免费版</button>
+      </article>
+
+      <article class="plan glass featured" data-plan="进阶情报版">
+        <span class="tag">最多人选</span>
+        <h3>进阶情报版</h3>
+        <p class="desc">适合每天用 AI、订阅和 API 都在花钱的人。</p>
+        <p class="price"><span class="amt">¥19</span><span class="per">/ 月（示例价）</span></p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>包含免费版全部内容</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>中转站降价与活动提前预警</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>订阅续费前算账：年付、区域价、拼车风险</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>本地模型与工具实测的完整数据</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>账单避坑检查清单（每月更新）</li>
+        </ul>
+        <button class="btn btn-white" type="button" data-choose-plan>选进阶版</button>
+      </article>
+
+      <article class="plan glass" data-plan="团队版">
+        <h3>团队版</h3>
+        <p class="desc">适合小团队统一采购订阅与 API 额度。</p>
+        <p class="price"><span class="amt">¥49</span><span class="per">/ 月（示例价）</span></p>
+        <ul>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>包含进阶版全部内容，5 个席位</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>团队用量与渠道成本月度复盘</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>中转站稳定性异常即时通知</li>
+          <li><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m4.5 12.5 5 5L19.5 6.5"/></svg>新成员省钱上手手册</li>
+        </ul>
+        <button class="btn btn-glass" type="button" data-choose-plan>选团队版</button>
+      </article>
+    </div>
+    <p class="demo-note glass">本页为界面案例，价格为示例；正式订阅前请以 ymtuan.live 当日页面为准。含推广链接的内容会明确标注。</p>
+  </section>
+
+  <!-- features -->
+  <section class="block" id="features" aria-label="功能区">
+    <div class="sec-head glass">
+      <p class="kicker">能帮你省什么</p>
+      <h2>六个方向，把 AI 账单压下来</h2>
+      <p>每一项都对应羊毛团每天在做的事。点「展开看看」能看到具体怎么做。</p>
+    </div>
+    <div class="features" id="featureGrid"></div>
+  </section>
+
+  <!-- compare table -->
+  <section class="block" id="compare" aria-label="中转站对比">
+    <div class="sec-head glass">
+      <p class="kicker">中转站对比</p>
+      <h2>同模型比价，先看这张表</h2>
+      <p>价格指数越低越便宜（官方价 = 100）。下表为案例示例数据，正式版每日核实 27 家后更新。</p>
+    </div>
+    <div class="table-panel glass">
+      <div class="scroll-hint">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+        <span class="grow">表格较宽，可左右滑动查看后面的列；点被省略的单元格可看全文。</span>
+        <button class="hint-btn" type="button" id="scrollLeft" aria-label="表格向左滑动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m14 6-6 6 6 6"/></svg></button>
+        <button class="hint-btn" type="button" id="scrollRight" aria-label="表格向右滑动"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m10 6 6 6-6 6"/></svg></button>
+      </div>
+      <div class="table-wrap" id="tableWrap">
+        <table aria-label="中转站价格与稳定性对比示例表">
+          <thead><tr>
+            <th class="col-title">站点（示例）</th><th class="col-text">模型覆盖</th><th class="col-short">价格指数</th>
+            <th class="col-text">稳定性</th><th class="col-time">核实时间</th><th class="col-note">计费说明</th><th class="col-short">操作</th>
+          </tr></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+      <div class="scroll-track" id="scrollTrack" aria-hidden="true"><i id="scrollThumb"></i></div>
+    </div>
+  </section>
+
+  <!-- faq -->
+  <section class="block" id="faq" aria-label="常见问题">
+    <div class="sec-head glass">
+      <p class="kicker">常见问题</p>
+      <h2>花钱之前，先问清楚</h2>
+      <p>点任意问题即可展开；没覆盖到的，订阅后可以直接问。</p>
+    </div>
+    <div class="faq" id="faqList"></div>
+  </section>
+
+  <!-- subscribe -->
+  <section class="block" id="subscribe" aria-label="订阅">
+    <div class="subscribe glass">
+      <h2>明天早上，省钱情报准时到</h2>
+      <p>留下邮箱，每天一份：今天能领的免费额度、降价的中转站、要避开的续费坑。不绑卡，随时退订。</p>
+      <p class="chosen-plan" id="chosenPlan">当前选择：免费情报版</p>
+      <form class="sub-form" id="subForm" novalidate>
+        <input type="email" id="subEmail" placeholder="你的邮箱，如 you@example.com" aria-label="订阅邮箱" autocomplete="email">
+        <button class="btn btn-white" type="submit" id="subBtn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+          免费订阅</button>
+      </form>
+      <p class="sub-msg" id="subMsg" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot glass">
+    <span class="grow"><b style="color:#fff">羊毛团 · ymtuan.live</b><br>AI 省钱情报：中转站对比、免费额度、订阅与 API 省钱、实测与避坑。推广与变现公开标注。</span>
+    <a href="#plans">今日福利</a><a href="#compare">中转站对比</a><a href="#faq">常见问题</a><a href="#top">回到顶部</a>
+  </div>
+</footer>
+
+<nav class="bottom-nav" aria-label="手机底部导航">
+  <button type="button" class="active" data-goto="top"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m4 11 8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1Z"/></svg>首页</button>
+  <button type="button" data-goto="plans"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v4H4zM6 12v8h12v-8M12 8v12M12 8s-4 .2-4-2.2C8 3.6 12 4 12 8Zm0 0s4 .2 4-2.2C16 3.6 12 4 12 8Z"/></svg>福利</button>
+  <button type="button" data-goto="features"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>功能</button>
+  <button type="button" data-goto="compare"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>对比</button>
+  <button type="button" data-goto="faq"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3A2.6 2.6 0 1 1 12 12.6V14"/><circle cx="12" cy="17.2" r=".8" fill="currentColor" stroke="none"/></svg>问答</button>
+</nav>
+
+<div class="bubble" id="bubble" role="tooltip"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let toastTimer;
+function toast(msg){const t=$("#toast");t.textContent=msg;t.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove("show"),3200);}
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function goTo(id){
+  const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:"smooth",block:"start"});
+  $$(".bottom-nav button").forEach(b=>b.classList.toggle("active",b.dataset.goto===id));
+}
+document.addEventListener("click",e=>{
+  const g=e.target.closest("[data-goto]");if(g)goTo(g.dataset.goto);
+});
+
+/* count-up hero stats */
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+$$("[data-count]").forEach(el=>{
+  const target=+el.dataset.count;
+  if(reduce){el.textContent=target;return;}
+  const t0=performance.now();
+  (function tick(t){const p=Math.min(1,(t-t0)/900);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick);})(t0);
+});
+
+/* plans */
+$("#planGrid").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-choose-plan]");if(!btn)return;
+  const card=btn.closest(".plan"),name=card.dataset.plan;
+  $$(".plan").forEach(p=>p.classList.toggle("selected",p===card));
+  $("#chosenPlan").textContent="当前选择："+name;
+  toast("已选择「"+name+"」，在下方留邮箱即可开通");
+  goTo("subscribe");
+  setTimeout(()=>$("#subEmail").focus({preventScroll:true}),600);
+});
+
+/* features */
+const ICONS={
+ relay:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="5" cy="12" r="2.4"/><circle cx="19" cy="6" r="2.4"/><circle cx="19" cy="18" r="2.4"/><path d="m7.2 10.8 9.4-3.6M7.2 13.2l9.4 3.6"/></svg>',
+ gift:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v4H4zM6 12v8h12v-8M12 8v12M12 8s-4 .2-4-2.2C8 3.6 12 4 12 8Zm0 0s4 .2 4-2.2C16 3.6 12 4 12 8Z"/></svg>',
+ card:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg>',
+ shield:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v5c0 4.6 3.4 7.7 8 9 4.6-1.3 8-4.4 8-9V7Z"/><path d="m9 12 2 2 4-4.5"/></svg>',
+ chip:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 7V3M14 7V3M10 21v-4M14 21v-4M7 10H3M7 14H3M21 10h-4M21 14h-4"/></svg>',
+ code:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>'
+};
+const FEATURES=[
+ {icon:"relay",t:"中转站聚合对比",p:"27 家中转站的价格、模型覆盖、稳定性放在一张表里，同模型直接比总价。",more:"每家都标注计费口径、最低充值和活动到期日；价格每日核实，活动价过期自动下架，不拿旧价格充数。"},
+ {icon:"gift",t:"免费额度追踪",p:"各平台免费 API 与试用额度汇总，到期前提醒，先用快过期的。",more:"额度数值来自控制台核对，写清领取条件与调用限制；48 小时内到期的单独标红，过期条目直接移除。"},
+ {icon:"card",t:"订阅与 API 省钱",p:"年付、区域价、学生认证、拼车——每种买法把一年总成本和风险算清。",more:"不只说便宜多少，还写支付方式限制、封号与跑路风险；推广链接明确标注，结论和利益关系分开写。"},
+ {icon:"shield",t:"账单避坑",p:"缓存没命中、上下文越聊越贵、自动续费——用真实账单拆给你看。",more:"每期拆一笔脱敏账单：输入、输出、缓存三项各花多少，哪里能砍、砍完省多少，都有具体数字。"},
+ {icon:"chip",t:"本地模型实测",p:"显卡跑本地模型到底快不快、费不费电，自己测完再下结论。",more:"记录硬件、驱动、量化等级和原始输出，结论只对本次环境成立；不转发二手跑分，不拿榜单糊弄。"},
+ {icon:"code",t:"开源工具库",p:"147 个开源省钱工具按用途分类，先装立刻省钱的那几个。",more:"每个工具核对许可证与最近更新时间，停更项目会标注；排序按「装完马上省多少」，不按星数凑热闹。"}
+];
+$("#featureGrid").innerHTML=FEATURES.map((f,i)=>
+ '<article class="feature glass"><div class="f-icon">'+ICONS[f.icon]+"</div>"+
+ "<h3>"+f.t+"</h3><p>"+f.p+'</p><p class="more">'+f.more+"</p>"+
+ '<button class="toggle" type="button" data-feature="'+i+'" aria-expanded="false">展开看看'+
+ '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button></article>').join("");
+$("#featureGrid").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-feature]");if(!btn)return;
+  const card=btn.closest(".feature"),open=card.classList.toggle("open");
+  btn.setAttribute("aria-expanded",open);
+  btn.firstChild.textContent=open?"收起":"展开看看";
+});
+
+/* compare table (demo data) */
+const STATIONS=[
+ {name:"示例站 · 甲（华东节点）",models:"主流模型全覆盖",idx:38,stable:96,state:"green",time:"今天 09:12",note:"按量计费，缓存命中单独计价，最低充值 10 元，活动价至本月底。"},
+ {name:"示例站 · 乙（新加坡节点）",models:"主流 + 长上下文",idx:45,stable:93,state:"green",time:"今天 09:20",note:"订阅与按量双轨，订阅含并发上限，超量自动转按量扣费。"},
+ {name:"示例站 · 丙（美西节点）",models:"代码模型优先",idx:52,stable:90,state:"green",time:"今天 08:47",note:"按 token 计费无最低充值，晚高峰延迟明显升高，适合非实时任务。"},
+ {name:"示例站 · 丁（活动促销中）",models:"主流模型全覆盖",idx:31,stable:84,state:"amber",time:"今天 09:31",note:"充值返赠活动进行中，赠送额度 30 天过期，活动结束时间官网未写明。"},
+ {name:"示例站 · 戊（企业线路）",models:"全模型 + 专线",idx:68,stable:98,state:"green",time:"昨天 21:05",note:"企业套餐起充较高，含发票与专属客服，个人用量不划算。"}
+];
+$("#compareBody").innerHTML=STATIONS.map((s,i)=>
+ "<tr>"+
+ '<td class="col-title cell-title" data-label="站点"><span class="trunc" tabindex="0" data-full="'+esc(s.name)+'">'+esc(s.name)+"</span></td>"+
+ '<td class="col-text" data-label="模型覆盖"><span class="trunc" tabindex="0" data-full="'+esc(s.models)+'">'+esc(s.models)+"</span></td>"+
+ '<td class="col-short" data-label="价格指数"><span class="score">'+s.idx+"</span></td>"+
+ '<td class="col-text" data-label="稳定性"><span class="pill"><span class="dot '+s.state+'"></span>'+s.stable+'%</span><span class="bar" aria-hidden="true"><i style="width:'+s.stable+'%"></i></span></td>'+
+ '<td class="col-time" data-label="核实时间">'+s.time+"</td>"+
+ '<td class="col-note" data-label="计费说明"><span class="trunc" tabindex="0" data-full="'+esc(s.note)+'" style="color:var(--muted)">'+esc(s.note)+"</span></td>"+
+ '<td class="col-short" data-label="操作"><button class="row-btn" type="button" data-station="'+i+'">看详情</button></td></tr>').join("");
+$("#compareBody").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-station]");if(!btn)return;
+  const s=STATIONS[+btn.dataset.station];
+  toast(s.name+"：价格指数 "+s.idx+"，稳定性 "+s.stable+"%（案例示例数据）");
+});
+(function(){const wrap=$("#tableWrap"),track=$("#scrollTrack"),thumb=$("#scrollThumb");
+function sync(){const max=wrap.scrollWidth-wrap.clientWidth;
+  if(max<=0||innerWidth<=600){track.style.display="none";return;}
+  track.style.display="block";
+  const tw=track.clientWidth,w=Math.max(56,tw*wrap.clientWidth/wrap.scrollWidth);
+  thumb.style.width=w+"px";thumb.style.left=((tw-w)*wrap.scrollLeft/max)+"px";}
+wrap.addEventListener("scroll",sync);addEventListener("resize",sync);setTimeout(sync,60);
+let drag=null;
+thumb.addEventListener("pointerdown",e=>{drag={x:e.clientX,l:wrap.scrollLeft};thumb.setPointerCapture(e.pointerId);});
+thumb.addEventListener("pointermove",e=>{if(!drag)return;const max=wrap.scrollWidth-wrap.clientWidth;
+  wrap.scrollLeft=drag.l+(e.clientX-drag.x)/Math.max(1,track.clientWidth-thumb.clientWidth)*max;});
+thumb.addEventListener("pointerup",()=>drag=null);
+track.addEventListener("click",e=>{if(e.target===thumb)return;const r=track.getBoundingClientRect();
+  wrap.scrollTo({left:(e.clientX-r.left)/r.width*(wrap.scrollWidth-wrap.clientWidth),behavior:"smooth"});});})();
+$("#scrollLeft").addEventListener("click",()=>$("#tableWrap").scrollBy({left:-340,behavior:"smooth"}));
+$("#scrollRight").addEventListener("click",()=>$("#tableWrap").scrollBy({left:340,behavior:"smooth"}));
+
+/* faq */
+const FAQS=[
+ {q:"免费版真的够用吗？为什么还要付费版？",a:"对大多数人够用：每日情报、价格对比表和到期提醒都在免费版里。付费版卖的是速度与省心——降价提前预警、续费前帮你算账、实测完整数据。如果你每月 AI 花费不高，先用免费版，省下的钱超过订阅费再考虑升级。"},
+ {q:"中转站价格每天都会变，你们的表准吗？",a:"价格每日核实并标注核实时间，活动价写明到期日，过期自动下架。但中转站随时可能改价，充值前请再看一眼官网当日价格；大额充值前尤其要确认余额规则和退款政策。"},
+ {q:"羊毛团靠什么赚钱？会不会只推贵的？",a:"变现方式公开写：部分中转站和订阅有推广返佣，含推广链接的内容会明确标注。排序按价格与稳定性，不按返佣高低；同一张表里便宜的排前面，这一点你可以每天对照检查。"},
+ {q:"免费额度领了用不完，会有什么后果吗？",a:"一般只是过期作废，不会扣费，前提是没绑自动续费的支付方式。领取时注意两件事：是否需要绑卡、试用结束后是否自动转付费。我们的清单里每条都标注了这两项。"},
+ {q:"订阅后不满意，能退吗？退订麻烦吗？",a:"免费情报随时一键退订，不用找客服。付费版为案例演示价格，正式开通前页面会写清退款规则；原则上未使用的整月可退，已发送的预警与算账服务不重复收费。"}
+];
+$("#faqList").innerHTML=FAQS.map((f,i)=>
+ '<div class="faq-item glass'+(i===0?" open":"")+'">'+
+ '<button class="faq-q" type="button" data-faq="'+i+'" aria-expanded="'+(i===0)+'"><span class="grow">'+f.q+'</span>'+
+ '<span class="chev"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></span></button>'+
+ '<p class="faq-a">'+f.a+"</p></div>").join("");
+$("#faqList").addEventListener("click",e=>{
+  const btn=e.target.closest("[data-faq]");if(!btn)return;
+  const item=btn.closest(".faq-item"),open=item.classList.toggle("open");
+  btn.setAttribute("aria-expanded",open);
+});
+
+/* subscribe */
+$("#subForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const email=$("#subEmail").value.trim(),msg=$("#subMsg"),btn=$("#subBtn");
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){
+    msg.textContent="邮箱格式好像不对，检查一下再提交。";msg.className="sub-msg err";
+    $("#subEmail").focus();return;
+  }
+  btn.disabled=true;btn.style.opacity=".65";
+  msg.textContent="正在为你开通…";msg.className="sub-msg";
+  setTimeout(()=>{
+    btn.disabled=false;btn.style.opacity="";
+    const plan=$("#chosenPlan").textContent.replace("当前选择：","");
+    msg.textContent="开通成功（案例演示）："+plan+"的每日情报将发送到 "+email+"，明天早上见。";
+    msg.className="sub-msg ok";
+    toast("订阅成功，明天早上查收第一份省钱情报");
+  },650);
+});
+
+/* bubble for truncated cells */
+const bubble=$("#bubble");let bubbleFor=null;
+function showBubble(el){
+  bubble.textContent=el.dataset.full;bubble.classList.add("show");bubbleFor=el;
+  const r=el.getBoundingClientRect(),bw=Math.min(340,innerWidth-24);
+  bubble.style.maxWidth=bw+"px";
+  bubble.style.left=Math.max(12,Math.min(r.left,innerWidth-bw-12))+"px";
+  const bh=bubble.offsetHeight;
+  bubble.style.top=(r.bottom+bh+14<innerHeight?r.bottom+8:r.top-bh-8)+"px";
+}
+function hideBubble(){bubble.classList.remove("show");bubbleFor=null;}
+document.addEventListener("mouseover",e=>{const el=e.target.closest("[data-full]");if(el&&el.scrollWidth>el.clientWidth+2)showBubble(el);});
+document.addEventListener("mouseout",e=>{if(e.target.closest("[data-full]"))hideBubble();});
+document.addEventListener("focusin",e=>{const el=e.target.closest&&e.target.closest("[data-full]");if(el&&el.scrollWidth>el.clientWidth+2)showBubble(el);});
+document.addEventListener("focusout",hideBubble);
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-full]");
+  if(el&&el.scrollWidth>el.clientWidth+2){bubbleFor===el&&bubble.classList.contains("show")?hideBubble():showBubble(el);}
+});
+addEventListener("scroll",hideBubble,true);
+</script>
+</body>
+</html>

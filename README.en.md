@@ -48,6 +48,23 @@ Skip this skill and you'll spend every page giving your AI an art lesson. Instal
 
 > In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 29 ready-made styles, and it builds the page in that style — then runs real checks, and if anything fails, it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor, and Muse.
 
+## Real case library: 6 complete products you can open
+
+Style thumbnails are not proof. These six are complete products built with this skill — buttons really click, tables really filter, forms really validate, laid out for desktop, tablet and phone: a workbench, a website, a phone app, a dashboard, a document report and an event landing page.
+
+![Real case library overview](docs/cases/overview.jpg)
+
+| Case | Style | Open it |
+|---|---|---|
+| Workbench: content queue, command palette, checklist | `linear-dark` | [workbench-linear.html](docs/cases/workbench-linear.html) |
+| Website: frosted glass, pricing, comparison table | `glass` | [website-glass.html](docs/cases/website-glass.html) |
+| Phone app: chat, deal cards, five-tab bar | `muse` | [app-muse.html](docs/cases/app-muse.html) |
+| Dashboard: big numbers, chart switching, CSV export | `stripe` | [dashboard-stripe.html](docs/cases/dashboard-stripe.html) |
+| Document report: page tree, database table, slash menu | `notion` | [report-notion.html](docs/cases/report-notion.html) |
+| Event landing page: huge type, countdown, signup form | `brutalist` | [landing-brutalist.html](docs/cases/landing-brutalist.html) |
+
+Browse them all in one page: [docs/cases/index.html](docs/cases/index.html).
+
 ## What's new in v1.2.1
 
 Tables no longer collapse into one character per line on tablet and phone. All 29 styles now give columns a minimum width, scroll sideways with a visible scrollbar and swipe hint instead of hiding later columns, cap each column at 320px with an ellipsis and a tap-to-read-full-text bubble, and turn tables into labelled cards on phones without dropping the first row. Mobile sidebars become a top bar plus bottom bar. The checker now fails any one-character-per-line column, verified against a deliberately broken 14-column table.
