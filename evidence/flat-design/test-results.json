@@ -1,9 +1,9 @@
 {
   "style": "flat-design",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T12:07:41.908Z",
-  "total": 35,
-  "passed": 35,
+  "ranAt": "2026-12-16T06:56:36.873Z",
+  "total": 40,
+  "passed": 40,
   "failed": 0,
   "results": [
     {
@@ -47,6 +47,41 @@
       "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
       "pass": true,
       "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "table-layout-1180",
+      "state": "layout",
+      "name": "1180px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=216 maxRowH=47 tableIcons=0"
+    },
+    {
+      "id": "table-layout-768",
+      "state": "layout",
+      "name": "768px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=157 maxRowH=47 tableIcons=0"
+    },
+    {
+      "id": "table-layout-390",
+      "state": "layout",
+      "name": "390px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 phoneCards=labelled firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+    },
+    {
+      "id": "table-icons-cross-tier",
+      "state": "icons",
+      "name": "表格图标列跨档不消失",
+      "pass": true,
+      "detail": "tableIcons={\"390\":0,\"768\":0,\"1180\":0}"
+    },
+    {
+      "id": "mobile-top-bottom-bar",
+      "state": "layout",
+      "name": "手机侧边栏变顶部栏+底部栏",
+      "pass": true,
+      "detail": "topButtons=10 bottomButtons=5 sticky=sticky atBottom=true"
     },
     {
       "id": "mobile-auto-tier",
@@ -137,7 +172,7 @@
       "state": "render",
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
-      "detail": "checked=24 minW=66.8 minH=44 lights= all width&height >=44px"
+      "detail": "checked=29 minW=66.8 minH=44 lights= all width&height >=44px"
     },
     {
       "id": "motion-绿磁贴hover深一档",
@@ -151,14 +186,14 @@
       "state": "motion",
       "name": "动画逐帧采样: 绿磁贴选中深档",
       "pass": true,
-      "detail": "duration=133ms intermediates=8 range=13.666 overshoot=0 slope=0 maxFrame=21ms attempts=1"
+      "detail": "duration=133ms intermediates=8 range=13.666 overshoot=0 slope=0 maxFrame=19ms attempts=1"
     },
     {
       "id": "motion-绿磁贴按压再深一档",
       "state": "motion",
       "name": "动画逐帧采样: 绿磁贴按压再深一档",
       "pass": true,
-      "detail": "duration=134ms intermediates=8 range=26.666 overshoot=0 slope=0.26 maxFrame=18ms attempts=1"
+      "detail": "duration=133ms intermediates=8 range=26.666 overshoot=0 slope=0 maxFrame=17ms attempts=1"
     },
     {
       "id": "motion-reduced",
@@ -172,7 +207,7 @@
       "state": "motion",
       "name": "性能门槛: 长帧/最长帧/有效帧率",
       "pass": true,
-      "detail": "maxFrame=21ms longFrames=0 minFps=61"
+      "detail": "maxFrame=19ms longFrames=0 minFps=61"
     },
     {
       "id": "matrix-纯色磁贴",
@@ -207,7 +242,7 @@
       "state": "motion",
       "name": "回归基线: 动画数值与截图哈希对比",
       "pass": true,
-      "detail": "baseline updated hash=9e569b492a9fd3a6"
+      "detail": "no regression vs baseline hash=9e569b492a9fd3a6"
     },
     {
       "id": "contrast-light-1180",
@@ -228,7 +263,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=263 min=4.62"
+      "detail": "checked=268 min=4.62"
     },
     {
       "id": "contrast-dark-1180",
@@ -249,7 +284,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=263 min=4.72"
+      "detail": "checked=268 min=4.72"
     }
   ]
 }

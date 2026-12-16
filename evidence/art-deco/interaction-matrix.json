@@ -1,6 +1,6 @@
 {
   "style": "art-deco",
-  "ranAt": "2026-12-15T12:11:33.343Z",
+  "ranAt": "2026-12-16T06:58:16.452Z",
   "controls": [
     {
       "name": "展开金线按钮",
@@ -14,8 +14,6 @@
           "color"
         ],
         "focus-visible": [
-          "bg",
-          "color",
           "outline"
         ],
         "selected": [

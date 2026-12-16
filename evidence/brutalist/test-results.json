@@ -1,9 +1,9 @@
 {
   "style": "brutalist",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T11:47:24.910Z",
-  "total": 36,
-  "passed": 36,
+  "ranAt": "2026-12-16T06:26:56.589Z",
+  "total": 41,
+  "passed": 41,
   "failed": 0,
   "results": [
     {
@@ -47,6 +47,41 @@
       "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
       "pass": true,
       "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "table-layout-1180",
+      "state": "layout",
+      "name": "1180px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=2 cells=22 minColW=211 maxRowH=51 tableIcons=0"
+    },
+    {
+      "id": "table-layout-768",
+      "state": "layout",
+      "name": "768px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=2 cells=22 minColW=153 maxRowH=51 tableIcons=0"
+    },
+    {
+      "id": "table-layout-390",
+      "state": "layout",
+      "name": "390px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=2 cells=22 phoneCards=labelled firstRow=\"1180\n桌面版式\""
+    },
+    {
+      "id": "table-icons-cross-tier",
+      "state": "icons",
+      "name": "表格图标列跨档不消失",
+      "pass": true,
+      "detail": "tableIcons={\"390\":0,\"768\":0,\"1180\":0}"
+    },
+    {
+      "id": "mobile-top-bottom-bar",
+      "state": "layout",
+      "name": "手机侧边栏变顶部栏+底部栏",
+      "pass": true,
+      "detail": "topButtons=10 bottomButtons=5 sticky=sticky atBottom=true"
     },
     {
       "id": "mobile-auto-tier",
@@ -144,14 +179,14 @@
       "state": "render",
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
-      "detail": "checked=22 minW=72 minH=44 lights= all width&height >=44px"
+      "detail": "checked=27 minW=69.6 minH=44 lights= all width&height >=44px"
     },
     {
       "id": "motion-跑马灯横滚循环",
       "state": "motion",
       "name": "动画逐帧采样: 跑马灯横滚循环",
       "pass": true,
-      "detail": "duration=3404ms intermediates=97 range=59.113 overshoot=0 slope=67.65 maxFrame=18ms attempts=1"
+      "detail": "duration=3402ms intermediates=97 range=59.11 overshoot=0 slope=67.65 maxFrame=18ms attempts=1"
     },
     {
       "id": "motion-粗野按钮hover硬跳",
@@ -214,7 +249,7 @@
       "state": "motion",
       "name": "回归基线: 动画数值与截图哈希对比",
       "pass": true,
-      "detail": "baseline updated hash=b302fe09164148a7"
+      "detail": "no regression vs baseline hash=b302fe09164148a7"
     },
     {
       "id": "contrast-light-1180",
@@ -235,7 +270,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=267 min=5.42"
+      "detail": "checked=272 min=5.42"
     },
     {
       "id": "contrast-dark-1180",
@@ -256,7 +291,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=267 min=5.42"
+      "detail": "checked=272 min=5.42"
     }
   ]
 }

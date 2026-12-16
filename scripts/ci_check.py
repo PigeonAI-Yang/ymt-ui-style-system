@@ -12,7 +12,9 @@ What this checks, on every push and pull request:
 5. Showcase images (scripts/check_showcase.py): small radius only,
    screenshot inset safe margin, scene labels match real source size
    (App = phone portrait, workbench/website = desktop landscape).
-6. GitHub maintenance consistency (MAINTENANCE.md): style count in
+6. Table rules in every definition (column floors/scroll/phone cards;
+   enforced in detail by check_state_machine.py via item 4).
+7. GitHub maintenance consistency (MAINTENANCE.md): style count in
    README/README.en/llms.txt/docs/seo.md matches registry, gallery
    images exist and are referenced, llms lists every style, and
    VERSION == CHANGELOG latest == README highlights version.
@@ -40,7 +42,7 @@ REQUIRED_FIELDS = [
     "name", "label", "best_for", "keywords", "original_reference",
     "signature_layout", "signature_components", "tokens", "typography",
     "material", "icon_system", "components", "motion", "readability",
-    "donts", "acceptance", "execution",
+    "donts", "acceptance", "execution", "table_rules",
 ]
 STATES = ["intake", "brief", "reference", "layout", "components",
           "typography", "material", "icons", "motion", "render",

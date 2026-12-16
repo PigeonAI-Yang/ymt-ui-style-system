@@ -1,23 +1,23 @@
 {
   "style": "gemini",
-  "screenshotHash": "bd84faa4d16a96ff",
+  "screenshotHash": "9db5e7139927b03d",
   "motion": [
     {
       "name": "发送钮三态切换",
-      "durationMs": 114,
+      "durationMs": 117,
       "intermediates": 7
     },
     {
       "name": "发送钮按压缩放",
-      "durationMs": 114,
+      "durationMs": 116,
       "intermediates": 9
     },
     {
       "name": "星光呼吸",
-      "durationMs": 2156,
+      "durationMs": 2126,
       "intermediates": 20
     }
   ],
-  "updatedAt": "2026-12-15T10:59:48.244Z",
-  "reason": "initial baseline"
+  "updatedAt": "2026-12-16T07:24:43.667Z",
+  "reason": "explicit --update-baseline"
 }

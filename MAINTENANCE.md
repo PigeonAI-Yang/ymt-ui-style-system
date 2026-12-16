@@ -33,4 +33,6 @@
 5. docs/seo.md About 含当前风格数，topics 非空且 ≤20。
 6. 门面图护栏（check_showcase.py 按 showcase.json 清单查）：圆角 ≤4px、截图安全边距 ≥12px、面板不贴画布边、截图不变形、App 必须是手机竖图/工作台网站必须是桌面横图、图片实际尺寸与清单一致。
 
+7. 表格规则：每种风格定义含 `table_rules`（列宽下限 180/96/72、横滚保宽、平板侧栏收起、手机带标签卡片），checker 对全部风格强制；证据包含三档目检留痕 `deliver.visual_inspection` 与 `table-layout-*` 通过记录。
+
 CI 查不了的：仓库 About 实际文字、Release 是否已发、overview 图里标签是否乱码——靠上面清单 + PR 模板勾选 + 打开图看一眼，不许跳过。

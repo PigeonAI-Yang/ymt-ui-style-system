@@ -1,9 +1,9 @@
 {
   "style": "vaporwave",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T11:14:18.053Z",
-  "total": 36,
-  "passed": 36,
+  "ranAt": "2026-12-16T06:50:48.889Z",
+  "total": 41,
+  "passed": 41,
   "failed": 0,
   "results": [
     {
@@ -47,6 +47,41 @@
       "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
       "pass": true,
       "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "table-layout-1180",
+      "state": "layout",
+      "name": "1180px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=210 maxRowH=49 tableIcons=0"
+    },
+    {
+      "id": "table-layout-768",
+      "state": "layout",
+      "name": "768px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=152 maxRowH=49 tableIcons=0"
+    },
+    {
+      "id": "table-layout-390",
+      "state": "layout",
+      "name": "390px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 phoneCards=labelled firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+    },
+    {
+      "id": "table-icons-cross-tier",
+      "state": "icons",
+      "name": "表格图标列跨档不消失",
+      "pass": true,
+      "detail": "tableIcons={\"390\":0,\"768\":0,\"1180\":0}"
+    },
+    {
+      "id": "mobile-top-bottom-bar",
+      "state": "layout",
+      "name": "手机侧边栏变顶部栏+底部栏",
+      "pass": true,
+      "detail": "topButtons=10 bottomButtons=5 sticky=sticky atBottom=true"
     },
     {
       "id": "mobile-auto-tier",
@@ -144,28 +179,28 @@
       "state": "render",
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
-      "detail": "checked=22 minW=68 minH=44 lights= all width&height >=44px"
+      "detail": "checked=27 minW=68 minH=44 lights= all width&height >=44px"
     },
     {
       "id": "motion-停下网格地面淡出",
       "state": "motion",
       "name": "动画逐帧采样: 停下网格地面淡出",
       "pass": true,
-      "detail": "duration=283ms intermediates=17 range=0.65 overshoot=0 slope=0.39 maxFrame=17ms attempts=1"
+      "detail": "duration=284ms intermediates=17 range=0.65 overshoot=0 slope=0.39 maxFrame=17ms attempts=1"
     },
     {
       "id": "motion-霓虹卡hover上浮",
       "state": "motion",
       "name": "动画逐帧采样: 霓虹卡hover上浮",
       "pass": true,
-      "detail": "duration=167ms intermediates=10 range=2 overshoot=0 slope=0 maxFrame=19ms attempts=1"
+      "detail": "duration=166ms intermediates=10 range=2 overshoot=0 slope=0 maxFrame=19ms attempts=1"
     },
     {
       "id": "motion-清单勾选进度条",
       "state": "motion",
       "name": "动画逐帧采样: 清单勾选进度条",
       "pass": true,
-      "detail": "duration=367ms intermediates=22 range=101.625 overshoot=0 slope=0.52 maxFrame=17ms attempts=1"
+      "detail": "duration=364ms intermediates=22 range=101.625 overshoot=0 slope=0.52 maxFrame=28ms attempts=1"
     },
     {
       "id": "motion-reduced",
@@ -179,14 +214,14 @@
       "state": "motion",
       "name": "性能门槛: 长帧/最长帧/有效帧率",
       "pass": true,
-      "detail": "maxFrame=19ms longFrames=0 minFps=61"
+      "detail": "maxFrame=28ms longFrames=0 minFps=61"
     },
     {
       "id": "matrix-停网格按钮",
       "state": "components",
       "name": "交互状态矩阵: 停网格按钮 [default/hover/focus-visible/selected/active]",
       "pass": true,
-      "detail": "default:visible hover:filter focus-visible:filter+outline selected:filter+outline+pressed active:filter+outline+pressed"
+      "detail": "default:visible hover:filter focus-visible:outline selected:filter+outline+pressed active:filter+outline+pressed"
     },
     {
       "id": "matrix-主按钮",
@@ -214,7 +249,7 @@
       "state": "motion",
       "name": "回归基线: 动画数值与截图哈希对比",
       "pass": true,
-      "detail": "baseline created hash=6dbe6fbdc1befb26"
+      "detail": "no regression vs baseline hash=6dbe6fbdc1befb26"
     },
     {
       "id": "contrast-light-1180",
@@ -235,7 +270,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=261 min=4.55"
+      "detail": "checked=266 min=4.55"
     },
     {
       "id": "contrast-dark-1180",
@@ -256,7 +291,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=261 min=4.55"
+      "detail": "checked=266 min=4.55"
     }
   ]
 }

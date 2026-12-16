@@ -1,92 +1,216 @@
 {
   "style": "liquid-glass",
-  "ranAt": "2026-12-15T10:41:56.328Z",
+  "ranAt": "2026-12-16T07:21:32.116Z",
   "checks": [
     {
       "name": "胶囊弹簧滑动形变",
-      "samples": 80,
+      "samples": 83,
       "start": 0,
       "end": 553.312,
-      "range": 603.954,
-      "intermediates": 5,
-      "durationMs": 461,
-      "overshoot": 50.642,
-      "slopeRatio": 60.12,
-      "maxFrameMs": 125,
-      "longFrames": 1,
-      "fps": 42
+      "range": 606.416,
+      "intermediates": 6,
+      "durationMs": 468,
+      "overshoot": 53.104,
+      "slopeRatio": 73.04,
+      "maxFrameMs": 80,
+      "longFrames": 0,
+      "fps": 44
     },
     {
       "name": "分段按钮按压缩放",
-      "samples": 36,
+      "samples": 45,
       "start": 1,
       "end": 0.94,
       "range": 0.06,
-      "intermediates": 2,
-      "durationMs": 77,
+      "intermediates": 3,
+      "durationMs": 135,
       "overshoot": 0,
       "slopeRatio": 0,
-      "maxFrameMs": 117,
-      "longFrames": 1,
-      "fps": 33
+      "maxFrameMs": 79,
+      "longFrames": 0,
+      "fps": 41
     },
     {
       "name": "玻璃卡hover上浮",
       "samples": [
         {
-          "t": 293,
+          "t": 11,
           "v": 0
         },
         {
-          "t": 312,
+          "t": 27,
           "v": 0
         },
         {
-          "t": 318,
+          "t": 44,
           "v": 0
         },
         {
-          "t": 335,
+          "t": 60,
           "v": 0
         },
         {
-          "t": 352,
+          "t": 77,
           "v": 0
         },
         {
-          "t": 370,
+          "t": 95,
           "v": 0
         },
         {
-          "t": 386,
-          "v": 0
+          "t": 111,
+          "v": -0.182
         },
         {
-          "t": 410,
-          "v": 0
+          "t": 196,
+          "v": -2.259
         },
         {
-          "t": 617,
-          "v": 0
-        },
-        {
-          "t": 640,
-          "v": 0
-        },
-        {
-          "t": 722,
-          "v": -1.952
-        },
-        {
-          "t": 810,
+          "t": 269,
           "v": -2.889
         },
         {
-          "t": 902,
+          "t": 342,
           "v": -3
         },
         {
-          "t": 1015,
+          "t": 416,
+          "v": -3
+        },
+        {
+          "t": 487,
+          "v": -3
+        },
+        {
+          "t": 560,
+          "v": -3
+        },
+        {
+          "t": 560,
+          "v": -3
+        },
+        {
+          "t": 577,
+          "v": -3
+        },
+        {
+          "t": 594,
+          "v": -3
+        },
+        {
+          "t": 610,
+          "v": -3
+        },
+        {
+          "t": 627,
+          "v": -3
+        },
+        {
+          "t": 644,
+          "v": -3
+        },
+        {
+          "t": 660,
+          "v": -3
+        },
+        {
+          "t": 677,
+          "v": -3
+        },
+        {
+          "t": 694,
+          "v": -3
+        },
+        {
+          "t": 711,
+          "v": -3
+        },
+        {
+          "t": 727,
+          "v": -3
+        },
+        {
+          "t": 744,
+          "v": -3
+        },
+        {
+          "t": 760,
+          "v": -3
+        },
+        {
+          "t": 777,
+          "v": -3
+        },
+        {
+          "t": 794,
+          "v": -3
+        },
+        {
+          "t": 811,
+          "v": -3
+        },
+        {
+          "t": 827,
+          "v": -3
+        },
+        {
+          "t": 844,
+          "v": -3
+        },
+        {
+          "t": 860,
+          "v": -3
+        },
+        {
+          "t": 877,
+          "v": -3
+        },
+        {
+          "t": 894,
+          "v": -3
+        },
+        {
+          "t": 910,
+          "v": -3
+        },
+        {
+          "t": 927,
+          "v": -3
+        },
+        {
+          "t": 944,
+          "v": -3
+        },
+        {
+          "t": 960,
+          "v": -3
+        },
+        {
+          "t": 977,
+          "v": -3
+        },
+        {
+          "t": 994,
+          "v": -3
+        },
+        {
+          "t": 1010,
+          "v": -3
+        },
+        {
+          "t": 1027,
+          "v": -3
+        },
+        {
+          "t": 1044,
+          "v": -3
+        },
+        {
+          "t": 1060,
+          "v": -3
+        },
+        {
+          "t": 1077,
           "v": -3
         },
         {
@@ -94,44 +218,44 @@
           "v": -3
         },
         {
-          "t": 1101,
+          "t": 1110,
           "v": -3
         },
         {
-          "t": 1118,
+          "t": 1127,
           "v": -3
         },
         {
-          "t": 1134,
+          "t": 1144,
           "v": -3
         },
         {
-          "t": 1151,
+          "t": 1160,
           "v": -3
         },
         {
-          "t": 1168,
+          "t": 1177,
           "v": -3
         },
         {
-          "t": 1184,
+          "t": 1194,
           "v": -3
         },
         {
-          "t": 1202,
+          "t": 1210,
           "v": -3
         }
       ],
       "start": 0,
       "end": -3,
       "range": 3,
-      "intermediates": 2,
-      "durationMs": 180,
+      "intermediates": 3,
+      "durationMs": 231,
       "overshoot": 0,
-      "slopeRatio": 0,
-      "maxFrameMs": 207,
-      "longFrames": 2,
-      "fps": 18
+      "slopeRatio": 0.25,
+      "maxFrameMs": 85,
+      "longFrames": 0,
+      "fps": 44
     }
   ],
   "attempts": [
@@ -140,17 +264,17 @@
       "attempt": 1,
       "summary": {
         "name": "胶囊弹簧滑动形变",
-        "samples": 80,
+        "samples": 83,
         "start": 0,
         "end": 553.312,
-        "range": 603.954,
-        "intermediates": 5,
-        "durationMs": 461,
-        "overshoot": 50.642,
-        "slopeRatio": 60.12,
-        "maxFrameMs": 125,
-        "longFrames": 1,
-        "fps": 42
+        "range": 606.416,
+        "intermediates": 6,
+        "durationMs": 468,
+        "overshoot": 53.104,
+        "slopeRatio": 73.04,
+        "maxFrameMs": 80,
+        "longFrames": 0,
+        "fps": 44
       }
     },
     {
@@ -158,17 +282,17 @@
       "attempt": 1,
       "summary": {
         "name": "分段按钮按压缩放",
-        "samples": 36,
+        "samples": 45,
         "start": 1,
         "end": 0.94,
         "range": 0.06,
-        "intermediates": 2,
-        "durationMs": 77,
+        "intermediates": 3,
+        "durationMs": 135,
         "overshoot": 0,
         "slopeRatio": 0,
-        "maxFrameMs": 117,
-        "longFrames": 1,
-        "fps": 33
+        "maxFrameMs": 79,
+        "longFrames": 0,
+        "fps": 41
       }
     },
     {
@@ -180,31 +304,13 @@
         "start": 0,
         "end": -3,
         "range": 3,
-        "intermediates": 1,
-        "durationMs": 81,
+        "intermediates": 3,
+        "durationMs": 231,
         "overshoot": 0,
-        "slopeRatio": 0,
-        "maxFrameMs": 120,
-        "longFrames": 1,
+        "slopeRatio": 0.25,
+        "maxFrameMs": 85,
+        "longFrames": 0,
         "fps": 44
-      }
-    },
-    {
-      "name": "玻璃卡hover上浮",
-      "attempt": 2,
-      "summary": {
-        "name": "玻璃卡hover上浮",
-        "samples": 22,
-        "start": 0,
-        "end": -3,
-        "range": 3,
-        "intermediates": 2,
-        "durationMs": 180,
-        "overshoot": 0,
-        "slopeRatio": 0,
-        "maxFrameMs": 207,
-        "longFrames": 2,
-        "fps": 18
       }
     }
   ]

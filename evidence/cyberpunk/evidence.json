@@ -265,7 +265,7 @@
       ],
       "outputs_produced": [
         "fix_record: failed_state/root_cause/change_made/states_rerun; 回退归属状态重做并重跑下游,不得跳过",
-        "修复记录 1 条, 见 fix_records"
+        "修复记录 2 条, 见 fix_records"
       ],
       "checked_at_widths": [
         1180,
@@ -283,6 +283,17 @@
             "signature_check",
             "deliver"
           ]
+        },
+        {
+          "failed_state": "layout",
+          "root_cause": "同事14列表格套模板:无列宽下限,768/390一字一行(54/84格,行高169-190);手机表格藏第一行;移动端侧栏直接消失无顶部/底部栏;护栏不查竖字/行高/遮挡/图标跨档,截图无人看",
+          "change_made": "29种表格规则:列宽下限180/96/72+数字日期不换行,不够宽横滚不压列,平板侧栏图标栏,手机带标签卡片只藏thead,移动端侧栏变顶部栏+底部栏(≤5标签粘底);护栏新增竖字判失败/行高≤96/输入框按钮遮挡/图标跨档/三档目检留痕,故意弄坏14列验证768竖字被拦",
+          "states_rerun": [
+            "layout",
+            "render",
+            "icons",
+            "deliver"
+          ]
         }
       ]
     },
@@ -295,7 +306,7 @@
       ],
       "outputs_produced": [
         "delivery_evidence_package(cyberpunk): intake/brief/reference/三档layout/组件/字体/材质/图标/动效/三档截图/交互日志/对比度报告/遮名结论/donts核查/fix记录/未验项明说; 缺一状态=未完成",
-        "前端测试 36/36 全过(含动画护栏motion/matrix/perf/regression), 证据包齐全交付"
+        "前端测试 41/41 全过(含表格护栏五条+手机顶部/底部栏),三档截图目检留痕,证据包齐全交付"
       ],
       "checked_at_widths": [
         1180,
@@ -318,9 +329,26 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 36,
-        "passed": 36,
+        "total": 41,
+        "passed": 41,
         "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "screenshot": "test-screenshot-light-1180.png",
+          "verdict": "pass",
+          "notes": "1180目检:侧栏完整,标题/正文横排可读,无竖字单排,无遮挡;表格列宽下限由table-layout-1180实测"
+        },
+        "768": {
+          "screenshot": "test-screenshot-light-768.png",
+          "verdict": "pass",
+          "notes": "768目检:侧栏收起为图标栏,标题/正文横排可读,无竖字单排,无遮挡;表格不压列由table-layout-768实测"
+        },
+        "390": {
+          "screenshot": "test-screenshot-light-390.png",
+          "verdict": "pass",
+          "notes": "390目检:侧栏隐藏变顶部栏(本风格导航形态)+底部栏(≤5标签粘底,mobile-top-bottom-bar实测可点),标题横排,输入框不被遮挡;表格带标签卡片由table-layout-390实测"
+        }
       }
     }
   ]

@@ -4,20 +4,20 @@
   "motion": [
     {
       "name": "胶囊弹簧滑动形变",
-      "durationMs": 461,
-      "intermediates": 5
+      "durationMs": 468,
+      "intermediates": 6
     },
     {
       "name": "分段按钮按压缩放",
-      "durationMs": 77,
-      "intermediates": 2
+      "durationMs": 135,
+      "intermediates": 3
     },
     {
       "name": "玻璃卡hover上浮",
-      "durationMs": 180,
-      "intermediates": 2
+      "durationMs": 231,
+      "intermediates": 3
     }
   ],
-  "updatedAt": "2026-12-15T10:42:15.830Z",
+  "updatedAt": "2026-12-16T07:21:51.248Z",
   "reason": "explicit --update-baseline"
 }

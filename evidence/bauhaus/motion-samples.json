@@ -1,6 +1,6 @@
 {
   "style": "bauhaus",
-  "ranAt": "2026-12-15T11:57:03.643Z",
+  "ranAt": "2026-12-16T06:42:30.558Z",
   "checks": [
     {
       "name": "红圆步进重排",
@@ -9,10 +9,10 @@
       "end": 120,
       "range": 120,
       "intermediates": 2,
-      "durationMs": 183,
+      "durationMs": 167,
       "overshoot": 0,
       "slopeRatio": 0,
-      "maxFrameMs": 18,
+      "maxFrameMs": 20,
       "longFrames": 0,
       "fps": 61
     },
@@ -23,10 +23,10 @@
       "end": -90,
       "range": 90,
       "intermediates": 2,
-      "durationMs": 150,
+      "durationMs": 167,
       "overshoot": 0,
       "slopeRatio": 0,
-      "maxFrameMs": 18,
+      "maxFrameMs": 20,
       "longFrames": 0,
       "fps": 61
     },
@@ -34,115 +34,119 @@
       "name": "重排按钮按压硬跳",
       "samples": [
         {
-          "t": 13,
+          "t": 2,
           "v": 0
         },
         {
-          "t": 30,
+          "t": 18,
           "v": 0
         },
         {
-          "t": 47,
+          "t": 35,
           "v": 0
         },
         {
-          "t": 63,
+          "t": 52,
+          "v": 0
+        },
+        {
+          "t": 68,
           "v": 2
         },
         {
-          "t": 80,
+          "t": 85,
           "v": 2
         },
         {
-          "t": 97,
+          "t": 102,
           "v": 2
         },
         {
-          "t": 113,
+          "t": 118,
           "v": 2
         },
         {
-          "t": 130,
+          "t": 135,
           "v": 2
         },
         {
-          "t": 147,
+          "t": 152,
           "v": 2
         },
         {
-          "t": 164,
+          "t": 168,
           "v": 2
         },
         {
-          "t": 180,
+          "t": 185,
           "v": 2
         },
         {
-          "t": 197,
+          "t": 202,
           "v": 2
         },
         {
-          "t": 213,
+          "t": 218,
           "v": 2
         },
         {
-          "t": 230,
+          "t": 235,
           "v": 2
         },
         {
-          "t": 247,
+          "t": 252,
           "v": 2
         },
         {
-          "t": 263,
+          "t": 268,
           "v": 2
         },
         {
-          "t": 280,
+          "t": 285,
           "v": 2
         },
         {
-          "t": 297,
+          "t": 302,
           "v": 2
         },
         {
-          "t": 313,
+          "t": 318,
           "v": 2
         },
         {
-          "t": 330,
+          "t": 335,
           "v": 2
         },
         {
-          "t": 347,
+          "t": 352,
           "v": 2
         },
         {
-          "t": 364,
+          "t": 368,
           "v": 2
         },
         {
-          "t": 380,
+          "t": 385,
           "v": 2
         },
         {
-          "t": 397,
+          "t": 402,
           "v": 2
         },
         {
-          "t": 413,
+          "t": 418,
           "v": 2
         },
         {
-          "t": 430,
+          "t": 435,
           "v": 2
         },
         {
-          "t": 447,
+          "t": 452,
           "v": 2
         },
         {
-          "t": 463,
+          "t": 468,
           "v": 2
         }
       ],
@@ -155,7 +159,7 @@
       "slopeRatio": null,
       "maxFrameMs": 17,
       "longFrames": 0,
-      "fps": 61
+      "fps": 63
     }
   ],
   "attempts": [
@@ -169,10 +173,10 @@
         "end": 120,
         "range": 120,
         "intermediates": 2,
-        "durationMs": 183,
+        "durationMs": 167,
         "overshoot": 0,
         "slopeRatio": 0,
-        "maxFrameMs": 18,
+        "maxFrameMs": 20,
         "longFrames": 0,
         "fps": 61
       }
@@ -187,10 +191,10 @@
         "end": -90,
         "range": 90,
         "intermediates": 2,
-        "durationMs": 150,
+        "durationMs": 167,
         "overshoot": 0,
         "slopeRatio": 0,
-        "maxFrameMs": 18,
+        "maxFrameMs": 20,
         "longFrames": 0,
         "fps": 61
       }
@@ -200,7 +204,7 @@
       "attempt": 1,
       "summary": {
         "name": "重排按钮按压硬跳",
-        "samples": 28,
+        "samples": 29,
         "start": 0,
         "end": 2,
         "range": 2,
@@ -210,7 +214,7 @@
         "slopeRatio": null,
         "maxFrameMs": 17,
         "longFrames": 0,
-        "fps": 61
+        "fps": 63
       }
     }
   ]

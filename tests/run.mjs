@@ -104,6 +104,142 @@ for (const scheme of ['light', 'dark']) {
   }
 }
 
+// ---------- table/layout guardrail (2026-12-16, all styles) ----------
+// A squeezed table column becomes one-character-per-line vertical text and
+// passes overflow/truncation checks (it overflows *less*). These cases
+// measure what eyeballing catches: vertical text, column floors, row
+// height, occlusion of inputs/buttons, phone card labels + first row.
+async function tableLayoutMeasure(page) {
+  return page.evaluate(() => {
+    const fp = document.querySelector('#fpWrapPage .fp');
+    const visible = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e); return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+    const lineCount = e => {
+      const range = document.createRange(); range.selectNodeContents(e);
+      const tops = new Set([...range.getClientRects()].filter(r => r.width > 0).map(r => Math.round(r.top / 3)));
+      return tops.size;
+    };
+    const vertical = [], narrowCols = [], tallRows = [], occluded = [];
+    let tables = 0, cells = 0, maxRowH = 0, minColW = Infinity, tableIcons = 0;
+    for (const t of fp.querySelectorAll('table')) {
+      if (!visible(t)) continue;
+      tables++;
+      tableIcons += [...t.querySelectorAll('svg')].filter(visible).length;
+      for (const tr of t.querySelectorAll('tbody tr')) {
+        if (!visible(tr) || tr.classList.contains('tbl-head')) continue;
+        const tableMode = getComputedStyle(tr).display === 'table-row';
+        const rh = tr.getBoundingClientRect().height;
+        if (tableMode) { maxRowH = Math.max(maxRowH, rh); if (rh > 96) tallRows.push(`${Math.round(rh)}px:${tr.innerText.trim().slice(0, 24)}`); }
+        for (const td of tr.children) {
+          if (!visible(td)) continue;
+          cells++;
+          const r = td.getBoundingClientRect(), text = td.innerText.trim();
+          if (tableMode && text.length > 2) { minColW = Math.min(minColW, r.width); if (r.width < 72) narrowCols.push(`${Math.round(r.width)}px:${text.slice(0, 16)}`); }
+          const lines = text.length >= 3 ? lineCount(td) : 1;
+          if (lines >= 3 && text.length / lines <= 2.05) vertical.push(`cell ${lines}行:${text.slice(0, 16)}`);
+        }
+      }
+    }
+    // Leaf text blocks outside tables: same vertical-text failure.
+    for (const e of fp.querySelectorAll('p,li,span,a,button,h1,h2,h3,h4,div')) {
+      if (e.children.length || e.closest('table') || !visible(e)) continue;
+      const text = e.innerText?.trim() || '';
+      if (text.length < 3 || getComputedStyle(e).writingMode.startsWith('vertical')) continue;
+      const r = e.getBoundingClientRect();
+      if (r.width >= 44) continue;
+      const lines = lineCount(e);
+      if (lines >= 3 && text.length / lines <= 2.05) vertical.push(`text ${lines}行 w=${Math.round(r.width)}:${text.slice(0, 16)}`);
+    }
+    // Occlusion beyond h1: every visible input/button must be topmost at
+    // its centre after scrolling it into view.
+    for (const e of fp.querySelectorAll('input,button,textarea,select')) {
+      if (!visible(e)) continue;
+      e.scrollIntoView({ block: 'center', inline: 'nearest' });
+      const r = e.getBoundingClientRect();
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+      if (cx < 0 || cy < 0 || cx >= innerWidth || cy >= innerHeight) continue;
+      const top = document.elementFromPoint(cx, cy);
+      if (top && top !== e && !e.contains(top) && !top.contains(e) && !top.closest('label')?.contains(e))
+        occluded.push(`${e.tagName}.${String(e.className).slice(0, 24)} covered by ${top.tagName}.${String(top.className).slice(0, 24)}`);
+    }
+    window.scrollTo(0, 0);
+    return { tables, cells, vertical: vertical.slice(0, 6), narrowCols: narrowCols.slice(0, 6),
+      tallRows: tallRows.slice(0, 4), occluded: occluded.slice(0, 6),
+      maxRowH: Math.round(maxRowH), minColW: minColW === Infinity ? null : Math.round(minColW), tableIcons };
+  });
+}
+for (const w of WIDTHS) {
+  await check(`table-layout-${w}`, 'layout', `${w}px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡`, async () => {
+    const { ctx, page } = await openCase(w);
+    try {
+      const m = await tableLayoutMeasure(page);
+      assert(m.vertical.length === 0, `vertical one-char-per-line text: ${m.vertical.join(' | ')}`);
+      assert(m.narrowCols.length === 0, `text columns below 72px floor: ${m.narrowCols.join(' | ')}`);
+      assert(m.tallRows.length === 0, `data rows over 96px: ${m.tallRows.join(' | ')}`);
+      assert(m.occluded.length === 0, `inputs/buttons occluded: ${m.occluded.join(' | ')}`);
+      if (w === 390 && m.tables > 0) {
+        const phone = await page.evaluate(() => {
+          const t = document.querySelector('#fpWrapPage .fp table');
+          const rows = [...t.querySelectorAll('tbody tr')].filter(tr => !tr.classList.contains('tbl-head'));
+          const first = rows[0];
+          const labels = first ? [...first.children].map(td => td.dataset.label || '') : [];
+          return { firstVisible: !!first && first.getBoundingClientRect().height > 0,
+            firstText: first?.innerText.trim().slice(0, 30), labels };
+        });
+        assert(phone.firstVisible, 'phone card stack hides first data row');
+        assert(phone.labels.every(l => l.length > 0), `phone cards missing field labels: ${JSON.stringify(phone.labels)}`);
+        return `tables=${m.tables} cells=${m.cells} phoneCards=labelled firstRow="${phone.firstText}"`;
+      }
+      return `tables=${m.tables} cells=${m.cells} minColW=${m.minColW} maxRowH=${m.maxRowH} tableIcons=${m.tableIcons}`;
+    } finally { await ctx.close(); }
+  });
+}
+await check('table-icons-cross-tier', 'icons', '表格图标列跨档不消失', async () => {
+  const counts = {};
+  for (const w of WIDTHS) {
+    const { ctx, page } = await openCase(w);
+    try { counts[w] = (await tableLayoutMeasure(page)).tableIcons; }
+    finally { await ctx.close(); }
+  }
+  if (counts[1180] > 0) assert(counts[768] > 0 && counts[390] > 0,
+    `table icons vanish at smaller tiers: ${JSON.stringify(counts)}`);
+  return `tableIcons=${JSON.stringify(counts)}`;
+});
+
+// Mobile navigation: sidebar becomes top bar + bottom bar (390 only).
+await check('mobile-top-bottom-bar', 'layout', '手机侧边栏变顶部栏+底部栏', async () => {
+  const { ctx, page } = await openCase(390);
+  try {
+    const m = await page.evaluate(() => {
+      const fp = document.querySelector('#fpWrapPage .fp');
+      const vis = e => !!e && e.getBoundingClientRect().width > 0 &&
+        e.getBoundingClientRect().height > 0 && getComputedStyle(e).display !== 'none';
+      const sidebar = fp.querySelector('.fp-sidebar');
+      const top = fp.querySelector('.fp-topnav');
+      const bottom = fp.querySelector(':scope > .fp-bottomnav');
+      const fpR = fp.getBoundingClientRect();
+      const bR = bottom?.getBoundingClientRect();
+      return {
+        sidebarVisible: vis(sidebar),
+        topVisible: vis(top), topButtons: top ? top.querySelectorAll('button').length : 0,
+        bottomVisible: vis(bottom),
+        bottomButtons: bottom ? bottom.querySelectorAll('button').length : 0,
+        bottomAtCaseBottom: !!bR && Math.abs(bR.bottom - fpR.bottom) < 4,
+        bottomSticky: bottom ? getComputedStyle(bottom).position : null,
+      };
+    });
+    assert(!m.sidebarVisible, 'phone sidebar still visible (must become top+bottom bars)');
+    assert(m.topVisible && m.topButtons >= 3, `top bar missing: ${JSON.stringify(m)}`);
+    assert(m.bottomVisible && m.bottomButtons >= 3, `bottom bar missing: ${JSON.stringify(m)}`);
+    assert(m.bottomSticky === 'sticky', `bottom bar not sticky: ${m.bottomSticky}`);
+    // Bottom bar buttons really work (delegate to nav, mark active).
+    const btn = fp(page).locator('.fp-bottomnav button').nth(1);
+    await btn.scrollIntoViewIfNeeded(); await btn.click(); await page.waitForTimeout(300);
+    const on = await btn.evaluate(e => e.classList.contains('on'));
+    assert(on, 'bottom bar button click did not activate');
+    return `topButtons=${m.topButtons} bottomButtons=${m.bottomButtons} sticky=${m.bottomSticky} atBottom=${m.bottomAtCaseBottom}`;
+  } finally { await ctx.close(); }
+});
+
 // ---------- mobile auto-tier ----------
 await check('mobile-auto-tier', 'render', '手机视口打开自动切390档', async () => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
