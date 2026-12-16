@@ -1,6 +1,6 @@
 {
   "style": "vaporwave",
-  "ranAt": "2026-12-15T11:14:02.787Z",
+  "ranAt": "2026-12-16T06:50:33.629Z",
   "controls": [
     {
       "name": "停网格按钮",
@@ -13,7 +13,6 @@
           "filter"
         ],
         "focus-visible": [
-          "filter",
           "outline"
         ],
         "selected": [

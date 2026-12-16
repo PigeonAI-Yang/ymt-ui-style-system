@@ -57,6 +57,19 @@ Results + screenshots land in `../evidence/<style>/` (`test-results.json`,
   `--update-baseline` only). Evidence: `motion-samples.json`,
   `interaction-matrix.json`. `--only motion-,matrix- --out /tmp/...`
   runs just these for break-validation without overwriting evidence.
+- table/layout guardrail (2026-12-16, all styles): `table-layout-1180/
+  768/390` measure vertical one-char-per-line text (≤2 chars/line over
+  ≥3 lines, cells and leaf text), text-column floor 72px, data-row
+  height ≤96px in table mode, inputs/buttons topmost at centre after
+  scroll-into-view, and on phone labelled cards with the first data row
+  visible; `table-icons-cross-tier` fails when table icons vanish at
+  768/390. Checker also requires `deliver.visual_inspection` for all
+  three tiers (screenshot actually opened, verdict + notes) — filed
+  screenshots nobody looked at do not pass. `mobile-top-bottom-bar`
+  asserts at 390: sidebar hidden, top bar visible, bottom tab bar
+  (≤5 tabs, sticky) visible and its buttons really activate. Break-validated: removing
+  column floors under a 14-column table fails at 768 with vertical
+  cells named; with floors intact the same table scrolls and passes.
 - contrast_audit: scripted contrast over composited backgrounds
   (ancestor chain + opacity + absolutely-positioned background layers such
   as the macOS sliding selection pill), 3 tiers x light/dark, >=4.5:1.

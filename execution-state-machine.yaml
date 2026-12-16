@@ -382,3 +382,16 @@ checker_rules:
   - delivery_without_screenshots_1180_768_390_and_contrast_report_and_name_hidden_verdict_is_incomplete
 
 # 蒸馏严肃查证: reference需真样本+来源>=2+量测方法+并排比对清单+推定标注, checker强制(muse起)
+
+# 表格规则+目检留痕(2026-12-16,全部29种强制):layout状态输入含table_rules
+# (列宽下限180/96/72、横滚保宽、平板侧栏收起、手机带标签卡片);
+# render/deliver证据含table-layout-1180/768/390+table-icons-cross-tier
+# 通过记录与deliver.visual_inspection三档目检结论。checker强制,无grandfather。
+table_guardrail:
+  applies_to: all_styles
+  column_floors_px: {title: 180, text: 96, short_field: 72}
+  overflow: scroll_preserves_column_width
+  tablet: sidebar_icon_rail
+  phone: labelled_cards_first_row_visible
+  tests: [table-layout-1180, table-layout-768, table-layout-390, table-icons-cross-tier]
+  visual_inspection: deliver.visual_inspection

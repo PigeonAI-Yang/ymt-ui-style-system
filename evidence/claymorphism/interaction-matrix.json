@@ -1,6 +1,6 @@
 {
   "style": "claymorphism",
-  "ranAt": "2026-12-15T10:45:59.756Z",
+  "ranAt": "2026-12-16T06:52:30.826Z",
   "controls": [
     {
       "name": "黏土按钮",
@@ -13,7 +13,6 @@
           "transform"
         ],
         "focus-visible": [
-          "transform",
           "outline"
         ],
         "selected": [

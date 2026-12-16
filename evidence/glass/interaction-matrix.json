@@ -1,6 +1,6 @@
 {
   "style": "glass",
-  "ranAt": "2026-12-15T11:50:23.398Z",
+  "ranAt": "2026-12-16T06:30:58.746Z",
   "controls": [
     {
       "name": "霜面切换按钮",
@@ -14,7 +14,6 @@
           "transform"
         ],
         "focus-visible": [
-          "bg",
           "transform",
           "outline"
         ],

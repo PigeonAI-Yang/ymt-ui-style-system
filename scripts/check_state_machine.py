@@ -638,6 +638,60 @@ def check(style, evidence_path, ci=False):
                                   f"{label} cases ({prefix}*)")
             except Exception:
                 pass
+    # Table/layout guardrail (2026-12-16): ALL 29 styles, no
+    # grandfathering. A squeezed column becomes one-character-per-line
+    # vertical text and passes overflow checks; column floors + scroll
+    # + phone labelled cards + measured table cases + recorded visual
+    # inspection of all three tiers are mandatory. Test-green never
+    # substitutes for opening the screenshots and looking.
+    spec_t = load_yaml(SKILL_ROOT / "styles" / f"{style}.yaml") or {}
+    trules = spec_t.get("table_rules")
+    trules_text = as_text(trules)
+    if not trules_text.strip():
+        gate.fail("layout", "table_rules missing: every style must define "
+                  "column floors / tablet collapse / phone cards")
+    else:
+        for num, label in (("180", "title column floor 180px"),
+                           ("96", "text column floor 96px"),
+                           ("72", "short-field floor 72px")):
+            if num not in trules_text:
+                gate.fail("layout", f"table_rules missing {label}")
+        for kw, label in (("横滚", "scroll preserves column width"),
+                          ("卡片", "phone labelled cards"),
+                          ("标签", "phone field labels"),
+                          ("侧栏", "tablet sidebar collapse"),
+                          ("底部栏", "mobile sidebar becomes top+bottom bars")):
+            if kw not in trules_text:
+                gate.fail("layout", f"table_rules missing {label} ({kw})")
+    vi = rec.get("visual_inspection") or {}
+    for w in WIDTHS:
+        entry = vi.get(str(w)) or vi.get(w) or {}
+        if entry.get("verdict") != "pass" or \
+                not str(entry.get("notes") or "").strip() or \
+                "TODO" in str(entry.get("notes") or ""):
+            gate.fail("render", f"visual_inspection[{w}] missing: open the "
+                      f"{w}px screenshot, look at it, record "
+                      "deliver.visual_inspection{width:{verdict:pass,"
+                      "notes}} — test-green is not eyeballing")
+        if entry.get("screenshot"):
+            check_file(gate, "render", entry["screenshot"], evidence_dir,
+                       f"visual_inspection[{w}].screenshot")
+    trp3 = resolve_path((rec.get("test_results") or {}).get("file", ""),
+                        evidence_dir)
+    if trp3.is_file():
+        try:
+            data3 = json.loads(trp3.read_text(encoding="utf-8"))
+            ids3 = [r.get("id", "") for r in data3.get("results", [])
+                    if r.get("pass")]
+            for need in ("table-layout-1180", "table-layout-768",
+                         "table-layout-390", "table-icons-cross-tier",
+                         "mobile-top-bottom-bar"):
+                if need not in ids3:
+                    gate.fail("layout", f"test results lack passing {need} "
+                              "(vertical-text/column-floor/row-height/"
+                              "occlusion guardrail not proven)")
+        except Exception:
+            pass
     return gate.report(style)
 
 
@@ -678,6 +732,13 @@ def init_template(style, out_path):
             rec["test_results"] = {"file": "test-results.json",
                                    "total": None, "passed": None,
                                    "failed": None}
+            rec["visual_inspection"] = {
+                str(w): {"screenshot": f"test-screenshot-light-{w}.png",
+                         "verdict": "TODO_FILL: pass after actually opening "
+                                    "and looking",
+                         "notes": "TODO_FILL: what you saw at this width "
+                                  "(layout/table/icons/occlusion)"}
+                for w in WIDTHS}
         records.append(rec)
     pkg = {"style": style, "surface": "TODO_FILL", "states": records}
     out = Path(out_path).expanduser()

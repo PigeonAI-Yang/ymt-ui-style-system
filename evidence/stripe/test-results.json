@@ -1,9 +1,9 @@
 {
   "style": "stripe",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T11:36:48.620Z",
-  "total": 36,
-  "passed": 36,
+  "ranAt": "2026-12-16T06:17:05.446Z",
+  "total": 41,
+  "passed": 41,
   "failed": 0,
   "results": [
     {
@@ -47,6 +47,41 @@
       "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
       "pass": true,
       "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "table-layout-1180",
+      "state": "layout",
+      "name": "1180px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=215 maxRowH=47 tableIcons=0"
+    },
+    {
+      "id": "table-layout-768",
+      "state": "layout",
+      "name": "768px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=156 maxRowH=47 tableIcons=0"
+    },
+    {
+      "id": "table-layout-390",
+      "state": "layout",
+      "name": "390px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 phoneCards=labelled firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+    },
+    {
+      "id": "table-icons-cross-tier",
+      "state": "icons",
+      "name": "表格图标列跨档不消失",
+      "pass": true,
+      "detail": "tableIcons={\"390\":0,\"768\":0,\"1180\":0}"
+    },
+    {
+      "id": "mobile-top-bottom-bar",
+      "state": "layout",
+      "name": "手机侧边栏变顶部栏+底部栏",
+      "pass": true,
+      "detail": "topButtons=10 bottomButtons=5 sticky=sticky atBottom=true"
     },
     {
       "id": "mobile-auto-tier",
@@ -144,28 +179,28 @@
       "state": "render",
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
-      "detail": "checked=24 minW=64 minH=44 lights= all width&height >=44px"
+      "detail": "checked=29 minW=64 minH=44 lights= all width&height >=44px"
     },
     {
       "id": "motion-数据卡hover上浮",
       "state": "motion",
       "name": "动画逐帧采样: 数据卡hover上浮",
       "pass": true,
-      "detail": "duration=171ms intermediates=10 range=2 overshoot=0 slope=0 maxFrame=28ms attempts=1"
+      "detail": "duration=164ms intermediates=10 range=2 overshoot=0 slope=0 maxFrame=19ms attempts=1"
     },
     {
       "id": "motion-图表阶段按钮选中底色",
       "state": "motion",
       "name": "动画逐帧采样: 图表阶段按钮选中底色",
       "pass": true,
-      "detail": "duration=131ms intermediates=8 range=129 overshoot=0 slope=0 maxFrame=35ms attempts=1"
+      "detail": "duration=133ms intermediates=8 range=129 overshoot=0 slope=0 maxFrame=33ms attempts=1"
     },
     {
       "id": "motion-清单勾选进度条",
       "state": "motion",
       "name": "动画逐帧采样: 清单勾选进度条",
       "pass": true,
-      "detail": "duration=364ms intermediates=20 range=101.625 overshoot=0 slope=0.23 maxFrame=23ms attempts=1"
+      "detail": "duration=363ms intermediates=19 range=101.625 overshoot=0 slope=0.23 maxFrame=25ms attempts=1"
     },
     {
       "id": "motion-reduced",
@@ -179,7 +214,7 @@
       "state": "motion",
       "name": "性能门槛: 长帧/最长帧/有效帧率",
       "pass": true,
-      "detail": "maxFrame=35ms longFrames=0 minFps=59"
+      "detail": "maxFrame=33ms longFrames=0 minFps=59"
     },
     {
       "id": "matrix-图表阶段按钮",
@@ -214,7 +249,7 @@
       "state": "motion",
       "name": "回归基线: 动画数值与截图哈希对比",
       "pass": true,
-      "detail": "baseline created hash=cc292d5edac9dcb4"
+      "detail": "no regression vs baseline hash=cc292d5edac9dcb4"
     },
     {
       "id": "contrast-light-1180",
@@ -235,7 +270,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=273 min=4.63"
+      "detail": "checked=278 min=4.63"
     },
     {
       "id": "contrast-dark-1180",
@@ -256,7 +291,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=273 min=4.63"
+      "detail": "checked=278 min=4.63"
     }
   ]
 }

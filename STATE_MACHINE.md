@@ -31,13 +31,13 @@ intake → brief → reference → layout → components → typography → mate
 | intake | 完整内容、唯一风格、定义文件全文 | intake_record（风格/章节清单/字数或哈希/交付面） | 先删内容成样例、多风格批量、没读定义 |
 | brief | intake_record、best_for、donts | 六件事简报（含三档与验收办法） | 只有风格名、形容词代替 token |
 | reference | original_reference、reference_source（查证来源/日期，新风格必填）、design_tokens（数值必填）、acceptance | 每条原版特征的落点映射、易混邻居区别 | 凭印象画旧版界面、无查证来源、design_tokens 只有氛围词没有数值、特征无落点 |
-| layout | signature_layout | 1180/768/390 自有版式规格、与共享骨架差异 | 同一 DOM 换色、通用药丸导航、悬浮遮挡 |
+| layout | signature_layout、table_rules | 1180/768/390 自有版式规格、与共享骨架差异、表格列宽下限/横滚/平板侧栏收起/手机带标签卡片 | 同一 DOM 换色、通用药丸导航、悬浮遮挡、多列表格挤成一字一行 |
 | components | signature_components、components | 组件清单与状态、标志性组件真实交互证明 | 标志性组件缺席、死按钮、死清单 |
 | typography | display/font/mono/loading/chinese | 字体真加载证据、中文可区分证据 | 只写字体名不加载、中文全回落同一字体 |
 | material | material、背景/面/阴影 token | 材质具体做法、截图可辨部位 | 渐变+阴影+模糊冒充纹理/折射/体积 |
 | icons | icon_system | 逐位置 SVG 图标清单（本风格语言） | 文字/emoji 图标、一套符号改线宽、小尺寸图标线宽不分档显粗（线宽/字形比超上限） |
 | motion | motion.signature 与动效 token | 动效清单、reduced-motion 证据、逐帧采样 motion-samples.json（时长/曲线/过冲/中间位置）、交互状态矩阵、性能长帧、回归基线（全部29种强制） | 同一 fade-in 改名复用、声明transition没真动、声明状态无可测差异 |
-| render | 前序全部输出、tokens、donts | 1180/768/390 截图、交互实操日志、类名生效证明 | 只看代码、抽查推断、样式块失效 |
+| render | 前序全部输出、tokens、donts | 1180/768/390 截图、交互实操日志、类名生效证明、三档目检留痕 visual_inspection | 只看代码、抽查推断、样式块失效、截图只拍不看 |
 | contrast_audit | 三档截图、tokens | 脚本对比度报告，failing_groups=0 | 肉眼代替脚本、白字压白卡 |
 | signature_check | reference 清单、acceptance、donts | 遮名辨识结论、邻居区分、donts 逐条核查 | 数值过但认不出/撞脸、标志层缺席 |
 | fix_loop | 任一 fail 证据 | fix_record（失败状态/根因/改动/重跑状态） | 跳过失败状态、只补下游不修归属状态 |
@@ -106,7 +106,7 @@ node run.mjs --style <style>   # 退出码 0 = 全部用例通过
 元素（signature_check/components/layout）；SVG 图标（icons）；字体真加载
 （typography）；材质 backdrop-filter（material）；清单/搜索/无结果/窗口
 按钮/复制到剪贴板（components）；悬停+键盘聚焦、弹簧/选中蓝底动画过程逐帧采样（真实切换章节+rAF采样transform，多个中间位置含过冲/回落、单调趋近、终态对齐，原始采样存 spring-samples.json；动画过程可自动化，不得列为可豁免未验项，不得用终态冒充过程，motion）；脚本对比度
-审计 ≥4.5:1（contrast_audit）。每风格专属选择器在 `tests/styles/<style>.json`，
+审计 ≥4.5:1（contrast_audit）；表格护栏 table-layout-1180/768/390（竖字单排判失败、文本列<72px失败、数据行高>96px失败、输入框/按钮遮挡失败、手机带标签卡片且第一行数据可见）+table-icons-cross-tier（表格图标跨档消失失败）+mobile-top-bottom-bar（手机侧边栏变顶部栏+底部栏），全部29种强制。每风格专属选择器在 `tests/styles/<style>.json`，
 通用用例复用；没有配置的风格测不了，也就过不了门。
 
 失败用例指出回退的归属状态，经 fix_loop 修页面后重跑；不许改测试迁就
@@ -139,3 +139,5 @@ SVG 图标、标志性元素、无截断/遮挡/溢出、完整内容）不豁�
 图标线宽随尺寸自适应分档（2026-12-15 Muse右上角电话/礼物教训：28px盒内字形仅18px+线宽2.2有效2.57px、线宽/字形比0.14，小尺寸显粗）：自适应不只是缩放尺寸——渲染尺寸越小，线宽档位越细，且字形要占满网格（约19-20/24单位），禁止小字形配粗线、禁止靠缩放凑小图标。量测与定义必须写清每档：渲染px→24网格线宽→有效线宽（线宽/网格×渲染）→线宽/字形比及上限（Muse样本比0.07-0.086，上限0.09；分档≥24px:1.5、≤22px:1.35、预览≤21px:1.3）。`numericChecks` 必须含 `icon-stroke-ratio` 断言（实测渲染宽/字形bbox/有效线宽/比例上限，muse起新风格强制，老风格grandfather），checker校验 measurement/icon_system 写明线宽分档+比例上限。
 
 蒸馏严肃查证+样本搜集（2026-12-15）：蒸馏前全网搜集真界面样本（官网产品图/应用商店/官方发布帖/媒体实拍/用户晒图/更新日志/截图库），清单 sample-manifest.md 每张出处+日期+版本判断、旧版剔除理由；数量门槛桌面+手机、空/有字/生成中、两个不同页面，凑不齐标缺口请用户截图或推定降级且不许开始；图标量线宽+尺寸+图标文字比例、禁缩放凑小图标显粗，案例与样本并排比图标粗细，测试断言线宽区间；checker 强制清单/数量/出处（muse 起，老风格 grandfather）。
+
+表格规则+目检留痕（2026-12-16，全部29种强制，无grandfather）：每种风格定义含 `table_rules`（标题列≥180/文本列≥96/短字段≥72、横滚保列宽不许压列、平板侧栏收成图标栏、手机带字段标签卡片只藏thead不藏第一行）；checker 校验 table_rules 数值与关键词、test-results 含 table-layout-1180/768/390 与 table-icons-cross-tier 通过记录、`deliver.visual_inspection` 三档逐张打开看过（verdict+notes）。测试全绿不能代替人眼，截图只拍不看=render失败。

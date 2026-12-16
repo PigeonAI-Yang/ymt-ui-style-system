@@ -115,6 +115,41 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - **Real interaction:** every button/checklist/tab/width switch responds; copy buttons really copy with feedback.
 - **Full fidelity:** complete content, real icons/charts, signature layer present. If full fidelity is heavy, say so and let the user choose — never silently substitute a reduced sample.
 
+## Table rules (all 29 styles, mandatory — 2026-12-16 lesson)
+
+A colleague applied the GPT template to a 14-column table: at 768/390,
+54 of 84 cells became one-character-per-line vertical text, rows ballooned
+to 169–190px, and every check stayed green — squeezed columns overflow
+*less*, so overflow/truncation checks cannot see it. Every style file
+carries `table_rules`; checker enforces it for all 29 styles, no
+grandfathering. Rules for any table in any style:
+
+- **Column floors, never squeeze:** title column ≥180px, ordinary text
+  column ≥96px, short-field column (status/platform/owner) ≥72px,
+  number/date columns `nowrap`. Chinese text can break between any two
+  characters, so a column without a floor collapses to padding + 1 char
+  ≈34px. More columns never justify breaking the floor.
+- **Scroll preserves width:** when total width exceeds the container, the
+  wrapper scrolls horizontally (`overflow-x:auto`, table
+  `width:max-content;min-width:100%`). Width outside the scroll area is
+  not usable width; never compress columns to fit the container.
+- **Tablet 768:** sidebar collapses to an icon rail (≤76px) to give the
+  table room; many-column tables scroll with floors intact or hide
+  secondary columns. Never force 14 columns into 768.
+- **Phone 390 navigation:** the sidebar automatically becomes a top bar plus a bottom bar — sidebar hidden, top bar keeps this style's own navigation form, bottom tab bar (≤5 tabs, sticky at the bottom, content padded so nothing hides behind it) carries the main destinations. A phone layout that simply deletes the sidebar, or keeps a squeezed sidebar, fails. `mobile-top-bottom-bar` test enforces it for every style.
+- **Phone 390:** tables become labelled cards — one card per row, field
+  label from the header on every cell. Hide only `thead`; hiding the
+  first data row with a `tr:first-child` rule is a known bug.
+- **Guardrail cases (tests/run.mjs, every style):** `table-layout-1180/
+  768/390` fail on vertical one-char-per-line text (≤2 chars/line over
+  ≥3 lines), text columns <72px, data rows >96px, and inputs/buttons
+  occluded at their centre; `table-icons-cross-tier` fails when table
+  icons vanish at smaller tiers. Checker requires these passing plus
+  `deliver.visual_inspection` — all three tier screenshots actually
+  opened, looked at, verdict + notes recorded. Test-green never
+  substitutes for eyeballing; screenshots that are only filed, not
+  looked at, are a render failure.
+
 ## AI UI/UX knowledge (apply inside this skill)
 
 - AI is fast at exploring styles/colours/layouts, weak at judging real-phone usability — so check on real widths instead of guessing.
@@ -158,6 +193,7 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - [ ] Mobile tier uses its own `design_tokens.mobile` numbers (not desktop scaled): body ≤16px, title ≤28px, line-height ≥1.6, composer height/send visual diameter/arrow icon measured by numericChecks at 390; selector phone top description collapsed so case gets first screen.
 - [ ] Copy/checklist/width-switch interactions exercised; donts honoured everywhere.
 - [ ] Checked by opening 1180/768/390 and looking; unchecked items reported plainly, not implied passed.
+- [ ] Tables obey `table_rules`: column floors 180/96/72, scroll never squeezes, tablet sidebar icon rail, phone labelled cards with first data row visible; `table-layout-*` + `table-icons-cross-tier` pass and `deliver.visual_inspection` records all three tiers actually looked at.
 
 ## Available connectors
 

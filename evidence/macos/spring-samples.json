@@ -1,12 +1,12 @@
 {
   "style": "macos",
-  "ranAt": "2026-12-14T14:10:38.344Z",
+  "ranAt": "2026-12-16T07:19:18.560Z",
   "summary": {
     "axis": "ty",
     "start": 54,
     "end": 318,
     "travel": 264,
-    "sampleCount": 17,
+    "sampleCount": 16,
     "distinctIntermediates": 4,
     "monotonicToPeak": true,
     "overshoot": 10.77,
@@ -22,7 +22,7 @@
   },
   "samples": [
     {
-      "t": 4,
+      "t": 16,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -30,7 +30,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 12,
+      "t": 27,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -38,7 +38,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 29,
+      "t": 43,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -46,27 +46,19 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 46,
+      "t": 138,
       "tx": 12,
-      "ty": 54,
+      "ty": 233.76,
       "left": 53,
-      "top": 373.75,
+      "top": 553.51,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 125,
+      "t": 213,
       "tx": 12,
-      "ty": 203.86,
+      "ty": 317.93,
       "left": 53,
-      "top": 523.61,
-      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
-    },
-    {
-      "t": 203,
-      "tx": 12,
-      "ty": 309.51,
-      "left": 53,
-      "top": 559.26,
+      "top": 567.68,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
@@ -78,31 +70,23 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 363,
+      "t": 351,
       "tx": 12,
-      "ty": 323.96,
+      "ty": 325.26,
       "left": 53,
-      "top": 420.96,
+      "top": 422.26,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 464,
+      "t": 428,
       "tx": 12,
-      "ty": 318.41,
+      "ty": 319.61,
       "left": 53,
-      "top": 415.41,
+      "top": 416.61,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 580,
-      "tx": 12,
-      "ty": 318,
-      "left": 53,
-      "top": 415,
-      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
-    },
-    {
-      "t": 678,
+      "t": 555,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -110,7 +94,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 680,
+      "t": 647,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -118,7 +102,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 786,
+      "t": 735,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -126,7 +110,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 939,
+      "t": 824,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -134,7 +118,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1016,
+      "t": 892,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -142,7 +126,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1094,
+      "t": 963,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -150,7 +134,15 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1176,
+      "t": 1035,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1108,
       "tx": 12,
       "ty": 318,
       "left": 53,

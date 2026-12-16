@@ -4,20 +4,20 @@
   "motion": [
     {
       "name": "侧边栏选中蓝底弹簧滑动",
-      "durationMs": 294,
-      "intermediates": 3
+      "durationMs": 316,
+      "intermediates": 4
     },
     {
       "name": "工具栏搜索聚焦",
-      "durationMs": 81,
-      "intermediates": 2
+      "durationMs": 140,
+      "intermediates": 4
     },
     {
       "name": "清单勾选进度条",
-      "durationMs": 347,
-      "intermediates": 6
+      "durationMs": 374,
+      "intermediates": 7
     }
   ],
-  "updatedAt": "2026-12-15T10:38:08.330Z",
+  "updatedAt": "2026-12-16T07:19:50.628Z",
   "reason": "explicit --update-baseline"
 }

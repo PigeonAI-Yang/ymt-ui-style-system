@@ -1,9 +1,9 @@
 {
   "style": "macos",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-15T10:38:23.135Z",
-  "total": 40,
-  "passed": 40,
+  "ranAt": "2026-12-16T07:20:05.317Z",
+  "total": 45,
+  "passed": 45,
   "failed": 0,
   "results": [
     {
@@ -47,6 +47,41 @@
       "name": "dark 390px 打开/截图/无溢出无截断无遮挡",
       "pass": true,
       "detail": "shot=test-screenshot-dark-390.png widthValue=390"
+    },
+    {
+      "id": "table-layout-1180",
+      "state": "layout",
+      "name": "1180px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=215 maxRowH=47 tableIcons=0"
+    },
+    {
+      "id": "table-layout-768",
+      "state": "layout",
+      "name": "768px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 minColW=158 maxRowH=47 tableIcons=0"
+    },
+    {
+      "id": "table-layout-390",
+      "state": "layout",
+      "name": "390px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
+      "pass": true,
+      "detail": "tables=1 cells=18 phoneCards=labelled firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+    },
+    {
+      "id": "table-icons-cross-tier",
+      "state": "icons",
+      "name": "表格图标列跨档不消失",
+      "pass": true,
+      "detail": "tableIcons={\"390\":0,\"768\":0,\"1180\":0}"
+    },
+    {
+      "id": "mobile-top-bottom-bar",
+      "state": "layout",
+      "name": "手机侧边栏变顶部栏+底部栏",
+      "pass": true,
+      "detail": "topButtons=10 bottomButtons=5 sticky=sticky atBottom=true"
     },
     {
       "id": "mobile-auto-tier",
@@ -165,35 +200,35 @@
       "state": "render",
       "name": "手机档触控目标宽高均≥44px",
       "pass": true,
-      "detail": "checked=24 minW=44 minH=44 lights=44x44,44x44,44x44 all width&height >=44px"
+      "detail": "checked=29 minW=44 minH=44 lights=44x44,44x44,44x44 all width&height >=44px"
     },
     {
       "id": "spring-animation-process",
       "state": "motion",
       "name": "弹簧选中蓝底动画过程逐帧采样",
       "pass": true,
-      "detail": "samples=17 travel=264px intermediates=5 overshoot=10.32px monotonicToPeak=true finalDelta=0,0 active=三段流程 raw=spring-samples.json"
+      "detail": "samples=16 travel=264px intermediates=4 overshoot=10.77px monotonicToPeak=true finalDelta=0,0 active=三段流程 raw=spring-samples.json"
     },
     {
       "id": "motion-侧边栏选中蓝底弹簧滑动",
       "state": "motion",
       "name": "动画逐帧采样: 侧边栏选中蓝底弹簧滑动",
       "pass": true,
-      "detail": "duration=294ms intermediates=3 range=271.256 overshoot=7.256 slope=66.32 maxFrame=145ms attempts=1"
+      "detail": "duration=316ms intermediates=4 range=274.773 overshoot=10.773 slope=54.51 maxFrame=204ms attempts=1"
     },
     {
       "id": "motion-工具栏搜索聚焦",
       "state": "motion",
       "name": "动画逐帧采样: 工具栏搜索聚焦",
       "pass": true,
-      "detail": "duration=81ms intermediates=2 range=18.527 overshoot=0 slope=1.3 maxFrame=81ms attempts=1"
+      "detail": "duration=140ms intermediates=4 range=18.527 overshoot=0 slope=0.57 maxFrame=80ms attempts=1"
     },
     {
       "id": "motion-清单勾选进度条",
       "state": "motion",
       "name": "动画逐帧采样: 清单勾选进度条",
       "pass": true,
-      "detail": "duration=347ms intermediates=6 range=101.625 overshoot=0 slope=1.52 maxFrame=79ms attempts=1"
+      "detail": "duration=374ms intermediates=7 range=101.625 overshoot=0 slope=1.01 maxFrame=57ms attempts=1"
     },
     {
       "id": "motion-reduced",
@@ -207,7 +242,7 @@
       "state": "motion",
       "name": "性能门槛: 长帧/最长帧/有效帧率",
       "pass": true,
-      "detail": "maxFrame=145ms longFrames=3 minFps=24"
+      "detail": "maxFrame=204ms longFrames=2 minFps=24"
     },
     {
       "id": "matrix-系统蓝胶囊主按钮",
@@ -263,7 +298,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=256 min=4.7"
+      "detail": "checked=261 min=4.7"
     },
     {
       "id": "contrast-dark-1180",
@@ -284,7 +319,7 @@
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=256 min=4.7"
+      "detail": "checked=261 min=4.7"
     }
   ]
 }
