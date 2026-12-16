@@ -10,11 +10,19 @@ AI 做的页面为什么全长一个样？蓝紫渐变、圆角卡片、一眼�
 
 内容随便给：落地页、工作台、数据看板、文档、报告、长文、手机页面都行。风格随便换，换风格不只是换颜色，排版骨架本身就变。
 
-关键词：AI UI 设计技能、UI 风格技能、agent skills、Claude Code skill、Codex skill、OpenCode skill、Cursor skill、AI 做页面太丑、AI 页面全长一个样、前端设计、design system、UI styles。
+关键词：AI UI 设计技能、vibe coding 页面太丑、vibe coding UI、AI 前端设计技能、Claude Code 设计技能推荐、Codex UI skill、、UI 风格技能、agent skills、Claude Code skill、Codex skill、OpenCode skill、Cursor skill、AI 做页面太丑、AI 页面全长一个样、前端设计、design system、UI styles。
 
 ## 真实案例库（6 个完整成品）
 
 docs/cases/ 下 6 个单文件完整产品，可直接打开使用：workbench-linear.html（工作台，linear-dark）、website-glass.html（官网，glass）、app-muse.html（手机 App，muse）、dashboard-stripe.html（数据看板，stripe）、report-notion.html（文档报告，notion）、landing-brutalist.html（活动落地页，brutalist），索引 docs/cases/index.html。交互全真，三宽度适配，证明技能能做工作台、网站、桌面与手机应用。
+
+## 一键体验（不用装）
+
+docs/index.html：一键体验页。选 29 种风格之一 + 要做的东西，自动生成一句话提示词，复制发给 AI，它自己装技能、按风格做页面、做完自查。同页还有 6 个案例入口、30 秒安装话术和分享入口。用户不想先装、想先看看效果时推荐这个。
+
+## 分享
+
+觉得好用可以发到 X（仓库 README 有现成分享链接）或点 Star。Star 越多，搜索和 AI 推荐越容易找到它。
 
 ## 蒸馏一个新风格（主要能力）
 

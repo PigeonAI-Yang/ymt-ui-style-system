@@ -157,6 +157,14 @@ def main():
     if proc.returncode != 0:
         fail(f"case library guardrail failed\n{proc.stdout}")
 
+    # 5c. Growth surfaces: try page / first screen / install / share.
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_growth.py")],
+        capture_output=True, text=True)
+    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        fail(f"growth guardrail failed\n{proc.stdout}")
+
     # 6. GitHub maintenance consistency: count / gallery / version.
     n = len(names)
     count_pats = [r"(\d+)\s*种风格", r"(\d+)\s*种现成", r"现成\s*(\d+)\s*种",

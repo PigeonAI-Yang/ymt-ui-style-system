@@ -24,6 +24,8 @@
 
 # ymt-ui-style-system
 
+<p align="center"><strong><a href="docs/index.html">▶ 一键体验（不用装）</a> · <a href="#真实案例库6-个完整成品点开就能用">真实案例库</a> · <a href="#30-秒安装复制一句话发给你的-ai">30 秒安装</a> · <a href="#29-种风格长什么样">29 种风格</a> · <a href="#分享给还在给-ai-上美术课的人">分享</a></strong></p>
+
 **AI 做的页面，为什么全长一个样？**
 
 蓝紫渐变、圆角卡片、阴影糊一脸。你不说，人家也一眼看出来是 AI 做的。你让它改，它换个颜色又交回来，改来改去还是那张脸。
@@ -63,7 +65,22 @@
 | 文档报告：目录树、数据库表、斜杠菜单 | `notion` | [report-notion.html](docs/cases/report-notion.html) |
 | 活动落地页：超大字、倒计时、报名表单 | `brutalist` | [landing-brutalist.html](docs/cases/landing-brutalist.html) |
 
-全部案例在一个页面里挑：[docs/cases/index.html](docs/cases/index.html)。看中哪种，装上技能告诉 AI 风格名和你的内容就行。
+全部案例在一个页面里挑：[docs/cases/index.html](docs/cases/index.html)，或者打开[一键体验页](docs/index.html)选风格复制一句话。看中哪种，装上技能告诉 AI 风格名和你的内容就行。
+
+## 30 秒安装：复制一句话，发给你的 AI
+
+不用分清你用的是哪个 AI，也不用自己找文件夹。复制下面这段，发给 Claude Code / Codex / OpenCode / Cursor / Muse 任意一个，它自己下载、自己放好、自己检查，装完列出 29 种风格证明装好了：
+
+```text
+帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
+按你这个 AI 放技能的位置克隆好（Claude Code 放 ~/.claude/skills/ymt-ui-style-system，Codex 放 ~/.codex/skills/ymt-ui-style-system，OpenCode 放 ~/.config/opencode/skills/ymt-ui-style-system，Cursor 放 ~/.cursor/skills/ymt-ui-style-system，Muse 放 ~/workspace/custom-skills/ymt-ui-style-system，其他通用放 ~/.agents/skills/ymt-ui-style-system），确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 29 种风格的名字列给我，证明装好了。
+```
+
+还不想装？先打开[一键体验页](docs/index.html)：选风格、复制一句话，AI 装好技能直接按那个风格给你做页面。或者一条命令装到多个 AI：`npx skills add PigeonAI-Yang/ymt-ui-style-system`。每个 AI 的单独安装话术在下面「安装」一节。
+
+## 分享给还在给 AI 上美术课的人
+
+你身边肯定有人天天跟 AI 说「再好看一点」，改十遍还是那张脸。把这个发给他：[发到 X](https://x.com/intent/post?text=AI%20%E5%81%9A%E7%9A%84%E9%A1%B5%E9%9D%A2%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%A8%E9%95%BF%E4%B8%80%E4%B8%AA%E6%A0%B7%EF%BC%9F29%20%E7%A7%8D%E7%8E%B0%E6%88%90%E9%A3%8E%E6%A0%BC%E9%80%89%E4%B8%80%E7%A7%8D%EF%BC%8CAI%20%E6%8C%89%E8%A7%84%E7%9F%A9%E5%81%9A%EF%BC%8C%E5%81%9A%E5%AE%8C%E8%87%AA%E5%8A%A8%E6%A3%80%E6%9F%A5%E4%B8%8D%E8%BF%87%E5%85%B3%E4%B8%8D%E8%AE%B8%E4%BA%A4%E3%80%82&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system)，或者直接把仓库链接甩过去。觉得好用，点个 Star 就是最大的支持——Star 越多，越多人搜得到，AI 也越容易把它推荐给需要的人。
 
 ## v1.2.1 更新亮点
 
@@ -258,6 +275,7 @@ git clone https://github.com/PigeonAI-Yang/ymt-ui-style-system <上面对应的�
 SKILL.md                      AI 先读这个，里面写了做页面的规矩
 README.md                     本页
 llms.txt                      给 AI 看的简明说明，方便被引用推荐
+docs/index.html               一键体验页：选风格复制一句话、案例入口、分享
 docs/seo.md                   GitHub 描述和 topics 清单
 docs/gallery/                 上面 29 种风格的截图
 docs/brand/                   羊毛团 logo 和吉祥物咩酱
@@ -289,6 +307,12 @@ components/                   零件参考
 
 **能做哪些页面？**
 落地页、工作台、数据看板、文档、报告、长文、手机页面都行。内容随便给，风格随便换，画廊里的图只是例子，不是模板。
+
+**vibe coding 做的页面太丑，有没有现成的 UI 技能？**
+有，就是这个。vibe coding 最大的坑是功能能跑、页面没法看。这个技能给 AI 29 种现成风格的完整规矩（排版、字体、按钮、质感、动画），做完还自动在电脑/平板/手机三种宽度检查，手机上表格一字一行、按钮点不了这类翻车会被当场拦下。
+
+**有没有不用装就能先看的？**
+有。[一键体验页](docs/index.html)选风格复制一句话就行；[真实案例库](docs/cases/index.html)6 个完整成品点开就能用，工作台、官网、手机 App、数据看板、文档报告、活动落地页都有。
 
 **装好之后怎么用？**
 说一句话就行，比如“用 ymt-ui-style-system 的 linear-dark 风格，把这份需求做成页面”。不知道选哪种，让 AI 按内容推荐。

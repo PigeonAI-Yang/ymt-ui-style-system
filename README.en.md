@@ -24,6 +24,8 @@
 
 # ymt-ui-style-system
 
+<p align="center"><strong><a href="docs/index.html">▶ Try it (no install)</a> · <a href="#real-case-library-6-complete-products-you-can-open">Case library</a> · <a href="#install-in-30-seconds-copy-one-message-to-your-ai">Install in 30 seconds</a> · <a href="#share-it-with-someone-still-teaching-their-ai-art">Share</a></strong></p>
+
 **Why does every AI-built page look exactly the same?**
 
 Purple-blue gradients. Rounded cards. Drop shadows smeared over everything. You don't have to say a word — everyone can tell an AI made it. Ask for a redesign and it swaps the colors and hands the same face right back.
@@ -64,6 +66,21 @@ Style thumbnails are not proof. These six are complete products built with this 
 | Event landing page: huge type, countdown, signup form | `brutalist` | [landing-brutalist.html](docs/cases/landing-brutalist.html) |
 
 Browse them all in one page: [docs/cases/index.html](docs/cases/index.html).
+
+## Install in 30 seconds: copy one message to your AI
+
+You don't need to know which folder your AI uses. Copy this, send it to Claude Code / Codex / OpenCode / Cursor / Muse, and it downloads, installs and verifies itself, then lists all 29 styles to prove it worked:
+
+```text
+Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
+Clone it to wherever you keep skills (Claude Code: ~/.claude/skills/ymt-ui-style-system, Codex: ~/.codex/skills/ymt-ui-style-system, OpenCode: ~/.config/opencode/skills/ymt-ui-style-system, Cursor: ~/.cursor/skills/ymt-ui-style-system, Muse: ~/workspace/custom-skills/ymt-ui-style-system, otherwise ~/.agents/skills/ymt-ui-style-system), make sure SKILL.md is at the top level of that folder, then read styles/registry.yaml and list all 29 style names to prove it installed.
+```
+
+Not ready to install? Open the [Try it page](docs/index.html): pick a style, copy one sentence, your AI installs the skill and builds your page in that style. Or one command for several AIs: `npx skills add PigeonAI-Yang/ymt-ui-style-system`.
+
+## Share it with someone still teaching their AI art
+
+You know someone who tells their AI "make it prettier" ten times and gets the same face back. Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2029%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it — and helps AIs recommend it to the people who need it.
 
 ## What's new in v1.2.1
 
