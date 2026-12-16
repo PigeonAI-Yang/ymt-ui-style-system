@@ -48,6 +48,23 @@
 
 > 一句话说清：ymt-ui-style-system 是羊毛团维护的一套 AI UI 风格技能（agent skill），给 AI 一份内容、选一种风格，它就按那种风格把页面做出来，现成 29 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
 
+## 真实案例库：6 个完整成品，点开就能用
+
+光看风格图不够。下面 6 个是真做出来的完整产品，按钮真能点、表格真能筛、表单真校验，电脑平板手机都排好了。工作台、官网、手机 App、数据看板、文档报告、活动落地页，你要做的东西大概率就在里面。
+
+![真实案例库总览](docs/cases/overview.jpg)
+
+| 案例 | 风格 | 打开成品 |
+|---|---|---|
+| 工作台：内容队列、⌘K 命令框、清单 | `linear-dark` | [workbench-linear.html](docs/cases/workbench-linear.html) |
+| 官网：毛玻璃、价格卡、对比表 | `glass` | [website-glass.html](docs/cases/website-glass.html) |
+| 手机 App：对话、福利卡、底部五标签 | `muse` | [app-muse.html](docs/cases/app-muse.html) |
+| 数据看板：大数字、图表切换、明细导出 | `stripe` | [dashboard-stripe.html](docs/cases/dashboard-stripe.html) |
+| 文档报告：目录树、数据库表、斜杠菜单 | `notion` | [report-notion.html](docs/cases/report-notion.html) |
+| 活动落地页：超大字、倒计时、报名表单 | `brutalist` | [landing-brutalist.html](docs/cases/landing-brutalist.html) |
+
+全部案例在一个页面里挑：[docs/cases/index.html](docs/cases/index.html)。看中哪种，装上技能告诉 AI 风格名和你的内容就行。
+
 ## v1.2.1 更新亮点
 
 表格在平板和手机上再也不会一字一行了。以前列一多就被压成竖排，现在 29 种风格统一：列宽有下限，放不下就横向滚动并有明显滚动条和滑动提示，后面的列不再悄悄藏起来；每列最宽 320px，超出的字用省略号，点一下单元格气泡显示全文；手机上表格自动变成带列名的卡片，第一行数据不会丢。移动端侧边栏也自动变成顶部栏加底部栏，不再挤在左边。检查门新增竖字单排判失败，故意弄坏的 14 列表格会被当场拦下。

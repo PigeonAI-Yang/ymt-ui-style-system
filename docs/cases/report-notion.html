@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI 订阅与 API 成本季度复盘报告 · 羊毛团工作区</title>
+<style>
+:root{
+  --text:#37352f; --muted:#5f5e5a; --faint:#6b6a66;
+  --line:#e3e2df; --line-soft:#efefed; --side:#f7f7f5; --hover:#efefed;
+  --callout:#f7f6f3; --link:#0f5e8c; --focus:#0f5e8c;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans CJK SC","Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;
+  --serif:Georgia,"Times New Roman","Noto Serif CJK SC","Noto Serif SC","Songti SC",serif;
+  --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono","Noto Sans Mono CJK SC",monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--text);background:#fff;-webkit-text-size-adjust:100%}
+a{color:var(--link)}
+button{font-family:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px;border-radius:4px}
+svg{display:block;flex:none}
+.ic{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- 顶栏面包屑 ---------- */
+.topbar{position:sticky;top:0;z-index:40;height:56px;display:flex;align-items:center;gap:4px;padding:0 16px;background:#fff;border-bottom:1px solid var(--line)}
+.crumb{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 8px;border-radius:4px;color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap}
+.crumb:hover{background:var(--hover)}
+.crumb.cur{color:var(--text);font-weight:600}
+.crumb-sep{color:var(--faint);font-size:14px}
+.topbar .spacer{flex:1}
+.top-meta{color:var(--muted);font-size:14px;white-space:nowrap}
+.btn-share{min-height:44px;padding:0 16px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--text);font-size:15px;font-weight:500}
+.btn-share:hover{background:var(--hover)}
+.avatar{width:32px;height:32px;border-radius:50%;background:#37352f;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:600;margin-left:8px;flex:none}
+
+/* ---------- 布局与页面树 ---------- */
+.layout{display:flex;align-items:stretch}
+.tree{width:240px;flex:0 0 240px;background:var(--side);border-right:1px solid var(--line);position:sticky;top:56px;height:calc(100vh - 56px);overflow-y:auto;padding:14px 12px 24px}
+.ws{display:flex;align-items:center;gap:10px;min-height:48px;padding:4px 8px;border-radius:6px}
+.ws:hover{background:var(--hover)}
+.ws-badge{width:28px;height:28px;border-radius:6px;background:#37352f;color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px;flex:none}
+.ws-name{font-weight:600;font-size:15px;line-height:1.3}
+.ws-sub{color:var(--muted);font-size:13px;line-height:1.3}
+.tree-search{position:relative;margin:12px 0 8px}
+.tree-search .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--faint);width:16px;height:16px}
+.tree-search input{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;background:#fff;padding:0 10px 0 34px;font-size:15px;color:var(--text);font-family:inherit}
+.tree-search input::placeholder{color:var(--faint)}
+.group-head{display:flex;align-items:center;justify-content:space-between;margin:18px 0 4px;padding-left:8px}
+.group-label{font-size:12.5px;font-weight:600;letter-spacing:.06em;color:var(--faint)}
+.group-toggle{width:44px;height:44px;border:0;background:none;border-radius:4px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+.group-toggle:hover{background:var(--hover)}
+.group-toggle .ic{width:16px;height:16px;transition:transform .15s}
+.group.closed .group-toggle .ic{transform:rotate(-90deg)}
+.group.closed .group-body{display:none}
+.tree-link{display:flex;align-items:center;gap:9px;min-height:44px;padding:6px 8px;border-radius:4px;color:var(--text);text-decoration:none;font-size:15px;line-height:1.4}
+.tree-link:hover{background:var(--hover)}
+.tree-link.active{background:#e9e9e7;font-weight:600}
+.tree-link .ic{color:var(--faint)}
+.tree-link.child{padding-left:35px}
+.tree-link .lbl{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tree-empty{display:none;padding:12px 8px;color:var(--muted);font-size:14px}
+.tree-foot{margin-top:28px;padding:14px 8px 0;border-top:1px solid var(--line);color:var(--muted);font-size:13.5px;line-height:1.6}
+.drawer-close{display:none;width:44px;height:44px;border:0;background:none;border-radius:4px;align-items:center;justify-content:center;color:var(--text)}
+.backdrop{display:none}
+
+/* ---------- 文档列 ---------- */
+main{flex:1;min-width:0}
+.doc{max-width:720px;margin:0 auto;padding:44px 32px 110px}
+.page-icon{width:64px;height:64px;border-radius:12px;background:var(--callout);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;color:var(--text);margin-bottom:18px}
+.page-icon svg{width:34px;height:34px;stroke:currentColor;fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+h1{font-size:40px;line-height:1.2;font-weight:700;letter-spacing:-.01em;margin:0 0 14px}
+.lede{font-size:17.5px;color:var(--muted);margin:0 0 28px;line-height:1.65}
+.props{margin:0 0 8px;padding:18px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft);display:grid;gap:6px}
+.prop{display:grid;grid-template-columns:128px 1fr;gap:16px;align-items:center;min-height:36px}
+.prop dt{color:var(--muted);font-size:14.5px;display:flex;align-items:center;gap:8px;margin:0}
+.prop dt .ic{width:16px;height:16px;color:var(--faint)}
+.prop dd{margin:0;font-size:15px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;min-height:26px;padding:2px 9px;border-radius:4px;font-size:13.5px;font-weight:500;line-height:1.4;white-space:nowrap}
+.tag-gray{background:#e9e9e7;color:#37352f}
+.tag-green{background:#dbeddb;color:#1d4d2b}
+.tag-blue{background:#d3e5ef;color:#183a52}
+.tag-yellow{background:#fdecc8;color:#5c4300}
+.tag-red{background:#ffe2dd;color:#6e1f16}
+.tag-purple{background:#e8def8;color:#3d2a63}
+h2{font-size:24px;line-height:1.35;font-weight:700;margin:44px 0 12px}
+h3{font-size:19px;line-height:1.4;font-weight:600;margin:30px 0 8px}
+p{margin:0 0 14px}
+.block{position:relative}
+.handle{position:absolute;left:-30px;top:4px;width:24px;height:36px;display:flex;align-items:center;justify-content:center;color:var(--faint);opacity:0;transition:opacity .15s}
+.block:hover .handle,.block:focus-within .handle{opacity:1}
+.handle svg{width:14px;height:20px;fill:currentColor}
+.toc{background:var(--side);border-radius:6px;padding:14px 18px;margin:26px 0 6px}
+.toc-title{font-size:13px;font-weight:600;letter-spacing:.05em;color:var(--faint);margin:0 0 6px}
+.toc a{display:flex;align-items:center;min-height:44px;color:var(--text);text-decoration:none;font-size:15px;border-radius:4px;padding:0 6px}
+.toc a:hover{background:var(--hover);text-decoration:underline}
+.callout{display:flex;gap:14px;background:var(--callout);border-radius:6px;padding:18px;margin:20px 0}
+.callout .ic{width:22px;height:22px;margin-top:2px}
+.callout p{margin:0}
+.callout p+p{margin-top:8px}
+blockquote{margin:22px 0;padding:2px 0 2px 18px;border-left:3px solid var(--text);font-family:var(--serif);font-size:18.5px;line-height:1.7}
+blockquote cite{display:block;margin-top:8px;font-family:var(--sans);font-size:14px;font-style:normal;color:var(--muted)}
+ul.plain{margin:0 0 16px;padding-left:24px}
+ul.plain li{margin-bottom:8px}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin:22px 0;padding:20px 0;border-top:1px solid var(--line-soft);border-bottom:1px solid var(--line-soft)}
+.kpi-num{font-size:32px;font-weight:700;line-height:1.15}
+.kpi-label{color:var(--muted);font-size:14px;margin-top:4px;line-height:1.5}
+
+/* ---------- 数据库表格 ---------- */
+.db-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0 6px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{min-height:44px;padding:0 18px;border:0;background:#fff;color:var(--muted);font-size:15px;font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.seg button .ic{width:16px;height:16px}
+.seg button[aria-pressed="true"]{background:#37352f;color:#fff}
+.db-filter{position:relative;flex:1;min-width:190px}
+.db-filter .ic{position:absolute;left:10px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--faint)}
+.db-filter input{width:100%;height:44px;border:1px solid var(--line);border-radius:6px;padding:0 10px 0 34px;font-size:15px;font-family:inherit;color:var(--text)}
+.db-count{color:var(--muted);font-size:14px;white-space:nowrap}
+.tbl-hint{display:flex;align-items:center;gap:8px;padding:8px 2px;color:var(--muted);font-size:13.5px;font-weight:500}
+.tbl-hint .ic{width:18px;height:18px}
+.tbl-hint[hidden]{display:none}
+.tbl-wrap{overflow-x:auto;overflow-y:hidden;border-top:1px solid var(--line);scrollbar-width:auto;scrollbar-color:#a8a7a2 #f1f1ef;-webkit-overflow-scrolling:touch}
+.tbl-wrap::-webkit-scrollbar{height:12px}
+.tbl-wrap::-webkit-scrollbar-track{background:#f1f1ef}
+.tbl-wrap::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:6px;border:2px solid #f1f1ef}
+.tbl-scroll{position:relative;height:28px;margin-top:2px;cursor:pointer}
+.tbl-scroll[hidden]{display:none}
+.tbl-scroll::before{content:"";position:absolute;left:0;right:0;top:50%;height:10px;transform:translateY(-50%);background:#f1f1ef;border-radius:5px}
+.tbl-thumb{position:absolute;top:50%;height:12px;min-width:56px;transform:translateY(-50%);background:#8f8e89;border-radius:6px;cursor:grab;touch-action:none}
+.tbl-thumb:hover,.tbl-thumb:focus-visible{background:#6b6a66}
+.tbl-thumb:active{cursor:grabbing}
+table.db{border-collapse:collapse;width:max-content;min-width:100%}
+table.db th{border-bottom:1px solid var(--line);text-align:left;font-size:13.5px;font-weight:500;color:var(--muted);padding:0}
+table.db th button{display:flex;align-items:center;gap:6px;width:100%;min-height:44px;padding:8px 12px;border:0;background:none;color:inherit;font-size:13.5px;font-weight:500;text-align:left;white-space:nowrap}
+table.db th button:hover{background:var(--side)}
+.sort-ind{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:transform .15s}
+th[aria-sort="ascending"] .sort-ind,th[aria-sort="descending"] .sort-ind{opacity:1}
+th[aria-sort="descending"] .sort-ind{transform:rotate(180deg)}
+table.db td{border-bottom:1px solid var(--line-soft);padding:10px 12px;font-size:15px;vertical-align:middle}
+table.db tbody tr:hover{background:var(--side)}
+.c-title{min-width:180px;font-weight:600}
+.c-text{min-width:96px}
+.c-short{min-width:72px}
+.c-nowrap{white-space:nowrap}
+.cell{max-width:320px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.c-title .cell{max-width:280px}
+td.ell{cursor:pointer}
+td.ell:focus-visible{outline-offset:-2px}
+.cell-main{display:flex;align-items:center;gap:9px}
+.cell-main .ic{width:17px;height:17px;color:var(--faint)}
+.owner{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.owner i{width:24px;height:24px;border-radius:50%;background:#e9e9e7;color:#37352f;font-style:normal;font-size:12.5px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.board{display:none;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:14px}
+.board.on{display:grid}
+.board-col{background:var(--side);border-radius:8px;padding:12px}
+.board-col h4{margin:2px 4px 12px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px}
+.board-card{background:#fff;border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:10px}
+.board-card .bc-title{font-weight:600;font-size:15px;line-height:1.45}
+.board-card .bc-meta{color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.6}
+.board-empty{color:var(--muted);font-size:14px;padding:4px}
+
+/* ---------- 代码块 ---------- */
+.code-wrap{background:var(--callout);border-radius:6px;margin:18px 0;overflow:hidden}
+.code-head{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 16px}
+.code-lang{font-size:13.5px;color:var(--muted);font-family:var(--mono)}
+.btn-copy{display:inline-flex;align-items:center;gap:7px;min-height:44px;padding:0 14px;border:0;border-radius:4px;background:none;color:var(--muted);font-size:14px;font-weight:500}
+.btn-copy:hover{background:var(--hover);color:var(--text)}
+.btn-copy .ic{width:16px;height:16px}
+pre{margin:0;padding:6px 18px 18px;overflow-x:auto;font-family:var(--mono);font-size:13.5px;line-height:1.65;color:var(--text);scrollbar-width:auto;scrollbar-color:#a8a7a2 #f1f1ef}
+pre::-webkit-scrollbar{height:10px}
+pre::-webkit-scrollbar-track{background:#f1f1ef}
+pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
+.tok-k{color:#7a2e7f;font-weight:600}
+.tok-s{color:#1d6b3c}
+.tok-n{color:#9b2226}
+.tok-c{color:#5f5e5a;font-style:italic}
+.tok-f{color:#0f5e8c}
+
+/* ---------- 待办 ---------- */
+.todo-head{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.todo-count{color:var(--muted);font-size:14.5px;font-weight:500;white-space:nowrap}
+.progress{height:8px;background:#e9e9e7;border-radius:4px;overflow:hidden;margin:10px 0 14px}
+.progress-bar{height:100%;background:#37352f;border-radius:4px;transition:width .25s}
+.todo-list{list-style:none;margin:0;padding:0}
+.todo label{display:flex;align-items:center;gap:12px;min-height:48px;padding:6px 8px;border-radius:4px;cursor:pointer}
+.todo label:hover{background:var(--side)}
+.todo input{width:22px;height:22px;flex:none;accent-color:#0f5e8c;margin:0;cursor:pointer}
+.todo .todo-text{font-size:15.5px}
+.todo input:checked ~ .todo-text{text-decoration:line-through;color:var(--faint)}
+.todo .todo-due{margin-left:auto;color:var(--muted);font-size:13.5px;white-space:nowrap;padding-left:12px}
+
+/* ---------- 斜杠菜单 ---------- */
+.insert-zone{margin:34px 0 8px;position:relative}
+.insert-row{display:flex;gap:8px;align-items:stretch}
+.btn-plus{width:48px;min-height:52px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--muted);display:flex;align-items:center;justify-content:center}
+.btn-plus:hover{background:var(--hover);color:var(--text)}
+.btn-plus .ic{width:20px;height:20px}
+.insert-edit{flex:1;min-width:0;min-height:52px;border:1px dashed #c9c8c3;border-radius:6px;padding:13px 14px;font-size:15.5px;line-height:1.6;outline:none}
+.insert-edit:focus{border-color:var(--focus);border-style:solid}
+.insert-edit:empty::before{content:attr(data-ph);color:var(--faint);pointer-events:none}
+.slash-menu{position:absolute;left:56px;top:calc(100% + 8px);width:340px;max-width:calc(100vw - 48px);background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 10px 32px rgba(15,15,15,.16);padding:6px;z-index:35}
+.slash-menu[hidden]{display:none}
+.slash-title{font-size:12.5px;font-weight:600;letter-spacing:.05em;color:var(--faint);padding:8px 10px 4px}
+.slash-item{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:7px 10px;border:0;border-radius:6px;background:none;text-align:left;color:var(--text)}
+.slash-item:hover,.slash-item.sel{background:var(--hover)}
+.slash-ic{width:38px;height:38px;flex:none;border:1px solid var(--line);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--text)}
+.slash-ic .ic{width:19px;height:19px}
+.slash-name{font-size:15px;font-weight:500;line-height:1.35}
+.slash-desc{font-size:13px;color:var(--muted);line-height:1.35}
+.inserted-block{margin:0 0 12px}
+.inserted-block[contenteditable]{outline:none;border-radius:4px;padding:4px 6px;margin-left:-6px}
+.inserted-block[contenteditable]:focus{background:var(--side)}
+.inserted-block:empty::before{content:attr(data-ph);color:var(--faint)}
+.doc-foot{margin-top:56px;padding-top:20px;border-top:1px solid var(--line-soft);color:var(--muted);font-size:14px;line-height:1.7}
+
+/* ---------- 气泡 ---------- */
+.bubble{position:fixed;z-index:80;max-width:min(360px,calc(100vw - 32px));background:#37352f;color:#fff;font-size:14px;line-height:1.6;padding:10px 14px;border-radius:6px;box-shadow:0 8px 24px rgba(15,15,15,.28);pointer-events:none;overflow-wrap:anywhere}
+.bubble[hidden]{display:none}
+
+/* ---------- 手机底部栏 ---------- */
+.bottombar{display:none}
+
+/* ---------- 平板：目录收成图标窄栏 ---------- */
+@media (max-width:1024px){
+  .tree{width:76px;flex-basis:76px;padding:14px 10px 24px}
+  .tree .ws-name,.tree .ws-sub,.tree-search,.group-label,.tree-link .lbl,.tree-foot,.group-toggle{display:none}
+  .ws{justify-content:center;padding:4px 0}
+  .group-head{justify-content:center;padding-left:0;margin-top:14px}
+  .tree-link{justify-content:center;padding:6px 0}
+  .tree-link.child{padding-left:0}
+  .tree-link .ic{width:21px;height:21px}
+  .doc{padding:40px 28px 100px}
+}
+/* ---------- 手机：顶部栏 + 底部栏，表格转卡片 ---------- */
+@media (max-width:640px){
+  .topbar{padding:0 10px}
+  .crumb.mid,.crumb-sep.mid,.top-meta{display:none}
+  .crumb{font-size:14.5px;padding:0 6px}
+  .btn-share{padding:0 12px}
+  .tree{position:fixed;left:0;top:0;z-index:70;width:284px;flex:none;height:100dvh;transform:translateX(-106%);transition:transform .22s ease;box-shadow:8px 0 32px rgba(15,15,15,.2);padding:14px 14px 90px}
+  body.drawer-open .tree{transform:none}
+  .tree .ws-name,.tree .ws-sub,.tree-search,.group-label,.tree-link .lbl,.tree-foot,.group-toggle{display:block}
+  .tree .ws{justify-content:flex-start}
+  .group-head{display:flex;justify-content:space-between;padding-left:8px}
+  .group-toggle{display:flex}
+  .tree-link{justify-content:flex-start;padding:6px 8px}
+  .tree-link.child{padding-left:35px}
+  .tree-link .ic{width:18px;height:18px}
+  .drawer-close{display:flex;margin-left:auto}
+  .backdrop{display:block;position:fixed;inset:0;z-index:65;background:rgba(15,15,15,.42);border:0;padding:0}
+  .backdrop[hidden]{display:none}
+  .doc{padding:30px 20px 120px}
+  h1{font-size:30px}
+  .lede{font-size:16.5px}
+  h2{font-size:22px;margin-top:38px}
+  .handle{display:none}
+  .prop{grid-template-columns:104px 1fr;gap:12px}
+  .kpi-row{grid-template-columns:1fr;gap:16px}
+  .board{grid-template-columns:1fr}
+  .tbl-hint{display:none}
+  .tbl-scroll{display:none}
+  .tbl-wrap{overflow:visible;border-top:0}
+  table.db{display:block;width:auto;min-width:0}
+  table.db thead{display:none}
+  table.db tbody{display:block}
+  table.db tbody tr{display:block;border:1px solid var(--line);border-radius:8px;padding:8px 16px;margin-bottom:14px;background:#fff}
+  table.db tbody tr:hover{background:#fff}
+  table.db td{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;min-width:0;padding:11px 0;border-bottom:1px solid var(--line-soft);text-align:right}
+  table.db td:last-child{border-bottom:0}
+  table.db td::before{content:attr(data-label);flex:0 0 82px;text-align:left;color:var(--muted);font-size:13.5px;font-weight:500;padding-top:1px}
+  .cell{max-width:none;white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere}
+  .c-title .cell{max-width:none}
+  .cell-main{justify-content:flex-end;text-align:right}
+  .slash-menu{left:0}
+  .bottombar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;height:66px;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+  .bottombar button{flex:1;min-height:56px;border:0;background:none;color:var(--muted);font-size:12.5px;font-weight:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 2px}
+  .bottombar button .ic{width:21px;height:21px}
+  .bottombar button:active{background:var(--hover);color:var(--text)}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none !important;animation:none !important}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="crumb" href="#top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>羊毛团工作区</a>
+  <span class="crumb-sep mid" aria-hidden="true">/</span>
+  <a class="crumb mid" href="#summary">研究报告</a>
+  <span class="crumb-sep" aria-hidden="true">/</span>
+  <a class="crumb cur" href="#top" aria-current="page">AI 成本季度复盘</a>
+  <span class="spacer"></span>
+  <span class="top-meta">上次编辑 12 月 15 日 21:40</span>
+  <button class="btn-share" type="button" id="shareBtn">分享</button>
+  <span class="avatar" aria-label="负责人 杨">杨</span>
+</header>
+
+<div class="layout" id="top">
+  <aside class="tree" id="tree" aria-label="页面目录">
+    <div class="ws">
+      <span class="ws-badge" aria-hidden="true">羊</span>
+      <span><span class="ws-name">羊毛团工作区</span><br><span class="ws-sub">免费额度 · 订阅 · API</span></span>
+      <button class="drawer-close" type="button" id="drawerClose" aria-label="关闭目录">
+        <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="tree-search">
+      <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input type="search" id="treeSearch" placeholder="搜索页面" aria-label="搜索页面目录">
+    </div>
+    <p class="tree-empty" id="treeEmpty">没有匹配的页面，换个关键词试试。</p>
+
+    <div class="group" data-group>
+      <div class="group-head"><span class="group-label">收藏</span>
+        <button class="group-toggle" type="button" aria-expanded="true" aria-label="折叠收藏分组"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="group-body">
+        <a class="tree-link" href="#summary" title="季度摘要"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg><span class="lbl">季度摘要</span></a>
+        <a class="tree-link" href="#database" title="方案数据库"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13"/><path d="M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8"/></svg><span class="lbl">方案数据库</span></a>
+      </div>
+    </div>
+
+    <div class="group" data-group>
+      <div class="group-head"><span class="group-label">本报告章节</span>
+        <button class="group-toggle" type="button" aria-expanded="true" aria-label="折叠本报告章节分组"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="group-body">
+        <a class="tree-link active" href="#summary" title="一、季度摘要"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg><span class="lbl">一、季度摘要</span></a>
+        <a class="tree-link child" href="#background" title="背景与口径"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span class="lbl">背景与口径</span></a>
+        <a class="tree-link child" href="#database" title="方案数据库"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M9.5 9.5v10M15.5 9.5v10"/></svg><span class="lbl">方案数据库</span></a>
+        <a class="tree-link child" href="#calc" title="成本测算"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-4.5 5L8 17M16 7l4.5 5L16 17"/></svg><span class="lbl">成本测算</span></a>
+        <a class="tree-link child" href="#actions" title="行动清单"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg><span class="lbl">行动清单</span></a>
+        <a class="tree-link child" href="#risks" title="风险与下一步"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><span class="lbl">风险与下一步</span></a>
+      </div>
+    </div>
+
+    <div class="group" data-group>
+      <div class="group-head"><span class="group-label">附录</span>
+        <button class="group-toggle" type="button" aria-expanded="true" aria-label="折叠附录分组"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      </div>
+      <div class="group-body">
+        <a class="tree-link" href="#appendix" title="数据来源与更新日志"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg><span class="lbl">数据来源与更新日志</span></a>
+        <a class="tree-link" href="#insert" title="补充记录"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">补充记录</span></a>
+      </div>
+    </div>
+    <div class="tree-foot">本页为季度复盘的唯一口径页，数字以方案数据库为准，群聊截图不作数。</div>
+  </aside>
+  <button class="backdrop" id="backdrop" type="button" aria-label="关闭目录" hidden></button>
+
+  <main>
+    <article class="doc">
+      <div class="page-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-8"/><path d="M3 20h18"/></svg>
+      </div>
+      <h1>AI 订阅与 API 成本季度复盘报告</h1>
+      <p class="lede">2026 年第四季度，我们把在用的 AI 订阅、中转站和官方 API 全部摊开算了一遍：哪些在白交钱，哪些免费额度足够顶替付费，下一季度只保留哪几条线。这份报告是结论页，明细在下方数据库里逐条可查。</p>
+
+      <dl class="props">
+        <div class="prop"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>状态</dt>
+          <dd><span class="tag tag-green">已发布</span><span class="tag tag-gray">2026 Q4</span></dd></div>
+        <div class="prop"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.4-3.4 4.2-5 7.5-5s6.1 1.6 7.5 5"/></svg>负责人</dt>
+          <dd><span class="owner"><i aria-hidden="true">杨</i>Yang（羊毛团）</span></dd></div>
+        <div class="prop"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="16" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>更新日期</dt>
+          <dd>2026 年 12 月 15 日</dd></div>
+        <div class="prop"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5v-9h9l8 8-9 9z"/><circle cx="8" cy="8" r="1.6"/></svg>标签</dt>
+          <dd><span class="tag tag-blue">订阅省钱</span><span class="tag tag-purple">API 成本</span><span class="tag tag-yellow">免费额度</span></dd></div>
+      </dl>
+
+      <nav class="toc" aria-label="本页目录">
+        <p class="toc-title">本页目录</p>
+        <a href="#summary">一、季度摘要</a>
+        <a href="#background">二、背景与口径</a>
+        <a href="#database">三、方案数据库（可筛选、可排序、可切换看板）</a>
+        <a href="#calc">四、成本测算</a>
+        <a href="#actions">五、行动清单</a>
+        <a href="#risks">六、风险与下一步</a>
+      </nav>
+
+      <section id="summary" class="block">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+        <h2>一、季度摘要</h2>
+        <p>这一季度最大的浪费不是买贵了，而是<strong>重复买</strong>：同一类模型在三个渠道各开了一份，实际调用量却只吃掉其中一份的四成。把重复项砍掉、把低频任务挪到免费额度之后，月度固定支出从 612 元降到 238 元，降幅 61%，而日常写作、代码和图片三条工作流的可用性没有下降。</p>
+        <div class="kpi-row">
+          <div><div class="kpi-num">¥238</div><div class="kpi-label">优化后月度固定支出（原 ¥612）</div></div>
+          <div><div class="kpi-num">61%</div><div class="kpi-label">固定支出降幅，调用量保持不变</div></div>
+          <div><div class="kpi-num">8 条</div><div class="kpi-label">在管方案，逐条登记在下方数据库</div></div>
+        </div>
+        <div class="callout">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg>
+          <div>
+            <p><strong>核心结论：</strong>下一季度只保留「一条主力订阅 + 一条中转站备用 + 免费额度兜底」的组合。任何新增付费方案必须先在数据库里登记用途和退出条件，连续两个月利用率低于 30% 的方案直接停掉，不再靠感觉续费。</p>
+          </div>
+        </div>
+        <p>需要提醒的是，免费额度不是免费午餐：额度规则、限速和可用模型随时会变，所以报告里每条免费方案都标注了核查日期，超过 30 天未复核的自动降级为「待复核」，不进入主力组合。</p>
+      </section>
+
+      <section id="background" class="block">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+        <h2>二、背景与口径</h2>
+        <p>羊毛团每天要处理选题、写作、代码辅助和配图四类任务，过去的做法是「看到优惠先囤」：年付订阅、中转站充值包、官方 API 预充值叠在一起，账面很热闹，真到月底对账才发现三份钱买的是同一种能力。本季度复盘把口径统一成三条：</p>
+        <ul class="plain">
+          <li><strong>按实际调用算，不按购买算。</strong>月费除以当月真实请求量，得到单次成本；没有调用记录的方案一律按闲置处理。</li>
+          <li><strong>免费额度只算核查过的。</strong>写进数据库的额度必须有核查日期和来源链接，群里转发的截图不算数。</li>
+          <li><strong>备用线只留一条。</strong>主力挂掉时能顶上即可，第二条备用线本质上是给焦虑交税。</li>
+        </ul>
+        <blockquote>
+          省钱不是把每一分钱都抠出来，而是让每一分钱都知道自己为什么被花掉。说不清用途的订阅，默认就是浪费。
+          <cite>—— 本季度复盘会共识，2026 年 12 月 12 日</cite>
+        </blockquote>
+        <p>下面的数据库就是执行这套口径的工具：每条方案登记类别、月费、额度、状态、负责人和备注，状态只有「主力 / 备用 / 待复核 / 已停用」四种，不允许出现「先留着看看」这种模糊状态。</p>
+      </section>
+
+      <section id="database" class="block">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+        <h2>三、方案数据库</h2>
+        <p>共 8 条在管方案。点表头可以排序，输入关键词可以筛选，右上角切换到看板视图按状态分组。列多的时候表格可以左右滑动，被省略号截断的长文本点一下就能看到全文。</p>
+
+        <div class="db-tools">
+          <div class="seg" role="group" aria-label="切换数据库视图">
+            <button type="button" id="viewTable" aria-pressed="true"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="1.5"/><path d="M3.5 9.5h17M9.5 9.5v10"/></svg>表格</button>
+            <button type="button" id="viewBoard" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4.5" width="5" height="15" rx="1"/><rect x="10" y="4.5" width="5" height="10" rx="1"/><rect x="16.5" y="4.5" width="5" height="13" rx="1"/></svg>看板</button>
+          </div>
+          <div class="db-filter">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+            <input type="search" id="dbFilter" placeholder="筛选方案、类别、负责人…" aria-label="筛选方案数据库">
+          </div>
+          <span class="db-count" id="dbCount" role="status">显示 8 / 8 条</span>
+        </div>
+
+        <div id="tableView">
+          <p class="tbl-hint" id="tblHint">
+            <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
+            <span>表格较宽，可左右滑动查看全部 8 列；长文本点按看全文</span>
+          </p>
+          <div class="tbl-wrap" id="tblWrap" tabindex="0" aria-label="方案数据库表格，可横向滚动">
+            <table class="db" id="dbTable">
+              <thead>
+                <tr>
+                  <th class="c-title"><button type="button" data-sort="0">方案名称<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                  <th class="c-text"><button type="button" data-sort="1">类别<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                  <th class="c-short"><button type="button" data-sort="2" data-type="num">月费<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                  <th class="c-text"><button type="button" data-sort="3">额度说明<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                  <th class="c-short"><button type="button" data-sort="4">状态<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                  <th class="c-short"><button type="button" data-sort="5">负责人<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                  <th class="c-text"><button type="button" data-sort="6">更新日期<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                  <th class="c-text"><button type="button" data-sort="7">备注<svg class="sort-ind" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg></button></th>
+                </tr>
+              </thead>
+              <tbody id="dbBody">
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/></svg><span>主力 AI 订阅（年付折月）</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-blue">订阅</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥118</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">写作与代码主力，含高级模型额度、文件上传与联网搜索，峰值时段有速率限制但从未触顶</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-green">主力</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">杨</i>Yang</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-12-10</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">年付到期日 2027-03-01，续费前两周重新比价，不自动续费</div></td>
+                </tr>
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17 17 4M9 4h8v8"/><path d="M20 15v5H4V4h5"/></svg><span>中转站备用线路 A</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-purple">中转站</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥60</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">按量计费预充值，主力限速或故障时自动切换，近三月实际消耗仅占预充值的三成</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-yellow">备用</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">杨</i>Yang</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-12-08</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">只保留这一条备用线，余额低于 20 元再充值，不囤大额充值包</div></td>
+                </tr>
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.5 5.3 5.5.7-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.7z"/></svg><span>官方免费额度（开发者计划）</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-green">免费额度</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥0</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">每月赠送额度覆盖低频批量任务，如标题生成、摘要与分类，超额自动停不产生账单</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-green">主力</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">团</i>羊毛团</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-12-12</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">额度每月 1 日重置，月底前三天集中跑批量任务把额度用满</div></td>
+                </tr>
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="m4 17 5-4 4 3 3-2 4 3"/></svg><span>图片生成订阅</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-blue">订阅</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥45</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">每月 200 张配图额度，实际月均使用 60 张左右，利用率连续两月低于 30%</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-red">待复核</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">设</i>设计</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-11-28</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">按新口径应停用，改为按张付费或免费额度，12 月底前给出决定</div></td>
+                </tr>
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m8 7-4.5 5L8 17M16 7l4.5 5L16 17"/></svg><span>官方 API（按量）</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-gray">官方 API</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥15</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">仅用于需要稳定结构化输出的脚本任务，设置了每月 30 元硬上限，触顶自动停</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-yellow">备用</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">杨</i>Yang</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-12-05</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">单价高于中转站，但稳定性最好，保留作脚本兜底不做日常调用</div></td>
+                </tr>
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/></svg><span>第二中转站充值包</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-purple">中转站</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥80</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">促销时囤的充值包，与备用线路 A 功能完全重叠，近两月零调用</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-gray">已停用</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">团</i>羊毛团</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-12-01</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">余额用完即止不再充值，这条就是「给焦虑交税」的典型案例</div></td>
+                </tr>
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4H6.5A2.5 2.5 0 0 0 4 6.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg><span>本地模型（自有显卡）</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-green">免费额度</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥0</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">本地部署开源模型处理隐私敏感与离线任务，电费约每月 8 元未计入固定支出</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-green">主力</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">杨</i>Yang</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-12-14</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">速度慢于云端，只跑批处理与草稿，不进实时工作流</div></td>
+                </tr>
+                <tr>
+                  <td class="c-title" data-label="方案名称"><div class="cell cell-main"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.6-6.3"/><path d="M21 4v5h-5"/></svg><span>旧年付订阅（已过期）</span></div></td>
+                  <td class="c-text" data-label="类别"><span class="tag tag-blue">订阅</span></td>
+                  <td class="c-short c-nowrap" data-label="月费">¥0</td>
+                  <td class="c-text ell" data-label="额度说明" tabindex="0"><div class="cell">去年年付到期未续，功能已被主力订阅完全覆盖，保留记录防重复购买</div></td>
+                  <td class="c-short" data-label="状态"><span class="tag tag-gray">已停用</span></td>
+                  <td class="c-short" data-label="负责人"><span class="owner"><i aria-hidden="true">团</i>羊毛团</span></td>
+                  <td class="c-text c-nowrap" data-label="更新日期">2026-10-20</td>
+                  <td class="c-text ell" data-label="备注" tabindex="0"><div class="cell">促销邮件仍在推送，看到「五折续费」先查这条记录再决定</div></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="tbl-scroll" id="tblScroll" aria-hidden="false">
+            <div class="tbl-thumb" id="tblThumb" role="scrollbar" aria-controls="tblWrap" aria-orientation="horizontal" aria-label="表格横向滚动条" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0"></div>
+          </div>
+        </div>
+        <div class="board" id="boardView" aria-label="按状态分组的看板视图"></div>
+      </section>
+
+      <section id="calc" class="block">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+        <h2>四、成本测算</h2>
+        <p>单次调用成本的口径写成脚本固定下来，避免每次复盘临时发明算法。脚本读取数据库导出的 CSV，只统计状态为「主力 / 备用」的方案，输出月费合计与单次成本，复制即可在本地运行。</p>
+        <div class="code-wrap">
+          <div class="code-head">
+            <span class="code-lang">cost_report.py</span>
+            <button class="btn-copy" type="button" id="copyBtn">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              <span id="copyLabel">复制代码</span>
+            </button>
+          </div>
+          <pre id="codeBlock"><code><span class="tok-k">import</span> csv
+
+<span class="tok-c"># 只统计主力与备用，已停用/待复核不进固定支出</span>
+rows = [r <span class="tok-k">for</span> r <span class="tok-k">in</span> csv.<span class="tok-f">DictReader</span>(<span class="tok-f">open</span>(<span class="tok-s">"plans.csv"</span>, encoding=<span class="tok-s">"utf-8"</span>))
+        <span class="tok-k">if</span> r[<span class="tok-s">"status"</span>] <span class="tok-k">in</span> (<span class="tok-s">"主力"</span>, <span class="tok-s">"备用"</span>)]
+
+total = <span class="tok-f">sum</span>(<span class="tok-f">float</span>(r[<span class="tok-s">"monthly_fee"</span>]) <span class="tok-k">for</span> r <span class="tok-k">in</span> rows)
+calls = <span class="tok-f">sum</span>(<span class="tok-f">int</span>(r[<span class="tok-s">"calls"</span>]) <span class="tok-k">for</span> r <span class="tok-k">in</span> rows)
+
+<span class="tok-f">print</span>(<span class="tok-s">f"月度固定支出: ¥{total:.0f}"</span>)          <span class="tok-c"># 预期 ¥238</span>
+<span class="tok-f">print</span>(<span class="tok-s">f"单次调用成本: ¥{total / calls:.3f}"</span>)  <span class="tok-c"># 目标 &lt; ¥0.05</span>
+<span class="tok-k">for</span> r <span class="tok-k">in</span> rows:
+    usage = <span class="tok-f">int</span>(r[<span class="tok-s">"calls"</span>]) / <span class="tok-f">int</span>(r[<span class="tok-s">"quota"</span>])
+    <span class="tok-k">if</span> usage &lt; <span class="tok-n">0.3</span>:
+        <span class="tok-f">print</span>(<span class="tok-s">f"利用率过低, 建议停用: {r['name']} ({usage:.0%})"</span>)</code></pre>
+        </div>
+        <p>测算结果：月度固定支出 ¥238，单次调用成本 ¥0.041，低于 ¥0.05 的目标线。唯一被脚本点名的是图片生成订阅，利用率 30% 压线，已在数据库里标为「待复核」，本月底前必须给出停用或保留的明确决定。</p>
+      </section>
+
+      <section id="actions" class="block">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+        <div class="todo-head">
+          <h2 style="margin-bottom:0">五、行动清单</h2>
+          <span class="todo-count" id="todoCount" role="status">已完成 2 / 6</span>
+        </div>
+        <div class="progress" aria-hidden="true"><div class="progress-bar" id="todoBar" style="width:33%"></div></div>
+        <ul class="todo-list" id="todoList">
+          <li class="todo"><label><input type="checkbox" checked><span class="todo-text">停用第二中转站充值包，余额用完即止</span><span class="todo-due">12 月 01 日</span></label></li>
+          <li class="todo"><label><input type="checkbox" checked><span class="todo-text">官方 API 设置每月 30 元硬上限并开启告警</span><span class="todo-due">12 月 05 日</span></label></li>
+          <li class="todo"><label><input type="checkbox"><span class="todo-text">图片生成订阅给出停用或保留的最终决定</span><span class="todo-due">12 月 31 日</span></label></li>
+          <li class="todo"><label><input type="checkbox"><span class="todo-text">免费额度方案逐条复核并更新核查日期</span><span class="todo-due">01 月 10 日</span></label></li>
+          <li class="todo"><label><input type="checkbox"><span class="todo-text">主力订阅续费前两周重新比价三家渠道</span><span class="todo-due">02 月 15 日</span></label></li>
+          <li class="todo"><label><input type="checkbox"><span class="todo-text">把本页口径同步到网站订阅省钱专栏</span><span class="todo-due">01 月 20 日</span></label></li>
+        </ul>
+        <p style="margin-top:14px">勾选状态只保存在当前页面，刷新后恢复为报告发布时的进度。清单的目的是让每项动作有明确截止日，而不是当作长期任务系统使用。</p>
+      </section>
+
+      <section id="risks" class="block">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+        <h2>六、风险与下一步</h2>
+        <div class="callout">
+          <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 2.8 20h18.4z"/><path d="M12 10v4.5M12 17.2v.3"/></svg>
+          <div><p><strong>最大风险是免费额度规则变更。</strong>两条免费方案撑起了约四成的低频调用，一旦额度收紧，月度支出会立刻回升到 350 元以上。应对办法已经写进清单：每月复核一次，并始终保留中转站备用线随时顶上。</p></div>
+        </div>
+        <p>第二个风险是年付锁价的反面：主力订阅年付折月只要 118 元，但如果下季度出现明显更便宜的同级方案，年付反而成了包袱。所以续费比价提前两周启动，且下次优先考虑季付，给自己留出换车的窗口。</p>
+        <p>下一步只做三件事：月底处理图片订阅、1 月完成免费额度复核、2 月启动续费比价。其余时间不新增任何付费方案，新需求先在免费额度里试运行两周，证明利用率再谈花钱。</p>
+      </section>
+
+      <section id="appendix" class="block">
+        <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
+        <h2>附录：数据来源与更新日志</h2>
+        <ul class="plain">
+          <li>调用量来自各渠道后台 2026 年 10 月至 12 月的用量导出，月费按实际扣款折算。</li>
+          <li>免费额度以官方开发者计划页面 2026 年 12 月 12 日核查结果为准。</li>
+          <li>12 月 15 日：发布本报告，数据库 8 条方案全部更新到最新状态。</li>
+          <li>12 月 01 日：第二中转站充值包标记已停用，固定支出口径同步调整。</li>
+        </ul>
+      </section>
+
+      <section id="insert" class="block">
+        <h2>补充记录</h2>
+        <p>复盘之后的新发现先记在这里。点加号或在输入框里打一个斜杠「/」，就能插入文本、标题、待办、引用或提示块，插入的待办会同步计入上方行动清单。</p>
+        <div id="inserted"></div>
+        <div class="insert-zone">
+          <div class="insert-row">
+            <button class="btn-plus" type="button" id="plusBtn" aria-haspopup="menu" aria-expanded="false" aria-label="添加内容块">
+              <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <div class="insert-edit" id="insertEdit" contenteditable="true" role="textbox" aria-label="补充记录输入框，输入斜杠唤起块菜单" data-ph="输入 / 唤起菜单，或直接写补充记录…"></div>
+          </div>
+          <div class="slash-menu" id="slashMenu" role="menu" aria-label="添加内容块" hidden>
+            <p class="slash-title">基础块</p>
+            <button class="slash-item" type="button" role="menuitem" data-block="text">
+              <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span>
+              <span><span class="slash-name">文本</span><br><span class="slash-desc">普通段落，直接开始写</span></span>
+            </button>
+            <button class="slash-item" type="button" role="menuitem" data-block="heading">
+              <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M19 4v16M5 12h14"/></svg></span>
+              <span><span class="slash-name">标题</span><br><span class="slash-desc">二级标题，给新章节起个名</span></span>
+            </button>
+            <button class="slash-item" type="button" role="menuitem" data-block="todo">
+              <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span>
+              <span><span class="slash-name">待办</span><br><span class="slash-desc">可勾选，计入行动清单进度</span></span>
+            </button>
+            <button class="slash-item" type="button" role="menuitem" data-block="quote">
+              <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M9 7h10M9 12h10M9 17h6"/></svg></span>
+              <span><span class="slash-name">引用</span><br><span class="slash-desc">左侧竖线，适合摘录原话</span></span>
+            </button>
+            <button class="slash-item" type="button" role="menuitem" data-block="callout">
+              <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span>
+              <span><span class="slash-name">提示块</span><br><span class="slash-desc">浅灰底，突出重要提醒</span></span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <footer class="doc-foot">
+        羊毛团工作区 · 研究报告 · 本页由 Yang 维护，最后更新于 2026 年 12 月 15 日。引用本页数字时请同时注明核查日期，免费额度类信息过期较快。
+      </footer>
+    </article>
+  </main>
+</div>
+
+<nav class="bottombar" aria-label="手机快捷导航">
+  <button type="button" data-nav="#top"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>首页</button>
+  <button type="button" id="navTree"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>目录</button>
+  <button type="button" data-nav="#database"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5.5" rx="8" ry="2.8"/><path d="M4 5.5v13c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8v-13"/><path d="M4 12c0 1.6 3.6 2.8 8 2.8s8-1.2 8-2.8"/></svg>数据库</button>
+  <button type="button" data-nav="#actions"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>清单</button>
+  <button type="button" data-nav="#insert"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>补充</button>
+</nav>
+
+<div class="bubble" id="bubble" role="tooltip" hidden></div>
+
+<script>
+(function(){
+  "use strict";
+  var $ = function(s, c){ return (c||document).querySelector(s); };
+  var $$ = function(s, c){ return Array.prototype.slice.call((c||document).querySelectorAll(s)); };
+
+  /* 分享按钮：复制本页链接 */
+  var shareBtn = $("#shareBtn");
+  shareBtn.addEventListener("click", function(){
+    var done = function(){ shareBtn.textContent = "链接已复制"; setTimeout(function(){ shareBtn.textContent = "分享"; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(location.href).then(done, done);
+    } else { done(); }
+  });
+
+  /* 目录分组折叠 */
+  $$("[data-group]").forEach(function(group){
+    var btn = $(".group-toggle", group);
+    btn.addEventListener("click", function(){
+      var closed = group.classList.toggle("closed");
+      btn.setAttribute("aria-expanded", String(!closed));
+    });
+  });
+
+  /* 目录搜索筛选 */
+  var treeSearch = $("#treeSearch"), treeEmpty = $("#treeEmpty");
+  treeSearch.addEventListener("input", function(){
+    var q = treeSearch.value.trim();
+    var visible = 0;
+    $$(".tree-link").forEach(function(link){
+      var hit = !q || link.textContent.indexOf(q) !== -1;
+      link.style.display = hit ? "" : "none";
+      if (hit) visible++;
+    });
+    treeEmpty.style.display = visible ? "none" : "block";
+  });
+
+  /* 手机抽屉目录 */
+  var backdrop = $("#backdrop");
+  function openDrawer(){ document.body.classList.add("drawer-open"); backdrop.hidden = false; }
+  function closeDrawer(){ document.body.classList.remove("drawer-open"); backdrop.hidden = true; }
+  $("#navTree").addEventListener("click", openDrawer);
+  $("#drawerClose").addEventListener("click", closeDrawer);
+  backdrop.addEventListener("click", closeDrawer);
+  $$(".tree-link").forEach(function(link){ link.addEventListener("click", closeDrawer); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") closeDrawer(); });
+
+  /* 底部栏跳转 */
+  $$("[data-nav]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = $(btn.getAttribute("data-nav"));
+      if (target) target.scrollIntoView({behavior:"smooth", block:"start"});
+    });
+  });
+
+  /* 数据库：筛选 / 排序 / 看板 */
+  var tbody = $("#dbBody"), dbCount = $("#dbCount"), dbFilter = $("#dbFilter");
+  var boardView = $("#boardView"), tableView = $("#tableView");
+  var rows = $$("tr", tbody);
+
+  function rowText(row, idx){ return row.children[idx].textContent.trim(); }
+  function applyFilter(){
+    var q = dbFilter.value.trim();
+    var shown = 0;
+    rows.forEach(function(row){
+      var hit = !q || row.textContent.indexOf(q) !== -1;
+      row.style.display = hit ? "" : "none";
+      if (hit) shown++;
+    });
+    dbCount.textContent = "显示 " + shown + " / " + rows.length + " 条";
+    renderBoard();
+    updateHint();
+  }
+  dbFilter.addEventListener("input", applyFilter);
+
+  var sortState = { idx: -1, dir: 1 };
+  $$("#dbTable th button[data-sort]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var idx = Number(btn.getAttribute("data-sort"));
+      var numeric = btn.getAttribute("data-type") === "num";
+      sortState.dir = (sortState.idx === idx) ? -sortState.dir : 1;
+      sortState.idx = idx;
+      $$("#dbTable th").forEach(function(th){ th.removeAttribute("aria-sort"); });
+      btn.parentElement.setAttribute("aria-sort", sortState.dir === 1 ? "ascending" : "descending");
+      rows.sort(function(a, b){
+        var va = rowText(a, idx), vb = rowText(b, idx);
+        if (numeric) return (parseFloat(va.replace(/[^0-9.]/g,"")) - parseFloat(vb.replace(/[^0-9.]/g,""))) * sortState.dir;
+        return va.localeCompare(vb, "zh-CN") * sortState.dir;
+      });
+      rows.forEach(function(row){ tbody.appendChild(row); });
+      renderBoard();
+    });
+  });
+
+  var STATUS = [
+    { name:"主力", tag:"tag-green" },
+    { name:"备用", tag:"tag-yellow" },
+    { name:"待复核", tag:"tag-red" },
+    { name:"已停用", tag:"tag-gray" }
+  ];
+  function renderBoard(){
+    boardView.innerHTML = "";
+    STATUS.forEach(function(st){
+      var col = document.createElement("div");
+      col.className = "board-col";
+      var inCol = rows.filter(function(r){
+        return r.style.display !== "none" && rowText(r, 4) === st.name;
+      });
+      var h = document.createElement("h4");
+      h.innerHTML = '<span class="tag ' + st.tag + '">' + st.name + '</span><span>' + inCol.length + ' 条</span>';
+      col.appendChild(h);
+      if (!inCol.length) {
+        var empty = document.createElement("p");
+        empty.className = "board-empty";
+        empty.textContent = "暂无方案";
+        col.appendChild(empty);
+      }
+      inCol.forEach(function(r){
+        var card = document.createElement("div");
+        card.className = "board-card";
+        var title = document.createElement("div");
+        title.className = "bc-title";
+        title.textContent = rowText(r, 0);
+        var meta = document.createElement("div");
+        meta.className = "bc-meta";
+        meta.textContent = rowText(r, 1) + " · " + rowText(r, 2) + "/月 · " + rowText(r, 5);
+        card.appendChild(title); card.appendChild(meta);
+        col.appendChild(card);
+      });
+      boardView.appendChild(col);
+    });
+  }
+  var viewTable = $("#viewTable"), viewBoard = $("#viewBoard");
+  function setView(board){
+    viewTable.setAttribute("aria-pressed", String(!board));
+    viewBoard.setAttribute("aria-pressed", String(board));
+    tableView.style.display = board ? "none" : "";
+    boardView.classList.toggle("on", board);
+    if (board) renderBoard(); else updateHint();
+  }
+  viewTable.addEventListener("click", function(){ setView(false); });
+  viewBoard.addEventListener("click", function(){ setView(true); });
+
+  /* 横滚提示：仅在真的溢出时显示 */
+  var tblWrap = $("#tblWrap"), tblHint = $("#tblHint");
+  var tblScroll = $("#tblScroll"), tblThumb = $("#tblThumb");
+  function syncThumb(){
+    var max = tblWrap.scrollWidth - tblWrap.clientWidth;
+    if (max <= 4 || window.innerWidth <= 640) { tblScroll.hidden = true; return; }
+    tblScroll.hidden = false;
+    var trackW = tblScroll.clientWidth;
+    var thumbW = Math.max(56, Math.round(trackW * tblWrap.clientWidth / tblWrap.scrollWidth));
+    var left = Math.round((trackW - thumbW) * tblWrap.scrollLeft / max);
+    tblThumb.style.width = thumbW + "px";
+    tblThumb.style.left = left + "px";
+    tblThumb.setAttribute("aria-valuenow", String(Math.round(tblWrap.scrollLeft / max * 100)));
+  }
+  function updateHint(){
+    if (window.innerWidth <= 640) { tblHint.hidden = true; syncThumb(); return; }
+    tblHint.hidden = !(tblWrap.scrollWidth > tblWrap.clientWidth + 4);
+    syncThumb();
+  }
+  window.addEventListener("resize", updateHint);
+  tblWrap.addEventListener("scroll", syncThumb, {passive:true});
+  (function(){
+    var dragging = false, startX = 0, startLeft = 0;
+    tblThumb.addEventListener("pointerdown", function(e){
+      dragging = true; startX = e.clientX; startLeft = tblWrap.scrollLeft;
+      tblThumb.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    tblThumb.addEventListener("pointermove", function(e){
+      if (!dragging) return;
+      var max = tblWrap.scrollWidth - tblWrap.clientWidth;
+      var trackW = tblScroll.clientWidth, thumbW = tblThumb.offsetWidth;
+      tblWrap.scrollLeft = startLeft + (e.clientX - startX) * max / Math.max(1, trackW - thumbW);
+    });
+    ["pointerup","pointercancel"].forEach(function(ev){
+      tblThumb.addEventListener(ev, function(){ dragging = false; });
+    });
+    tblScroll.addEventListener("pointerdown", function(e){
+      if (e.target === tblThumb) return;
+      var rect = tblScroll.getBoundingClientRect();
+      var ratio = (e.clientX - rect.left) / rect.width;
+      tblWrap.scrollLeft = ratio * (tblWrap.scrollWidth - tblWrap.clientWidth);
+    });
+    tblThumb.addEventListener("keydown", function(e){
+      var step = 160;
+      if (e.key === "ArrowRight") { tblWrap.scrollLeft += step; e.preventDefault(); }
+      if (e.key === "ArrowLeft") { tblWrap.scrollLeft -= step; e.preventDefault(); }
+    });
+  })();
+
+  /* 长文本气泡：截断时悬停 / 聚焦 / 点按显示全文 */
+  var bubble = $("#bubble");
+  function showBubble(cell){
+    var inner = $(".cell", cell);
+    if (!inner || inner.scrollWidth <= inner.clientWidth + 2) { hideBubble(); return; }
+    bubble.textContent = inner.textContent.trim();
+    bubble.hidden = false;
+    var r = cell.getBoundingClientRect();
+    var bw = bubble.offsetWidth, bh = bubble.offsetHeight;
+    var left = Math.min(Math.max(16, r.left), window.innerWidth - bw - 16);
+    var top = r.top - bh - 10;
+    if (top < 66) top = r.bottom + 10;
+    bubble.style.left = left + "px";
+    bubble.style.top = top + "px";
+  }
+  function hideBubble(){ bubble.hidden = true; }
+  $$("td.ell").forEach(function(cell){
+    cell.addEventListener("mouseenter", function(){ showBubble(cell); });
+    cell.addEventListener("mouseleave", hideBubble);
+    cell.addEventListener("focus", function(){ showBubble(cell); });
+    cell.addEventListener("blur", hideBubble);
+    cell.addEventListener("click", function(){ showBubble(cell); });
+  });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") hideBubble(); });
+  tblWrap.addEventListener("scroll", hideBubble, {passive:true});
+
+  /* 代码复制 */
+  var copyBtn = $("#copyBtn"), copyLabel = $("#copyLabel");
+  copyBtn.addEventListener("click", function(){
+    var code = $("#codeBlock").innerText;
+    function done(){
+      copyLabel.textContent = "已复制";
+      setTimeout(function(){ copyLabel.textContent = "复制代码"; }, 1800);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done, function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement("textarea");
+      ta.value = code;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); } catch(e){}
+      document.body.removeChild(ta);
+      done();
+    }
+  });
+
+  /* 待办计数（含斜杠菜单插入的待办） */
+  function updateTodos(){
+    var boxes = $$(".todo input[type=checkbox]");
+    var done = boxes.filter(function(b){ return b.checked; }).length;
+    $("#todoCount").textContent = "已完成 " + done + " / " + boxes.length;
+    $("#todoBar").style.width = (boxes.length ? Math.round(done / boxes.length * 100) : 0) + "%";
+  }
+  document.addEventListener("change", function(e){
+    if (e.target.matches && e.target.matches(".todo input[type=checkbox]")) updateTodos();
+  });
+  updateTodos();
+
+  /* 斜杠菜单 */
+  var plusBtn = $("#plusBtn"), slashMenu = $("#slashMenu"), insertEdit = $("#insertEdit");
+  var slashItems = $$(".slash-item", slashMenu);
+  var selIdx = 0;
+  function openMenu(){
+    slashMenu.hidden = false;
+    plusBtn.setAttribute("aria-expanded", "true");
+    selIdx = 0; paintSel();
+  }
+  function closeMenu(){
+    slashMenu.hidden = true;
+    plusBtn.setAttribute("aria-expanded", "false");
+  }
+  function paintSel(){
+    slashItems.forEach(function(item, i){ item.classList.toggle("sel", i === selIdx); });
+  }
+  plusBtn.addEventListener("click", function(){
+    if (slashMenu.hidden) openMenu(); else closeMenu();
+  });
+  insertEdit.addEventListener("input", function(){
+    var text = insertEdit.textContent;
+    if (text.slice(-1) === "/") openMenu();
+    else if (!slashMenu.hidden && text.indexOf("/") === -1) closeMenu();
+  });
+  insertEdit.addEventListener("keydown", function(e){
+    if (slashMenu.hidden) return;
+    if (e.key === "ArrowDown") { e.preventDefault(); selIdx = (selIdx + 1) % slashItems.length; paintSel(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); selIdx = (selIdx - 1 + slashItems.length) % slashItems.length; paintSel(); }
+    else if (e.key === "Enter") { e.preventDefault(); chooseBlock(slashItems[selIdx].getAttribute("data-block")); }
+    else if (e.key === "Escape") { closeMenu(); }
+  });
+  document.addEventListener("click", function(e){
+    if (!slashMenu.hidden && !slashMenu.contains(e.target) && e.target !== plusBtn && !plusBtn.contains(e.target)) closeMenu();
+  });
+  slashItems.forEach(function(item){
+    item.addEventListener("click", function(){ chooseBlock(item.getAttribute("data-block")); });
+  });
+
+  function chooseBlock(type){
+    closeMenu();
+    insertEdit.textContent = insertEdit.textContent.replace(/\/$/, "");
+    var wrap = $("#inserted");
+    var el;
+    if (type === "heading") {
+      el = document.createElement("h3");
+      el.className = "inserted-block";
+      el.contentEditable = "true";
+      el.setAttribute("data-ph", "输入小节标题…");
+    } else if (type === "todo") {
+      el = document.createElement("ul");
+      el.className = "todo-list inserted-block";
+      el.innerHTML = '<li class="todo"><label><input type="checkbox"><span class="todo-text" contenteditable="true" data-ph="待办内容…">新的待办事项</span><span class="todo-due">待定</span></label></li>';
+    } else if (type === "quote") {
+      el = document.createElement("blockquote");
+      el.className = "inserted-block";
+      el.contentEditable = "true";
+      el.setAttribute("data-ph", "输入引用原文…");
+    } else if (type === "callout") {
+      el = document.createElement("div");
+      el.className = "callout inserted-block";
+      el.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg><p contenteditable="true" data-ph="输入提示内容…">重要提醒写在这里。</p>';
+    } else {
+      el = document.createElement("p");
+      el.className = "inserted-block";
+      el.contentEditable = "true";
+      el.setAttribute("data-ph", "开始写…");
+    }
+    wrap.appendChild(el);
+    updateTodos();
+    var focusTarget = el.querySelector("[contenteditable]") || el;
+    focusTarget.focus();
+    if (document.createRange && window.getSelection) {
+      var range = document.createRange();
+      range.selectNodeContents(focusTarget);
+      range.collapse(false);
+      var sel = window.getSelection();
+      sel.removeAllRanges(); sel.addRange(range);
+    }
+  }
+
+  renderBoard();
+  updateHint();
+})();
+</script>
+</body>
+</html>

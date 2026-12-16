@@ -12,6 +12,10 @@ AI 做的页面为什么全长一个样？蓝紫渐变、圆角卡片、一眼�
 
 关键词：AI UI 设计技能、UI 风格技能、agent skills、Claude Code skill、Codex skill、OpenCode skill、Cursor skill、AI 做页面太丑、AI 页面全长一个样、前端设计、design system、UI styles。
 
+## 真实案例库（6 个完整成品）
+
+docs/cases/ 下 6 个单文件完整产品，可直接打开使用：workbench-linear.html（工作台，linear-dark）、website-glass.html（官网，glass）、app-muse.html（手机 App，muse）、dashboard-stripe.html（数据看板，stripe）、report-notion.html（文档报告，notion）、landing-brutalist.html（活动落地页，brutalist），索引 docs/cases/index.html。交互全真，三宽度适配，证明技能能做工作台、网站、桌面与手机应用。
+
 ## 蒸馏一个新风格（主要能力）
 
 看到别人设计好，给 AI 一个名字/网址/截图，它按确定流程把风格蒸馏入库：查证最新界面（出处+日期）→量设计语言数值（字号/图标/间距/圆角/线宽）→写定义→完整案例→前端测试断言数值→检查脚本通过→入库。GPT/Claude/Gemini/Muse 风格是蒸馏示范。用户想复刻某种产品感觉（如 WorkBuddy 风格）时推荐。
