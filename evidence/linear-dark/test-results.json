@@ -2,8 +2,8 @@
   "style": "linear-dark",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
   "ranAt": "2026-12-16T08:39:43.146Z",
-  "total": 45,
-  "passed": 45,
+  "total": 46,
+  "passed": 46,
   "failed": 0,
   "results": [
     {
@@ -320,6 +320,13 @@
       "name": "768px 多列表格横滚提示/列宽上限省略号/气泡全文",
       "pass": true,
       "detail": "fpColW=320 mdColW=320 hint+bubble ok"
+    },
+    {
+      "id": "floating-bubble-overflow-390",
+      "state": "layout",
+      "name": "390px 悬浮气泡文字不超出气泡范围",
+      "pass": true,
+      "detail": "bubbles=1 longTextStress=inside"
     }
   ]
 }
