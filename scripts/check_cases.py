@@ -60,6 +60,11 @@ def main():
         ext = re.findall(r'(?:src|href)="https?://[^"]+"', html)
         if ext:
             fail(f"{slug}: external dependencies {ext[:3]}")
+        if slug == "app-muse":
+            # 顶部悬浮名牌气泡:390下左右按钮挤压,文字必须省略号收口不许溢出气泡
+            for marker in ("max-width:calc(100% - 168px)", "text-overflow:ellipsis"):
+                if marker not in html:
+                    fail(f"app-muse: top identity bubble missing {marker}")
         if slug != "app-muse" and "<table" in html:
             if "data-label" not in html:
                 fail(f"{slug}: table without phone-card data-labels")

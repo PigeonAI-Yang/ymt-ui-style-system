@@ -106,7 +106,7 @@ node run.mjs --style <style>   # 退出码 0 = 全部用例通过
 元素（signature_check/components/layout）；SVG 图标（icons）；字体真加载
 （typography）；材质 backdrop-filter（material）；清单/搜索/无结果/窗口
 按钮/复制到剪贴板（components）；悬停+键盘聚焦、弹簧/选中蓝底动画过程逐帧采样（真实切换章节+rAF采样transform，多个中间位置含过冲/回落、单调趋近、终态对齐，原始采样存 spring-samples.json；动画过程可自动化，不得列为可豁免未验项，不得用终态冒充过程，motion）；脚本对比度
-审计 ≥4.5:1（contrast_audit）；表格护栏 table-layout-1180/768/390（竖字单排判失败、文本列<72px失败、数据行高>96px失败、输入框/按钮遮挡失败、手机带标签卡片且第一行数据可见）+table-icons-cross-tier（表格图标跨档消失失败）+mobile-top-bottom-bar（手机侧边栏变顶部栏+底部栏），全部29种强制。每风格专属选择器在 `tests/styles/<style>.json`，
+审计 ≥4.5:1（contrast_audit）；表格护栏 table-layout-1180/768/390（竖字单排判失败、文本列<72px失败、数据行高>96px失败、输入框/按钮遮挡失败、手机带标签卡片且第一行数据可见）+table-icons-cross-tier（表格图标跨档消失失败）+mobile-top-bottom-bar（手机侧边栏变顶部栏+底部栏）+floating-bubble-overflow-390（悬浮气泡长文字不超出气泡，29种强制），全部29种强制。每风格专属选择器在 `tests/styles/<style>.json`，
 通用用例复用；没有配置的风格测不了，也就过不了门。
 
 失败用例指出回退的归属状态，经 fix_loop 修页面后重跑；不许改测试迁就

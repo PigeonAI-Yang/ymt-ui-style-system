@@ -156,7 +156,7 @@ grandfathering. Rules for any table in any style:
   ≥3 lines), text columns <72px, data rows >96px, and inputs/buttons
   occluded at their centre; `md-table-layout-1180/768/390` measure the
   MD document pane itself (wrapper, floors, vertical text, first row,
-  labels); `table-overflow-768` injects a 14-column table into case + MD
+  labels); `floating-bubble-overflow-390` fails when floating bubble/nameplate/identity/toast/tooltip/popover text (long-text stressed, shared probe included so all 29 styles are measured) extends outside its bubble or the case at 390 — wrap or ellipsis-clip inside, never overflow the pill (2026-12-17 Muse top nameplate); `table-overflow-768` injects a 14-column table into case + MD
   pane and fails without scroll hint, 320px cap, ellipsis title and
   click bubble; `table-icons-cross-tier` fails when table
   icons vanish at smaller tiers. Checker requires these passing plus

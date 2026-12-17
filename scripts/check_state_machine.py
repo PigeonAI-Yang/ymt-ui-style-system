@@ -690,7 +690,8 @@ def check(style, evidence_path, ci=False):
                          "table-layout-390", "table-icons-cross-tier",
                          "mobile-top-bottom-bar", "md-table-layout-1180",
                          "md-table-layout-768", "md-table-layout-390",
-                         "table-overflow-768"):
+                         "table-overflow-768",
+                         "floating-bubble-overflow-390"):
                 if need not in ids3:
                     gate.fail("layout", f"test results lack passing {need} "
                               "(vertical-text/column-floor/row-height/"

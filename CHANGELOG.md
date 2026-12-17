@@ -2,6 +2,8 @@
 
 ## 未发布
 
+- 修复 Muse 手机 App 案例顶部悬浮名牌气泡文字超出范围：390 下名牌限宽、左右按钮不挤压、长文字省略号收口；check_cases 护栏新增该检查；护栏补全：新增 `floating-bubble-overflow-390`（悬浮气泡/名牌/身份牌/toast/tooltip/popover 长文字压力下文字超出气泡自动判失败，共享探针保证 29 种都真量到，checker 强制，故意去掉省略号验证能拦）。
+
 - 受欢迎度提升：新增一键体验页 `docs/index.html`（选风格生成一句话提示词、案例入口、30 秒安装、分享，手机顶部/底部栏）；README 中英文第一屏加体验/案例/安装/分享导航，案例库后加「30 秒安装」通用话术与分享入口，FAQ 加 vibe coding/不用装先看；llms.txt 加一键体验/分享/vibe coding 关键词；新增 `scripts/check_growth.py` 护栏进 CI（体验页齐全自包含、首屏导航、安装/分享入口、README 相对链接不断）。
 
 - 真实案例库：6 个完整成品（工作台 Linear / 官网玻璃 / 手机 App Muse / 数据看板 Stripe / 文档报告 Notion / 活动落地页粗野），单文件可直接打开，交互全真，三宽度目检；README 中英文第一屏加案例库总览与入口，新增 check_cases.py 护栏进 CI。

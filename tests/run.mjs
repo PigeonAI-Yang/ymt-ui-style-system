@@ -315,6 +315,53 @@ await check('table-overflow-768', 'layout', '768px 多列表格横滚提示/列�
   } finally { await ctx.close(); }
 });
 
+// Floating bubbles (nameplate/identity/toast/tooltip/popover/message bubble):
+// text must stay inside the bubble at phone width, even with long text.
+// 2026-12-17: Muse top nameplate text overflowed its pill, squeezed by the
+// side buttons; overflow checks missed it because the pill itself fit.
+await check('floating-bubble-overflow-390', 'layout', '390px 悬浮气泡文字不超出气泡范围', async () => {
+  const { ctx, page } = await openCase(390);
+  try {
+    const m = await page.evaluate(() => {
+      const fp = document.querySelector('#fpWrapPage .fp');
+      const fpR = fp.getBoundingClientRect();
+      const visible = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        return r.width > 0 && r.height > 0 && cs.display !== 'none' && cs.visibility !== 'hidden'; };
+      const sel = '[class*="bubble"],[class*="nameplate"],[class*="identity"],[class*="toast"],[class*="tooltip"],[class*="popover"]';
+      // Shared floating-bubble probe so every style is really measured,
+      // even styles whose case has no bubble of its own.
+      const probe = document.createElement('div');
+      probe.className = 'cell-bubble';
+      probe.textContent = 'Finch · AI 省钱助手完整名称不能超出悬浮气泡范围外面去';
+      probe.style.cssText = 'position:fixed;top:8px;left:50%;transform:translateX(-50%)';
+      document.body.appendChild(probe);
+      const els = [...fp.querySelectorAll(sel), probe].filter(visible);
+      // Stress: long text in leaf bubbles must wrap or ellipsis-clip inside.
+      for (const e of els) if (!e.children.length && e.innerText.trim())
+        e.textContent = 'Finch · AI 省钱助手完整名称不能超出悬浮气泡范围外面去';
+      const bad = [];
+      for (const e of els) {
+        if (!visible(e)) continue;
+        const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+        const clipped = cs.overflowX === 'hidden' || cs.overflow === 'hidden';
+        if (r.right > Math.max(fpR.right, innerWidth) + 2 || r.left < Math.min(fpR.left, 0) - 2)
+          bad.push(`bubble outside case ${String(e.className).slice(0,40)} right=${Math.round(r.right)} fpRight=${Math.round(fpR.right)}`);
+        if (clipped || e.children.length) continue;
+        const range = document.createRange(); range.selectNodeContents(e);
+        for (const tr of range.getClientRects()) {
+          if (tr.width && (tr.right > r.right + 2 || tr.left < r.left - 2 || tr.bottom > r.bottom + 2)) {
+            bad.push(`text outside bubble ${String(e.className).slice(0,40)} textRight=${Math.round(tr.right)} bubbleRight=${Math.round(r.right)}`);
+            break;
+          }
+        }
+      }
+      return { bubbles: els.length, bad: bad.slice(0, 6) };
+    });
+    assert(m.bad.length === 0, `floating bubble text overflow: ${m.bad.join(' | ')}`);
+    return `bubbles=${m.bubbles} longTextStress=inside`;
+  } finally { await ctx.close(); }
+});
+
 // Mobile navigation: sidebar becomes top bar + bottom bar (390 only).
 await check('mobile-top-bottom-bar', 'layout', '手机侧边栏变顶部栏+底部栏', async () => {
   const { ctx, page } = await openCase(390);
