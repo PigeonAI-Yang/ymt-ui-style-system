@@ -1,23 +1,23 @@
 {
   "style": "macos",
-  "screenshotHash": "f711e7b8d744dd88",
+  "screenshotHash": "1077c9e3811e7eda",
   "motion": [
     {
       "name": "侧边栏选中蓝底弹簧滑动",
-      "durationMs": 316,
-      "intermediates": 4
+      "durationMs": 343,
+      "intermediates": 5
     },
     {
       "name": "工具栏搜索聚焦",
-      "durationMs": 140,
-      "intermediates": 4
+      "durationMs": 152,
+      "intermediates": 5
     },
     {
       "name": "清单勾选进度条",
-      "durationMs": 374,
+      "durationMs": 369,
       "intermediates": 7
     }
   ],
-  "updatedAt": "2026-12-16T07:19:50.628Z",
+  "updatedAt": "2026-12-17T06:27:56.633Z",
   "reason": "explicit --update-baseline"
 }

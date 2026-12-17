@@ -1,12 +1,12 @@
 {
   "style": "macos",
-  "ranAt": "2026-12-16T07:19:18.560Z",
+  "ranAt": "2026-12-17T06:27:24.159Z",
   "summary": {
     "axis": "ty",
     "start": 54,
     "end": 318,
     "travel": 264,
-    "sampleCount": 16,
+    "sampleCount": 17,
     "distinctIntermediates": 4,
     "monotonicToPeak": true,
     "overshoot": 10.77,
@@ -22,47 +22,55 @@
   },
   "samples": [
     {
-      "t": 16,
+      "t": 4,
       "tx": 12,
       "ty": 54,
       "left": 53,
-      "top": 373.75,
+      "top": 349,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 27,
+      "t": 20,
       "tx": 12,
       "ty": 54,
       "left": 53,
-      "top": 373.75,
+      "top": 349,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 43,
+      "t": 37,
       "tx": 12,
       "ty": 54,
       "left": 53,
-      "top": 373.75,
+      "top": 349,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 138,
+      "t": 54,
       "tx": 12,
-      "ty": 233.76,
+      "ty": 54,
       "left": 53,
-      "top": 553.51,
+      "top": 349,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 213,
+      "t": 135,
       "tx": 12,
-      "ty": 317.93,
+      "ty": 203.84,
       "left": 53,
-      "top": 567.68,
+      "top": 498.84,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 281,
+      "t": 211,
+      "tx": 12,
+      "ty": 309.44,
+      "left": 53,
+      "top": 533.44,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 292,
       "tx": 12,
       "ty": 328.77,
       "left": 53,
@@ -70,31 +78,23 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 351,
+      "t": 373,
       "tx": 12,
-      "ty": 325.26,
+      "ty": 323.96,
       "left": 53,
-      "top": 422.26,
+      "top": 420.96,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 428,
+      "t": 472,
       "tx": 12,
-      "ty": 319.61,
+      "ty": 318.41,
       "left": 53,
-      "top": 416.61,
+      "top": 415.41,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 555,
-      "tx": 12,
-      "ty": 318,
-      "left": 53,
-      "top": 415,
-      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
-    },
-    {
-      "t": 647,
+      "t": 578,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -102,7 +102,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 735,
+      "t": 678,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -110,7 +110,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 824,
+      "t": 762,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -118,7 +118,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 892,
+      "t": 833,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -126,7 +126,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 963,
+      "t": 906,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -134,7 +134,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1035,
+      "t": 983,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -142,7 +142,15 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1108,
+      "t": 1058,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1132,
       "tx": 12,
       "ty": 318,
       "left": 53,

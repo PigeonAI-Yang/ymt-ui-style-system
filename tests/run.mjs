@@ -362,6 +362,120 @@ await check('floating-bubble-overflow-390', 'layout', '390px 悬浮气泡文字�
   } finally { await ctx.close(); }
 });
 
+
+// ---------- text restraint (2026-12-17, all styles) ----------
+// Yang: originals carry meaning by icons/interaction/habit, not by
+// paragraphs explaining every function; our cases piled text and the
+// cognitive load proved distillation missed the original's text
+// density. Measure the case first screen (desktop 800px / phone 700px
+// from the case top) against this style's own text_restraint budget
+// in styles/<style>.yaml: visible chars, long explanation blocks
+// (>60 chars), over-long labels, meta-explanation phrases, whitespace
+// floor. 2026-12-17 measurement of all 29 cases: desktop 182-325
+// chars, phone 76-152, zero >60-char blocks, labels mostly <=8.
+// One over-long label is tolerated (a single compound control name)
+// but reported in the detail; a second one, or any label over 28
+// chars, fails. aria-labels are not visible copy and not counted.
+function textRestraintBudget() {
+  const yamlPath = path.join(skillRoot, 'styles', `${style}.yaml`);
+  const text = fs.readFileSync(yamlPath, 'utf8');
+  const grab = (re, what) => {
+    const m = text.match(re);
+    assert(m, `styles/${style}.yaml text_restraint missing ${what}`);
+    return m.slice(1).map(Number);
+  };
+  const [budget1180, budget390] = grab(/桌面1180≤(\d+)字,手机390≤(\d+)字/, 'first-screen budget');
+  const [labelLimit] = grab(/标签\/按钮≤(\d+)字/, 'label limit');
+  const [longBlockMax] = grab(/长说明块≤(\d+)块/, 'long-block allowance');
+  const [ws1180, ws390] = grab(/桌面留白≥(\d+)%,手机留白≥(\d+)%/, 'whitespace floor');
+  return { budget1180, budget390, labelLimit, longBlockMax, ws1180, ws390 };
+}
+async function textRestraintMeasure(page, firstScreenH) {
+  return page.evaluate(H => {
+    const fp = document.querySelector('#fpWrapPage .fp');
+    const fr = fp.getBoundingClientRect();
+    const top = fr.top, bottom = top + H;
+    const vis = e => { const r = e.getBoundingClientRect(), cs = getComputedStyle(e);
+      return r.width > 0 && r.height > 0 && cs.display !== 'none' &&
+        cs.visibility !== 'hidden' && Number(cs.opacity) > 0; };
+    const inFirst = r => r.bottom > top + 1 && r.top < bottom - 1;
+    let chars = 0, textArea = 0;
+    const walker = document.createTreeWalker(fp, NodeFilter.SHOW_TEXT);
+    let n;
+    while (n = walker.nextNode()) {
+      const t = n.textContent.replace(/\s+/g, '');
+      if (!t) continue;
+      const el = n.parentElement;
+      if (!el || !vis(el)) continue;
+      const range = document.createRange(); range.selectNodeContents(n);
+      const all = [...range.getClientRects()].filter(r => r.width > 0);
+      const inside = all.filter(inFirst);
+      if (!inside.length) continue;
+      chars += Math.round(t.length * inside.length / Math.max(all.length, 1));
+      for (const r of inside) textArea += r.width * r.height;
+    }
+    const blocks = [];
+    for (const e of fp.querySelectorAll('p,li,h1,h2,h3,h4,td,th,blockquote,figcaption,div,span,a,button,label')) {
+      if (e.children.length && !/^(P|LI|H1|H2|H3|H4|TD|TH|BLOCKQUOTE|FIGCAPTION)$/.test(e.tagName)) continue;
+      const host = e.closest('p,li,td,th,blockquote');
+      if (host && e !== host) continue;
+      if (!vis(e) || !inFirst(e.getBoundingClientRect())) continue;
+      const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
+      if (t) blocks.push(t);
+    }
+    const longBlocks = blocks.filter(t => t.replace(/\s/g, '').length > 60);
+    const labels = [];
+    for (const e of fp.querySelectorAll('button,a,[class*="pill"],[class*="badge"],[class*="chip"],[class*="tag"],label')) {
+      if ([...e.children].some(c => c.tagName !== 'svg' && c.tagName !== 'SVG')) continue;
+      if (!vis(e) || !inFirst(e.getBoundingClientRect())) continue;
+      const t = (e.innerText || '').replace(/\s+/g, ' ').trim();
+      if (t) labels.push(t);
+    }
+    const metaRes = [
+      /点击.{0,8}(查看|打开|切换|进入|展开|收起|关闭|选择|跳转)/,
+      /(点|按)(这里|此处|下面|上方|下方|按钮).{0,8}(查看|打开|切换|进入|展开)/,
+      /通过点击/, /使用说明|操作说明|功能介绍|使用方法|操作指南|如何使用|使用教程/,
+      /(本页面|这个页面|此页面|本界面|这个界面|本案例|这个案例|本页).{0,14}(展示|演示|介绍|说明|用于|可以|支持)/,
+      /在这里(你)?可以/, /支持.{0,12}功能/,
+      /(鼠标)?悬停.{0,6}(查看|显示|展开)|长按.{0,6}(查看|打开)/,
+      /click (here )?to (view|open|see|switch)/i, /hover to (view|see|reveal)/i,
+      /this (page|case|demo) (shows|demonstrates|is)/i, /how to use/i,
+    ];
+    const meta = blocks.filter(t => metaRes.some(re => re.test(t)));
+    return { chars, blocks: blocks.length,
+      longBlocks: longBlocks.map(t => t.slice(0, 40)),
+      labels: labels.map(t => ({ t: t.slice(0, 32), len: t.replace(/\s/g, '').length }))
+        .sort((a, b) => b.len - a.len),
+      meta: meta.map(t => t.slice(0, 40)),
+      whitespace: Math.round((1 - textArea / (fr.width * H)) * 1000) / 10 };
+  }, firstScreenH);
+}
+for (const [w, h] of [[1180, 800], [390, 700]]) {
+  await check(`text-restraint-${w}`, 'layout', `${w}px 首屏文字克制: 字数预算/长说明块/超长标签/元解释/留白`, async () => {
+    const b = textRestraintBudget();
+    const budget = w === 1180 ? b.budget1180 : b.budget390;
+    const wsFloor = w === 1180 ? b.ws1180 : b.ws390;
+    const { ctx, page } = await openCase(w);
+    try {
+      const m = await textRestraintMeasure(page, h);
+      const overLabels = m.labels.filter(l => l.len > b.labelLimit);
+      const maxLabel = m.labels[0]?.len || 0;
+      assert(m.chars <= budget,
+        `first-screen chars=${m.chars} > budget ${budget} (text piled up; cut copy, let icons/interaction carry it)`);
+      assert(m.longBlocks.length <= b.longBlockMax,
+        `long explanation blocks (>60 chars)=${m.longBlocks.length} > ${b.longBlockMax}: ${m.longBlocks.join(' | ')}`);
+      assert(m.meta.length === 0,
+        `meta-explanation in first screen: ${m.meta.join(' | ')} (explain by icon/affordance, not words)`);
+      assert(overLabels.length <= 1 && maxLabel <= 28,
+        `over-long labels (>${b.labelLimit} chars)=${overLabels.length} max=${maxLabel}: ${overLabels.map(l => l.t).join(' | ')}`);
+      assert(m.whitespace >= wsFloor,
+        `whitespace=${m.whitespace}% < floor ${wsFloor}% (first screen too dense)`);
+      return `chars=${m.chars}/${budget} longBlocks=${m.longBlocks.length}/${b.longBlockMax} ` +
+        `maxLabel=${maxLabel}/${b.labelLimit} overLabels=${overLabels.length} meta=0 whitespace=${m.whitespace}%>=${wsFloor}%`;
+    } finally { await ctx.close(); }
+  });
+}
+
 // Mobile navigation: sidebar becomes top bar + bottom bar (390 only).
 await check('mobile-top-bottom-bar', 'layout', '手机侧边栏变顶部栏+底部栏', async () => {
   const { ctx, page } = await openCase(390);

@@ -144,13 +144,19 @@ def resolve_path(raw, evidence_dir):
 class Gate:
     def __init__(self, ci=False):
         self.failures = []
+        self.warnings = []
         self.ci = ci
         self.skipped_images = 0
 
     def fail(self, state, message):
         self.failures.append((state, message))
 
+    def warn(self, state, message):
+        self.warnings.append((state, message))
+
     def report(self, style):
+        for state, message in self.warnings:
+            print(f"  WARNING [{state}] {message}")
         if not self.failures:
             print(f"PASS: style={style} states={len(STATES)}/{len(STATES)} "
                   f"widths={WIDTHS} contrast failing_groups=0")
@@ -448,6 +454,19 @@ def check(style, evidence_path, ci=False):
                     if len(samples) < 4 and "缺口" not in mt:
                         gate.fail("reference", "samples <4 without named "
                                   "缺口: thresholds unmet, do not distil")
+            # Text-density distillation (2026-12-17): measurement must
+            # record the original's first-screen chars / label lengths
+            # / explanation lines / icon:text ratio / whitespace share.
+            meas_td = str(rev.get("measurement") or "")
+            for kw in ("首屏可见字数", "说明行数", "图标:文字", "留白占比"):
+                if kw not in meas_td:
+                    gate.fail("reference", "measurement must record text "
+                              f"density of the original ({kw} missing): "
+                              "first-screen chars, label lengths, "
+                              "explanation lines, icon:text ratio, "
+                              "whitespace share; a style that explains "
+                              "itself in words failed distillation")
+                    break
             if "线宽" not in str(rev.get("measurement") or ""):
                 gate.fail("reference", "measurement must record icon "
                           "线宽+尺寸+图标文字比例 measured on samples; "
@@ -696,6 +715,107 @@ def check(style, evidence_path, ci=False):
                     gate.fail("layout", f"test results lack passing {need} "
                               "(vertical-text/column-floor/row-height/"
                               "occlusion guardrail not proven)")
+        except Exception:
+            pass
+    # Text-restraint guardrail (2026-12-17, Yang): originals carry
+    # meaning by icons/interaction/habit, not explanatory text. Every
+    # style definition must carry a differentiated text_restraint
+    # budget (all 29, no grandfathering for the field), and fresh
+    # frontend test results must contain passing text-restraint-1180/
+    # 390 cases measured against that budget.
+    #
+    # TRANSITION RULE for old evidence (written, not silent): test
+    # results recorded before 2026-12-17 predate the text-restraint
+    # cases, so they cannot contain the new ids. Such evidence passes
+    # with a printed WARNING naming the gap — it is NOT treated as
+    # measured. Any test run on/after 2026-12-17 (ranAt in
+    # test-results.json) missing either id FAILS. Styles are brought
+    # under the new cases by re-running tests/run.mjs for that style
+    # (chatgpt/muse/macos re-run 2026-12-17); the remaining styles'
+    # next re-run must include them, and their WARNINGs stay visible
+    # in checker/CI output until then.
+    spec_tr = load_yaml(SKILL_ROOT / "styles" / f"{style}.yaml") or {}
+    tr = spec_tr.get("text_restraint")
+    tr_text = as_text(tr)
+    if not isinstance(tr, dict) or not tr_text.strip():
+        gate.fail("layout", "text_restraint missing: every style must "
+                  "define its text-density budget (profile/first-screen "
+                  "chars/label+card limits/explanation limit/icon-over-"
+                  "text/whitespace floor), differentiated by the "
+                  "original's character")
+    else:
+        for kw, label in (("首屏", "first-screen budget"),
+                          ("桌面1180", "desktop budget"),
+                          ("手机390", "phone budget"),
+                          ("标签/按钮", "label/button limit"),
+                          ("卡片描述", "card description limit"),
+                          ("说明段", "explanation limit"),
+                          ("长说明块", "long-block allowance"),
+                          ("元解释", "meta-explanation ban"),
+                          ("图标代替文字", "icon-over-text rule"),
+                          ("留白", "whitespace floor"),
+                          ("text-restraint-1180", "guardrail test id")):
+            if kw not in tr_text:
+                gate.fail("layout", f"text_restraint missing {label} ({kw})")
+        m = re.search(r"桌面1180≤(\d+)字,手机390≤(\d+)字", tr_text)
+        if not m:
+            gate.fail("layout", "text_restraint first_screen_budget not "
+                      "parseable as 桌面1180≤N字,手机390≤N字 (tests "
+                      "measure against these numbers)")
+        elif not (200 <= int(m.group(1)) <= 450
+                  and 100 <= int(m.group(2)) <= 220):
+            gate.fail("layout", f"text_restraint budget {m.groups()} "
+                      "outside sane range desktop 200-450 / phone "
+                      "100-220 (2026-12-17 measured 182-325 / 76-152)")
+        m = re.search(r"标签/按钮≤(\d+)字", tr_text)
+        if not m or not (8 <= int(m.group(1)) <= 16):
+            gate.fail("layout", "text_restraint label limit missing or "
+                      "outside 8-16 chars")
+        m = re.search(r"桌面留白≥(\d+)%,手机留白≥(\d+)%", tr_text)
+        if not m or not (70 <= int(m.group(1)) <= 95
+                         and 60 <= int(m.group(2)) <= 95):
+            gate.fail("layout", "text_restraint whitespace floor "
+                      "missing/not parseable as 桌面留白≥N%,手机留白≥N%")
+        profile = str(tr.get("profile") or "").strip()
+        if len(profile) < 12:
+            gate.fail("layout", "text_restraint.profile missing/too "
+                      "thin: state this original's text character")
+        else:
+            for other in registry_styles():
+                if other == style:
+                    continue
+                op = SKILL_ROOT / "styles" / f"{other}.yaml"
+                if op.is_file():
+                    oprof = str(((load_yaml(op) or {})
+                                 .get("text_restraint") or {})
+                                .get("profile") or "").strip()
+                    if oprof and oprof == profile:
+                        gate.fail("layout", "text_restraint.profile "
+                                  f"identical to {other} (copied budget "
+                                  "set = recoloured skeleton in text)")
+                        break
+    trp4 = resolve_path((rec.get("test_results") or {}).get("file", ""),
+                        evidence_dir)
+    if trp4.is_file():
+        try:
+            data4 = json.loads(trp4.read_text(encoding="utf-8"))
+            ids4 = [r.get("id", "") for r in data4.get("results", [])
+                    if r.get("pass")]
+            ran_at = str(data4.get("ranAt") or "")
+            missing_tr = [i for i in ("text-restraint-1180",
+                                      "text-restraint-390")
+                          if i not in ids4]
+            if missing_tr and ran_at >= "2026-12-17":
+                gate.fail("layout", f"test results (ranAt={ran_at}) "
+                          f"lack passing {missing_tr} (first-screen "
+                          "text restraint not proven)")
+            elif missing_tr:
+                gate.warn("layout", f"test results predate text-"
+                          f"restraint guardrail (ranAt={ran_at or '?'}, "
+                          f"missing {missing_tr}): NOT measured, "
+                          "transition rule applies — re-run "
+                          "tests/run.mjs for this style; any run "
+                          "on/after 2026-12-17 without them fails")
         except Exception:
             pass
     return gate.report(style)

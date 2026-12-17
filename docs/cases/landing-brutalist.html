@@ -267,6 +267,9 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
   *{transition:none !important}
   .btn:hover,.submit-btn:hover{transform:none}
 }
+
+/* 文字克制：加大留白 */
+@media(min-width:861px){section.block{padding-top:96px;padding-bottom:96px}}
 </style>
 </head>
 <body>
@@ -311,7 +314,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
     <div class="wrap">
       <span class="badge">羊毛团主办 · 第二届 · 线下实操场</span>
       <h1>AI 省钱<br><span class="hl-black">实战大会</span><br><span class="hl-red">别再多交钱</span></h1>
-      <p class="hero-sub">订阅重复买、额度白浪费、中转站被坑——这场大会不讲趋势，只干一件事：<strong>把你的 AI 账单现场拆开</strong>，逐条算清哪笔该停、哪笔免费能顶替、哪笔其实买贵了。带电脑来，散场时带走一份属于你自己的省钱清单。</p>
+      <p class="hero-sub">订阅重复买、额度白浪费、中转站被坑。带电脑来，<strong>现场拆账单</strong>，散场带走你的省钱清单。</p>
 
       <div class="meta-grid">
         <div class="meta">
@@ -322,12 +325,12 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
         <div class="meta">
           <div class="meta-label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>地点</div>
           <div class="meta-value">深圳 · 南山科技园</div>
-          <div class="meta-note">具体场馆报名后邮件通知，地铁直达</div>
+          <div class="meta-note">场馆邮件通知 · 地铁直达</div>
         </div>
         <div class="meta">
           <div class="meta-label"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.4"/><path d="M2.5 20c1.2-3.6 3.8-5.4 6.5-5.4s5.3 1.8 6.5 5.4"/><path d="M16 5.2a3.4 3.4 0 0 1 0 6M18.6 14.9c1.4.8 2.4 2.4 2.9 5.1"/></svg>规模</div>
           <div class="meta-value">限额 300 人</div>
-          <div class="meta-note">每桌配一名助教，现场答疑不过夜</div>
+          <div class="meta-note">每桌一名助教</div>
         </div>
       </div>
 
@@ -352,10 +355,10 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
   <section class="stats" aria-label="大会数据">
     <div class="wrap">
       <div class="stats-grid">
-        <div><div class="stat-num">27 家</div><div class="stat-label">中转站现场横评，价格与稳定性全公开</div></div>
-        <div><div class="stat-num">140+</div><div class="stat-label">免费额度与免费 API 清单，逐条标注核查日期</div></div>
-        <div><div class="stat-num">61%</div><div class="stat-label">上一届参会者平均砍掉的月度固定支出</div></div>
-        <div><div class="stat-num">8 场</div><div class="stat-label">实操工作坊，从拆账单到本地模型全覆盖</div></div>
+        <div><div class="stat-num">27 家</div><div class="stat-label">中转站现场横评</div></div>
+        <div><div class="stat-num">140+</div><div class="stat-label">免费额度清单 · 标注核查日期</div></div>
+        <div><div class="stat-num">61%</div><div class="stat-label">上届平均砍掉的月支出</div></div>
+        <div><div class="stat-num">8 场</div><div class="stat-label">实操工作坊</div></div>
       </div>
     </div>
   </section>
@@ -364,11 +367,11 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
     <div class="wrap">
       <span class="sec-kicker">AGENDA · 全天议程</span>
       <h2 class="sec-title">一天拆完<br>你的账单</h2>
-      <p class="sec-desc">上午算账，下午实操，傍晚现场改方案。点表头可以按时间或类型排序；备注太长被截断时，点一下就能看全文。</p>
+      <p class="sec-desc">上午算账，下午实操，傍晚改方案。</p>
 
       <p class="tbl-hint" id="tblHint">
         <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5 3 12l5 7M16 5l5 7-5 7"/></svg>
-        <span>表格较宽，可左右滑动查看全部 6 列</span>
+        <span>左右滑动看更多列</span>
       </p>
       <div class="tbl-wrap" id="tblWrap" tabindex="0" aria-label="大会议程表，可横向滚动">
         <table class="agenda" id="agendaTable">
@@ -460,7 +463,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
     <div class="wrap">
       <span class="sec-kicker">TICKETS · 票价</span>
       <h2 class="sec-title">三档票<br>明码标价</h2>
-      <p class="sec-desc">没有隐藏费用，没有现场加价。点选任意一档，下方报名表单会自动同步票种和金额；三张及以上自动九折。</p>
+      <p class="sec-desc">无隐藏费用 · 三张及以上九折</p>
 
       <div class="ticket-grid">
         <article class="ticket">
@@ -492,7 +495,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
         <article class="ticket">
           <div class="ticket-name">团队票</div>
           <div class="ticket-price">¥1299<small> / 3 人</small></div>
-          <div class="ticket-per">每张含 3 个名额，适合小团队</div>
+          <div class="ticket-per">每张含 3 个名额</div>
           <ul>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>标准票全部权益 × 3 人</li>
             <li><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12.5 5 5L20 6.5"/></svg>团队账单专场诊断一小时</li>
@@ -501,7 +504,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
           <button class="ticket-btn" type="button" data-ticket="team" aria-pressed="false">选团队票</button>
         </article>
       </div>
-      <p class="ticket-note">退票规则写在明处：开幕 14 天前全额退，7 天前退 50%，7 天内可免费转让给他人，不玩文字游戏。</p>
+      <p class="ticket-note">退票：14 天前全额 · 7 天前 50% · 7 天内可转让</p>
     </div>
   </section>
 
@@ -509,7 +512,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
     <div class="wrap">
       <span class="sec-kicker">REGISTER · 报名</span>
       <h2 class="sec-title">填完这张表<br>锁定席位</h2>
-      <p class="sec-desc">提交后页面会直接给出报名编号和金额明细，确认邮件随后发到你的邮箱。信息只用于本次大会通知，不出售、不群发广告。</p>
+      <p class="sec-desc">确认邮件发到你的邮箱。信息只用于大会通知。</p>
 
       <form id="regForm" novalidate>
         <div class="form-grid">
@@ -529,7 +532,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
             <div class="field">
               <label for="fEmail">邮箱 <span class="req" aria-hidden="true">*</span></label>
               <input type="email" id="fEmail" name="email" autocomplete="email" placeholder="确认邮件发到这里" aria-describedby="errEmail hintEmail">
-              <p class="field-hint" id="hintEmail">请填常用邮箱，场馆地址和入场码都发这里。</p>
+              <p class="field-hint" id="hintEmail">场馆与入场码发到这里</p>
               <p class="field-error" id="errEmail" role="alert"></p>
             </div>
             <div class="two-col">
@@ -548,7 +551,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
                   <input type="text" id="fQty" name="qty" value="1" inputmode="numeric" aria-label="购票数量，1 到 10 张">
                   <button type="button" id="qtyPlus" aria-label="增加数量">+</button>
                 </div>
-                <p class="field-hint">1–10 张，三张及以上自动九折。</p>
+                <p class="field-hint">三张及以上九折</p>
                 <p class="field-error" id="errQty" role="alert"></p>
               </div>
             </div>
@@ -559,7 +562,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
             <div class="field">
               <label class="agree" for="fAgree">
                 <input type="checkbox" id="fAgree" name="agree">
-                <span>我已阅读并同意退票规则与现场拍摄说明，知道确认邮件会发到上方邮箱。 <span class="req" aria-hidden="true">*</span></span>
+                <span>同意退票规则与现场拍摄说明 <span class="req" aria-hidden="true">*</span></span>
               </label>
               <p class="field-error" id="errAgree" role="alert"></p>
             </div>
@@ -573,7 +576,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
             <div class="sum-row"><span>数量</span><span id="sumQty">1 张</span></div>
             <div class="sum-row"><span>折扣</span><span id="sumDiscount">无</span></div>
             <div class="sum-total"><span>应付合计</span><span class="amount" id="sumTotal">¥299</span></div>
-            <p class="sum-note">提交后按此金额出报名编号，现场凭编号与手机号签到。团队票每张含 3 个名额，同行人信息写在备注里即可。</p>
+            <p class="sum-note">凭编号与手机号签到。团队票同行人写备注。</p>
           </aside>
         </div>
       </form>
@@ -582,7 +585,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
         <h3>报名成功，席位已锁定</h3>
         <p id="successText"></p>
         <span class="order-no" id="orderNo"></span>
-        <p>确认邮件将在 10 分钟内发到你的邮箱，含场馆地址、入场码和账单截图准备清单。没收到先看垃圾邮件箱，再联系会务组。</p>
+        <p>确认邮件 10 分钟内发出，含场馆与入场码。</p>
         <button class="btn btn-black" type="button" id="againBtn">再报一位同行人</button>
       </div>
     </div>
@@ -632,7 +635,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
 <footer>
   <div class="wrap">
     <div class="foot-title">别再多交钱。<br>3 月 20 日，深圳见。</div>
-    <p>AI 省钱实战大会由羊毛团主办，专注 AI 订阅、API 与中转站的真实成本。所有价格、额度与横评数据均标注核查日期，过期信息当场作废。</p>
+    <p>羊毛团主办 · 数据标注核查日期</p>
     <nav class="foot-links" aria-label="页脚导航">
       <a href="#agenda">议程</a>
       <a href="#tickets">票价</a>
@@ -640,7 +643,7 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
       <a href="#faq">常见问题</a>
       <a href="#top">回到顶部</a>
     </nav>
-    <p class="foot-small">会务联系：报名确认邮件内含会务组邮箱与电话。本页票价为人民币含税价，发票在签到时登记开具。</p>
+    <p class="foot-small">票价含税 · 发票签到时登记</p>
   </div>
 </footer>
 
@@ -858,16 +861,16 @@ footer p{font-weight:700;font-size:16px;line-height:1.7;margin:0 0 12px;max-widt
     }
     var allOk = true;
     allOk = check(fName.value.trim().length >= 2, "errName", fName,
-      "请填写姓名，至少 2 个字，签到时要核对。") && allOk;
+      "请填姓名（至少 2 字）") && allOk;
     allOk = check(/^1[3-9]\d{9}$/.test(fPhone.value.trim()), "errPhone", fPhone,
-      "手机号格式不对，需要 11 位且以 1 开头，签到凭手机号核对。") && allOk;
+      "手机号需 11 位、1 开头") && allOk;
     allOk = check(/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(fEmail.value.trim()), "errEmail", fEmail,
-      "邮箱格式不对，确认邮件和入场码都要发到这里，请检查 @ 和域名。") && allOk;
+      "邮箱格式不对") && allOk;
     var qty = currentQty();
     allOk = check(qty >= 1 && qty <= 10 && String(qty) === qtyInput.value.trim(),
-      "errQty", qtyInput, "数量需要是 1 到 10 之间的整数。") && allOk;
+      "errQty", qtyInput, "数量 1–10") && allOk;
     allOk = check(fAgree.checked, "errAgree", fAgree,
-      "请先勾选同意退票规则与拍摄说明，再提交。") && allOk;
+      "请先勾选同意") && allOk;
     if (firstBad) firstBad.focus();
     return allOk;
   }

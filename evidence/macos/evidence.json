@@ -403,8 +403,8 @@
       ],
       "test_results": {
         "file": "test-results.json",
-        "total": 50,
-        "passed": 50,
+        "total": 52,
+        "passed": 52,
         "failed": 0
       },
       "waivers": [

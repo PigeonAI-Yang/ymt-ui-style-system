@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>AI 省钱助手 · Muse 风手机 App 案例</title>
+<title>AI 省钱助手</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   :root{
@@ -228,24 +228,21 @@
     .phone,.phone.w768,.phone.w390{width:100%;height:100dvh;min-height:0;border-radius:0;box-shadow:none}
     .bubble{max-width:86%}
   }
+
+/* 文字克制 */
+.composer-hint{min-height:18px}
+.side p{max-width:22em}
 </style>
 </head>
 <body>
 <div class="stage">
-  <aside class="side" aria-label="案例说明">
-    <span class="kicker">完整真实案例 · Muse 风</span>
+  <aside class="side" aria-label="介绍">
     <h1>AI 省钱助手<br>手机 App</h1>
-    <p>浅灰底、蓝灰大圆角气泡、顶栏头像名牌、灰胶囊输入框、底部五标签——照 Muse 真机界面的设计语言，做一个能真用的省钱助手。案例数据为演示内容。</p>
-    <ul>
-      <li><span class="dot"><svg class="icon" viewBox="0 0 24 24"><path d="M12 18.6V6.4M6.4 11.8 12 6.2l5.6 5.6"/></svg></span><div><b>发送钮三态真切换</b><span>空输入是麦克风，打字变蓝色上箭头，生成中变方块可停止。</span></div></li>
-      <li><span class="dot"><svg class="icon" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span><div><b>五标签全可点</b><span>聊天、福利、灵感、目标、收藏，每页都有真实内容和交互。</span></div></li>
-      <li><span class="dot"><svg class="icon" viewBox="0 0 24 24"><path d="M20 12v8.5a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 20.5V12M3 7.5h18V12H3zM12 22V7.5M12 7.5H8.8a2.6 2.6 0 1 1 2.6-2.6c.6.7.6 2.6.6 2.6zm0 0h3.2a2.6 2.6 0 1 0-2.6-2.6c-.6.7-.6 2.6-.6 2.6z"/></svg></span><div><b>福利卡片能领</b><span>点「立即领取」变已领取，审批卡选项、目标勾选都真生效。</span></div></li>
-    </ul>
+    <p>盯价格、领福利、算订阅。</p>
     <div class="width-switch" role="group" aria-label="预览宽度">
       <button type="button" data-w="w390" aria-pressed="true">手机 390</button>
       <button type="button" data-w="w768" aria-pressed="false">平板宽</button>
     </div>
-    <p class="note" style="margin-top:14px">把浏览器窗口缩到 390 宽，手机框会自动变全屏；平板 768 时说明收起、手机框居中。</p>
   </aside>
 
   <div class="phone" id="phone">
@@ -295,7 +292,7 @@
           <article class="deal">
             <div class="deal-top"><span class="tag hot">限时降价</span><span class="tag new">拼车</span><span class="deadline">今晚 23:59 截止</span></div>
             <h3>Claude Pro 四人拼车 · 独立子账号</h3>
-            <p>官方 Team 席位拆分，聊天记录互不可见；掉线 24 小时内补位或按天退款。</p>
+            <p>独立子账号 · 掉线补位或按天退款</p>
             <div class="price-row"><span class="price-now">¥89<small>/月</small></span><span class="price-was">¥145</span><span class="price-save">省 ¥56</span></div>
             <div class="deal-actions">
               <button class="btn-primary claim-btn" type="button">立即领取</button>
@@ -305,7 +302,7 @@
           <article class="deal">
             <div class="deal-top"><span class="tag free">免费额度</span><span class="deadline">长期有效</span></div>
             <h3>Gemini API 每月 $10 免费额度</h3>
-            <p>开发者计划每月自动发放，未用完可累积；适合跑自己的小工具和脚本。</p>
+            <p>每月自动发放，未用完可累积</p>
             <div class="price-row"><span class="price-now">¥0<small>/月</small></span><span class="price-was">约 ¥72</span><span class="price-save">全免</span></div>
             <div class="deal-actions">
               <button class="btn-primary claim-btn" type="button">立即领取</button>
@@ -315,7 +312,7 @@
           <article class="deal">
             <div class="deal-top"><span class="tag hot">中转站</span><span class="deadline">新用户首充</span></div>
             <h3>API 中转站首充 5 折 · 按量计费</h3>
-            <p>主流模型一站接入，首充 ¥50 到账 ¥100；适合用量不大、不想包月的人。</p>
+            <p>首充 ¥50 到账 ¥100，按量计费</p>
             <div class="price-row"><span class="price-now">¥50<small>充 100</small></span><span class="price-was">¥100</span><span class="price-save">省 ¥50</span></div>
             <div class="deal-actions">
               <button class="btn-primary claim-btn" type="button">立即领取</button>
@@ -327,7 +324,7 @@
         <div class="approve" id="approveCard">
           <div class="a-head">
             <span class="a-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3.5 5 6v5c0 4.6 3 7.9 7 9.5 4-1.6 7-4.9 7-9.5V6z"/><path d="m9 11.8 2.2 2.2L15.4 9.8"/></svg></span>
-            <div><h3>要我帮你锁一个 Claude Pro 拼车位吗？</h3><p>只先占位、不付款，锁位保留 2 小时，你确认后再走支付。</p></div>
+            <div><h3>要我帮你锁一个 Claude Pro 拼车位吗？</h3><p>只占位不付款，保留 2 小时</p></div>
           </div>
           <div class="a-opts" role="group" aria-label="审批选项">
             <button type="button" data-approve="已帮你锁位，2 小时内有效，付款链接发到收藏库了。">批准锁位</button>
@@ -350,7 +347,7 @@
       <!-- 福利动态 -->
       <section class="panel" id="panel-feed" aria-label="福利动态">
         <h2>今日福利</h2>
-        <p class="sub">全网 AI 省钱情报，每天早上 8 点更新。点分类只看你关心的。</p>
+        <p class="sub">每天 8 点更新</p>
         <div class="filter-row" role="group" aria-label="福利分类">
           <button class="chip feed-filter" type="button" data-cat="all" aria-pressed="true">全部</button>
           <button class="chip feed-filter" type="button" data-cat="sub" aria-pressed="false">订阅</button>
@@ -361,7 +358,7 @@
           <article class="feed-card" data-cat="sub">
             <div class="feed-meta"><span class="tag hot">订阅</span><span>2 小时前 · 羊毛团情报</span></div>
             <h3>ChatGPT Plus 拼车降到 ¥95/月</h3>
-            <p>5 人车、独立账号登录，卖家提供 7 天无理由下车。比上周又降了 ¥10，车位剩 3 个。</p>
+            <p>独立账号 · 7 天可下车 · 剩 3 位</p>
             <div class="feed-actions">
               <button class="mini-btn like-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20.3 4.8 13a4.6 4.6 0 0 1 6.5-6.5l.7.7.7-.7a4.6 4.6 0 0 1 6.5 6.5z"/></svg><span>128</span></button>
               <button class="mini-btn save-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1z"/></svg>收藏</button>
@@ -370,7 +367,7 @@
           <article class="feed-card" data-cat="api">
             <div class="feed-meta"><span class="tag new">API 额度</span><span>5 小时前 · 羊毛团情报</span></div>
             <h3>七牛云 AI 免费额度加码</h3>
-            <p>新用户注册送推理额度，主流开源模型都能跑；额度按月清零，记得月底前用完。</p>
+            <p>注册送推理额度，按月清零</p>
             <div class="feed-actions">
               <button class="mini-btn like-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20.3 4.8 13a4.6 4.6 0 0 1 6.5-6.5l.7.7.7-.7a4.6 4.6 0 0 1 6.5 6.5z"/></svg><span>86</span></button>
               <button class="mini-btn save-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1z"/></svg>收藏</button>
@@ -379,7 +376,7 @@
           <article class="feed-card" data-cat="free">
             <div class="feed-meta"><span class="tag free">免费</span><span>昨天 · 羊毛团情报</span></div>
             <h3>本地跑大模型：RTX 4080S 实测</h3>
-            <p>32B 量化模型实测 41 tokens/秒，日常写作和代码补全完全够用，一分钱 API 费都不花。</p>
+            <p>32B 量化 41 tokens/秒，零 API 费</p>
             <div class="feed-actions">
               <button class="mini-btn like-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20.3 4.8 13a4.6 4.6 0 0 1 6.5-6.5l.7.7.7-.7a4.6 4.6 0 0 1 6.5 6.5z"/></svg><span>214</span></button>
               <button class="mini-btn save-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1z"/></svg>收藏</button>
@@ -388,20 +385,20 @@
           <article class="feed-card" data-cat="sub">
             <div class="feed-meta"><span class="tag hot">订阅</span><span>昨天 · 羊毛团情报</span></div>
             <h3>年付订阅先别急：黑五价可能更低</h3>
-            <p>三家主流 AI 订阅去年黑五都打到 6 折左右。月付先顶着，年付等大促，能省一两百。</p>
+            <p>去年黑五约 6 折，年付等大促</p>
             <div class="feed-actions">
               <button class="mini-btn like-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M12 20.3 4.8 13a4.6 4.6 0 0 1 6.5-6.5l.7.7.7-.7a4.6 4.6 0 0 1 6.5 6.5z"/></svg><span>97</span></button>
               <button class="mini-btn save-btn" type="button"><svg class="icon" viewBox="0 0 24 24"><path d="M7 4h10a1 1 0 0 1 1 1v15l-6-4.2L6 20V5a1 1 0 0 1 1-1z"/></svg>收藏</button>
             </div>
           </article>
         </div>
-        <p class="empty-note" id="feedEmpty">这个分类今天还没有新福利，明早 8 点再来看看。</p>
+        <p class="empty-note" id="feedEmpty">今天暂无新福利</p>
       </section>
 
       <!-- 灵感 -->
       <section class="panel" id="panel-ideas" aria-label="省钱灵感">
         <h2>省钱灵感</h2>
-        <p class="sub">点一张卡，我直接在聊天里帮你展开算账。</p>
+        <p class="sub">点卡片，在聊天里算账</p>
         <div id="ideaList">
           <button class="lib-item idea-item" type="button" data-ask="帮我算算：订阅全换拼车，一年能省多少？">
             <span class="lib-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span>
@@ -429,7 +426,6 @@
       <!-- 目标 -->
       <section class="panel" id="panel-goals" aria-label="省钱目标">
         <h2>省钱目标</h2>
-        <p class="sub">勾选完成的项，进度条会实时更新。</p>
         <article class="goal-card">
           <h3>本月 AI 开支压到 ¥200 以内</h3>
           <p>现在每月约 ¥342，目标降 42%。</p>
@@ -444,7 +440,7 @@
         </article>
         <article class="goal-card">
           <h3>今年累计省 ¥2,000</h3>
-          <p>已省 ¥1,286，还差 ¥714。保持现在的节奏，10 月就能达成。</p>
+          <p>已省 ¥1,286 · 还差 ¥714</p>
           <div class="progress" role="progressbar" aria-label="今年省钱进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64"><i style="width:64%"></i></div>
           <div class="goal-num"><span>已省 <b>¥1,286</b></span><span>目标 <b>¥2,000</b></span></div>
         </article>
@@ -453,7 +449,6 @@
       <!-- 收藏库 -->
       <section class="panel" id="panel-library" aria-label="收藏库">
         <h2>收藏库</h2>
-        <p class="sub">你领过的福利、存的对比表和教程都在这里。</p>
         <label class="search-box">
           <svg class="icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20.5 20.5-4.6-4.6"/></svg>
           <input id="libSearch" type="search" placeholder="搜索收藏，如：拼车" aria-label="搜索收藏">
@@ -480,7 +475,7 @@
             <svg class="icon chev" viewBox="0 0 24 24"><path d="m9.5 5.5 6.5 6.5-6.5 6.5"/></svg>
           </button>
         </div>
-        <p class="empty-note" id="libEmpty">没找到匹配的收藏，换个关键词试试。</p>
+        <p class="empty-note" id="libEmpty">无匹配收藏</p>
       </section>
     </main>
 
@@ -498,7 +493,7 @@
         <input id="chatInput" type="text" placeholder="问我怎么省钱…" aria-label="输入消息" autocomplete="off">
         <button class="send-btn" id="sendBtn" aria-label="语音输入"></button>
       </div>
-      <p class="composer-hint" id="composerHint">空输入点麦克风说话，打字后变发送，生成中可点方块停止</p>
+      <p class="composer-hint" id="composerHint" aria-live="polite"></p>
     </div>
 
     <!-- 底部五标签 -->
@@ -524,7 +519,6 @@
     <div class="drawer-mask" id="drawerMask"></div>
     <aside class="drawer" id="drawer" aria-label="历史对话">
       <h3>历史对话</h3>
-      <p class="d-sub">点一条回到那次聊天</p>
       <button class="d-item current" type="button" data-history="已回到「Claude Pro 拼车比价」"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.8a8.2 8.2 0 0 1-8.2 8.2c-1.4 0-2.8-.3-4-1L3.5 20l1.1-5A8.2 8.2 0 1 1 21 11.8z"/></svg><span>Claude Pro 拼车比价<small>今天 09:41 · 省了 ¥56</small></span></button>
       <button class="d-item" type="button" data-history="已回到「中转站选哪家」"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.8a8.2 8.2 0 0 1-8.2 8.2c-1.4 0-2.8-.3-4-1L3.5 20l1.1-5A8.2 8.2 0 1 1 21 11.8z"/></svg><span>中转站选哪家<small>昨天 · 对比了 27 家</small></span></button>
       <button class="d-item" type="button" data-history="已回到「订阅体检报告」"><svg class="icon" viewBox="0 0 24 24"><path d="M21 11.8a8.2 8.2 0 0 1-8.2 8.2c-1.4 0-2.8-.3-4-1L3.5 20l1.1-5A8.2 8.2 0 1 1 21 11.8z"/></svg><span>订阅体检报告<small>周一 · 查出 1 个闲置订阅</small></span></button>
@@ -587,18 +581,18 @@
       setDrawer(false); switchTab("chat"); toast(item.dataset.history);
     });
   });
-  $("#btnIdentity").addEventListener("click", function(){ toast("Finch 正在帮你盯 12 个订阅的价格，有降价第一时间喊你。"); });
-  $("#btnCall").addEventListener("click", function(){ toast("语音通话演示：接通后可以直接说话问价格。"); });
-  $("#btnGift").addEventListener("click", function(){ switchTab("feed"); toast("今天有 3 条未领福利，已帮你打开福利页。"); });
+  $("#btnIdentity").addEventListener("click", function(){ toast("正在盯 12 个订阅价格"); });
+  $("#btnCall").addEventListener("click", function(){ toast("语音通话已接通"); });
+  $("#btnGift").addEventListener("click", function(){ switchTab("feed"); toast("3 条福利未领"); });
 
   /* 福利卡片 */
   var giftLeft = 3, giftBadge = $("#giftBadge");
   $$(".claim-btn").forEach(function(btn){
     btn.addEventListener("click", function(){
-      if (btn.classList.contains("done")) { toast("这条已经领过了，在收藏库里能找到。"); return; }
+      if (btn.classList.contains("done")) { toast("已领取过"); return; }
       btn.classList.add("done"); btn.textContent = "已领取，去收藏库看";
       if (giftLeft > 0) { giftLeft--; giftBadge.textContent = giftLeft; giftBadge.style.display = giftLeft ? "" : "none"; }
-      toast("领取成功，已存入收藏库。");
+      toast("已存入收藏库");
     });
   });
   $$(".detail-btn").forEach(function(btn){
@@ -692,10 +686,10 @@
   };
   function renderSend(){
     sendBtn.className = "send-btn" + (state === "text" ? " has-text" : state === "generating" ? " generating" : state === "listening" ? " listening" : "");
-    if (state === "empty") { sendBtn.innerHTML = ICONS.mic; sendBtn.setAttribute("aria-label","语音输入"); hint.textContent = "空输入点麦克风说话，打字后变发送，生成中可点方块停止"; }
-    if (state === "text") { sendBtn.innerHTML = ICONS.arrow; sendBtn.setAttribute("aria-label","发送"); hint.textContent = "点蓝色箭头发送，我马上帮你算"; }
-    if (state === "generating") { sendBtn.innerHTML = ICONS.stop; sendBtn.setAttribute("aria-label","停止生成"); hint.textContent = "正在帮你比价，点方块可以停止"; }
-    if (state === "listening") { sendBtn.innerHTML = ICONS.wave; sendBtn.setAttribute("aria-label","停止录音"); hint.textContent = "正在听你说话，再点一下结束"; }
+    if (state === "empty") { sendBtn.innerHTML = ICONS.mic; sendBtn.setAttribute("aria-label","语音输入"); hint.textContent = ""; }
+    if (state === "text") { sendBtn.innerHTML = ICONS.arrow; sendBtn.setAttribute("aria-label","发送"); hint.textContent = ""; }
+    if (state === "generating") { sendBtn.innerHTML = ICONS.stop; sendBtn.setAttribute("aria-label","停止生成"); hint.textContent = "正在比价…"; }
+    if (state === "listening") { sendBtn.innerHTML = ICONS.wave; sendBtn.setAttribute("aria-label","停止录音"); hint.textContent = "正在听…"; }
   }
   renderSend();
 
@@ -743,7 +737,7 @@
     if (state === "generating") {
       clearTimeout(genTimer);
       typing.classList.remove("show");
-      addBubble("assistant", "已停止。想继续查随时喊我。");
+      addBubble("assistant", "已停止");
       state = input.value.trim() ? "text" : "empty"; renderSend();
       return;
     }
@@ -752,7 +746,7 @@
       listenTimer = setTimeout(function(){
         input.value = "帮我找本周最便宜的 AI 订阅";
         state = "text"; renderSend();
-        toast("语音已转成文字，点箭头发送。");
+        toast("已转成文字");
       }, 1400);
       return;
     }

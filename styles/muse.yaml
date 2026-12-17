@@ -54,7 +54,7 @@ reference_evidence:
   sample_manifest: "reference/sample-manifest.md"
   samples: ["reference/real-chat-2026-12-15.jpg","reference/marvlous-chat-start.webp","reference/marvlous-chat-typed.webp","reference/marvlous-feed.webp","reference/marvlous-goals.webp","reference/marvlous-ideas.webp"]
   sources: ["来源1:杨真机截图2026-12-15 evidence/muse/reference/real-chat-2026-12-15.jpg", "来源2:本地~/docs/client-surfaces.md五标签Chat/Feed/Ideas/Goals/Library", "来源3:公开报道Muse界面"]
-  measurement: "截图930x2048换算390比例0.419;取色底#fbfbfb用户#b9dbff助手#e9eaec;图标线宽分档量测:样本电话字形58x58样本px=24.3逻辑px线宽约5样本px=2.1逻辑px,礼物58x56=24.3x23.5线宽约4样本px=1.7逻辑px,线宽/字形比0.07-0.086;汉堡线长16.4逻辑px,加号字形18线宽2.1,麦克风15.5x20.5;旧案例28px盒内字形仅约18px+24网格线宽2.2有效2.57px比0.14显粗(杨2026-12-15指出);新案例电话字形23.7礼物23.1,线宽分档24网格1.5有效1.75比0.074/0.076,≤22px档1.35,预览≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言"
+  measurement: "截图930x2048换算390比例0.419;取色底#fbfbfb用户#b9dbff助手#e9eaec;图标线宽分档量测:样本电话字形58x58样本px=24.3逻辑px线宽约5样本px=2.1逻辑px,礼物58x56=24.3x23.5线宽约4样本px=1.7逻辑px,线宽/字形比0.07-0.086;汉堡线长16.4逻辑px,加号字形18线宽2.1,麦克风15.5x20.5;旧案例28px盒内字形仅约18px+24网格线宽2.2有效2.57px比0.14显粗(杨2026-12-15指出);新案例电话字形23.7礼物23.1,线宽分档24网格1.5有效1.75比0.074/0.076,≤22px档1.35,预览≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度(2026-12-17补量):真机样本首屏为顶栏名牌+气泡+灰胶囊输入+五图标底栏,界面chrome文字仅名牌与五标签短名,说明行数0(无功能解释文字),图标:文字比高(顶栏/底栏/输入区以纯图标为主);样本首屏可见字数与留白占比未逐字量测标推定,案例首屏2026-12-17实测桌面248字/手机83字,留白87.6%/89.2%,据此定克制档预算320/175字"
   comparison: "reference/comparison-checklist.md"
   inferred: "推定:桌面数值按手机语言外推;发送有字/生成中态样本未见;精确字号量测推定,均不得当事实"
 icon_system: Muse图标语言:24网格,线宽分档细描边(渲染≥24px档线宽1.5,≤22px档1.35,预览≤21px档1.3,加号1.8,发送箭头17px档1.45;线宽/字形比例上限0.09,字形占网格19-20单位禁小字形配粗线),圆角端点round cap/join,描边为主+填充点缀(底栏聊天实心/星形);特征形状=斜置听筒线框电话+盒子蝴蝶结线框礼物+宽翼圆端上箭头(翼展11.2+竖杆12.2)+语音波形四根圆端竖条,加号圆端,听写麦克风圆胶囊;禁止对方logo
@@ -198,6 +198,16 @@ execution:
       - muse全部前序pass证据
       out:
       - delivery_evidence_package(muse)全清单缺一未完成未验项明说
+
+# 文字克制(必填,checker强制全部风格,2026-12-17杨批评):原版靠图标/交互/习惯传意,不写字解释功能
+text_restraint:
+  profile: "克制档:Muse原版靠五标签图标/名牌/气泡传意,顶栏与底栏纯图标化,不写功能说明"
+  first_screen_budget: "桌面1180≤320字,手机390≤175字(首屏桌面800px/手机700px高内可见字含内容;2026-12-17实测248/83字,预算为防再堆字的棘轮不是填满目标)"
+  label_limit: "标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子"
+  explanation_limit: "说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处"
+  icon_over_text: "图标代替文字:五标签图标+≤4字,电话/礼物/加号/语音纯图标,审批卡只留决定所需短句"
+  whitespace_floor: "留白下限:桌面留白≥84%,手机留白≥74%(1-文字行盒面积/首屏面积;2026-12-17实测87.6%/89.2%)"
+  guardrail: "tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词"
 
 # 表格规则(2026-12-16,全部风格强制,checker校验):多列表格不许挤成一字一行
 table_rules:
