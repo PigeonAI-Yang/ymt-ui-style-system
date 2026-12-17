@@ -31,13 +31,81 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 3. `signature_components` — at least one, preferably three, signature components with real interaction and states (normal/hover/pressed/selected/disabled/empty/error). No dead buttons, no checklist that cannot be ticked, no button that is only text.
 4. `typography` — display/body/mono fonts **with loading method** (Google Fonts link, system stack, or self-hosted) and a distinguishable Chinese counterpart. Writing a font-family name without loading it is a simplification failure: Roboto/Segoe UI/Futura/Comic Sans/Georgia named-but-not-loaded, and all-Chinese-falling-back-to-one-font, were audit findings. Pixel style needs a pixel font; hand-drawn needs a handwriting font (incl. Chinese handwriting); newspaper/deco/wabi need real serif loading.
 5. `material` — how the material is implemented, not approximated: glass needs orbs/scene behind to refract; liquid glass needs refractive edges/highlights distinct from glassmorphism's deep frost; skeuomorphism needs leather/wood/metal texture + stitching; hand-drawn needs jittered strokes; clay needs inner-highlight volume; neumorphism needs same-colour dual shadows. Gradient+shadow+blur alone is not a material.
-6. `icon_system` — this style's own SVG icon language (grid, stroke/fill, treatment; 图标线宽随尺寸自适应分档（2026-12-15 Muse右上角电话/礼物教训：28px盒内字形仅18px+线宽2.2有效2.57px、线宽/字形比0.14，小尺寸显粗）：自适应不只是缩放尺寸——渲染尺寸越小，线宽档位越细，且字形要占满网格（约19-20/24单位），禁止小字形配粗线、禁止靠缩放凑小图标。量测与定义必须写清每档：渲染px→24网格线宽→有效线宽（线宽/网格×渲染）→线宽/字形比及上限（Muse样本比0.07-0.086，上限0.09；分档≥24px:1.5、≤22px:1.35、预览≤21px:1.3）。`numericChecks` 必须含 `icon-stroke-ratio` 断言（实测渲染宽/字形bbox/有效线宽/比例上限，muse起新风格强制，老风格grandfather），checker校验 measurement/icon_system 写明线宽分档+比例上限。) : SF-Symbols-like coloured tiles for macOS, Fluent icons, Material Symbols, Bauhaus geometry, pixel blocks, terminal command symbols. **Forbidden:** text/glyph/emoji as icons; one symbol set redrawn with different stroke widths passed off as 25 icon systems; **brand styles: send/plus/mic/voice/search/new-chat icons must be distilled per brand (线宽/端点/描边或填充/特征形状 in `icon_system`, `send_icon_path` recorded) — checker fails identical send-icon path vs other brand styles (colour-only difference = same shape = fail), tests assert `icon-distinct` path hash differs from the other brands; `send_control` signature required (shape/diameter/empty-typed-generating three states/line width/arrow-button ratio/timing) — fingerprint comparison ignoring colours, colour-only difference = same mould = fail; do NOT invent different arrow directions (all three originals use up-arrow; distil line width/proportion/shape/three states, never fake a paper plane); tests assert `send-states` empty/typed/generating;** macOS traffic lights or rainbow sidebar icons in non-macOS styles.
+6. `icon_system` — this style's own SVG icon language (grid, stroke/fill, treatment; 图标线宽随尺寸自适应分档（2026-12-15 Muse右上角电话/礼物教训：28px盒内字形仅18px+线宽2.2有效2.57px、线宽/字形比0.14，小尺寸显粗）：自适应不只是缩放尺寸——渲染尺寸越小，线宽档位越细，且字形要占满网格（约19-20/24单位），禁止小字形配粗线、禁止靠缩放凑小图标。量测与定义必须写清每档：渲染px→24网格线宽→有效线宽（线宽/网格×渲染）→线宽/字形比及上限（Muse样本比0.07-0.086，上限0.09；分档≥24px:1.5、≤22px:1.35、预览≤21px:1.3）。`numericChecks` 必须含 `icon-stroke-ratio` 断言（实测渲染宽/字形bbox/有效线宽/比例上限，muse起新风格强制，老风格grandfather），checker校验 measurement/icon_system 写明线宽分档+比例上限。**文字密度对着样本量（2026-12-17 杨批评，蒸馏必量）**：原版首屏可见字数（桌面/手机样本各量，注明样本尺寸与首屏高度口径）、标签/按钮长度（最长与典型）、说明行数（解释功能的文字有几行——原版通常为零）、图标:文字比（首屏图标数与带字控件数）、留白占比（1−文字行盒面积/首屏面积），全部写进 `reference_evidence.measurement`；量不到的标推定。蒸馏出的 `text_restraint` 预算必须由这组量测推出，不许套通用预算；案例首屏比原版密一档、或出现原版没有的元解释文字，reference/signature_check 失败。) : SF-Symbols-like coloured tiles for macOS, Fluent icons, Material Symbols, Bauhaus geometry, pixel blocks, terminal command symbols. **Forbidden:** text/glyph/emoji as icons; one symbol set redrawn with different stroke widths passed off as 25 icon systems; **brand styles: send/plus/mic/voice/search/new-chat icons must be distilled per brand (线宽/端点/描边或填充/特征形状 in `icon_system`, `send_icon_path` recorded) — checker fails identical send-icon path vs other brand styles (colour-only difference = same shape = fail), tests assert `icon-distinct` path hash differs from the other brands; `send_control` signature required (shape/diameter/empty-typed-generating three states/line width/arrow-button ratio/timing) — fingerprint comparison ignoring colours, colour-only difference = same mould = fail; do NOT invent different arrow directions (all three originals use up-arrow; distil line width/proportion/shape/three states, never fake a paper plane); tests assert `send-states` empty/typed/generating;** macOS traffic lights or rainbow sidebar icons in non-macOS styles.
 7. `motion.signature` — this style's own motion (ripple, glitch, typing, spring morph, hard cut, slow fade…). Reusing one fade-in renamed per style is forbidden. Follow motion tokens exactly (no hover lift if defined 0, no count-up if off) and always respect `prefers-reduced-motion`, with content fully visible without JS/animation. **动画交互护栏（2026-12-15，全部29种强制）**: 查长得对还要查动得对、点得对。`tests/styles/<id>.json` 必填 `motionChecks`≥2（签名动画+状态切换，真触发+rAF逐帧采样量实测时长/曲线/过冲/中间位置，阈值先量后定且每条写 `source` 样本量测或推定）、`interactionMatrix`≥3控件（声明状态逐个真操作，hover/active/focus-visible/selected等无可测差异=声明未实现=fail）、`perfBudget`（长帧/最长帧/帧率，放宽写理由）、回归基线 `evidence/<id>/regression/baseline.json`（截图哈希+动画数值，变化>阈值须人工确认记录，基线只能 `--update-baseline` 显式更新）。证据 `motion-samples.json`/`interaction-matrix.json` checker强制；故意弄坏验证（transition改0s/删hover/改曲线）是护栏验收的一部分。29种已全部推广、grandfather已清空、全部强制。
 8. `tokens` — every visible token from this style only: surface, border, radius, shadow, section number, sidebar icon, chart palette, phase card, pill, code block, callout, checklist box, button, window chrome, background decoration, `accent_ink` (contrast-checked text on accent). Never reuse a light style's card token on a dark/saturated style; never white text on a near-white card; shared blue-purple gradients across styles are a failure.
 9. `donts` — hard constraints, not flavour: a no-gradient style gets no gradient anywhere (headline, badges, phase cards included); a no-cards style gets ruled sections; a don't-fill-the-page style (wabi-sabi) must not become a dense dashboard.
 10. `acceptance` — including the name-hidden test (below).
 11. `reference_source` — **查证来源必填（新风格强制）**: before defining a style that imitates a real product/brand, research that product's *current* interface (official help/docs, dated screenshots/reviews) and record source + check date (e.g. `2026-12 查证: <url/出处>, 界面结构…`). Memory/impression of an old version is a reference-state failure. 扩展新品牌风（如 WorkBuddy）第一步就是查它最新界面，不是凭印象画。
-12. `design_tokens` — **设计语言数值必填且分档（新风格强制）**: quantifiable numbers, not atmosphere words, written as `design_tokens: {desktop: "...", mobile: "..."}` — 两套数值，**禁止桌面数值直接缩放/硬塞手机** (2026-12-15 杨手机实测: 桌面输入框+44px黑圆发送钮塞进390 = 输入框巨大、发送钮大黑圈无箭头). 每档必填: 字号层级/字重/行高, 图标尺寸与图标-文字比例+间距, 间距系统, 圆角/边框, 图标线宽/填充, 颜色层级, hover/selected 态, 阅读列宽/段距; 对话类风格另必填 输入框高/圆角、发送钮视觉直径+命中区+箭头图标尺寸. Mobile hard ranges (checker-enforced): 正文 15–16px, 大标题 ≤28px, 行高 ≥1.6, 边距 14–20px, 输入框高 48–72px, 图标按钮**视觉直径 ≤40px 但命中区 ≥44px** (视觉小圆+透明命中区, 不许把命中区画成实心大圆), 发送钮必须有可见箭头 SVG. `tests/styles/<id>.json` `numericChecks` must include kinds `send-diameter`, `composer-height`, `mobile-body-font`, `arrow-icon` measured at 390 (plus desktop checks). Checker enforces all for new styles; original 25 grandfathered, must not be retro-broken.
+12. `text_restraint` — **文字克制必填（全部29种强制，2026-12-17 杨批评）**: 原版文字极克制，靠图标、交互和习惯传意，不到处写字解释功能用法；我们的设计文字堆满、认知负担重，说明蒸馏没学到原版的文字密度。每种风格按原版性格写差异化预算（terminal 可密、wabi-sabi 极疏、retro-newspaper/notion/claude 正文属内容、brutalist 大字少字），字段含：性格档、首屏字数预算（桌面1180/手机390）、标签/按钮/卡片描述上限、说明段上限、图标代替文字、留白下限。checker 强制字段关键词，`tests/run.mjs` 的 `text-restraint-1180/390` 按本字段预算量案例首屏，超预算即失败。详见下节「文字克制/高级感」。
+13. `design_tokens` — **设计语言数值必填且分档（新风格强制）**: quantifiable numbers, not atmosphere words, written as `design_tokens: {desktop: "...", mobile: "..."}` — 两套数值，**禁止桌面数值直接缩放/硬塞手机** (2026-12-15 杨手机实测: 桌面输入框+44px黑圆发送钮塞进390 = 输入框巨大、发送钮大黑圈无箭头). 每档必填: 字号层级/字重/行高, 图标尺寸与图标-文字比例+间距, 间距系统, 圆角/边框, 图标线宽/填充, 颜色层级, hover/selected 态, 阅读列宽/段距; 对话类风格另必填 输入框高/圆角、发送钮视觉直径+命中区+箭头图标尺寸. Mobile hard ranges (checker-enforced): 正文 15–16px, 大标题 ≤28px, 行高 ≥1.6, 边距 14–20px, 输入框高 48–72px, 图标按钮**视觉直径 ≤40px 但命中区 ≥44px** (视觉小圆+透明命中区, 不许把命中区画成实心大圆), 发送钮必须有可见箭头 SVG. `tests/styles/<id>.json` `numericChecks` must include kinds `send-diameter`, `composer-height`, `mobile-body-font`, `arrow-icon` measured at 390 (plus desktop checks). Checker enforces all for new styles; original 25 grandfathered, must not be retro-broken.
+
+## 文字克制/高级感 (text restraint — mandatory, all 29 styles, 2026-12-17)
+
+Yang's criticism, verbatim in substance: the originals are extremely
+text-restrained — meaning is carried by icons, interaction and habit,
+not by writing explanations of what everything does everywhere. Our
+designs piled text everywhere, cognitive load was heavy, and that
+proved distillation had not learned the original's text density.
+Premium feel （高级感） is largely this restraint: fewer words, larger
+whitespace, meaning you grasp without reading. Rules, no exceptions:
+
+- **No meta-explanation.** Visible copy must be the content itself,
+  never an explanation of the UI: no "点击查看详情/点击切换…", no
+  "使用说明/功能介绍/操作指南", no "本页面展示了…/在这里你可以…",
+  no "支持…功能", no hover/click instructions. If a control needs a
+  sentence to explain it, the control (icon/label/affordance) is
+  wrong — fix the control, delete the sentence. Honesty labels about
+  data （示例数据/推广链接） are content, not meta-explanation.
+- **Icons and habit over words.** Familiar actions （搜索/新建/发送/
+  关闭/返回/更多） are icon-only or icon + ≤4字； navigation labels
+  are nouns, not sentences; state is shown by position/colour/count,
+  not narrated ("已选3项，点击…" → a badge `3`).
+- **Budgets per style, in the definition.** Every
+  `styles/<name>.yaml` carries `text_restraint` differentiated by the
+  original's character — terminal may be dense (command stream is its
+  content), wabi-sabi extremely sparse, retro-newspaper/notion/claude
+  body text is content (chrome still terse), brutalist big type few
+  words. Fields: 性格档， 首屏字数预算桌面1180/手机390,
+  标签/按钮上限， 卡片描述上限， 说明段上限 （单段字数+首屏长块数）,
+  图标代替文字， 留白下限桌面/手机. Copying one budget set to all
+  29 styles is the recoloured-skeleton failure in text form.
+- **First screen definition (measured):** from the case's top edge,
+  desktop 800px tall / phone 700px tall; visible characters
+  whitespace-excluded, partially-visible lines counted pro-rata;
+  留白占比 = 1 − 文字行盒面积/首屏面积. 2026-12-17 measurement of
+  all 29 selector cases (after the same-day text-reduction pass on the
+  cases; before it desktop first screens ran ~520–590字）: desktop
+  182–325字 (median 241), phone 76–152字 (median 120), zero blocks
+  over 60字 in any first screen, visible leaf labels ≤12字 (mostly ≤6;
+  aria-labels are accessibility text, not visible copy, not counted), desktop whitespace ≈86–93%, phone ≈77–90%. Budgets are
+  tiered by character （极疏 280/135, 克制 320/175, 中密 370/165,
+  密/正文 400/180 desktop/phone) with headroom over the measured
+  tier — a ratchet against re-piling, not a target to fill.
+  Dense/content tiers get higher ceilings because the original
+  allows it, not because the current case needs it.
+- **Guardrails.** `tests/run.mjs` `text-restraint-1180` /
+  `text-restraint-390` measure the selector case first screen against
+  that style's own `text_restraint` budget: visible chars, long
+  explanation blocks, over-long labels, meta-explanation phrases,
+  whitespace floor. Checker forces the `text_restraint` keywords in
+  every definition and the two passing test ids in fresh test results
+  (pre-2026-12-17 evidence follows the written transition rule in
+  `scripts/check_state_machine.py` — old results warn, never silently
+  pass as if measured). `scripts/check_text_restraint.py` applies the
+  same idea to the 6 real cases in `docs/cases/` (per-scene budgets +
+  meta-explanation blacklist), wired into `scripts/ci_check.py`.
+- **Distillation must measure text density** (see 蒸馏 step 3):
+  first-screen visible chars, label lengths, explanation lines,
+  icon:text ratio and whitespace share of the *original* samples,
+  recorded in `reference_evidence.measurement`. A distilled style
+  whose chrome explains itself has failed reference even if colours
+  and icons match.
+- **Content is not chrome.** Long-form body the user asked for
+  (report, article, chat replies, agenda) is content and is never
+  cut to meet a chrome budget — restraint applies to UI copy,
+  labels, descriptions and explanations around the content. Never
+  simplify complete content in the name of restraint.
 
 ## Execution state machine (mandatory, no skipping)
 
@@ -180,7 +248,7 @@ grandfathering. Rules for any table in any style:
 2. **多来源交叉**：至少两源互证，`reference_evidence.sources` 逐条记录；单源 = 失败。
 3. **数值对着样本量**：量测方法写进 `reference_evidence.measurement`（截图尺寸、换算比例、取色）；图标必填线宽+尺寸+图标文字比例（线宽/图标尺寸比），小图标禁止靠缩放凑（缩放使线条显粗=失败）；字号/间距/圆角/颜色写分档 `design_tokens`。图标线宽随尺寸自适应分档（2026-12-15 Muse右上角电话/礼物教训：28px盒内字形仅18px+线宽2.2有效2.57px、线宽/字形比0.14，小尺寸显粗）：自适应不只是缩放尺寸——渲染尺寸越小，线宽档位越细，且字形要占满网格（约19-20/24单位），禁止小字形配粗线、禁止靠缩放凑小图标。量测与定义必须写清每档：渲染px→24网格线宽→有效线宽（线宽/网格×渲染）→线宽/字形比及上限（Muse样本比0.07-0.086，上限0.09；分档≥24px:1.5、≤22px:1.35、预览≤21px:1.3）。`numericChecks` 必须含 `icon-stroke-ratio` 断言（实测渲染宽/字形bbox/有效线宽/比例上限，muse起新风格强制，老风格grandfather），checker校验 measurement/icon_system 写明线宽分档+比例上限。
 4. **推定标注**：查不到写 `reference_evidence.inferred` 标推定，不得当事实。
-5. **并排比对清单**：案例与样本逐项对（气泡/顶栏/底栏/输入框/图标粗细与尺寸），存 `comparison-checklist.md`。
+5. **并排比对清单**：案例与样本逐项对（气泡/顶栏/底栏/输入框/图标粗细与尺寸/首屏字数与文字密度/标签长度/留白占比），存 `comparison-checklist.md`。
 6. **写定义**：照 `_template.yaml` 填 signature layer + execution + `reference_evidence`（含 `sample_manifest`），registry 加一行；不冒充官网、不放 logo。
 7. **做案例+测试+checker**：`numericChecks` 断言数值与图标线宽区间真生效，checker 强制样本清单文件/数量门槛/出处/线宽，exit 0 才入库（muse 起新风格适用，老风格 grandfather）；分支+PR+CI，人点头才合并。
 示范：GPT/Claude/Gemini（26-28）；Muse（29）全网样本补齐重蒸。
@@ -208,6 +276,7 @@ grandfathering. Rules for any table in any style:
 - [ ] Mobile tier uses its own `design_tokens.mobile` numbers (not desktop scaled): body ≤16px, title ≤28px, line-height ≥1.6, composer height/send visual diameter/arrow icon measured by numericChecks at 390; selector phone top description collapsed so case gets first screen.
 - [ ] Copy/checklist/width-switch interactions exercised; donts honoured everywhere.
 - [ ] Checked by opening 1180/768/390 and looking; unchecked items reported plainly, not implied passed.
+- [ ] 文字克制：首屏字数在 `text_restraint` 预算内、无元解释文字、标签/按钮不超上限、留白不低于下限；`text-restraint-1180/390` 通过（docs/cases 另跑 `scripts/check_text_restraint.py`）。
 - [ ] Tables obey `table_rules`: column floors 180/96/72, scroll never squeezes, tablet sidebar icon rail, phone labelled cards with first data row visible; `table-layout-*` + `table-icons-cross-tier` pass and `deliver.visual_inspection` records all three tiers actually looked at.
 
 ## Available connectors

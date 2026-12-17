@@ -1,10 +1,10 @@
 {
   "style": "chatgpt",
-  "screenshotHash": "17f4cbdbfa9a9ae3",
+  "screenshotHash": "6f4cf9e08d27fbc2",
   "motion": [
     {
       "name": "发送钮三态切换",
-      "durationMs": 116,
+      "durationMs": 117,
       "intermediates": 7
     },
     {
@@ -13,6 +13,6 @@
       "intermediates": 5
     }
   ],
-  "updatedAt": "2026-12-15T10:50:36.145Z",
-  "reason": "initial baseline"
+  "updatedAt": "2026-12-17T06:15:34.046Z",
+  "reason": "explicit --update-baseline"
 }

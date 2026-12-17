@@ -1,9 +1,9 @@
 {
   "style": "muse",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-16T08:41:59.107Z",
-  "total": 66,
-  "passed": 66,
+  "ranAt": "2026-12-17T06:18:49.093Z",
+  "total": 68,
+  "passed": 68,
   "failed": 0,
   "results": [
     {
@@ -77,6 +77,55 @@
       "detail": "tableIcons={\"390\":0,\"768\":0,\"1180\":0}"
     },
     {
+      "id": "md-table-layout-1180",
+      "state": "layout",
+      "name": "1180px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
+      "pass": true,
+      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
+    },
+    {
+      "id": "md-table-layout-768",
+      "state": "layout",
+      "name": "768px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
+      "pass": true,
+      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
+    },
+    {
+      "id": "md-table-layout-390",
+      "state": "layout",
+      "name": "390px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
+      "pass": true,
+      "detail": "mdTables=1 cells=18 minColW=null maxRowH=0 firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+    },
+    {
+      "id": "table-overflow-768",
+      "state": "layout",
+      "name": "768px 多列表格横滚提示/列宽上限省略号/气泡全文",
+      "pass": true,
+      "detail": "fpColW=320 mdColW=320 hint+bubble ok"
+    },
+    {
+      "id": "floating-bubble-overflow-390",
+      "state": "layout",
+      "name": "390px 悬浮气泡文字不超出气泡范围",
+      "pass": true,
+      "detail": "bubbles=4 longTextStress=inside"
+    },
+    {
+      "id": "text-restraint-1180",
+      "state": "layout",
+      "name": "1180px 首屏文字克制: 字数预算/长说明块/超长标签/元解释/留白",
+      "pass": true,
+      "detail": "chars=248/320 longBlocks=0/0 maxLabel=4/12 overLabels=0 meta=0 whitespace=87.6%>=84%"
+    },
+    {
+      "id": "text-restraint-390",
+      "state": "layout",
+      "name": "390px 首屏文字克制: 字数预算/长说明块/超长标签/元解释/留白",
+      "pass": true,
+      "detail": "chars=83/175 longBlocks=0/0 maxLabel=9/12 overLabels=0 meta=0 whitespace=89.2%>=74%"
+    },
+    {
       "id": "mobile-top-bottom-bar",
       "state": "layout",
       "name": "手机侧边栏变顶部栏+底部栏",
@@ -144,7 +193,7 @@
       "state": "icons",
       "name": "图标为SVG且无emoji凑图标",
       "pass": true,
-      "detail": "svg=73 emoji=0"
+      "detail": "svg=72 emoji=0"
     },
     {
       "id": "fonts-loaded",
@@ -291,7 +340,7 @@
       "state": "layout",
       "name": "390首屏不局促: 问候+输入框可见/标题≤2层/正文行高≥1.6",
       "pass": true,
-      "detail": "greetingTop=0 composerTop=663 heads=0 body=15/24.75"
+      "detail": "greetingTop=0 composerTop=508 heads=0 body=15/24.75"
     },
     {
       "id": "checklist-toggle",
@@ -326,21 +375,21 @@
       "state": "motion",
       "name": "动画逐帧采样: 发送钮三态切换",
       "pass": true,
-      "detail": "duration=116ms intermediates=7 range=148.333 overshoot=0 slope=2.3 maxFrame=20ms attempts=1"
+      "detail": "duration=116ms intermediates=7 range=148.333 overshoot=0 slope=2.3 maxFrame=19ms attempts=1"
     },
     {
       "id": "motion-审批选项按压",
       "state": "motion",
       "name": "动画逐帧采样: 审批选项按压",
       "pass": true,
-      "detail": "duration=94ms intermediates=6 range=0.04 overshoot=0 slope=0 maxFrame=22ms attempts=1"
+      "detail": "duration=100ms intermediates=6 range=0.04 overshoot=0 slope=0 maxFrame=19ms attempts=1"
     },
     {
       "id": "motion-Jolly呼吸",
       "state": "motion",
       "name": "动画逐帧采样: Jolly呼吸",
       "pass": true,
-      "detail": "duration=2594ms intermediates=70 range=2.875 overshoot=0.48 slope=4.99 maxFrame=19ms attempts=1"
+      "detail": "duration=2546ms intermediates=70 range=2.854 overshoot=0.52 slope=4.64 maxFrame=17ms attempts=1"
     },
     {
       "id": "motion-reduced",
@@ -354,7 +403,7 @@
       "state": "motion",
       "name": "性能门槛: 长帧/最长帧/有效帧率",
       "pass": true,
-      "detail": "maxFrame=22ms longFrames=0 minFps=61"
+      "detail": "maxFrame=19ms longFrames=0 minFps=61"
     },
     {
       "id": "matrix-审批卡选项",
@@ -368,7 +417,7 @@
       "state": "components",
       "name": "交互状态矩阵: 发送钮 [default/hover/active/focus-visible]",
       "pass": true,
-      "detail": "default:visible hover:filter active:transform+filter focus-visible:filter+outline"
+      "detail": "default:visible hover:filter active:transform+filter focus-visible:outline"
     },
     {
       "id": "matrix-输入框",
@@ -389,84 +438,49 @@
       "state": "motion",
       "name": "回归基线: 动画数值与截图哈希对比",
       "pass": true,
-      "detail": "no regression vs baseline hash=5ca139e2d7882233"
+      "detail": "baseline updated hash=debfea19f99554d3"
     },
     {
       "id": "contrast-light-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=310 min=5.79"
+      "detail": "checked=297 min=5.79"
     },
     {
       "id": "contrast-light-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=290 min=5.79"
+      "detail": "checked=280 min=5.79"
     },
     {
       "id": "contrast-light-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=282 min=5.79"
+      "detail": "checked=275 min=5.79"
     },
     {
       "id": "contrast-dark-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=310 min=5.84"
+      "detail": "checked=297 min=5.84"
     },
     {
       "id": "contrast-dark-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=290 min=5.84"
+      "detail": "checked=280 min=5.84"
     },
     {
       "id": "contrast-dark-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=282 min=5.84"
-    },
-    {
-      "id": "md-table-layout-1180",
-      "state": "layout",
-      "name": "1180px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
-      "pass": true,
-      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
-    },
-    {
-      "id": "md-table-layout-768",
-      "state": "layout",
-      "name": "768px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
-      "pass": true,
-      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
-    },
-    {
-      "id": "md-table-layout-390",
-      "state": "layout",
-      "name": "390px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
-      "pass": true,
-      "detail": "mdTables=1 cells=18 minColW=null maxRowH=0 firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
-    },
-    {
-      "id": "table-overflow-768",
-      "state": "layout",
-      "name": "768px 多列表格横滚提示/列宽上限省略号/气泡全文",
-      "pass": true,
-      "detail": "fpColW=320 mdColW=320 hint+bubble ok"
-    },
-    {
-      "id": "floating-bubble-overflow-390",
-      "state": "layout",
-      "name": "390px 悬浮气泡文字不超出气泡范围",
-      "pass": true,
-      "detail": "bubbles=4 longTextStress=inside"
+      "detail": "checked=275 min=5.84"
     }
   ]
 }

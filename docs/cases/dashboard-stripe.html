@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>羊毛团收入看板 · Stripe 商务风案例</title>
+<title>羊毛团收入看板</title>
 <style>
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
   :root{
@@ -222,6 +222,9 @@
     .mobile-bottom button.active{color:var(--accent-dark);background:#eef0ff}
     .toast{bottom:96px}
   }
+
+/* 文字克制：加大留白 */
+@media(min-width:861px){.hero{padding-top:56px}.card{padding:28px}}
 </style>
 </head>
 <body>
@@ -242,8 +245,8 @@
   <button class="nav-item" type="button" data-target="top" aria-label="设置"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v3M12 17.5v3M3.5 12h3M17.5 12h3M6 6l2.1 2.1M15.9 15.9 18 18M18 6l-2.1 2.1M8.1 15.9 6 18"/></svg><span class="nav-text">设置</span></button>
   <div class="sidebar-foot">
     <b>本月目标 ¥150,000</b>
-    <p>已完成 86%，还差 ¥21,570。按当前增速月底能超额。</p>
-    <button type="button" id="goalBtn">查看目标进度</button>
+    <p>86% · 还差 ¥21,570</p>
+    <button type="button" id="goalBtn">目标进度</button>
   </div>
 </aside>
 
@@ -260,14 +263,14 @@
     <div class="hero-in fade-in">
       <p class="crumb">羊毛团工作台 <span aria-hidden="true">/</span> 收入概览 <span aria-hidden="true">/</span> 2026 年 12 月</p>
       <h1>这个月，靠帮人省钱<br>赚了这么多</h1>
-      <p class="hero-sub">中转站返佣、订阅拼车服务费和付费社群三条线一起涨。案例数据为演示内容，数字可点、可切换、可导出。</p>
+      <p class="hero-sub">中转站返佣、订阅服务费、付费社群。</p>
       <div class="hero-row">
         <div class="hero-big">
           <p class="label">本月总收入</p>
           <p><span class="value num" id="heroValue">¥0</span><span class="delta"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></svg>比上月 +18.2%</span></p>
         </div>
         <div class="hero-actions">
-          <button class="btn-white" type="button" id="heroReport"><svg class="icon" viewBox="0 0 24 24"><path d="m4 16 5.5-5.5 3.5 3.5L19.5 7"/><path d="M14.5 7h5v5"/></svg>看收入趋势</button>
+          <button class="btn-white" type="button" id="heroReport"><svg class="icon" viewBox="0 0 24 24"><path d="m4 16 5.5-5.5 3.5 3.5L19.5 7"/><path d="M14.5 7h5v5"/></svg>收入趋势</button>
           <button class="btn-ghost-w" type="button" id="heroExport"><svg class="icon" viewBox="0 0 24 24"><path d="M12 4v11M7.5 11 12 15.5 16.5 11M5 20h14"/></svg>导出 CSV</button>
         </div>
       </div>
@@ -290,12 +293,12 @@
       <article class="kpi fade-in">
         <div class="k-head"><span class="k-label">免费转付费转化率</span><span class="k-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M5 4.5h14l-5.2 6.2v5.1L10.2 18v-7.3z"/></svg></span></div>
         <p class="k-value num" data-count="6.8" data-decimals="1" data-suffix="%">0%</p>
-        <p class="k-foot"><span class="delta-chip up"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></svg>0.9 个百分点</span>福利帖带来的转化最高</p>
+        <p class="k-foot"><span class="delta-chip up"><svg class="icon" viewBox="0 0 24 24"><path d="M12 19V6M6 11.5 12 5.5l6 6"/></svg>0.9 个百分点</span>福利帖转化最高</p>
       </article>
       <article class="kpi fade-in">
         <div class="k-head"><span class="k-label">退款率</span><span class="k-icon"><svg class="icon" viewBox="0 0 24 24"><path d="M8.5 6.5H20M8.5 6.5 12 3M8.5 6.5 12 10M15.5 17.5H4m11.5 0L12 14m3.5 3.5L12 21"/></svg></span></div>
         <p class="k-value num" data-count="1.4" data-decimals="1" data-suffix="%">0%</p>
-        <p class="k-foot"><span class="delta-chip down"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v13M6 12.5l6 6 6-6"/></svg>0.6 个百分点</span>拼车掉线包赔后明显下降</p>
+        <p class="k-foot"><span class="delta-chip down"><svg class="icon" viewBox="0 0 24 24"><path d="M12 5v13M6 12.5l6 6 6-6"/></svg>0.6 个百分点</span>拼车包赔后下降</p>
       </article>
     </section>
 
@@ -304,7 +307,7 @@
       <div class="card-head">
         <div>
           <h2>收入趋势</h2>
-          <p id="chartSummary">近 30 天日收入，最高一天 ¥6,420（12 月 9 日福利帖爆发）。</p>
+          <p id="chartSummary">最高 ¥6,420 · 12 月 9 日</p>
         </div>
         <div class="card-tools">
           <div class="seg" role="group" aria-label="图表类型">
@@ -320,7 +323,7 @@
       </div>
       <div class="chart-legend">
         <span><i class="swatch" id="legendSwatch"></i><span id="legendText">日收入（元）</span></span>
-        <span>把鼠标或手指移到图上看每一天的数字</span>
+        <span></span>
       </div>
       <div class="chart-box" id="chartBox">
         <div id="chartHost" role="img" aria-label="收入趋势图表，可切换折线与柱状、7 天 30 天与 12 个月周期"></div>
@@ -333,7 +336,7 @@
       <div class="card-head">
         <div>
           <h2>收入明细</h2>
-          <p>最近 8 笔到账记录。备注太长会省略，点一下看全文。</p>
+          <p>最近 8 笔</p>
         </div>
         <div class="card-tools">
           <label class="search-box">
@@ -352,7 +355,7 @@
 
       <p class="scroll-hint" id="scrollHint">
         <svg class="icon" viewBox="0 0 24 24"><path d="M8 7l-4.5 5L8 17M16 7l4.5 5L16 17"/></svg>
-        <span id="scrollHintText">表格较宽，左右滑动或拖动下方滚动条查看后面的列</span>
+        <span id="scrollHintText">左右滑动看更多列</span>
       </p>
       <div class="table-scroll" id="tableScroll">
         <table id="incomeTable">
@@ -370,7 +373,7 @@
           </thead>
           <tbody id="tableBody"></tbody>
         </table>
-        <p class="empty-note" id="tableEmpty">没有匹配的记录，换个关键词或状态试试。</p>
+        <p class="empty-note" id="tableEmpty">无匹配记录</p>
       </div>
       <div class="table-foot">
         <span id="tableCount">共 8 笔</span>
@@ -425,7 +428,7 @@
   });
   var goalBtn = $("#goalBtn");
   if (goalBtn) goalBtn.addEventListener("click", function(){
-    toast("本月目标 ¥150,000，已完成 ¥128,430（86%），还差 ¥21,570。");
+    toast("86% · 还差 ¥21,570");
   });
 
   /* 数字计数动画 */
@@ -460,7 +463,7 @@
       labels: ["11/17","11/20","11/23","11/26","11/29","12/2","12/5","12/8","12/9","12/11","12/14","12/16"],
       values: [2960, 3180, 3540, 3310, 3890, 4020, 3760, 4480, 6420, 4910, 4650, 5105],
       unit: "日收入（元）",
-      summary: "近 30 天日收入，最高一天 ¥6,420（12 月 9 日福利帖爆发）。"
+      summary: "最高 ¥6,420 · 12 月 9 日"
     },
     "12m": {
       labels: ["1月","2月","3月","4月","5月","6月","7月","8月","9月","10月","11月","12月"],
@@ -641,16 +644,16 @@
     var maxScroll = scroller.scrollWidth - scroller.clientWidth;
     if (maxScroll <= 4) {
       hint.classList.add("done");
-      hintText.textContent = "表格已全部显示";
+      hintText.textContent = "已显示全部列";
     } else if (scroller.scrollLeft >= maxScroll - 4) {
       hint.classList.add("done");
-      hintText.textContent = "已滑到最右，备注列看完了，向左滑回去";
+      hintText.textContent = "已到最右";
     } else if (scroller.scrollLeft > 4) {
       hint.classList.remove("done");
-      hintText.textContent = "继续向右滑，备注列在最后面";
+      hintText.textContent = "继续右滑看备注";
     } else {
       hint.classList.remove("done");
-      hintText.textContent = "表格较宽，左右滑动或拖动下方滚动条查看后面的列";
+      hintText.textContent = "左右滑动看更多列";
     }
   }
   scroller.addEventListener("scroll", updateHint);
@@ -702,7 +705,7 @@
     a.click();
     a.remove();
     setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
-    toast("已导出 8 笔收入明细 CSV。");
+    toast("已导出 CSV");
   }
   $("#exportBtn").addEventListener("click", exportCSV);
   $("#heroExport").addEventListener("click", exportCSV);

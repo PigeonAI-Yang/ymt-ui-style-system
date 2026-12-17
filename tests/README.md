@@ -70,6 +70,17 @@ Results + screenshots land in `../evidence/<style>/` (`test-results.json`,
   (≤5 tabs, sticky) visible and its buttons really activate. Break-validated: removing
   column floors under a 14-column table fails at 768 with vertical
   cells named; with floors intact the same table scrolls and passes.
+- text-restraint guardrail (2026-12-17, all styles): `text-restraint-1180/
+  390` measure the case first screen (800px/700px from case top) against
+  the style's own `text_restraint` budget in `styles/<style>.yaml`:
+  visible chars, long explanation blocks (>60 chars), over-long leaf
+  labels (aria-labels not counted), meta-explanation phrases
+  (点击查看/使用说明/本页面展示…), whitespace floor. Budgets tiered by
+  the original's character from the 2026-12-17 measurement of all 29
+  cases (desktop 182-325 chars, phone 76-152). Checker transition rule:
+  pre-2026-12-17 test results warn (not measured), fresh runs missing
+  the ids fail. Break-validated: injecting a meta-explanation paragraph
+  fails both tiers; a lone 点击查看详情 fails the blacklist.
 - contrast_audit: scripted contrast over composited backgrounds
   (ancestor chain + opacity + absolutely-positioned background layers such
   as the macOS sliding selection pill), 3 tiers x light/dark, >=4.5:1.

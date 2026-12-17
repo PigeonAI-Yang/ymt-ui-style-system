@@ -281,6 +281,9 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
   html{scroll-behavior:auto}
   *{transition:none !important;animation:none !important}
 }
+
+/* 文字克制：加大留白 */
+@media(min-width:861px){.doc{padding-top:64px}}
 </style>
 </head>
 <body>
@@ -309,7 +312,7 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
       <input type="search" id="treeSearch" placeholder="搜索页面" aria-label="搜索页面目录">
     </div>
-    <p class="tree-empty" id="treeEmpty">没有匹配的页面，换个关键词试试。</p>
+    <p class="tree-empty" id="treeEmpty">无匹配页面</p>
 
     <div class="group" data-group>
       <div class="group-head"><span class="group-label">收藏</span>
@@ -344,7 +347,7 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
         <a class="tree-link" href="#insert" title="补充记录"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="lbl">补充记录</span></a>
       </div>
     </div>
-    <div class="tree-foot">本页为季度复盘的唯一口径页，数字以方案数据库为准，群聊截图不作数。</div>
+    <div class="tree-foot">数字以方案数据库为准</div>
   </aside>
   <button class="backdrop" id="backdrop" type="button" aria-label="关闭目录" hidden></button>
 
@@ -354,7 +357,7 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
         <svg viewBox="0 0 24 24"><path d="M5 20V10M12 20V4M19 20v-8"/><path d="M3 20h18"/></svg>
       </div>
       <h1>AI 订阅与 API 成本季度复盘报告</h1>
-      <p class="lede">2026 年第四季度，我们把在用的 AI 订阅、中转站和官方 API 全部摊开算了一遍：哪些在白交钱，哪些免费额度足够顶替付费，下一季度只保留哪几条线。这份报告是结论页，明细在下方数据库里逐条可查。</p>
+      <p class="lede">2026 年第四季度，我们把在用的 AI 订阅、中转站和官方 API 全部摊开算了一遍：哪些在白交钱，哪些免费额度足够顶替付费，下一季度只保留哪几条线。</p>
 
       <dl class="props">
         <div class="prop"><dt><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg>状态</dt>
@@ -371,7 +374,7 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
         <p class="toc-title">本页目录</p>
         <a href="#summary">一、季度摘要</a>
         <a href="#background">二、背景与口径</a>
-        <a href="#database">三、方案数据库（可筛选、可排序、可切换看板）</a>
+        <a href="#database">三、方案数据库</a>
         <a href="#calc">四、成本测算</a>
         <a href="#actions">五、行动清单</a>
         <a href="#risks">六、风险与下一步</a>
@@ -414,7 +417,7 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
       <section id="database" class="block">
         <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
         <h2>三、方案数据库</h2>
-        <p>共 8 条在管方案。点表头可以排序，输入关键词可以筛选，右上角切换到看板视图按状态分组。列多的时候表格可以左右滑动，被省略号截断的长文本点一下就能看到全文。</p>
+        <p>共 8 条在管方案。</p>
 
         <div class="db-tools">
           <div class="seg" role="group" aria-label="切换数据库视图">
@@ -431,7 +434,7 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
         <div id="tableView">
           <p class="tbl-hint" id="tblHint">
             <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>
-            <span>表格较宽，可左右滑动查看全部 8 列；长文本点按看全文</span>
+            <span>左右滑动看更多列</span>
           </p>
           <div class="tbl-wrap" id="tblWrap" tabindex="0" aria-label="方案数据库表格，可横向滚动">
             <table class="db" id="dbTable">
@@ -541,13 +544,13 @@ pre::-webkit-scrollbar-thumb{background:#a8a7a2;border-radius:5px}
       <section id="calc" class="block">
         <span class="handle" aria-hidden="true"><svg viewBox="0 0 14 20"><circle cx="4" cy="4" r="1.6"/><circle cx="10" cy="4" r="1.6"/><circle cx="4" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="4" cy="16" r="1.6"/><circle cx="10" cy="16" r="1.6"/></svg></span>
         <h2>四、成本测算</h2>
-        <p>单次调用成本的口径写成脚本固定下来，避免每次复盘临时发明算法。脚本读取数据库导出的 CSV，只统计状态为「主力 / 备用」的方案，输出月费合计与单次成本，复制即可在本地运行。</p>
+        <p>脚本只统计「主力 / 备用」方案，输出月费合计与单次成本。</p>
         <div class="code-wrap">
           <div class="code-head">
             <span class="code-lang">cost_report.py</span>
             <button class="btn-copy" type="button" id="copyBtn">
               <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
-              <span id="copyLabel">复制代码</span>
+              <span id="copyLabel">复制</span>
             </button>
           </div>
           <pre id="codeBlock"><code><span class="tok-k">import</span> csv
@@ -584,7 +587,6 @@ calls = <span class="tok-f">sum</span>(<span class="tok-f">int</span>(r[<span cl
           <li class="todo"><label><input type="checkbox"><span class="todo-text">主力订阅续费前两周重新比价三家渠道</span><span class="todo-due">02 月 15 日</span></label></li>
           <li class="todo"><label><input type="checkbox"><span class="todo-text">把本页口径同步到网站订阅省钱专栏</span><span class="todo-due">01 月 20 日</span></label></li>
         </ul>
-        <p style="margin-top:14px">勾选状态只保存在当前页面，刷新后恢复为报告发布时的进度。清单的目的是让每项动作有明确截止日，而不是当作长期任务系统使用。</p>
       </section>
 
       <section id="risks" class="block">
@@ -611,7 +613,7 @@ calls = <span class="tok-f">sum</span>(<span class="tok-f">int</span>(r[<span cl
 
       <section id="insert" class="block">
         <h2>补充记录</h2>
-        <p>复盘之后的新发现先记在这里。点加号或在输入框里打一个斜杠「/」，就能插入文本、标题、待办、引用或提示块，插入的待办会同步计入上方行动清单。</p>
+        <p>新发现记在这里。输入 / 插入块。</p>
         <div id="inserted"></div>
         <div class="insert-zone">
           <div class="insert-row">
@@ -624,30 +626,30 @@ calls = <span class="tok-f">sum</span>(<span class="tok-f">int</span>(r[<span cl
             <p class="slash-title">基础块</p>
             <button class="slash-item" type="button" role="menuitem" data-block="text">
               <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6V4h14v2M12 4v16M9 20h6"/></svg></span>
-              <span><span class="slash-name">文本</span><br><span class="slash-desc">普通段落，直接开始写</span></span>
+              <span><span class="slash-name">文本</span><br><span class="slash-desc">段落</span></span>
             </button>
             <button class="slash-item" type="button" role="menuitem" data-block="heading">
               <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v16M19 4v16M5 12h14"/></svg></span>
-              <span><span class="slash-name">标题</span><br><span class="slash-desc">二级标题，给新章节起个名</span></span>
+              <span><span class="slash-name">标题</span><br><span class="slash-desc">章节标题</span></span>
             </button>
             <button class="slash-item" type="button" role="menuitem" data-block="todo">
               <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></svg></span>
-              <span><span class="slash-name">待办</span><br><span class="slash-desc">可勾选，计入行动清单进度</span></span>
+              <span><span class="slash-name">待办</span><br><span class="slash-desc">计入行动清单</span></span>
             </button>
             <button class="slash-item" type="button" role="menuitem" data-block="quote">
               <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14M9 7h10M9 12h10M9 17h6"/></svg></span>
-              <span><span class="slash-name">引用</span><br><span class="slash-desc">左侧竖线，适合摘录原话</span></span>
+              <span><span class="slash-name">引用</span><br><span class="slash-desc">摘录原话</span></span>
             </button>
             <button class="slash-item" type="button" role="menuitem" data-block="callout">
               <span class="slash-ic"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 1 3.5 10.9c-.7.5-1 1.2-1 2.1h-5c0-.9-.3-1.6-1-2.1A6 6 0 0 1 12 3z"/></svg></span>
-              <span><span class="slash-name">提示块</span><br><span class="slash-desc">浅灰底，突出重要提醒</span></span>
+              <span><span class="slash-name">提示块</span><br><span class="slash-desc">重要提醒</span></span>
             </button>
           </div>
         </div>
       </section>
 
       <footer class="doc-foot">
-        羊毛团工作区 · 研究报告 · 本页由 Yang 维护，最后更新于 2026 年 12 月 15 日。引用本页数字时请同时注明核查日期，免费额度类信息过期较快。
+        羊毛团工作区 · 更新于 2026 年 12 月 15 日
       </footer>
     </article>
   </main>
@@ -888,7 +890,7 @@ calls = <span class="tok-f">sum</span>(<span class="tok-f">int</span>(r[<span cl
     var code = $("#codeBlock").innerText;
     function done(){
       copyLabel.textContent = "已复制";
-      setTimeout(function(){ copyLabel.textContent = "复制代码"; }, 1800);
+      setTimeout(function(){ copyLabel.textContent = "复制"; }, 1800);
     }
     if (navigator.clipboard && navigator.clipboard.writeText) {
       navigator.clipboard.writeText(code).then(done, function(){ fallback(); });

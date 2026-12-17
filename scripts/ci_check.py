@@ -14,6 +14,9 @@ What this checks, on every push and pull request:
    (App = phone portrait, workbench/website = desktop landscape).
 6. Table rules in every definition (column floors/scroll/phone cards;
    enforced in detail by check_state_machine.py via item 4).
+6b. Text restraint (2026-12-17): text_restraint budget in every
+   definition (item 1/4) + scripts/check_text_restraint.py budgets
+   and meta-explanation blacklist over the 6 docs/cases products.
 7. GitHub maintenance consistency (MAINTENANCE.md): style count in
    README/README.en/llms.txt/docs/seo.md matches registry, gallery
    images exist and are referenced, llms lists every style, and
@@ -42,7 +45,7 @@ REQUIRED_FIELDS = [
     "name", "label", "best_for", "keywords", "original_reference",
     "signature_layout", "signature_components", "tokens", "typography",
     "material", "icon_system", "components", "motion", "readability",
-    "donts", "acceptance", "execution", "table_rules",
+    "donts", "acceptance", "execution", "table_rules", "text_restraint",
 ]
 STATES = ["intake", "brief", "reference", "layout", "components",
           "typography", "material", "icons", "motion", "render",
@@ -136,6 +139,12 @@ def main():
             capture_output=True, text=True)
         last = (proc.stdout.strip().splitlines() or [""])[-1]
         print(f"  {name}: exit={proc.returncode} {last}")
+        # Surface checker WARNINGs (e.g. pre-2026-12-17 evidence not
+        # yet measured by text-restraint cases): a transition warning
+        # hidden in captured output would be a silent pass.
+        for line in proc.stdout.splitlines():
+            if "WARNING" in line:
+                print(f"  {name}: {line.strip()}")
         if proc.returncode != 0:
             fail(f"{name}: state-machine CI gate failed\n{proc.stdout}")
     print("evidence: state-machine gate (CI mode, screenshots not in "
@@ -164,6 +173,15 @@ def main():
     print(proc.stdout.strip())
     if proc.returncode != 0:
         fail(f"growth guardrail failed\n{proc.stdout}")
+
+    # 5d. Text restraint: 6 real cases within per-scene text budgets,
+    # no meta-explanation phrases (2026-12-17).
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_text_restraint.py")],
+        capture_output=True, text=True)
+    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        fail(f"text-restraint guardrail failed\n{proc.stdout}")
 
     # 6. GitHub maintenance consistency: count / gallery / version.
     n = len(names)
