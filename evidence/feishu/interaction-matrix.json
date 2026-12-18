@@ -1,0 +1,88 @@
+{
+  "style": "feishu",
+  "ranAt": "2026-12-18T14:33:32.355Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-feishu .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "会话行",
+      "selector": ".sig-feishu .fs-conv",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "页签",
+      "selector": ".sig-feishu .fs-tab",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "工具钮",
+      "selector": ".sig-feishu .fs-tool",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg",
+          "color"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-feishu .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

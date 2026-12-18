@@ -1,0 +1,200 @@
+name: perplexity
+label: Perplexity风格
+best_for:
+- AI搜索
+- 研究问答
+- 带来源的报告
+keywords:
+- Perplexity
+- 来源卡
+- 引用角标
+- 青绿
+- Search Computer
+original_reference:
+- 2026-12-18查证Perplexity当前版(perplexity.ai+App Store v26.49.1):左骨白侧栏New/Computer/Automations/Artifacts/Customize+Projects/Sessions分组,主区居中提问What do you want to know?+大输入框,框下Search anything/Get work done with Computer两张模式卡
+- 答案页签名:来源卡行在答案上方(出版方小字+标题),正文每句后[1][2]引用角标,Related追问,底部追问输入框;手机来源面板Connectors/Web/Files分组
+- 输入框底行:加号+Search/Computer药丸切换+Model下拉+麦克风+圆形发送钮(空态灰圆右箭头/黑圆波形,有字态推定青绿圆白右箭头)
+- 样本取色:主区#fcfcf9,侧栏#f3f3ee,手机底#faf8f4,墨#091717,青绿#20808d,深色底#1a1a1a卡#242625
+signature_layout: 桌面1180对着样本:左208px骨白侧栏(功能导航英文名词+Projects/Sessions会话列表+底部Sign In青绿头像),主区近白居中提问标题+来源卡行+带引用角标的答案+大圆角输入框(Search/Computer药丸+Model+麦克风+右箭头发送圆)+框下两张模式卡;平板768侧栏收窄;手机390顶栏+单列答案流+底部胶囊输入框+底栏,来源卡横滑
+signature_components:
+- 来源卡行:出版方+标题卡在答案上方,可点切换高亮对应引用角标
+- Search/Computer药丸切换可点,选中浅灰底,框下两张模式卡同步
+- 大圆角输入框:加号菜单+Model下拉+三态发送钮(灰圆右箭头→青绿圆白右箭头→停止方块)
+- 会话侧栏:功能导航+会话列表选中浅灰,引用角标[1][2]青绿可点
+tokens:
+  background: '#fcfcf9'
+  surface: '#f3f3ee'
+  border: '1px solid #e4e4dc'
+  text: '#091717'
+  muted: '#55635f'
+  accent: '#20808d'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#20808d'
+  - '#4b5a66'
+  - '#6e5a86'
+  radius: 16px
+  shadow: 0 2px 12px rgba(9,23,23,.07)
+  chrome: 无窗口圆点:细线顶栏+青绿几何标记(自绘非logo),不放对方logo
+  background_decoration: 骨白侧栏+近白主区+青绿单点强调,无渐变
+typography:
+  font: Inter
+  display_font: Jost
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Jost(几何无衬线,近FK Grotesk)+Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 30px
+  body_size: 16px
+  rule: 字体真加载;FK Grotesk为付费字体以Jost几何无衬线替代并注明
+material: 骨纸材质:近白#fcfcf9主区+骨白#f3f3ee侧栏/卡面+细线#e4e4dc+青绿#20808d单点(引用角标/NEW标/头像/有字发送钮),无渐变无玻璃,编辑式安静
+design_tokens:
+  desktop: 字号 对着样本量测(1024px桌面图换算1180比例1.15,手机图1044px换算390比例0.37)。提问标题30px/500/1.3,正文16px/400/1.7,侧栏导航14px/500,来源卡标题13.5px/550出版方12px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:14间距10px;间距4/8/12/16/24;侧栏宽208px骨白#f3f3ee,导航行高38px圆角10px,选中#e9e9e0;输入框圆角20px细边#e4e4dc高约104px,发送钮视觉34px命中44px箭头17px空态灰#d8d8d0;Search/Computer药丸高36px选中#efefe9;来源卡圆角12px;阅读列760px hover#efefe9选中#e9e9e0
+  mobile: 字号 对着手机样本量测。 正文15px/400/行高1.65;大标题26px/500/1.3;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角28px;发送钮视觉34px命中44px箭头17px;底栏高60px;来源卡横滑宽240px hover#efefe9
+reference_source: 2026-12-18 查证:App Store官方截图(v26.49.1)+bestsaaswebdesigns/coexploro 2026-12抓取perplexity.ai结构+futuretoolshq评测+品牌色两源核#20808d
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/desktop-home-2025-02.png
+  - reference/appstore-sources-phone.webp
+  - reference/appstore-sources-dark-phone.png
+  - reference/appstore-deep-research-ipad.webp
+  - reference/appstore-discover-ipad.webp
+  - reference/appstore-computer-phone.webp
+  sources:
+  - 来源1:App Store官方截图apps.apple.com/us/app/perplexity-ai-agent-search/id1668000334 v26.49.1 2026-12-16
+  - 来源2:bestsaaswebdesigns.com/site/perplexity 2026-12抓取活页结构(桌面+手机390)
+  - 来源3:coexploro.com/teardowns/perplexity 2026-12-04抓取www.perplexity.ai
+  - 来源4:futuretoolshq.com/perplexity-review-2026 2026-11-26评测截图描述
+  - 来源5:品牌色/字体两源 github.com/poguni/lexscholar DESIGN(Perplexity).md 2026-06-06 + getdesignsystem.io/catalog/perplexity 2026-12-09
+  measurement: 桌面样本1024x515换算1180比例1.15;侧栏边缘约170样本px=196逻辑px(案例壳208),输入框宽约580=668高约92=106圆角约14=16,提问标题字约30样本px=35(案例30收一档),发送钮约28=32;手机样本1044x2238换算390比例0.37,来源行标题字约44样本px=16逻辑px,分组标题约42=16,底输入框高约150=56圆角约75=28;取色主区#fcfcf9侧栏#f3f3ee手机底#faf8f4深色#1a1a1a卡#242625青绿#20808d(两源核);图标线宽分档:导航图标约18样本px线宽约1.6样本px,线宽/字形比例约0.089,案例档24网格1.6有效1.33比0.07,≤22px档1.4,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面样本首屏可见字数约150字(侧栏导航+标题+占位+卡片,1180x800口径估算),手机样本首屏可见字数约110字(来源面板标题行),标签≤14字典型1词英文名词,说明行数0-2(仅模式卡各1行,无功能解释),图标:文字比高(导航图标+1词,工具纯图标),留白占比约90%桌面/约78%手机(主区大面积骨白)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:桌面当前版像素量测用2025-02图(导航命名按2026-12三源文字);有字态发送钮青绿圆白右箭头与生成中停止方块无样本推定;手机首页空态按bestsaas文字+桌面语言推定;FK Grotesk以Jost替代推定
+icon_system: Perplexity图标语言:24网格细描边线宽分档(≥24px档1.6,≤22px档1.4,加号1.7,发送右箭头17px档1.7;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主;特征形状=地球来源+放大镜Search+显示器Computer+闪电Automations+方块Artifacts+滑杆Customize+右箭头发送;禁止对方logo与星形标记冒充
+send_icon_path: M4.5 12h14M13 6l6 6-6 6
+send_control: 形状圆形;视觉直径34px;空态灰圆#d8d8d0白右箭头(桌面样本),有字态青绿圆#20808d白右箭头(推定),生成中态深青绿圆#13343b白方块(推定);右箭头宽翼圆端线宽分档1.7px,箭头/按钮比例17:34;出现时机打字后灰变青绿(推定)
+components:
+  card: 骨白细边圆角12px来源卡/模式卡
+  button: 青绿胶囊白字或浅灰药丸
+  chart: 青绿/石板/李子紫条
+  checklist: 细线圆框青绿勾选
+  navigation: 桌面骨白侧栏208px英文名词
+  mobile_navigation: 手机底栏+顶部栏
+  section_number: 青绿底白字圆
+  phase_card: 骨白分档面
+  pill: Search/Computer药丸选中浅灰
+  code_block: 深青绿底骨白字
+motion:
+  signature: 来源卡入场逐张淡入上移+引用角标高亮脉冲,Search/Computer药丸滑动
+  fade_in: 220ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要蓝紫渐变星光冒充
+- 不要放对方logo或冒充官网
+- 不要纯白冷灰冒充(真界面骨白带暖)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要上箭头发送冒充(原版右箭头)
+acceptance:
+- 遮住名字能认出原版:遮名看骨白侧栏+居中提问+来源卡行+引用角标+Search/Computer药丸+青绿单点认出Perplexity风格;与GPT区别在来源卡/引用角标/骨白青绿,与WorkBuddy区别在无任务侧栏Working与猫机器人
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,骨白青绿材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:perplexity;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'perplexity intake 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity intake 输出证据 来源卡 引用角标 青绿 Search Computer
+    brief:
+      in:
+      - 'perplexity brief 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity brief 输出证据 来源卡 引用角标 青绿 Search Computer
+    reference:
+      in:
+      - 'perplexity reference 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity reference 输出证据 来源卡 引用角标 青绿 Search Computer
+    layout:
+      in:
+      - 'perplexity layout 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity layout 输出证据 来源卡 引用角标 青绿 Search Computer
+    components:
+      in:
+      - 'perplexity components 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity components 输出证据 来源卡 引用角标 青绿 Search Computer
+    typography:
+      in:
+      - 'perplexity typography 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity typography 输出证据 来源卡 引用角标 青绿 Search Computer
+    material:
+      in:
+      - 'perplexity material 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity material 输出证据 来源卡 引用角标 青绿 Search Computer
+    icons:
+      in:
+      - 'perplexity icons 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity icons 输出证据 来源卡 引用角标 青绿 Search Computer
+    motion:
+      in:
+      - 'perplexity motion 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity motion 输出证据 来源卡 引用角标 青绿 Search Computer
+    render:
+      in:
+      - 'perplexity render 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity render 输出证据 来源卡 引用角标 青绿 Search Computer
+    contrast_audit:
+      in:
+      - 'perplexity contrast_audit 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity contrast_audit 输出证据 来源卡 引用角标 青绿 Search Computer
+    signature_check:
+      in:
+      - 'perplexity signature_check 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity signature_check 输出证据 来源卡 引用角标 青绿 Search Computer
+    fix_loop:
+      in:
+      - 'perplexity fix_loop 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity fix_loop 输出证据 来源卡 引用角标 青绿 Search Computer
+    deliver:
+      in:
+      - 'perplexity deliver 输入: styles/perplexity.yaml 对应字段 来源卡 引用角标 青绿20808d Search Computer药丸'
+      out:
+      - perplexity deliver 输出证据 来源卡 引用角标 青绿 Search Computer
+text_restraint:
+  profile: 克制档:Perplexity靠来源卡/引用角标/Search-Computer药丸传意,导航英文名词一词,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约150字/手机约110字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:加号/麦克风/发送纯图标,导航图标+≤10字英文名词,来源卡只留出版方+标题
+  whitespace_floor: 留白下限:桌面留白≥84%,手机留白≥74%(1-文字行盒面积/首屏面积;样本估算桌面约90%/手机约78%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 骨白细线表,手机卡片保持圆角12px与青绿标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕

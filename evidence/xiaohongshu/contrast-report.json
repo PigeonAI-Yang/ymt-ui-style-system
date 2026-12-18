@@ -1,0 +1,12 @@
+{
+  "failing_groups": 0,
+  "min_ratio": 4.51,
+  "details": {
+    "contrast-light-1180": "checked=315 min=4.51",
+    "contrast-light-768": "checked=311 min=4.51",
+    "contrast-light-390": "checked=311 min=5.05",
+    "contrast-dark-1180": "checked=315 min=5.35",
+    "contrast-dark-768": "checked=311 min=5.35",
+    "contrast-dark-390": "checked=311 min=5.64"
+  }
+}

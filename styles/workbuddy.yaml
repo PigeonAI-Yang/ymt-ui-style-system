@@ -1,0 +1,194 @@
+name: workbuddy
+label: WorkBuddy风格
+best_for:
+- AI办公
+- 任务工作台
+- 对话界面
+keywords:
+- WorkBuddy
+- 白底
+- 任务侧栏
+- Working
+- 猫机器人
+original_reference:
+- 2026-12-18查证WorkBuddy国际版(workbuddy.ai,腾讯AI办公工作台):左任务侧栏New task/Assistant/Experts·Skills·Connectors/Automation/Library+置顶/任务列表,中对话,右产物
+- 新建任务页:大标题居中,Working黑胶囊/Coding浅灰胶囊模式切换,大圆角输入框(@引用文件 /调用技能),右下模型选择Auto,输入框下浅灰条Select Workspace/Default Permission
+- 猫机器人吉祥物探头输入框右上,青绿眼睛;任务状态绿点;模型下拉含倍率/Free now/思考档/上下文
+- 官方样本取色:主区白#ffffff,侧栏#fcfefd,选中任务#e5e5e5,Working胶囊#3b3b3b,权限条#f3f3f3,空态发送钮灰圆#cdcdcd白上箭头
+signature_layout: 桌面1180对着官方样本:左263px浅灰任务侧栏(功能导航+置顶/任务列表+底部账号),主区白底大标题居中+Working/Coding胶囊切换+大圆角输入框(猫机器人探头)+工作区/权限灰条;平板768侧栏收图标栏;手机390推定:顶栏+单列任务流+底部输入框+底栏(无手机真样本,桌面语言外推)
+signature_components:
+- Working/Coding黑灰胶囊模式切换可点,选中黑底白字
+- 大圆角输入框:加号菜单+模型Auto下拉(倍率/Free标)+三态发送钮,猫机器人探头
+- 任务侧栏:功能导航+任务列表选中灰底+绿点状态,工作区/权限灰条可点
+tokens:
+  background: '#ffffff'
+  surface: '#f3f3f3'
+  border: '1px solid #e5e5e5'
+  text: '#1a1a1a'
+  muted: '#6b6b6b'
+  accent: '#1a1a1a'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0057d9'
+  - '#b45309'
+  - '#137333'
+  radius: 24px
+  shadow: 0 2px 12px rgba(0,0,0,.08)
+  chrome: 无窗口圆点:细线顶栏+猫机器人标记,不放对方logo
+  background_decoration: 纯白主区+浅灰侧栏+黑胶囊切换
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 32px
+  body_size: 16px
+  rule: 字体真加载;渐变标题字对比度脚本核查
+material: 真截图材质:近白浅灰底#fbfbfb+浅蓝用户气泡#b9dbff+浅灰助手气泡/输入胶囊#e9eaec大圆角28px+白色顶栏圆钮胶囊,角色自绘毛绒圆团SVG非logo
+design_tokens:
+  desktop: 字号 对着官方样本量测(1992px换算1180比例0.592)。大标题31px/600/1.25,正文16px/400/1.65,侧栏导航15px/500;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:15间距10px;间距4/8/12/16/24;侧栏宽263px浅灰#fcfefd,导航行高40px圆角10px,选中任务#e5e5e5;Working胶囊高37px黑#3b3b3b白字/Coding浅灰#e6e6e6;输入框宽790px高约120px圆角24px细边#e5e5e5,发送钮视觉36px命中44px箭头16px空态灰#cdcdcd;权限条#f3f3f3高40px;阅读列800px hover#f0f0f0选中#e5e5e5
+  mobile: 字号 推定(无手机真样本,桌面语言外推)。正文15px/400/行高1.65;大标题26px/600/1.3;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高64px圆角24px;发送钮视觉34px命中44px箭头16px;底栏高60px;Working/Coding胶囊高36px hover#f0f0f0
+reference_source: 2026-12-18 查证:官网workbuddy.ai产品图+awesome-workbuddy-hub国际版说明+Threads @tencent_ai模型下拉截图+Yang真账号实测Free350积分
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/official-hero-desktop.webp
+  - reference/official-research-back.webp
+  - reference/official-research-front.webp
+  sources:
+  - 来源1:官网workbuddy.ai 2026-12-18产品图official-hero-desktop.webp
+  - 来源2:awesome-workbuddy-hub国际版界面说明
+  - 来源3:Threads @tencent_ai 2026-12-02模型下拉截图
+  - 来源4:Yang真账号实测2026-12-18
+  measurement: 样本1992x1346换算1180比例0.592;侧栏边缘444样本px=263逻辑px,输入框宽1335=790高约245=145圆角约40=24,发送钮约70=41,标题字约52=31,Working胶囊高62=37;取色主区#ffffff侧栏#fcfefd选中#e5e5e5黑胶囊#3b3b3b权限条#f3f3f3发送灰#cdcdcd;图标线宽分档:导航图标约34样本px=20逻辑px线宽约3样本px=1.8逻辑px,线宽/字形比约0.09,案例档24网格1.6有效1.33比0.07,≤22px档1.4,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:样本首屏可见字数约180字(侧栏导航+任务名+标题+占位,1180口径估算),标签≤18字典型2-4词,说明行数0(无功能解释,占位仅@//提示),图标:文字比高(导航图标+文字,工具纯图标),留白占比约88%(主区大面积白)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机端数值桌面外推;生成中态与有字态发送钮变黑无样本推定;精确字号换算量测推定
+icon_system: WorkBuddy图标语言:24网格细描边线宽分档(≥24px档1.6,≤22px档1.4,加号1.7,发送箭头16px档1.5;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主;特征形状=任务加号气泡+专家头像+闹钟勾选Automation+书本Library+文件夹工作区+盾牌权限+猫机器人探头(自绘非logo);禁止对方logo
+send_icon_path: M12 19.5V8.2M6.8 13.4 12 8l5.2 5.4
+send_control: 形状圆形;视觉直径36px;空态灰圆#cdcdcd白上箭头(官方样本),有字态黑圆#1a1a1a白上箭头(推定),生成中态深灰圆白方块(推定);箭头窄翼圆端上箭头线宽分档1.5px,箭头/按钮比例16:36;出现时机打字后灰变黑(推定)
+components:
+  card: 白底细边大圆角24px卡
+  button: 黑胶囊白字
+  chart: 蓝/琥珀/绿条
+  checklist: 灰边圆框黑勾选绿点状态
+  navigation: 桌面任务侧栏263px
+  mobile_navigation: 手机底栏+顶部栏(推定)
+  section_number: 黑底白字圆
+  phase_card: 浅灰分档面
+  pill: Working黑胶囊/Coding浅灰胶囊
+  code_block: 深灰底白字
+motion:
+  signature: 猫机器人探头轻 bob+Working胶囊滑动切换,任务行hover浅灰
+  fade_in: 240ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关bob
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要蓝紫渐变星光冒充
+- 不要放对方logo或冒充官网
+- 不要暖米色纸感冒充(真界面纯白浅灰)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看白底+浅灰任务侧栏+Working黑胶囊+大圆角输入框+猫机器人+工作区权限灰条认出WorkBuddy风格;与GPT区别在任务侧栏与Working/Coding和权限条,与Muse区别在无蓝灰气泡五标签
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,白底浅灰材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:workbuddy;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'workbuddy intake 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy intake 输出证据 Working Coding 猫机器人
+    brief:
+      in:
+      - 'workbuddy brief 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy brief 输出证据 Working Coding 猫机器人
+    reference:
+      in:
+      - 'workbuddy reference 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy reference 输出证据 Working Coding 猫机器人
+    layout:
+      in:
+      - 'workbuddy layout 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy layout 输出证据 Working Coding 猫机器人
+    components:
+      in:
+      - 'workbuddy components 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy components 输出证据 Working Coding 猫机器人
+    typography:
+      in:
+      - 'workbuddy typography 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy typography 输出证据 Working Coding 猫机器人
+    material:
+      in:
+      - 'workbuddy material 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy material 输出证据 Working Coding 猫机器人
+    icons:
+      in:
+      - 'workbuddy icons 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy icons 输出证据 Working Coding 猫机器人
+    motion:
+      in:
+      - 'workbuddy motion 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy motion 输出证据 Working Coding 猫机器人
+    render:
+      in:
+      - 'workbuddy render 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy render 输出证据 Working Coding 猫机器人
+    contrast_audit:
+      in:
+      - 'workbuddy contrast_audit 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy contrast_audit 输出证据 Working Coding 猫机器人
+    signature_check:
+      in:
+      - 'workbuddy signature_check 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy signature_check 输出证据 Working Coding 猫机器人
+    fix_loop:
+      in:
+      - 'workbuddy fix_loop 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy fix_loop 输出证据 Working Coding 猫机器人
+    deliver:
+      in:
+      - 'workbuddy deliver 输入: styles/workbuddy.yaml 对应字段 Working Coding 猫机器人 任务侧栏'
+      out:
+      - workbuddy deliver 输出证据 Working Coding 猫机器人
+text_restraint:
+  profile: 中密档:WorkBuddy任务侧栏带任务名原版靠任务侧栏图标/Working胶囊/输入框传意,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤175字(首屏桌面800px/手机700px高内可见字含内容;2026-12-17实测248/83字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:五标签图标+≤4字,电话/礼物/加号/语音纯图标,审批卡只留决定所需短句
+  whitespace_floor: 留白下限:桌面留白≥84%,手机留白≥74%(1-文字行盒面积/首屏面积;2026-12-17实测87.6%/89.2%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持大圆角与黑标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕

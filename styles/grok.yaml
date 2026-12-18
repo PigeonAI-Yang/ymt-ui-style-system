@@ -1,0 +1,202 @@
+name: grok
+label: Grok风格
+best_for:
+- AI对话
+- 实时问答
+- 语音与生成工具
+keywords:
+- Grok
+- 黑白单色
+- Ask Imagine Build
+- Fast Expert
+- Speak波形
+original_reference:
+- 2026-12-18查证Grok当前版(grok.com+App Store v1.4.77):桌面展开侧栏New chat(蓝加号)/Library/Grok Bot/Projects/Chats或收起56px图标轨,主区居中提问What's on the agenda today?+大胶囊输入框,框下三行纯文字建议,右上Imagine+Private幽灵
+- 输入框签名:+圆钮左,Fast模式文字+麦克风+黑圆波形(空态)右,有字波形换黑圆白上箭头,模式菜单Fast/Auto/Expert/Heavy四档带副文案;手机顶Ask/Imagine/Build药丸标签,底两行框Expert药丸+白Speak药丸
+- 答案页:用户描边气泡右对齐,助手无气泡纯底正文,Imagine页模板图墙;DeepSearch/Think旧按钮已下线不得复刻
+- 样本取色:深色底#1d1d1d框#181818手机纯黑#000000框#1a1a1a药丸#292929,浅色底#fdfdfd框#f8f8f8,蓝点#1680f3仅New chat加号与深色波形
+signature_layout: 桌面1180对着样本:左56px图标轨(搜索/新建/Imagine/网格/文件夹/历史)或展开侧栏,主区近纯白/近黑居中提问+大胶囊输入框(Fast模式+麦克风+波形/箭头发送圆)+框下三行建议+答案流(用户描边气泡/助手无气泡);平板768图标轨保留;手机390顶Ask/Imagine/Build药丸标签+单列答案流+底部两行输入框(Expert药丸+Speak药丸)+底栏
+signature_components:
+- Ask/Imagine/Build药丸标签可点切换,选中深灰药丸(手机样本顶栏)
+- Fast模式菜单:Fast/Auto/Expert/Heavy四档带副文案可点选,框内标签同步
+- 大胶囊输入框:+菜单+麦克风+三态发送钮(黑圆波形→黑圆白上箭头→停止方块)
+- 框下三行建议(图标+短句无卡片)可点填入,Private幽灵开关,图标轨选中浅灰圆角
+tokens:
+  background: '#fdfdfd'
+  surface: '#f8f8f8'
+  border: '1px solid #e8e8e8'
+  text: '#0a0a0a'
+  muted: '#5f5f5f'
+  accent: '#1680f3'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0a0a0a'
+  - '#1680f3'
+  - '#8a8a8a'
+  radius: 16px
+  shadow: 0 2px 16px rgba(0,0,0,.06)
+  chrome: 无窗口圆点:细线顶栏+自绘斜切圆标记(非logo),不放对方logo
+  background_decoration: 近纯白/近黑单色+蓝点单点强调,无渐变无彩色面
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 28px
+  body_size: 16px
+  rule: 字体真加载;Grok自有字体无公开加载以Inter替代并注明
+material: 黑白单色材质:浅色#fdfdfd底+#f8f8f8框面/深色#1d1d1d底+#181818框面+细线+蓝#1680f3单点(New chat加号/波形),无渐变无玻璃无彩色卡面,极端克制
+design_tokens:
+  desktop: 字号 对着样本量测(aiux 2560px图按2x换算逻辑1280,saasframe 1600px图换算1180比例0.74)。提问标题28px/550/1.3,正文16px/400/1.7,侧栏/建议15px/450,模式标签14px/600;图标20px线宽分档:24网格线宽1.5圆端(有效1.25px,线宽/字形比0.075≤0.09),≥24px档1.7,发送箭头18px档1.9,图标文字比20:15间距10px;间距4/8/12/16/24;图标轨宽56px,展开侧栏208px,导航行高38px圆角10px选中#ececec;输入框胶囊圆角32px细边高约64px,发送钮视觉38px命中44px箭头18px空态黑圆波形;建议行高44px纯文字;阅读列760px hover#f0f0f0选中#ececec
+  mobile: 字号 对着手机样本量测(复合图手机宽约400px≈390逻辑)。 正文15px/400/行高1.65;大标题24px/550/1.3;边距16px;图标22px线宽分档1.5(有效1.38px比0.08≤0.09),图标文字比22:14间距6px;输入框高72px两行圆角28px;发送钮视觉36px命中44px箭头18px;Speak白药丸高40px;顶标签药丸高36px;底栏高60px hover#ececec
+reference_source: 2026-12-18 查证:GeekyGoo 2026-12-03实拍grok.com+App Store官方截图v1.4.77+aiuxplayground 2026-06 composer拆解+saasframe 2026-11/12首页抓取,四源互证
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/desktop-home-saasframe.webp
+  - reference/desktop-home-geekygoo.webp
+  - reference/desktop-typed-geekygoo.webp
+  - reference/desktop-empty-aiux.webp
+  - reference/desktop-ready-aiux.webp
+  - reference/desktop-modelpicker-aiux.webp
+  - reference/desktop-voice-aiux.webp
+  - reference/phone-ask-imagine-geekygoo.webp
+  - reference/phone-modes-geekygoo.webp
+  sources:
+  - 来源1:geekygoo.com/blog/learn-grok-beginners-part-1-getting-started 2026-12-03实拍grok.com+转引App Store截图
+  - 来源2:aiuxplayground.com/teardowns/grok/composer 2026-06-13 composer五状态拆解
+  - 来源3:saasframe.io/examples/xai-grok-home 2026-11/12抓取grok.com首页
+  - 来源4:apps.apple.com Grok id6670324846 v1.4.77 2026-12-17
+  measurement: 桌面aiux样本2560x1408按2x换算逻辑1280x704:图标轨约110样本px=55逻辑px,输入框宽约1624=812高约112=56圆角约56=28,发送圆约76=38,占位字约32=16,右上Imagine字约30=15;saasframe样本1600x1000换算1180比例0.74:侧栏约282样本px=208逻辑px,提问标题约38=28;手机复合图1200x900单机宽约400≈390逻辑:顶标签药丸高约36,底框两行高约96(案例72收一档),Speak药丸高约38,Expert药丸高约38;取色深底#1d1d1d框#181818手机黑#000000框#1a1a1a药丸#292929浅底#fdfdfd框#f8f8f8蓝#1680f3(PIL取样);图标线宽分档:轨图标约36样本px线宽约3样本px,线宽/字形比例约0.083,案例档24网格1.5有效1.25比0.075,≥24px档1.7,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面空态首屏可见字数约110字(侧栏+标题+占位+建议,1180x800口径),手机Ask首屏chrome约40字(标签+占位+Expert/Speak,正文为内容不计chrome),标签≤7字典型1词英文名词,说明行数0(无功能解释,建议行是动作短句),图标:文字比高(轨纯图标,工具纯图标),留白占比约92%桌面/约70%手机答案页(内容占满)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:桌面文字生成中停止钮黑圆白方块无样本(语音Stop药丸为据);手机空态首页与有字发送钮无真图推定;深色有字发送钮白圆黑箭头推定;Grok自有字体以Inter替代推定
+icon_system: Grok图标语言:24网格细描边线宽分档(≥24px档1.7,≤22px档1.5,加号1.8,发送上箭头18px档1.9短粗;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主;特征形状=波形Speak+幽灵Private+火箭Auto+灯泡Expert+斜切圆标记(自绘非logo);禁止对方logo与DeepSearch/Think旧按钮
+send_icon_path: M12 18.8V7.2M7.4 11.8 12 7l4.6 4.8
+send_control: 形状圆形;视觉直径38px;空态黑圆#0a0a0a白波形(浅色样本)/深色蓝波形,有字态黑圆白上箭头(样本),生成中态黑圆白方块(推定);上箭头短粗圆端线宽分档1.9px,箭头/按钮比例18:38;出现时机打字后波形换箭头(样本)
+components:
+  card: 单色细边圆角16px面,无彩色卡
+  button: 黑药丸白字或白药丸黑字(Speak)
+  chart: 黑/蓝/灰条
+  checklist: 细线圆框黑勾选
+  navigation: 桌面图标轨56px/展开侧栏208px英文名词
+  mobile_navigation: 手机Ask/Imagine/Build顶标签+底栏
+  section_number: 黑底白字圆
+  phase_card: 单色分档面
+  pill: Ask/Imagine/Build与Expert药丸选中深灰
+  code_block: 近黑底近白字
+motion:
+  signature: 波形呼吸律动+建议行逐行淡入,模式菜单上浮,发送钮波形箭头互换
+  fade_in: 200ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关波形律动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要蓝紫渐变星光冒充
+- 不要放对方logo或冒充官网
+- 不要彩色卡面冒充(真界面黑白单色蓝点)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要DeepSearch/Think旧按钮冒充当前版
+acceptance:
+- 遮住名字能认出原版:遮名看黑白单色+图标轨+居中提问大胶囊框+Fast模式+波形发送+Ask/Imagine/Build+Private幽灵认出Grok风格;与GPT区别在波形Speak/模式四档/蓝点,与Perplexity区别在无来源卡引用角标纯黑白
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,黑白单色蓝点材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:grok;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'grok intake 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok intake 输出证据 Ask Imagine Build Fast Expert Speak Private
+    brief:
+      in:
+      - 'grok brief 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok brief 输出证据 Ask Imagine Build Fast Expert Speak Private
+    reference:
+      in:
+      - 'grok reference 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok reference 输出证据 Ask Imagine Build Fast Expert Speak Private
+    layout:
+      in:
+      - 'grok layout 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok layout 输出证据 Ask Imagine Build Fast Expert Speak Private
+    components:
+      in:
+      - 'grok components 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok components 输出证据 Ask Imagine Build Fast Expert Speak Private
+    typography:
+      in:
+      - 'grok typography 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok typography 输出证据 Ask Imagine Build Fast Expert Speak Private
+    material:
+      in:
+      - 'grok material 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok material 输出证据 Ask Imagine Build Fast Expert Speak Private
+    icons:
+      in:
+      - 'grok icons 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok icons 输出证据 Ask Imagine Build Fast Expert Speak Private
+    motion:
+      in:
+      - 'grok motion 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok motion 输出证据 Ask Imagine Build Fast Expert Speak Private
+    render:
+      in:
+      - 'grok render 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok render 输出证据 Ask Imagine Build Fast Expert Speak Private
+    contrast_audit:
+      in:
+      - 'grok contrast_audit 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok contrast_audit 输出证据 Ask Imagine Build Fast Expert Speak Private
+    signature_check:
+      in:
+      - 'grok signature_check 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok signature_check 输出证据 Ask Imagine Build Fast Expert Speak Private
+    fix_loop:
+      in:
+      - 'grok fix_loop 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok fix_loop 输出证据 Ask Imagine Build Fast Expert Speak Private
+    deliver:
+      in:
+      - 'grok deliver 输入: styles/grok.yaml 对应字段 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3'
+      out:
+      - grok deliver 输出证据 Ask Imagine Build Fast Expert Speak Private
+text_restraint:
+  profile: 极疏档:Grok靠波形/模式标签/Ask-Imagine-Build传意,导航英文名词一词,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面空态约110字/手机chrome约40字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:加号/麦克风/波形纯图标,轨纯图标,模式只留Fast/Expert一词
+  whitespace_floor: 留白下限:桌面留白≥84%,手机留白≥74%(1-文字行盒面积/首屏面积;样本估算桌面约92%/手机约78%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 黑白单色细线表,手机卡片保持圆角16px与黑标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕

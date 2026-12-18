@@ -1,0 +1,313 @@
+{
+  "style": "cursor",
+  "cardSelector": ".card[data-id=\"cursor\"]",
+  "fpClass": "p-cursor",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "neighbours": "与Linear区别在编辑器文件标签/行号代码/diff绿红/Agent模式药丸;与终端区别在暖灰编辑器面非黑绿命令行;与Grok区别在任务侧栏+代码区非居中提问",
+  "material": {
+    "selector": ".sig-cursor",
+    "property": "backgroundColor",
+    "contains": "rgb(244, 242, 238)"
+  },
+  "mobile": {
+    "greeting": ".sig-cursor .cu-user",
+    "composer": ".sig-cursor .gpt-composer",
+    "body": ".sig-cursor .gpt-msg-assistant p"
+  },
+  "motionCheck": {
+    "selector": ".sig-cursor .gpt-send",
+    "property": "transitionDuration",
+    "contains": "0.12s"
+  },
+  "reducedMotionSelector": ".sig-cursor .gpt-send",
+  "signature": [
+    {
+      "name": "任务输入框",
+      "selector": ".sig-cursor .gpt-composer input",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "发送圆钮",
+      "selector": ".sig-cursor .gpt-send",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "Completed任务行",
+      "selector": ".sig-cursor .cu-task",
+      "min": 3,
+      "state": "layout"
+    },
+    {
+      "name": "文件标签",
+      "selector": ".sig-cursor .cu-tab",
+      "min": 2,
+      "state": "components"
+    },
+    {
+      "name": "行号代码diff",
+      "selector": ".sig-cursor .cu-line",
+      "min": 4,
+      "state": "signature_check"
+    },
+    {
+      "name": "模式四档",
+      "selector": ".sig-cursor [data-gpt-reason-opt]",
+      "min": 4,
+      "state": "signature_check"
+    },
+    {
+      "name": "NewAgent钮",
+      "selector": ".sig-cursor .cu-new",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "状态栏",
+      "selector": ".sig-cursor .cu-statusbar",
+      "min": 1,
+      "state": "layout"
+    }
+  ],
+  "sigTest": {
+    "name": "输入框发送生成气泡",
+    "steps": [
+      {
+        "fill": [
+          ".sig-cursor .gpt-composer input",
+          "下周排期怎么排"
+        ]
+      },
+      {
+        "click": ".sig-cursor .gpt-send"
+      }
+    ],
+    "expect": {
+      "selector": ".gpt-sent",
+      "textIncludes": "下周排期怎么排"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "输入框圆角16",
+      "selector": ".sig-cursor .gpt-composer",
+      "property": "borderRadius",
+      "contains": "16px",
+      "state": "layout"
+    },
+    {
+      "name": "正文字号15",
+      "selector": ".sig-cursor .gpt-msg-assistant p",
+      "property": "fontSize",
+      "contains": "15px",
+      "state": "typography"
+    },
+    {
+      "name": "模式药丸字号13",
+      "selector": ".sig-cursor .gpt-reasoning",
+      "property": "fontSize",
+      "contains": "13px",
+      "state": "typography"
+    },
+    {
+      "name": "代码字号12.5",
+      "selector": ".sig-cursor .cu-code",
+      "property": "fontSize",
+      "contains": "12.5px",
+      "state": "typography"
+    },
+    {
+      "kind": "send-diameter",
+      "name": "手机发送钮视觉直径",
+      "selector": ".sig-cursor .gpt-send .send-face",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "width": 390,
+      "state": "components"
+    },
+    {
+      "kind": "composer-height",
+      "name": "手机输入框高度",
+      "selector": ".sig-cursor .gpt-composer",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "width": 390,
+      "state": "layout"
+    },
+    {
+      "kind": "mobile-body-font",
+      "name": "手机正文字号",
+      "selector": ".sig-cursor .gpt-msg-assistant p",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "width": 390,
+      "state": "typography"
+    },
+    {
+      "kind": "arrow-icon",
+      "name": "发送上箭头图标存在",
+      "selector": ".sig-cursor .gpt-send",
+      "property": "arrow",
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "kind": "icon-distinct",
+      "name": "发送图标与另七家不同形",
+      "selector": ".sig-cursor .gpt-send",
+      "property": "iconHash",
+      "width": 390,
+      "state": "icons",
+      "hash": "904b304a0193e6c4",
+      "notHashes": [
+        "d697763d49ef217f",
+        "b1e66be4d65a4d90",
+        "b4bd22b9d394c681",
+        "6fbd9f7934750ce4",
+        "dcb0a741bc7d13ed",
+        "c0e558a5b53f27f4",
+        "88cb51d21e8f3b04"
+      ]
+    },
+    {
+      "kind": "send-states",
+      "name": "发送三态空/有字/生成中",
+      "selector": ".sig-cursor .gpt-send",
+      "input": ".sig-cursor .gpt-composer input",
+      "property": "states",
+      "width": 390,
+      "state": "components"
+    },
+    {
+      "kind": "icon-stroke-ratio",
+      "name": "搜索图标线宽分档比例",
+      "selector": ".sig-cursor .cu-search .ico-svg",
+      "property": "strokeRatio",
+      "width": 1180,
+      "state": "icons",
+      "maxRatio": 0.09,
+      "maxEffective": 1.4
+    }
+  ],
+  "motionChecks": [
+    {
+      "name": "发送钮三态切换",
+      "target": ".sig-cursor .gpt-send .send-face",
+      "property": "backgroundColor",
+      "width": 390,
+      "trigger": {
+        "type": "type",
+        "selector": ".sig-cursor .gpt-composer input",
+        "text": "你好"
+      },
+      "expect": {
+        "durationMs": [
+          40,
+          500
+        ],
+        "minIntermediates": 2,
+        "overshoot": [
+          0,
+          2
+        ]
+      },
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间"
+    },
+    {
+      "name": "发送钮按压缩放",
+      "target": ".sig-cursor .gpt-send",
+      "property": "scale",
+      "width": 1180,
+      "trigger": {
+        "type": "press",
+        "selector": ".sig-cursor .gpt-send"
+      },
+      "expect": {
+        "durationMs": [
+          30,
+          450
+        ],
+        "minIntermediates": 2,
+        "overshoot": [
+          0,
+          0.02
+        ]
+      },
+      "source": "推定: 样本无动画录屏,按现实现.12s transform scale(.92)量测后定区间"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-cursor .gpt-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "任务行",
+      "selector": ".sig-cursor .cu-task",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "模式药丸",
+      "selector": ".sig-cursor .gpt-reasoning",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "文件标签",
+      "selector": ".sig-cursor .cu-tab",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-cursor .gpt-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊编辑器页面,按无头Chromium实测收紧于默认;真机渲染走站立豁免"
+  },
+  "regressionReview": "2026-12-18 intentional fixes after first 54/65 run: text restraint cuts, tablet icon rail labels hidden, tabs left-aligned full-width, phone code/crumb hidden + Review unclipped, contrast num2 darkened, hover states; screenshot hash change reviewed in 1180/768/390 screenshots"
+}

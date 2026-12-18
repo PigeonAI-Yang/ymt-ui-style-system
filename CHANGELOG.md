@@ -2,6 +2,10 @@
 
 ## 未发布
 
+- 新增 5 种蒸馏风格，共 35 种：Perplexity风格（来源卡/引用角标）、Grok风格（黑白单色/Ask·Imagine·Build）、Cursor风格（Agents Window/diff 审查）、飞书风格（消息/云文档/多维表格）、小红书风格（双列瀑布流/笔记详情）；tests 63–65/65、checker 全过，画廊与总览图补齐，README 中英文/llms.txt/docs/seo.md/一键体验页计数统一 35。
+
+- 新增第 30 种风格 WorkBuddy风格（蒸馏 WorkBuddy 国际版 workbuddy.ai：白底+浅灰任务侧栏+Working/Coding 黑灰胶囊+大圆角输入框+猫机器人+工作区/权限灰条；官网样本量测数值、文字密度与图标线宽分档入定义，tests/checker 全过）。
+
 - 文字克制高级感改造（2026-12-17 Yang 批评到处文字解释、不像原版）：29 种风格新增 `text_restraint`（按原版性格分档首屏字数预算/标签与说明上限/图标代替文字/留白下限），蒸馏流程补量原版文字密度；护栏新增 `text-restraint-1180/390`（首屏字数/长说明块/超长标签/元解释黑名单/留白占比，checker 强制，故意塞长说明验证能拦）与 `check_text_restraint.py` 量案例库；案例库 6 案+选择器案例删元解释、压标签描述、加大留白（选择器案例首屏字数约减半，12 章正文未动）。旧 evidence 缺新测试 id 走过渡 WARNING，重跑后纳入。
 
 - 修复 Muse 手机 App 案例顶部悬浮名牌气泡文字超出范围：390 下名牌限宽、左右按钮不挤压、长文字省略号收口；check_cases 护栏新增该检查；护栏补全：新增 `floating-bubble-overflow-390`（悬浮气泡/名牌/身份牌/toast/tooltip/popover 长文字压力下文字超出气泡自动判失败，共享探针保证 29 种都真量到，checker 强制，故意去掉省略号验证能拦）。

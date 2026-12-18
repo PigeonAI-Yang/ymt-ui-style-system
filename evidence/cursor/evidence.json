@@ -1,0 +1,392 @@
+{
+  "style": "cursor",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector Cursor风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor intake 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor intake 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: cursor 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor brief 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor brief 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/cursor/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor reference 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor reference 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.sig-cursor .gpt-composer input, signature-.sig-cursor .gpt-send, signature-.sig-cursor .cu-task, signature-.sig-cursor .cu-tab, signature-.sig-cursor .cu-line, signature-.sig-cursor [data-gpt-reason-opt], signature-.sig-cursor .cu-new, signature-.sig-cursor .cu-statusbar, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor layout 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor layout 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor components 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor components 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor typography 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor typography 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor material 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor material 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor icons 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor icons 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor motion 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor motion 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor render 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor render 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.sig-cursor .gpt-composer input: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor contrast_audit 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor contrast_audit 输出证据 Agents Window New Agent diff Review Composer",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.73"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.73,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor signature_check 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor signature_check 输出证据 Agents Window New Agent diff Review Composer",
+        "遮名结论: 遮住名字能认出原版:遮名看Agents侧栏绿勾任务行+diff计数+文件标签面包屑行号代码+Agent药丸模型名大圆角输入框认出Cursor风格;与Linear区别在编辑器代码/diff/Agent模式,与终端区别在暖灰编辑器面非黑绿命令行"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看Agents侧栏绿勾任务行+diff计数+文件标签面包屑行号代码+Agent药丸模型名大圆角输入框认出Cursor风格;与Linear区别在编辑器代码/diff/Agent模式,与终端区别在暖灰编辑器面非黑绿命令行",
+      "neighbour_verdict": "与Linear区别在编辑器文件标签/行号代码/diff绿红/Agent模式药丸;与终端区别在暖灰编辑器面非黑绿命令行;与Grok区别在任务侧栏+代码区非居中提问",
+      "donts_audit": [
+        "不要蓝紫渐变星光冒充: pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo或冒充官网: pass — 三档截图与标志性用例核查未见违反",
+        "不要彩色卡面冒充(真界面暖灰近白,绿红只表diff): pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反",
+        "不要Chat/Composer双面板旧版冒充当前版: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor fix_loop 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor fix_loop 输出证据 Agents Window New Agent diff Review Composer",
+        "修复记录 6 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "layout",
+          "root_cause": "首轮54/65: text-restraint 1180=483>430,390=316>215; mobile composer top=931不在首屏; 768侧栏76px图标栏标签竖字",
+          "change_made": "删减sig文案(任务名/Summary/code/assistant/status); 手机隐藏code/crumb/statusbar; 平板隐藏fp-side-label",
+          "states_rerun": [
+            "layout",
+            "render"
+          ],
+          "result": "text 422/430,165/215; composerTop=776; 768图标栏无竖字"
+        },
+        {
+          "failed_state": "typography",
+          "root_cause": "正文14.5px≠15px",
+          "change_made": "sig assistant p font-size:15px",
+          "states_rerun": [
+            "typography"
+          ],
+          "result": "15px PASS"
+        },
+        {
+          "failed_state": "icons",
+          "root_cause": "搜索图标 stroke/glyph=0.095>0.09",
+          "change_made": "cursor search图标线宽1.5→1.3分档",
+          "states_rerun": [
+            "icons"
+          ],
+          "result": "ratio=0.082 PASS"
+        },
+        {
+          "failed_state": "components",
+          "root_cause": "matrix任务行/模式药丸/文件标签 hover无差异; 标签居中,390 Review截断",
+          "change_made": "显式hover底色; cu-tabs margin:0 width:100%; 手机隐藏data.ts标签",
+          "states_rerun": [
+            "components",
+            "render"
+          ],
+          "result": "matrix 5/5 PASS, Review完整"
+        },
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "light cu-num2 ratio 4.17<4.5",
+          "change_made": "num2→#9c2f28 dark #f0a49c",
+          "states_rerun": [
+            "contrast_audit"
+          ],
+          "result": "light min=4.73 dark min=5.26"
+        },
+        {
+          "failed_state": "motion",
+          "root_cause": "修复后screenshot hash变化 regression-review required",
+          "change_made": "目检三档确认有意修复, regressionReview记录+--update-baseline",
+          "states_rerun": [
+            "motion",
+            "deliver"
+          ],
+          "result": "65/65 baseline hash=39471e11d61832d5"
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "cursor",
+      "verdict": "pass",
+      "inputs_used": [
+        "cursor deliver 输入: styles/cursor.yaml 对应字段 Agents Window New Agent Agent Ask Plan Debug Composer模型 diff绿红 行号代码 Completed绿勾"
+      ],
+      "outputs_produced": [
+        "cursor deliver 输出证据 Agents Window New Agent diff Review Composer",
+        "前端测试 65/65 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png",
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 65,
+        "passed": 65,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "screenshot": "test-screenshot-light-1180.png",
+          "verdict": "pass",
+          "notes": "1180目检暖灰文件树侧栏+指标卡+New Agent任务列绿勾diff计数+文件标签面包屑Summary行号代码,无遮挡无竖字"
+        },
+        "768": {
+          "screenshot": "test-screenshot-light-768.png",
+          "verdict": "pass",
+          "notes": "768目检侧栏收图标栏、任务列收窄、文件标签与代码完整,无截断无遮挡"
+        },
+        "390": {
+          "screenshot": "test-screenshot-light-390.png",
+          "verdict": "pass",
+          "notes": "390目检New Agent+绿勾任务行+文件标签+Summary+diff代码+输入框首屏可见,底栏不遮挡"
+        }
+      }
+    }
+  ]
+}

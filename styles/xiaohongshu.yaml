@@ -1,0 +1,206 @@
+name: xiaohongshu
+label: 小红书风格
+best_for:
+- 图文社区与内容发现
+- 笔记详情与种草分享
+- 运营复盘图文页
+keywords:
+- 小红书
+- 双列瀑布流
+- 笔记详情
+- 红加号发布
+- 点赞收藏
+original_reference:
+- 2026-12-18查证小红书当前版(App Store v9.60手机+iPad商店图+网页版2026-12-02实开记录):发现页顶关注/发现/附近居中页签,选中黑字+红下划线,右搜索图标,下频道行推荐/直播/穿搭/旅行/动漫横排
+- 发现签名:双列瀑布流卡(封面图圆角约8px+标题1-2行+圆头像昵称左+心形点赞数右),列距约6px,白底,图占首屏大头;平板四列,网页版左窄导航+顶部搜索+多列瀑布(推定)
+- 笔记详情签名:返回+圆头像昵称+红描边关注药丸+分享弯箭头,大图1/8角标+红点指示,标题17px600+正文+蓝色话题,底栏说点什么灰药丸+心/星/评论描边图标带计数
+- 发布签名:底栏首页/市集/红底白加号圆角矩形/消息/我;发布编辑图片行加号空位+标题+正文+话题灰药丸+存草稿/预览圆钮+红实心发布笔记大药丸
+- 样本取色PIL:品牌红#ff2442(发布钮/加号/下划线众数色),白底#ffffff,主字近黑#262626档,次字灰,话题蓝深蓝档;带白字按钮案例收紧#d91b36保对比
+signature_layout: 桌面1180对着样本:左章节导航栏(白底,选中红字浅红底),主区小红书式签名区(发现页签+频道行,左双列瀑布流数据卡+右笔记详情面板,底栏五项红加号,发布编辑面板)+章节正文;平板768导航收图标栏,签名区瀑布流全宽详情下移;手机390顶章节栏+单列签名区(笔记详情在前,双列发现卡在后保持双列)+底栏,侧栏隐藏
+signature_components:
+- 双列瀑布流卡:数据卡封面(21条/18.4万/+312等复盘数)+标题+羊毛团圆头像+心形数,点卡切换右侧笔记详情标题/封面/计数
+- 笔记详情:关注药丸可点切换已关注,心/星可点切换填充与计数,蓝色话题,图角标与红点指示
+- 频道行与页签:推荐/直播/穿搭/旅行/动漫与关注/发现/附近可点切换选中态
+- 底栏红加号+发布面板:加号点开图片行/标题/话题药丸/存草稿/发布笔记,评论输入框三态弯箭头发送(灰→红→停止方块)
+tokens:
+  background: '#ffffff'
+  surface: '#ffffff'
+  border: '1px solid #eeeeee'
+  text: '#262626'
+  muted: '#5c5c5c'
+  accent: '#d91b36'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#d91b36'
+  - '#262626'
+  - '#b7791f'
+  radius: 8px
+  shadow: 0 1px 6px rgba(38,38,38,.06)
+  chrome: 小红书窗:白底+红下划线页签+双列卡+底栏红加号,不放对方logo与字标,自绘心形/加号标记
+  background_decoration: 纯白底+封面数据卡色块,无渐变,红色只给下划线/加号/发布/点赞激活
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 24px
+  body_size: 15px
+  rule: 字体真加载;原版苹方系系统字无公开加载以Inter+Noto Sans SC替代并注明
+material: 图文社区材质:纯白底#ffffff+封面图卡圆角8px细边#eeeeee/深色#121212底+#1e1e1e面,灰药丸#f5f5f5,品牌红#ff2442点睛,无渐变无玻璃,图与数据卡是主角
+design_tokens:
+  desktop: 字号 对着样本量测(手机商店图783x1392内嵌屏宽约600px按393pt换算约1.53倍,平板1104x828)。页签17px/600,频道15px,卡标题14.5px/500/1.45,作者12.5px,详情标题17px/600,正文15px/1.65,标签12px;图标20px线宽分档:24网格线宽1.35圆端(有效1.13px,线宽/字形比0.085≤0.09),≥24px档1.8,21-23px档1.6,≤20px档1.35,图标文字比20:14间距6px;间距4/6/8/12/16;卡列距8px封面圆角8px,关注药丸高32px圆角999,发布钮高48px圆角999,底栏高56px红加号44x34px圆角10px;阅读列920px hover#f7f7f7选中红下划线
+  mobile: 字号 对着手机样本量测(783px图按1.53换算)。 正文15px/400/行高1.65;大标题24px/600/1.35;边距14px;图标22px线宽分档1.6(有效1.47px比0.086≤0.09),图标文字比22:14间距5px;输入框高56px圆角999;发送钮视觉34px命中44px箭头18px;页签高44px;底栏高56px hover#f7f7f7
+reference_source: 2026-12-18 查证:App Store小红书v9.60(apps.apple.com/cn/app/id741292507,2026-12-18发布)手机7图+iPad4图+yicekit网页版2026-12-02实开记录+travelofchina2026-03实拍文字互证+掘金2026-12-12创作平台发布实测,五源互证
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/phone-store-1.jpg
+  - reference/phone-store-2.jpg
+  - reference/phone-store-3.jpg
+  - reference/phone-store-4.jpg
+  - reference/phone-store-5.jpg
+  - reference/phone-store-6.jpg
+  - reference/phone-store-7.jpg
+  - reference/tablet-store-1.png
+  - reference/tablet-store-2.png
+  - reference/tablet-store-3.png
+  - reference/tablet-store-4.png
+  sources:
+  - 来源1:apps.apple.com/cn/app/id741292507 小红书v9.60商店图(发现/笔记/视频/发布/消息/市集+iPad四列与左图右文)
+  - 来源2:yicekit.com/entries/xiaohongshu-web 2026-12-02实开网页版explore左导航与瀑布流
+  - 来源3:travelofchina.com/how-to-use-xiaohongshu 2026-03实拍图组文字互证(首页三页签/底栏五项/发布填写)
+  - 来源4:juejin.cn/post/7718018167830921250 2026-12-12创作平台web发布实测(红发布钮#FF2442附近)
+  - 来源5:allxhs.com界面指南 双列卡构成与标题20字/正文1000字互证
+  measurement: 手机样本783x1392内嵌屏宽约600px按393pt换算1.53倍:页签字约17pt选中红下划线高约2pt宽约28pt,频道字约15pt,卡封面宽约182pt列距约6pt边距约12pt圆角约8pt,卡标题约14.5pt作者约12pt头像约18pt心形约14pt,底栏高约50pt标签约15pt红加号约44x34pt圆角约10pt;详情样本:作者头像约36pt昵称约15pt关注药丸高约28pt,标题约17pt600正文约15pt话题蓝,互动图标约24pt计数约14pt说点什么药丸高约36pt;发布样本:缩略图约80pt方圆角8,话题药丸高约32pt,发布笔记钮高约48pt圆角999;平板1104x828:发现四列卡,详情左图约38%右文;取色PIL品牌红#ff2442众数色,白#ffffff,主字#262626档;图标线宽分档:心/星/搜索描边约1.6-1.8px于20-24px,线宽/字形比例约0.08,案例档搜索20px用24网格1.35有效1.13比0.085,≥24px档1.8,21-23px档1.6,≤20px档1.35,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:手机发现页首屏可见字数约95字(页签频道+2卡标题作者点赞+底栏,390x700口径,标题是内容),详情页首屏可见字数约130字(标题正文话题为主),桌面宽屏发现首屏可见字数约180字(四列卡标题作者),标签≤4字典型2字(发现/推荐/关注/市集),说明行数0(chrome无功能解释,正文话题是内容),图标:文字比高(搜索/心/星/评论/加号纯图标,页签频道名词),留白占比约62%手机发现页(图占大头文字行盒小)/约70%详情页
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:桌面网页版无真截图(本机无外网打不开官网,左窄导航+多列瀑布由2026-12-02实开文字+iPad四列推定);评论发送钮形态无样本(以分享弯箭头推定);生成中停止方块小红书无此概念为护栏三态推定;深色模式近黑底推定;768窄屏双列+详情下移推定;苹方以Inter+Noto Sans SC替代推定
+icon_system: 小红书图标语言:24网格描边线宽分档(≥24px档1.8,21-23px档1.6,≤20px档1.35;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给点赞红心/收藏黄星/红加号白十字;特征形状=心形点赞+星形收藏+圆气泡评论+分享弯箭头+红底白加号+放大镜搜索;禁止对方logo字标复刻
+send_icon_path: M20.5 5.2c-4.8.4-8.6 2.2-11.3 5.4M20.5 5.2 20.9 12M20.5 5.2 14.6 6.8M9.2 10.6C6.4 14 5 17.4 4.6 20.8c3.4-.6 6.8-2.2 10-5.2
+send_control: 形状无底圆的分享弯箭头图标钮(命中区圆形);视觉直径34px;空态灰色弯箭头#8a8a8a无填充(推定),有字态红色弯箭头#d91b36(推定),生成中态红底白方块(推定,小红书无此概念);弯箭头右上指向线宽分档1.7px,箭头/按钮比例18:34;出现时机打字后灰箭头变红(推定)
+components:
+  card: 白底封面数据卡圆角8px细边,标题作者心数在封面下
+  button: 红实心大药丸白字(发布笔记)或红描边药丸(关注)
+  chart: 红/黑/棕条,红色只表选中与点赞
+  checklist: 方框勾选+细线行(发布清单式)
+  navigation: 桌面白底章节栏196px图标+名词,选中浅红底红字
+  mobile_navigation: 手机顶章节栏+底栏五项红加号,双列卡保持双列
+  section_number: 红字数字
+  phase_card: 白面细边圆角12px
+  pill: 灰药丸话题签选中浅红底红字
+  code_block: 浅灰底等宽
+motion:
+  signature: 双列卡逐张淡入上浮,页签红下划线滑动,点赞心形弹跳变红,发布面板上滑
+  fade_in: 200ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关逐张淡入与心形弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要蓝紫渐变星光冒充
+- 不要放对方logo字标或冒充官网
+- 不要单列大图流冒充(发现页是双列瀑布流卡)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要封面编口号,封面只放真实数据卡
+acceptance:
+- 遮住名字能认出原版:遮名看红下划线页签+频道行+双列数据卡+详情关注药丸蓝话题+互动栏心星评论+底栏红加号认出小红书风格;与Pinterest区别在红加号/关注药丸/话题蓝字,与微博区别在双列图文卡而非单列信息流
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,白底图卡材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:xiaohongshu;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'xiaohongshu intake 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu intake 输出证据 双列卡 笔记详情 红加号 发布药丸
+    brief:
+      in:
+      - 'xiaohongshu brief 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu brief 输出证据 双列卡 笔记详情 红加号 发布药丸
+    reference:
+      in:
+      - 'xiaohongshu reference 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu reference 输出证据 双列卡 笔记详情 红加号 发布药丸
+    layout:
+      in:
+      - 'xiaohongshu layout 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu layout 输出证据 双列卡 笔记详情 红加号 发布药丸
+    components:
+      in:
+      - 'xiaohongshu components 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu components 输出证据 双列卡 笔记详情 红加号 发布药丸
+    typography:
+      in:
+      - 'xiaohongshu typography 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu typography 输出证据 双列卡 笔记详情 红加号 发布药丸
+    material:
+      in:
+      - 'xiaohongshu material 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu material 输出证据 双列卡 笔记详情 红加号 发布药丸
+    icons:
+      in:
+      - 'xiaohongshu icons 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu icons 输出证据 双列卡 笔记详情 红加号 发布药丸
+    motion:
+      in:
+      - 'xiaohongshu motion 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu motion 输出证据 双列卡 笔记详情 红加号 发布药丸
+    render:
+      in:
+      - 'xiaohongshu render 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu render 输出证据 双列卡 笔记详情 红加号 发布药丸
+    contrast_audit:
+      in:
+      - 'xiaohongshu contrast_audit 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu contrast_audit 输出证据 双列卡 笔记详情 红加号 发布药丸
+    signature_check:
+      in:
+      - 'xiaohongshu signature_check 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu signature_check 输出证据 双列卡 笔记详情 红加号 发布药丸
+    fix_loop:
+      in:
+      - 'xiaohongshu fix_loop 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu fix_loop 输出证据 双列卡 笔记详情 红加号 发布药丸
+    deliver:
+      in:
+      - 'xiaohongshu deliver 输入: styles/xiaohongshu.yaml 对应字段 发现双列瀑布流 数据卡封面 红下划线页签 频道行 笔记详情关注药丸 蓝色话题 互动栏心星评论 底栏红加号 发布笔记药丸'
+      out:
+      - xiaohongshu deliver 输出证据 双列卡 笔记详情 红加号 发布药丸
+text_restraint:
+  profile: 中密档:小红书靠封面图/标题/心数/红加号传意,卡标题与正文话题是内容,chrome标签2-4字,不写功能说明
+  first_screen_budget: 桌面1180≤450字,手机390≤220字(首屏桌面800px/手机700px高内可见字含内容;样本量测手机发现页约95字/详情约130字/宽屏发现约180字,预算含案例章节骨架为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤14字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:搜索/心/星/评论/加号纯图标,状态只留计数与红下划线
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥62%(1-文字行盒面积/首屏面积;样本估算手机发现约62%详情约70%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表+灰药丸状态签,手机卡片保持圆角12px,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕

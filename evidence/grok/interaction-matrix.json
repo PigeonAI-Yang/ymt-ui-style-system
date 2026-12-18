@@ -1,0 +1,90 @@
+{
+  "style": "grok",
+  "ranAt": "2026-12-18T13:49:18.024Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-grok .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "建议行",
+      "selector": ".sig-grok [data-gk-suggest]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg",
+          "color"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "模式标签",
+      "selector": ".sig-grok .gpt-reasoning",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "Private",
+      "selector": ".sig-grok [data-gk-private]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "color",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-grok .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

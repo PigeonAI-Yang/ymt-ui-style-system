@@ -1,0 +1,15 @@
+{
+  "style": "cursor",
+  "failing_groups": 0,
+  "min_ratio": 4.73,
+  "tiers": [
+    1180,
+    768,
+    390
+  ],
+  "schemes": [
+    "light",
+    "dark"
+  ],
+  "source": "tests/run.mjs contrast cases (composited backgrounds)"
+}

@@ -1,7 +1,7 @@
 {
   "style": "macos",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-17T06:28:11.552Z",
+  "ranAt": "2026-12-18T16:18:22.216Z",
   "total": 52,
   "passed": 52,
   "failed": 0,
@@ -53,21 +53,21 @@
       "state": "layout",
       "name": "1180px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
       "pass": true,
-      "detail": "tables=1 cells=18 minColW=215 maxRowH=47 tableIcons=0"
+      "detail": "tables=1 cells=12 minColW=251 maxRowH=47 tableIcons=0"
     },
     {
       "id": "table-layout-768",
       "state": "layout",
       "name": "768px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
       "pass": true,
-      "detail": "tables=1 cells=18 minColW=158 maxRowH=47 tableIcons=0"
+      "detail": "tables=1 cells=12 minColW=185 maxRowH=47 tableIcons=0"
     },
     {
       "id": "table-layout-390",
       "state": "layout",
       "name": "390px 表格无竖字单排/列宽下限/行高上限/输入按钮无遮挡",
       "pass": true,
-      "detail": "tables=1 cells=18 phoneCards=labelled firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+      "detail": "tables=1 cells=12 phoneCards=labelled firstRow=\"免费额度\n7条\n1.6万\""
     },
     {
       "id": "table-icons-cross-tier",
@@ -81,21 +81,21 @@
       "state": "layout",
       "name": "1180px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
       "pass": true,
-      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
+      "detail": "mdTables=1 cells=12 minColW=196 maxRowH=41 firstRow=\"免费额度\t7条\t1.6万\""
     },
     {
       "id": "md-table-layout-768",
       "state": "layout",
       "name": "768px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
       "pass": true,
-      "detail": "mdTables=1 cells=18 minColW=169 maxRowH=41 firstRow=\"层级\t用户三秒内要知道先看哪、先点哪\t主要动作最显眼\""
+      "detail": "mdTables=1 cells=12 minColW=196 maxRowH=41 firstRow=\"免费额度\t7条\t1.6万\""
     },
     {
       "id": "md-table-layout-390",
       "state": "layout",
       "name": "390px MD文档页签表格无竖字单排/列宽下限/手机卡片标签",
       "pass": true,
-      "detail": "mdTables=1 cells=18 minColW=null maxRowH=0 firstRow=\"层级\n用户三秒内要知道先看哪、先点哪\n主要动作最显眼\""
+      "detail": "mdTables=1 cells=12 minColW=null maxRowH=0 firstRow=\"免费额度\n7条\n1.6万\""
     },
     {
       "id": "table-overflow-768",
@@ -116,14 +116,14 @@
       "state": "layout",
       "name": "1180px 首屏文字克制: 字数预算/长说明块/超长标签/元解释/留白",
       "pass": true,
-      "detail": "chars=325/370 longBlocks=0/0 maxLabel=4/12 overLabels=0 meta=0 whitespace=87%>=85%"
+      "detail": "chars=235/370 longBlocks=0/0 maxLabel=4/12 overLabels=0 meta=0 whitespace=90.3%>=85%"
     },
     {
       "id": "text-restraint-390",
       "state": "layout",
       "name": "390px 首屏文字克制: 字数预算/长说明块/超长标签/元解释/留白",
       "pass": true,
-      "detail": "chars=130/165 longBlocks=0/0 maxLabel=4/12 overLabels=0 meta=0 whitespace=80.9%>=77%"
+      "detail": "chars=125/165 longBlocks=0/0 maxLabel=5/12 overLabels=0 meta=0 whitespace=82%>=77%"
     },
     {
       "id": "mobile-top-bottom-bar",
@@ -186,7 +186,7 @@
       "state": "icons",
       "name": "图标为SVG且无emoji凑图标",
       "pass": true,
-      "detail": "svg=34 emoji=0"
+      "detail": "svg=33 emoji=0"
     },
     {
       "id": "fonts-loaded",
@@ -207,14 +207,14 @@
       "state": "components",
       "name": "清单勾选与进度更新",
       "pass": true,
-      "detail": "progress=练习进度 1 / 7"
+      "detail": "progress=本周进度 1 / 7"
     },
     {
       "id": "search-filter",
       "state": "components",
       "name": "搜索过滤章节",
       "pass": true,
-      "detail": "query=验收 visible=1"
+      "detail": "query=本周 visible=3"
     },
     {
       "id": "search-empty",
@@ -235,7 +235,7 @@
       "state": "components",
       "name": "复制按钮真复制到剪贴板",
       "pass": true,
-      "detail": "clipboard 181 chars"
+      "detail": "clipboard 162 chars"
     },
     {
       "id": "hover-focus",
@@ -256,28 +256,28 @@
       "state": "motion",
       "name": "弹簧选中蓝底动画过程逐帧采样",
       "pass": true,
-      "detail": "samples=17 travel=264px intermediates=4 overshoot=10.77px monotonicToPeak=true finalDelta=0,0 active=三段流程 raw=spring-samples.json"
+      "detail": "samples=19 travel=264px intermediates=4 overshoot=10.45px monotonicToPeak=true finalDelta=0,0 active=内容流程 raw=spring-samples.json"
     },
     {
       "id": "motion-侧边栏选中蓝底弹簧滑动",
       "state": "motion",
       "name": "动画逐帧采样: 侧边栏选中蓝底弹簧滑动",
       "pass": true,
-      "detail": "duration=343ms intermediates=5 range=274.773 overshoot=10.773 slope=65.44 maxFrame=100ms attempts=1"
+      "detail": "duration=268ms intermediates=4 range=274.318 overshoot=10.318 slope=65.6 maxFrame=162ms attempts=1"
     },
     {
       "id": "motion-工具栏搜索聚焦",
       "state": "motion",
       "name": "动画逐帧采样: 工具栏搜索聚焦",
       "pass": true,
-      "detail": "duration=152ms intermediates=5 range=18.527 overshoot=0 slope=0.91 maxFrame=80ms attempts=1"
+      "detail": "duration=138ms intermediates=3 range=18.527 overshoot=0 slope=0.57 maxFrame=82ms attempts=1"
     },
     {
       "id": "motion-清单勾选进度条",
       "state": "motion",
       "name": "动画逐帧采样: 清单勾选进度条",
       "pass": true,
-      "detail": "duration=369ms intermediates=7 range=101.625 overshoot=0 slope=0.94 maxFrame=62ms attempts=1"
+      "detail": "duration=331ms intermediates=5 range=101.625 overshoot=0 slope=0.84 maxFrame=84ms attempts=1"
     },
     {
       "id": "motion-reduced",
@@ -291,7 +291,7 @@
       "state": "motion",
       "name": "性能门槛: 长帧/最长帧/有效帧率",
       "pass": true,
-      "detail": "maxFrame=100ms longFrames=0 minFps=21"
+      "detail": "maxFrame=162ms longFrames=1 minFps=21"
     },
     {
       "id": "matrix-系统蓝胶囊主按钮",
@@ -326,49 +326,49 @@
       "state": "motion",
       "name": "回归基线: 动画数值与截图哈希对比",
       "pass": true,
-      "detail": "baseline updated hash=1077c9e3811e7eda"
+      "detail": "baseline updated hash=4e87fc6ef501c5c8"
     },
     {
       "id": "contrast-light-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=260 min=4.7"
+      "detail": "checked=240 min=4.7"
     },
     {
       "id": "contrast-light-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=256 min=4.7"
+      "detail": "checked=236 min=4.7"
     },
     {
       "id": "contrast-light-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 light 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=256 min=4.7"
+      "detail": "checked=236 min=4.7"
     },
     {
       "id": "contrast-dark-1180",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 1180px ≥4.5:1",
       "pass": true,
-      "detail": "checked=260 min=4.7"
+      "detail": "checked=240 min=4.7"
     },
     {
       "id": "contrast-dark-768",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 768px ≥4.5:1",
       "pass": true,
-      "detail": "checked=256 min=4.7"
+      "detail": "checked=236 min=4.7"
     },
     {
       "id": "contrast-dark-390",
       "state": "contrast_audit",
       "name": "对比度脚本审计 dark 390px ≥4.5:1",
       "pass": true,
-      "detail": "checked=256 min=4.7"
+      "detail": "checked=236 min=4.7"
     }
   ]
 }

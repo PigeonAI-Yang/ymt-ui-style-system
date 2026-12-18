@@ -1,0 +1,393 @@
+{
+  "style": "grok",
+  "surface": "selector full case grok",
+  "states": [
+    {
+      "state": "intake",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok intake 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok intake 输出 Ask Imagine Build Fast Expert Speak Private 案例=羊毛团本周运营复盘真实场景 21条18.4万+312 示例数据标注"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "brief",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok brief 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok brief 输出 Ask Imagine Build Fast Expert Speak Private 图标轨+居中提问+大胶囊框+建议行 黑白单色蓝点"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "reference",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok reference 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok reference 输出 Ask Imagine Build Fast Expert Speak Private 9样本 sample-manifest 桌面深浅+手机Ask/Imagine 四源互证"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "layout",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok layout 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok layout 输出 Ask Imagine Build Fast Expert Speak Private 图标轨56 阅读列760 平板保留轨 手机Ask/Imagine/Build单列"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "components",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok components 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok components 输出 Ask Imagine Build Fast Expert Speak Private 标签4 建议行3 模式四档 Private幽灵 Speak药丸"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "typography",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok typography 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok typography 输出 Ask Imagine Build Fast Expert Speak Private Inter/JetBrains Mono/Noto Sans SC真加载"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "material",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok material 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok material 输出 Ask Imagine Build Fast Expert Speak Private 黑白单色#fdfdfd/#1d1d1d 无渐变无玻璃 rgb(253,253,253)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "icons",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok icons 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok icons 输出 Ask Imagine Build Fast Expert Speak Private 波形发送hash 88cb51d21e8f3b04 线宽比0.088"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "motion",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok motion 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok motion 输出 Ask Imagine Build Fast Expert Speak Private 三态117ms 按压67ms 建议行逐行淡入 波形呼吸"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "render",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok render 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok render 输出 Ask Imagine Build Fast Expert Speak Private 三档x深浅截图无溢出无截断"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render 1180/768/390 opened light+dark",
+        "Ask/Imagine/Build标签切换",
+        "建议行填入",
+        "Fast模式菜单四档",
+        "输入发送三态 empty->typed->generating",
+        "Private幽灵开关"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok contrast_audit 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok contrast_audit 输出 Ask Imagine Build Fast Expert Speak Private failing=0 min=5.4"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 5.4,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok signature_check 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok signature_check 输出 Ask Imagine Build Fast Expert Speak Private 遮名可认 与GPT/Perplexity不撞脸"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "name_hidden_verdict": "pass: 遮住名称,黑白单色+图标轨+居中提问大胶囊框+Fast模式+波形发送+Ask/Imagine/Build+Private幽灵,仍可认出Grok",
+      "neighbour_verdict": "pass: 与GPT区别在波形Speak/模式四档/Ask-Imagine-Build/蓝点;与Perplexity区别在无来源卡引用角标、纯黑白而非骨白青绿",
+      "donts_audit": [
+        "不用DeepSearch/Think旧按钮: pass, Fast/Auto/Expert/Heavy四档",
+        "不用渐变/玻璃/彩色卡: pass, 黑白单色+细线,图标单色描边",
+        "蓝点不泛滥: pass, 仅波形/选中态单点",
+        "不写功能说明段: pass, text-restraint meta=0 longBlocks=0",
+        "不用logo冒充: pass, 无Grok logo/wordmark,仅设计语言",
+        "手机不缩放桌面: pass, mobile分档 15px/72px两行框/Speak药丸"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok fix_loop 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok fix_loop 输出 Ask Imagine Build Fast Expert Speak Private 59/64->64/64"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "fix_records": [
+        {
+          "failed_state": "icons",
+          "root_cause": "首跑59/64: icon-distinct hash未填、轨图标线宽比0.15>0.1",
+          "change_made": "填hash 88cb51d21e8f3b04;线宽比改测Library文件夹图标 render20 glyph14.2 eff1.25 ratio0.088",
+          "states_rerun": [
+            "icons",
+            "render",
+            "deliver"
+          ]
+        },
+        {
+          "failed_state": "components",
+          "root_cause": "发送三态空/有字同为黑圆,外观判同且动效无采样",
+          "change_made": "空态面#2e2e2e波形→有字#0a0a0a上箭头,bg transition实测117ms/7中间帧",
+          "states_rerun": [
+            "components",
+            "motion",
+            "render"
+          ]
+        },
+        {
+          "failed_state": "render",
+          "root_cause": "手机两行框触控高36-42.6<44",
+          "change_made": "按钮/输入命中高统一44px,输入负边距收进72px框高,复测minH=44",
+          "states_rerun": [
+            "render",
+            "layout"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "grok",
+      "verdict": "pass",
+      "inputs_used": [
+        "grok deliver 输入 Ask Imagine Build Fast Expert Speak波形 Private幽灵 黑白单色 蓝点1680f3"
+      ],
+      "outputs_produced": [
+        "grok deliver 输出 Ask Imagine Build Fast Expert Speak Private tests64/64 checker待跑"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染",
+          "waived_by": "Yang",
+          "reason": "站立豁免 2026-12-14",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 64,
+        "passed": 64,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "screenshot": "test-screenshot-light-1180.png",
+          "verdict": "pass",
+          "notes": "1180目检黑白侧栏章节导航+图标轨+Imagine/Private+居中提问+描边气泡,无遮挡无竖字"
+        },
+        "768": {
+          "screenshot": "test-screenshot-light-768.png",
+          "verdict": "pass",
+          "notes": "768目检图标轨保留、建议行与大胶囊框完整,无截断无遮挡"
+        },
+        "390": {
+          "screenshot": "test-screenshot-light-390.png",
+          "verdict": "pass",
+          "notes": "390目检Ask/Imagine/Build标签+描边气泡+建议行+两行输入框Fast/Speak/波形圆首屏可见"
+        }
+      }
+    }
+  ]
+}

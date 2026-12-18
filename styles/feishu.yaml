@@ -1,0 +1,202 @@
+name: feishu
+label: 飞书风格
+best_for:
+- 协作办公
+- 文档与多维表格
+- 团队复盘与任务队列
+keywords:
+- 飞书
+- 消息会话
+- 云文档
+- 多维表格
+- 纸飞机发送
+original_reference:
+- 2026-12-18查证飞书当前版(桌面8.x浅色导航+云文档+多维表格+手机8.0):桌面左浅薰衣草灰应用导航栏(搜索Ctrl+K/消息红徽标/视频会议/日历/云文档/多维表格/工作台/通讯录),中会话列表(圆头像+机器人/全员小签+灰预览+右时间),右聊天/文档主区
+- 聊天签名:消息气泡全部左对齐靠颜色区分(自己浅蓝/对方白,评测文字互证),底部大白输入框工具栏Aa/表情/@/截图剪刀/加号/展开+右纸飞机发送(空态灰)
+- 文档签名:顶栏蓝实心分享钮+描边编辑钮,左大纲选中蓝字,居中正文列大标题+作者行+引用竖线,块菜单H1-H5图标格+彩色操作小图标
+- 多维表格签名:视图标签行+字段配置/筛选/分组/排序工具行,字段头带类型图标,人员彩色圆头像,单选彩色标签(已完成绿/进行中黄/已停滞红/未开始蓝灰)
+- 样本取色:导航栏#dde3f3档浅薰衣草灰,选中#e0e8f5浅蓝,主蓝新建钮取样#2955e7(压暗图)案例收紧#245bdb保对比,红徽标#f54a45档,主区纯白#ffffff,邀请卡#e1eaff
+signature_layout: 桌面1180对着样本:左章节导航栏(浅薰衣草灰,选中浅蓝底蓝字),主区飞书式三件套签名区(会话列+全左气泡聊天+文档卡+多维表格彩签表+工具栏输入框纸飞机发送)+章节正文;平板768导航收图标栏,签名区会话列收窄;手机390顶章节栏+单列会话/气泡/表格卡+底栏,侧栏隐藏
+signature_components:
+- 会话列:羊毛团运营群/选题队列/中转站监测行(圆头像+小签+预览+时间+红徽标)可点切换聊天标题与状态
+- 消息/文档/多维表格三页签:点选切换签名区面板(气泡流/文档卡大纲/彩签表格)
+- 全左气泡+文档卡:自己浅蓝气泡与对方白气泡同侧,文档卡蓝分享钮/描边编辑钮可点
+- 工具栏输入框:Aa/表情/@/剪刀/加号图标钮+三态纸飞机发送(灰飞机→蓝飞机→停止方块)
+tokens:
+  background: '#ffffff'
+  surface: '#ffffff'
+  border: '1px solid #e5e6eb'
+  text: '#1f2329'
+  muted: '#5f6672'
+  accent: '#245bdb'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#245bdb'
+  - '#2e7d4f'
+  - '#b7791f'
+  radius: 8px
+  shadow: 0 2px 12px rgba(31,35,41,.08)
+  chrome: 飞书窗:浅薰衣草灰导航栏+会话列+白主区,不放对方logo,自绘纸飞机标记
+  background_decoration: 纯白主区+浅薰衣草灰导航+细线,无渐变,彩色只用于头像/单选标签/文件类型
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 26px
+  body_size: 15px
+  rule: 字体真加载;飞书自有LarkSans无公开加载以Inter+Noto Sans SC替代并注明
+material: 协作办公材质:纯白主区#ffffff+浅薰衣草灰导航#eef0f7+细线#e5e6eb/深色#1b1d21底+#24272d面,小圆角6-10px,气泡浅蓝#dbe7ff与白细边,单选彩签浅底深字,无渐变无玻璃
+design_tokens:
+  desktop: 字号 对着样本量测(消息图1200px窗宽约1200,文档图1106px,多维表格2358px按2x换算逻辑1179)。标题26px/600/1.35,正文15px/400/1.65,会话行标题14.5px预览13px,标签12px;图标18px线宽分档:24网格线宽1.5圆端(有效1.13px,线宽/字形比0.08≤0.09),≥24px档1.7,纸飞机18px档1.6,图标文字比18:14间距8px;间距4/8/12/16/24;导航栏宽208px,会话行高64px圆角8px选中#e0e8f5;输入框圆角10px细边高约72px工具栏在下,发送钮视觉34px命中44px箭头18px空态灰纸飞机;分享钮高36px圆角6px;阅读列820px hover#f2f3f5选中#e0e8f5
+  mobile: 字号 对着手机样本量测(豆包工作图460px内嵌屏宽约340px缩放)。 正文15px/400/行高1.65;大标题24px/600/1.35;边距16px;图标20px线宽分档1.45(有效1.21px比0.075≤0.09),图标文字比20:14间距6px;输入框高64px圆角10px;发送钮视觉34px命中44px箭头18px;页签高36px;底栏高60px hover#f2f3f5
+reference_source: 2026-12-18 查证:飞书官网文档页(feishu.cn/content/article/7572026952902230020)+飞书帮助中心(聊天分组/云文档主页/多维表格高级字段)+2026-02桌面客户端实拍+App Store飞书8.11.18(8.0豆包工作)+2026-12手机消息页图,五源互证
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/desktop-msg-empty.png
+  - reference/desktop-chat-empty.png
+  - reference/desktop-doc-feishu.png
+  - reference/desktop-doc-menu.png
+  - reference/desktop-docs-home.png
+  - reference/desktop-base-grid.png
+  - reference/phone-doubao.webp
+  sources:
+  - 来源1:feishu.cn/content/article/7572026952902230020 官网文档编辑态+块菜单
+  - 来源2:飞书帮助中心 rwork.crc.com.cn/hc 聊天分组空态+多维表格字段配置,fs.huaqin.com/hc 云文档主页
+  - 来源3:soft.3wcode.com/soft/27317.html 2026-02桌面客户端消息空态实拍
+  - 来源4:apps.apple.com/cn/app/id1401729613 飞书8.11.18+8.0豆包工作说明
+  - 来源5:yuduo.cn/app/feishu/apple 2026-12手机消息页(豆包工作期)
+  measurement: 桌面消息样本1200x600:导航栏约140px,会话列约330px,会话行高约62px,头像约36px,红徽标约16px,导航字约13px;聊天样本1059x704:分组栏约140px选中浅蓝#e0e8f5,输入框高约105px圆角约10px,工具图标约20px,纸飞机约22px灰态;文档样本1106x694:分享钮约86x36蓝实心,正文列约640px,大标题约36px,大纲字约14px选中蓝;多维表格2358x1244按2x:视图标签高约28逻辑px,字段头高约40,行高约44,单选彩签高约24圆角999,人员头像约24;取色导航#dde3f3选中#e0e8f5邀请卡#e1eaff新建蓝#2955e7(压暗)红徽标#f54a45档(PIL取样,压暗图注明);图标线宽分档:工具栏图标约20px线宽约1.5px,线宽/字形比例约0.08,案例档24网格1.5有效1.13比0.08,≥24px档1.7,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面消息页首屏可见字数约260字(导航12项+5会话预览+邀请卡,1180x800口径,预览是内容),文档页正文密,手机消息页首屏可见字数约150字(联系人+分段标签+会话预览+底栏),标签≤4字典型2字(分享/编辑/新建),说明行数0-1(仅邀请卡一句,chrome无功能解释),图标:文字比中(导航图标+名词,工具栏纯图标),留白占比约70%桌面消息主区/约58%手机消息页
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:桌面有字气泡自己浅蓝/对方白全左对齐无清晰真图(评测文字+手机蓝卡推定);发送有字态蓝纸飞机无样本;生成中停止方块飞书无此概念为护栏三态推定;手机文档/多维表格页无真图;768窄屏导航收图标栏推定;深色模式深灰底推定;LarkSans以Inter+Noto Sans SC替代推定
+icon_system: 飞书图标语言:24网格细描边线宽分档(≥24px档1.7,≤22px档1.5,手机档1.45,纸飞机18px档1.6;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主彩色填充只给头像与文件类型;特征形状=纸飞机发送+会话气泡+文档折角+多维表格网格+日历;禁止对方logo复刻
+send_icon_path: M21 3.5 10.2 14.3M21 3.5 14.6 20.5l-4.4-6.2-6.7-2.3z
+send_control: 形状无底圆的纸飞机图标钮(命中区圆形);视觉直径34px;空态灰色纸飞机#8f959e无填充(样本),有字态蓝色纸飞机#245bdb(推定),生成中态蓝底白方块(推定,飞书无此概念);纸飞机斜置线宽分档1.6px,箭头/按钮比例18:34;出现时机打字后灰飞机变蓝(推定)
+components:
+  card: 白细边圆角8px文档卡,浅灰底
+  button: 蓝实心钮白字(分享/新建式)或白钮蓝描边(编辑)
+  chart: 蓝/绿/棕条,彩色只表状态标签
+  checklist: 方框勾选+细线行(文档待办式)
+  navigation: 桌面浅薰衣草灰导航栏208px图标+名词+红徽标
+  mobile_navigation: 手机顶章节栏+底栏,会话单列
+  section_number: 蓝字数字
+  phase_card: 白面细边分档
+  pill: 单选彩签浅底深字选中蓝
+  code_block: 浅灰底等宽
+motion:
+  signature: 会话行逐行淡入,页签下划线滑动,纸飞机灰蓝互换,气泡左滑入
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关逐行淡入
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要蓝紫渐变星光冒充
+- 不要放对方logo或冒充官网
+- 不要气泡左右分置冒充(飞书全左对齐靠颜色区分)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要深蓝灰竖栏旧版冒充当前版
+acceptance:
+- 遮住名字能认出原版:遮名看浅薰衣草灰导航+会话列红徽标+全左气泡+蓝分享钮文档卡+多维表格彩签+纸飞机发送认出飞书风格;与Notion区别在会话/气泡/彩签/蓝钮,与微信区别在办公导航与文档表格三件套
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,白主区浅导航材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:feishu;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'feishu intake 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu intake 输出证据 会话列 文档卡 多维表格 纸飞机
+    brief:
+      in:
+      - 'feishu brief 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu brief 输出证据 会话列 文档卡 多维表格 纸飞机
+    reference:
+      in:
+      - 'feishu reference 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu reference 输出证据 会话列 文档卡 多维表格 纸飞机
+    layout:
+      in:
+      - 'feishu layout 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu layout 输出证据 会话列 文档卡 多维表格 纸飞机
+    components:
+      in:
+      - 'feishu components 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu components 输出证据 会话列 文档卡 多维表格 纸飞机
+    typography:
+      in:
+      - 'feishu typography 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu typography 输出证据 会话列 文档卡 多维表格 纸飞机
+    material:
+      in:
+      - 'feishu material 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu material 输出证据 会话列 文档卡 多维表格 纸飞机
+    icons:
+      in:
+      - 'feishu icons 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu icons 输出证据 会话列 文档卡 多维表格 纸飞机
+    motion:
+      in:
+      - 'feishu motion 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu motion 输出证据 会话列 文档卡 多维表格 纸飞机
+    render:
+      in:
+      - 'feishu render 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu render 输出证据 会话列 文档卡 多维表格 纸飞机
+    contrast_audit:
+      in:
+      - 'feishu contrast_audit 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu contrast_audit 输出证据 会话列 文档卡 多维表格 纸飞机
+    signature_check:
+      in:
+      - 'feishu signature_check 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu signature_check 输出证据 会话列 文档卡 多维表格 纸飞机
+    fix_loop:
+      in:
+      - 'feishu fix_loop 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu fix_loop 输出证据 会话列 文档卡 多维表格 纸飞机
+    deliver:
+      in:
+      - 'feishu deliver 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标'
+      out:
+      - feishu deliver 输出证据 会话列 文档卡 多维表格 纸飞机
+text_restraint:
+  profile: 中密档:飞书靠导航名词/会话预览/彩签/红徽标传意,预览与正文是内容,chrome标签2-4字,不写功能说明
+  first_screen_budget: 桌面1180≤430字,手机390≤215字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面消息页约260字/手机消息页约150字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤14字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具栏/发送/搜索纯图标,状态只留彩签一词与红徽标数字
+  whitespace_floor: 留白下限:桌面留白≥76%,手机留白≥66%(1-文字行盒面积/首屏面积;样本估算桌面主区约70%含会话内容/手机约58%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 多维表格细线网格+单选彩签,手机卡片保持圆角8px与彩签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕

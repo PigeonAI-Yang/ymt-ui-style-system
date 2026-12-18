@@ -1,0 +1,304 @@
+{
+  "cardSelector": ".card[data-id=\"grok\"]",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "fpClass": "p-grok",
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-grok .gpt-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "建议行",
+      "selector": ".sig-grok [data-gk-suggest]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "模式标签",
+      "selector": ".sig-grok .gpt-reasoning",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "Private",
+      "selector": ".sig-grok [data-gk-private]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-grok .gpt-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "material": {
+    "contains": "rgb(253, 253, 253)",
+    "property": "backgroundColor",
+    "selector": ".sig-grok"
+  },
+  "mobile": {
+    "body": ".sig-grok .gpt-msg-assistant p",
+    "composer": ".sig-grok .gpt-composer",
+    "greeting": ".sig-grok .gk-q"
+  },
+  "motionCheck": {
+    "contains": "0.12s",
+    "property": "transitionDuration",
+    "selector": ".sig-grok .gpt-send"
+  },
+  "motionChecks": [
+    {
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "minIntermediates": 2,
+        "overshoot": [
+          0,
+          2
+        ]
+      },
+      "name": "发送钮三态切换",
+      "property": "backgroundColor",
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间(2026-12-18实测时长117ms,中间位置7,过冲0)",
+      "target": ".sig-grok .gpt-send .send-face",
+      "trigger": {
+        "selector": ".sig-grok .gpt-composer input",
+        "text": "你好",
+        "type": "type"
+      },
+      "width": 390
+    },
+    {
+      "expect": {
+        "durationMs": [
+          40,
+          450
+        ],
+        "minIntermediates": 2,
+        "overshoot": [
+          0,
+          0.02
+        ]
+      },
+      "name": "发送钮按压缩放",
+      "property": "scale",
+      "source": "推定: 样本无动画录屏,按现实现.12s transform scale(.92)量测后定区间(2026-12-18实测时长67ms,中间位置5,过冲0)",
+      "target": ".sig-grok .gpt-send",
+      "trigger": {
+        "selector": ".sig-grok .gpt-send",
+        "type": "press"
+      },
+      "width": 1180
+    }
+  ],
+  "neighbours": "与GPT区别在波形Speak/Fast-Expert四档/Ask-Imagine-Build/蓝点;与Perplexity区别在无来源卡引用角标纯黑白",
+  "numericChecks": [
+    {
+      "contains": "32px",
+      "name": "输入框胶囊圆角32",
+      "property": "borderRadius",
+      "selector": ".sig-grok .gpt-composer",
+      "state": "layout"
+    },
+    {
+      "contains": "16px",
+      "name": "正文字号16",
+      "property": "fontSize",
+      "selector": ".sig-grok .gpt-msg-assistant p",
+      "state": "typography"
+    },
+    {
+      "contains": "14px",
+      "name": "模式标签字号14",
+      "property": "fontSize",
+      "selector": ".sig-grok .gpt-reasoning",
+      "state": "typography"
+    },
+    {
+      "kind": "send-diameter",
+      "name": "手机发送钮视觉直径",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "selector": ".sig-grok .gpt-send .send-face",
+      "state": "components",
+      "width": 390
+    },
+    {
+      "kind": "composer-height",
+      "name": "手机输入框高度",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "selector": ".sig-grok .gpt-composer",
+      "state": "layout",
+      "width": 390
+    },
+    {
+      "kind": "mobile-body-font",
+      "name": "手机正文字号",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "selector": ".sig-grok .gpt-msg-assistant p",
+      "state": "typography",
+      "width": 390
+    },
+    {
+      "kind": "arrow-icon",
+      "name": "发送上箭头图标存在",
+      "property": "arrow",
+      "selector": ".sig-grok .gpt-send",
+      "state": "icons",
+      "width": 390
+    },
+    {
+      "hash": "88cb51d21e8f3b04",
+      "kind": "icon-distinct",
+      "name": "发送图标与另六家不同形",
+      "notHashes": [
+        "d697763d49ef217f",
+        "b1e66be4d65a4d90",
+        "b4bd22b9d394c681",
+        "6fbd9f7934750ce4",
+        "dcb0a741bc7d13ed",
+        "c0e558a5b53f27f4"
+      ],
+      "property": "iconHash",
+      "selector": ".sig-grok .gpt-send",
+      "state": "icons",
+      "width": 390
+    },
+    {
+      "input": ".sig-grok .gpt-composer input",
+      "kind": "send-states",
+      "name": "发送三态空/有字/生成中",
+      "property": "states",
+      "selector": ".sig-grok .gpt-send",
+      "state": "components",
+      "width": 390
+    },
+    {
+      "kind": "icon-stroke-ratio",
+      "maxEffective": 2.0,
+      "maxRatio": 0.1,
+      "name": "轨图标线宽分档比例",
+      "property": "strokeRatio",
+      "selector": ".sig-grok .gk-rail [data-gk-rail=\"Library\"] .ico-svg",
+      "state": "icons",
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊黑白页面,无头Chromium实测61fps、最大帧间隔22ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".sig-grok .gpt-send",
+  "sigTest": {
+    "expect": {
+      "selector": ".gpt-sent",
+      "textIncludes": "下周排期怎么排"
+    },
+    "name": "输入框发送生成气泡",
+    "steps": [
+      {
+        "fill": [
+          ".sig-grok .gpt-composer input",
+          "下周排期怎么排"
+        ]
+      },
+      {
+        "click": ".sig-grok .gpt-send"
+      }
+    ]
+  },
+  "signature": [
+    {
+      "min": 1,
+      "name": "对话输入框",
+      "selector": ".sig-grok .gpt-composer input",
+      "state": "components"
+    },
+    {
+      "min": 1,
+      "name": "波形发送圆钮",
+      "selector": ".sig-grok .gpt-send",
+      "state": "components"
+    },
+    {
+      "min": 1,
+      "name": "用户描边气泡",
+      "selector": ".sig-grok .gpt-user-bubble",
+      "state": "components"
+    },
+    {
+      "min": 4,
+      "name": "图标轨",
+      "selector": ".sig-grok .gk-rail button",
+      "state": "layout"
+    },
+    {
+      "min": 3,
+      "name": "AskImagineBuild标签",
+      "selector": ".sig-grok [data-gk-tab]",
+      "state": "components"
+    },
+    {
+      "min": 3,
+      "name": "建议行",
+      "selector": ".sig-grok [data-gk-suggest]",
+      "state": "signature_check"
+    },
+    {
+      "min": 4,
+      "name": "模式四档",
+      "selector": ".sig-grok [data-gpt-reason-opt]",
+      "state": "signature_check"
+    },
+    {
+      "min": 1,
+      "name": "Private幽灵",
+      "selector": ".sig-grok [data-gk-private]",
+      "state": "components"
+    }
+  ],
+  "style": "grok"
+}
