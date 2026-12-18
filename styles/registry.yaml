@@ -148,3 +148,33 @@ styles:
     file: styles/muse.yaml
     best_for: [AI产品, 个人助手, 对话界面]
     keywords: [Muse, 暖奶油, 审批卡, 五标签, Jolly]
+  - name: workbuddy
+    label: WorkBuddy风格
+    file: styles/workbuddy.yaml
+    best_for: [AI办公, 任务工作台, 对话界面]
+    keywords: [WorkBuddy, 白底, 任务侧栏, Working, 猫机器人]
+  - name: perplexity
+    label: Perplexity风格
+    file: styles/perplexity.yaml
+    best_for: [AI搜索, 研究问答, 带来源的报告]
+    keywords: [Perplexity, 来源卡, 引用角标, 青绿, Search Computer]
+  - name: grok
+    label: Grok风格
+    file: styles/grok.yaml
+    best_for: [AI对话, 实时问答, 语音与生成工具]
+    keywords: [Grok, 黑白单色, Ask Imagine Build, Fast Expert, Speak波形]
+  - name: cursor
+    label: Cursor风格
+    file: styles/cursor.yaml
+    best_for: [AI编辑器, 代码与Agent工作台, diff审查]
+    keywords: [Cursor, Agents Window, Agent Ask Plan Debug, diff, 行号代码]
+  - name: feishu
+    label: 飞书风格
+    file: styles/feishu.yaml
+    best_for: [协作办公, 文档与多维表格, 团队复盘]
+    keywords: [飞书, 消息会话, 云文档, 多维表格, 纸飞机发送]
+  - name: xiaohongshu
+    label: 小红书风格
+    file: styles/xiaohongshu.yaml
+    best_for: [图文社区, 笔记详情, 种草分享]
+    keywords: [小红书, 双列瀑布流, 笔记详情, 红加号发布, 点赞收藏]

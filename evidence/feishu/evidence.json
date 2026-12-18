@@ -1,0 +1,348 @@
+{
+  "style": "feishu",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector 飞书风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu intake 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu intake 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: feishu 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu brief 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu brief 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/feishu/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu reference 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu reference 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.sig-feishu .fs-conv, signature-.sig-feishu .fs-badge, signature-.sig-feishu .fs-bubble, signature-.sig-feishu .fs-tab, signature-.sig-feishu .fs-share, signature-.sig-feishu .fs-tag, signature-.sig-feishu .fs-tool, signature-.sig-feishu .gpt-send, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu layout 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu layout 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu components 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu components 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu typography 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu typography 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu material 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu material 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu icons 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu icons 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu motion 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu motion 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu render 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu render 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.sig-feishu .fs-badge: count=2"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu contrast_audit 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu contrast_audit 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.58"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.58,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu signature_check 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu signature_check 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "遮名结论: 遮住名字能认出原版:遮名看浅薰衣草灰导航+会话列红徽标+全左气泡+蓝分享钮文档卡+多维表格彩签+纸飞机发送认出飞书风格;与Notion区别在会话/气泡/彩签/蓝钮,与微信区别在办公导航与文档表格三件套"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看浅薰衣草灰导航+会话列红徽标+全左气泡+蓝分享钮文档卡+多维表格彩签+纸飞机发送认出飞书风格;与Notion区别在会话/气泡/彩签/蓝钮,与微信区别在办公导航与文档表格三件套",
+      "neighbour_verdict": "与Notion区别在会话列/全左气泡/彩签/蓝分享钮;与微信区别在办公导航与文档多维表格三件套;与Cursor区别在白主区协作流非编辑器diff",
+      "donts_audit": [
+        "不要蓝紫渐变星光冒充: pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo或冒充官网: pass — 三档截图与标志性用例核查未见违反",
+        "不要气泡左右分置冒充(飞书全左对齐靠颜色区分): pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反",
+        "不要深蓝灰竖栏旧版冒充当前版: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu fix_loop 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu fix_loop 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "修复记录 1 条, 见 fix_records"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": [
+        {
+          "failed_state": "render",
+          "root_cause": "首轮52/65: fp样式块提取范围错位为空块,隐藏面板被flex覆盖,发送三态只变色不变底,搜索图标线宽比0.095超上限,会话行hover被选中态盖住,输入框focus无outline,多维表格table在隐藏面板手机首行高度0,分享钮矩阵在隐藏面板超时,头像棕/深色主钮对比度不足",
+          "change_made": "补全fp块,hidden面板display none,发送有字态浅蓝底,搜索图标线宽1.3档,会话hover加深,输入focus outline,多维表格改div网格+手机带标签卡片,矩阵换可见工具钮,头像加深#8a5a12,深色主钮末尾覆盖",
+          "states_rerun": [
+            "layout",
+            "components",
+            "icons",
+            "motion",
+            "render",
+            "contrast_audit"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "feishu",
+      "verdict": "pass",
+      "inputs_used": [
+        "feishu deliver 输入: styles/feishu.yaml 对应字段 消息会话列 全左气泡 文档分享编辑钮 多维表格彩签 纸飞机发送 红未读徽标"
+      ],
+      "outputs_produced": [
+        "feishu deliver 输出证据 会话列 文档卡 多维表格 纸飞机",
+        "前端测试 65/65 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png",
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 65,
+        "passed": 65,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "screenshot": "test-screenshot-light-1180.png",
+          "verdict": "pass",
+          "notes": "1180目检浅薰衣草灰导航选中浅蓝+指标卡+会话列红徽标小签+全左气泡自己浅蓝+消息/文档/多维表格页签,无遮挡无竖字"
+        },
+        "768": {
+          "screenshot": "test-screenshot-light-768.png",
+          "verdict": "pass",
+          "notes": "768目检导航收图标栏、会话列收窄、气泡与页签完整,无截断无遮挡"
+        },
+        "390": {
+          "screenshot": "test-screenshot-light-390.png",
+          "verdict": "pass",
+          "notes": "390目检会话行+页签+全左气泡+工具栏输入框首屏可见,底栏不遮挡"
+        }
+      }
+    }
+  ]
+}

@@ -1,15 +1,15 @@
 {
   "style": "macos",
-  "ranAt": "2026-12-17T06:27:24.159Z",
+  "ranAt": "2026-12-18T16:17:34.492Z",
   "summary": {
     "axis": "ty",
     "start": 54,
     "end": 318,
     "travel": 264,
-    "sampleCount": 17,
+    "sampleCount": 19,
     "distinctIntermediates": 4,
     "monotonicToPeak": true,
-    "overshoot": 10.77,
+    "overshoot": 10.45,
     "tailSpread": 0,
     "finalDelta": {
       "dx": 0,
@@ -17,7 +17,7 @@
       "dw": 0,
       "dh": 0
     },
-    "activeText": "三段流程",
+    "activeText": "内容流程",
     "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
   },
   "samples": [
@@ -30,7 +30,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 20,
+      "t": 19,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -38,7 +38,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 37,
+      "t": 36,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -46,7 +46,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 54,
+      "t": 53,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -54,63 +54,55 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 135,
+      "t": 138,
       "tx": 12,
-      "ty": 203.84,
+      "ty": 233.85,
       "left": 53,
-      "top": 498.84,
+      "top": 528.85,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 211,
+      "t": 220,
       "tx": 12,
-      "ty": 309.44,
+      "ty": 317.95,
       "left": 53,
-      "top": 533.44,
+      "top": 539.95,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 292,
+      "t": 307,
       "tx": 12,
-      "ty": 328.77,
+      "ty": 328.45,
       "left": 53,
-      "top": 425.77,
+      "top": 425.45,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 373,
+      "t": 362,
       "tx": 12,
-      "ty": 323.96,
+      "ty": 325.27,
       "left": 53,
-      "top": 420.96,
+      "top": 422.27,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 472,
+      "t": 409,
       "tx": 12,
-      "ty": 318.41,
+      "ty": 321.53,
       "left": 53,
-      "top": 415.41,
+      "top": 418.53,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 578,
+      "t": 499,
       "tx": 12,
-      "ty": 318,
+      "ty": 318.1,
       "left": 53,
-      "top": 415,
+      "top": 415.1,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 678,
-      "tx": 12,
-      "ty": 318,
-      "left": 53,
-      "top": 415,
-      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
-    },
-    {
-      "t": 762,
+      "t": 576,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -118,7 +110,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 833,
+      "t": 639,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -126,7 +118,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 906,
+      "t": 710,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -134,7 +126,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 983,
+      "t": 791,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -142,7 +134,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1058,
+      "t": 862,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -150,7 +142,31 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1132,
+      "t": 933,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1004,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1079,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1155,
       "tx": 12,
       "ty": 318,
       "left": 53,

@@ -2,7 +2,7 @@
 
 ## About 描述（140 字内，复制这一行）
 
-AI做的页面全长一个样？29种UI风格现成选，macOS/Linear/Notion/报纸/终端/GPT/Claude/Gemini/Muse都有，还能蒸馏新风格，有6个真实案例库成品点开就能用、一键体验不用装，动画交互也查，做完自动检查不过关不许交。Claude Code/Codex/OpenCode/Cursor/Muse都能装。羊毛团维护。
+AI做的页面全长一个样？35种UI风格现成选，macOS/Linear/Notion/报纸/终端/GPT/Claude/Gemini/Muse/Perplexity/Grok/Cursor/飞书/小红书都有，还能蒸馏新风格，有6个真实案例库成品点开就能用、一键体验不用装，动画交互也查，做完自动检查不过关不许交。Claude Code/Codex/OpenCode/Cursor/Muse都能装。羊毛团维护。
 
 ## Website
 

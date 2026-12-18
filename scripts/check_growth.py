@@ -4,7 +4,7 @@ install, share entry, search/AI citation surfaces must not silently rot.
 
 Checks (all must pass, exit non-zero = merge forbidden):
 1. docs/index.html exists, self-contained (no external CSS/JS), has
-   try/install/share/cases anchors, all 29 style ids in the prompt
+   try/install/share/cases anchors, all 35 style ids in the prompt
    generator, copy actions, mobile bottom bar, case links that exist.
 2. README.md + README.en.md: first-screen nav to try page + cases +
    install + share, universal one-prompt install, share section with
@@ -34,8 +34,8 @@ def need(text, needle, where):
 def main():
     registry = (ROOT / "styles" / "registry.yaml").read_text(encoding="utf-8")
     names = re.findall(r"-\s+name:\s*(\S+)", registry)
-    if len(names) != 29:
-        fail(f"registry style count {len(names)} != 29 (update this check)")
+    if len(names) != 35:
+        fail(f"registry style count {len(names)} != 35 (update this check)")
 
     idx_path = ROOT / "docs" / "index.html"
     if not idx_path.is_file():

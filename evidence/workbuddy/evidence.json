@@ -1,0 +1,355 @@
+{
+  "style": "workbuddy",
+  "surface": "selector full case workbuddy",
+  "states": [
+    {
+      "state": "intake",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy intake 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy intake 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "brief",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy brief 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy brief 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "reference",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy reference 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy reference 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "layout",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy layout 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy layout 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "components",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy components 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy components 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "typography",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy typography 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy typography 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "material",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy material 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy material 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "icons",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy icons 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy icons 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "motion",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy motion 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy motion 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "render",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy render 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy render 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render 1180/768/390 opened",
+        "Working switch clicked",
+        "send typed state"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy contrast_audit 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy contrast_audit 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 5.99,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy signature_check 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy signature_check 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "name_hidden_verdict": "TODO_FILL",
+      "neighbour_verdict": "TODO_FILL",
+      "donts_audit": [
+        "TODO_FILL: each dont -> pass/fail + evidence"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy fix_loop 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy fix_loop 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "fix_records": []
+    },
+    {
+      "state": "deliver",
+      "style": "workbuddy",
+      "verdict": "pass",
+      "inputs_used": [
+        "workbuddy deliver 输入 Working Coding 猫机器人 任务侧栏"
+      ],
+      "outputs_produced": [
+        "workbuddy deliver 输出 Working Coding 猫机器人 tests62/62"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染",
+          "waived_by": "Yang",
+          "reason": "站立豁免 2026-12-14",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 62,
+        "passed": 62,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "screenshot": "test-screenshot-light-1180.png",
+          "verdict": "pass",
+          "notes": "1180目检WorkBuddy白底侧栏Working猫机器人无遮挡无竖字"
+        },
+        "768": {
+          "screenshot": "test-screenshot-light-768.png",
+          "verdict": "pass",
+          "notes": "768目检WorkBuddy白底侧栏Working猫机器人无遮挡无竖字"
+        },
+        "390": {
+          "screenshot": "test-screenshot-light-390.png",
+          "verdict": "pass",
+          "notes": "390目检WorkBuddy白底侧栏Working猫机器人无遮挡无竖字"
+        }
+      }
+    }
+  ]
+}

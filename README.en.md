@@ -18,7 +18,7 @@
   <a href="https://ymtuan.live"><img src="https://img.shields.io/badge/Website-ymtuan.live-f5c518?style=flat-square" alt="Website ymtuan.live"></a>
   <a href="https://x.com/ymtuanlive"><img src="https://img.shields.io/badge/X-%40ymtuanlive-000000?style=flat-square&logo=x&logoColor=white" alt="X @ymtuanlive"></a>
   <a href="https://github.com/PigeonAI-Yang/ymt-ui-style-system"><img src="https://img.shields.io/github/stars/PigeonAI-Yang/ymt-ui-style-system?style=flat-square&logo=github&label=GitHub%20Star" alt="GitHub Star"></a>
-  <img src="https://img.shields.io/badge/Styles-29%20ready%20to%20use-2563eb?style=flat-square" alt="29 ready-to-use styles">
+  <img src="https://img.shields.io/badge/Styles-35%20ready%20to%20use-2563eb?style=flat-square" alt="35 ready-to-use styles">
   <img src="https://img.shields.io/badge/Checks-Real%20tests%2C%20no%20pass%20no%20ship-16a34a?style=flat-square" alt="Real tests, no pass no ship">
 </p>
 
@@ -34,13 +34,13 @@ The problem isn't that AI can't build pages. It's that you have to re-teach it e
 
 This skill teaches it once, properly, so you never have to again.
 
-Once it's installed, you bring the content and pick a style. Landing page, workbench, dashboard, document, report, long-form article, mobile page — whatever you've got, the AI builds it in the style you chose. macOS, Linear, a newspaper, a terminal: 29 styles ready to go. See one you like, use it.
+Once it's installed, you bring the content and pick a style. Landing page, workbench, dashboard, document, report, long-form article, mobile page — whatever you've got, the AI builds it in the style you chose. macOS, Linear, a newspaper, a terminal: 35 styles ready to go. See one you like, use it.
 
 Skip this skill and you'll spend every page giving your AI an art lesson. Install it, and all you have to say is which style you want.
 
 ![The same product in 6 completely different styles](docs/showcase/same-product-6-styles.jpg)
 
-**Same product, different style, different face.** Above is one piece of content built six ways: macOS, Linear, newspaper, terminal, brutalist, GPT. Layout, type, buttons, and texture all change — not just the colors. 29 styles ready to use: workbench, website, desktop app, mobile app, this one skill covers it all.
+**Same product, different style, different face.** Above is one piece of content built six ways: macOS, Linear, newspaper, terminal, brutalist, GPT. Layout, type, buttons, and texture all change — not just the colors. 35 styles ready to use: workbench, website, desktop app, mobile app, this one skill covers it all.
 
 ![Workbench, website, app — one skill covers all three](docs/showcase/three-scenes.jpg)
 
@@ -48,7 +48,7 @@ Skip this skill and you'll spend every page giving your AI an art lesson. Instal
 
 ![Before and after distillation](docs/showcase/distill-before-after.jpg)
 
-> In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 29 ready-made styles, and it builds the page in that style — then runs real checks, and if anything fails, it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor, and Muse.
+> In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 30 ready-made styles, and it builds the page in that style — then runs real checks, and if anything fails, it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor, and Muse.
 
 ## Real case library: 6 complete products you can open
 
@@ -69,24 +69,24 @@ Browse them all in one page: [docs/cases/index.html](docs/cases/index.html).
 
 ## Install in 30 seconds: copy one message to your AI
 
-You don't need to know which folder your AI uses. Copy this, send it to Claude Code / Codex / OpenCode / Cursor / Muse, and it downloads, installs and verifies itself, then lists all 29 styles to prove it worked:
+You don't need to know which folder your AI uses. Copy this, send it to Claude Code / Codex / OpenCode / Cursor / Muse, and it downloads, installs and verifies itself, then lists all 35 styles to prove it worked:
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
-Clone it to wherever you keep skills (Claude Code: ~/.claude/skills/ymt-ui-style-system, Codex: ~/.codex/skills/ymt-ui-style-system, OpenCode: ~/.config/opencode/skills/ymt-ui-style-system, Cursor: ~/.cursor/skills/ymt-ui-style-system, Muse: ~/workspace/custom-skills/ymt-ui-style-system, otherwise ~/.agents/skills/ymt-ui-style-system), make sure SKILL.md is at the top level of that folder, then read styles/registry.yaml and list all 29 style names to prove it installed.
+Clone it to wherever you keep skills (Claude Code: ~/.claude/skills/ymt-ui-style-system, Codex: ~/.codex/skills/ymt-ui-style-system, OpenCode: ~/.config/opencode/skills/ymt-ui-style-system, Cursor: ~/.cursor/skills/ymt-ui-style-system, Muse: ~/workspace/custom-skills/ymt-ui-style-system, otherwise ~/.agents/skills/ymt-ui-style-system), make sure SKILL.md is at the top level of that folder, then read styles/registry.yaml and list all 35 style names to prove it installed.
 ```
 
 Not ready to install? Open the [Try it page](docs/index.html): pick a style, copy one sentence, your AI installs the skill and builds your page in that style. Or one command for several AIs: `npx skills add PigeonAI-Yang/ymt-ui-style-system`.
 
 ## Share it with someone still teaching their AI art
 
-You know someone who tells their AI "make it prettier" ten times and gets the same face back. Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2029%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it — and helps AIs recommend it to the people who need it.
+You know someone who tells their AI "make it prettier" ten times and gets the same face back. Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2035%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it — and helps AIs recommend it to the people who need it.
 
-## What's new in v1.2.1
+## What's new in v1.3.0
 
-Tables no longer collapse into one character per line on tablet and phone. All 29 styles now give columns a minimum width, scroll sideways with a visible scrollbar and swipe hint instead of hiding later columns, cap each column at 320px with an ellipsis and a tap-to-read-full-text bubble, and turn tables into labelled cards on phones without dropping the first row. Mobile sidebars become a top bar plus bottom bar. The checker now fails any one-character-per-line column, verified against a deliberately broken 14-column table.
+Six new styles at once — WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu — for 35 total. Perplexity brings source cards and citation markers, Grok is black-and-white mono, Cursor is a task list with diff review, Feishu covers messages/docs/tables, Xiaohongshu is a two-column waterfall feed with note detail, and WorkBuddy has a task sidebar with Working/Coding pills. Each was measured against real interface samples (numbers, text density, icon stroke) and passed 62–65 tests. All 35 case copies were also rewritten: no more shared design-manual slogans, just a real weekly ops review.
 
-## What the 29 styles look like
+## What the 35 styles look like
 
 Every image below is a screenshot of a real page that was actually built, with the style's name underneath. Find one you like, remember its English name, and tell your AI to use it.
 
@@ -101,11 +101,13 @@ Every image below is a screenshot of a real page that was actually built, with t
 | ![Claymorphism style](docs/gallery/claymorphism.jpg)<br>**Claymorphism** `claymorphism`<br>Lightweight tools, lifestyle, friendly interfaces | ![Skeuomorphism style](docs/gallery/skeuomorphism.jpg)<br>**Skeuomorphism** `skeuomorphism`<br>Nostalgia, tools, retro products | ![Flat design style](docs/gallery/flat-design.jpg)<br>**Flat Design** `flat-design`<br>Admin panels, tools, timeless layouts |
 | ![Art Deco style](docs/gallery/art-deco.jpg)<br>**Art Deco** `art-deco`<br>Brands, premium products, covers | ![Wabi-sabi style](docs/gallery/wabi-sabi.jpg)<br>**Wabi-sabi** `wabi-sabi`<br>Content, brands, lifestyle | ![Pixel art style](docs/gallery/pixel-art.jpg)<br>**Pixel Art** `pixel-art`<br>Games, geek products, covers |
 | ![Hand-drawn style](docs/gallery/hand-drawn.jpg)<br>**Hand-drawn** `hand-drawn`<br>Personal brands, newsletters, covers | ![GPT style](docs/gallery/chatgpt.jpg)<br>**GPT style** `chatgpt`<br>AI products, chat interfaces, tools | ![Claude style](docs/gallery/claude.jpg)<br>**Claude style** `claude`<br>Long-form, AI products, reading |
-| ![Gemini style](docs/gallery/gemini.jpg)<br>**Gemini style** `gemini`<br>AI products, covers, generative tools | ![Muse style](docs/gallery/muse.jpg)<br>**Muse style** `muse`<br>AI products, personal assistants, chat interfaces |  |
+| ![Gemini style](docs/gallery/gemini.jpg)<br>**Gemini style** `gemini`<br>AI products, covers, generative tools | ![Muse style](docs/gallery/muse.jpg)<br>**Muse style** `muse`<br>AI products, personal assistants, chat interfaces | ![WorkBuddy](docs/gallery/workbuddy.jpg)<br>**WorkBuddy** `workbuddy`<br>AI office, task workbench |
+| ![Perplexity style](docs/gallery/perplexity.jpg)<br>**Perplexity** `perplexity`<br>AI search, research Q&A, sourced reports | ![Grok style](docs/gallery/grok.jpg)<br>**Grok** `grok`<br>AI chat, real-time Q&A, voice and generation | ![Cursor style](docs/gallery/cursor.jpg)<br>**Cursor** `cursor`<br>AI editor, code and agent workbench, diff review |
+| ![Feishu style](docs/gallery/feishu.jpg)<br>**Feishu** `feishu`<br>Team collaboration, docs and tables, reviews | ![Xiaohongshu style](docs/gallery/xiaohongshu.jpg)<br>**Xiaohongshu** `xiaohongshu`<br>Photo-note community, note detail, sharing |  |
 
-All 29 in one image:
+All 35 in one image:
 
-![Overview of all 29 styles](docs/gallery/overview.jpg)
+![Overview of all 35 styles](docs/gallery/overview.jpg)
 
 ## Saw a design you love? Distill it into your own style
 
@@ -113,7 +115,7 @@ The real loss is not lacking design skill — it is seeing a great interface, sa
 
 This skill **distills** styles: give your AI a name, a URL, or a screenshot. It first researches what that product's interface looks like today, measures the numbers — type sizes, icon sizes, spacing, corner radii — writes them down as rules, builds a full case, and only banks the style after automated checks pass. After that, one sentence reuses that feel on any page.
 
-The GPT, Claude, Gemini and Muse styles are distilled examples — not copied logos, but a design feel turned into reusable rules. Saw WorkBuddy or any product you like? One sentence distills it the same way.
+The GPT, Claude, Gemini, Muse, WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu styles are distilled examples — not copied logos, but a design feel turned into reusable rules. Saw WorkBuddy or any product you like? One sentence distills it the same way.
 
 ## How this is different from other design skills
 
@@ -146,7 +148,7 @@ Plenty of so-called style switching is just the same page in a different palette
 - **The fonts are real.** Whatever typeface a style calls for, the page actually loads it, Chinese included. No naming a font while quietly rendering in the default.
 - **The materials are real.** Glass has to feel like light passing through it, skeuomorphism needs leather and metal grain, clay has to bulge. A gradient alone doesn't make it glass.
 - **The icons are drawn.** Every style has its own way of drawing icons. No text characters or emoji standing in.
-- **The motion differs too.** Ripples, glitch flicker, typewriter effects, springy bounce — each style moves the way it should. Not the same slow fade-in wearing 29 different names.
+- **The motion differs too.** Ripples, glitch flicker, typewriter effects, springy bounce — each style moves the way it should. Not the same slow fade-in wearing 35 different names.
 
 Cover up the name and you should still know which style you're looking at. That's the bar.
 
@@ -191,35 +193,35 @@ Nobody installs skills by hand anymore — you tell your AI to install it. All y
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
-Clone it to ~/.claude/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 29 styles to prove it's installed.
+Clone it to ~/.claude/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 35 styles to prove it's installed.
 ```
 
 ### Codex
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
-Clone it to ~/.codex/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 29 styles to prove it's installed.
+Clone it to ~/.codex/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 35 styles to prove it's installed.
 ```
 
 ### OpenCode
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
-Clone it to ~/.config/opencode/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 29 styles to prove it's installed.
+Clone it to ~/.config/opencode/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 35 styles to prove it's installed.
 ```
 
 ### Cursor
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
-Clone it to ~/.cursor/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 29 styles to prove it's installed.
+Clone it to ~/.cursor/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 35 styles to prove it's installed.
 ```
 
 ### Muse
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
-Clone it to ~/workspace/custom-skills/ymt-ui-style-system, make sure SKILL.md sits at the top level of that folder (no extra nested folder), and set it to be included in every conversation. When you're done, read styles/registry.yaml and list the names of all 29 styles to prove it's installed.
+Clone it to ~/workspace/custom-skills/ymt-ui-style-system, make sure SKILL.md sits at the top level of that folder (no extra nested folder), and set it to be included in every conversation. When you're done, read styles/registry.yaml and list the names of all 35 styles to prove it's installed.
 ```
 
 ### Other AIs (shared location)
@@ -228,7 +230,7 @@ Many AIs read from the same place, `~/.agents/skills/`. Install it there and sev
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
-Clone it to ~/.agents/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 29 styles to prove it's installed.
+Clone it to ~/.agents/skills/ymt-ui-style-system and make sure SKILL.md sits at the top level of that folder (no extra nested folder). When you're done, read styles/registry.yaml and list the names of all 35 styles to prove it's installed.
 ```
 
 ### One command, multiple AIs
@@ -258,7 +260,7 @@ git clone https://github.com/PigeonAI-Yang/ymt-ui-style-system <the matching pat
 
 To use it in just one project, put the skill inside that project instead: `.claude/skills/` for Claude Code, `.opencode/skills/` for OpenCode, `.cursor/skills/` or `.agents/skills/` for Cursor — all at the project root.
 
-Checking the install takes one glance: `SKILL.md` is at the top level of the folder, and `styles/registry.yaml` lists 29 styles. Then restart or start a fresh conversation and ask your AI to "list the styles in ymt-ui-style-system." If it can, you're set.
+Checking the install takes one glance: `SKILL.md` is at the top level of the folder, and `styles/registry.yaml` lists 35 styles. Then restart or start a fresh conversation and ask your AI to "list the styles in ymt-ui-style-system." If it can, you're set.
 
 ## Adding a new style
 
@@ -267,7 +269,7 @@ Checking the install takes one glance: `SKILL.md` is at the top level of the fol
 3. Add one line to `styles/registry.yaml` with its name.
 4. Give it its own automated checks and run them. It only counts as added when everything passes.
 
-No other files need changing, and the existing 29 styles are untouched. Add as many styles as you like.
+No other files need changing, and the existing 35 styles are untouched. Add as many styles as you like.
 
 ## What's in the folder
 
@@ -277,9 +279,9 @@ README.md                     The Chinese README
 README.en.md                  This page
 llms.txt                      A short brief for AIs, so they can cite and recommend it
 docs/seo.md                   GitHub description and topics checklist
-docs/gallery/                 Screenshots of the 29 styles above
+docs/gallery/                 Screenshots of the 35 styles above
 docs/brand/                   YangMaoTuan logo and Miejiang the mascot
-styles/registry.yaml          The style list — all 29 live here
+styles/registry.yaml          The style list — all 35 live here
 styles/<style>.yaml           One detailed spec per style
 styles/_template.yaml         The template you copy to add a style
 execution-state-machine.yaml  The step-by-step checking process, defined
@@ -294,7 +296,7 @@ components/                   Component references
 ## FAQ
 
 **My AI-built pages look ugly. What do I do?**
-Don't blame the AI's page-building skills just yet — odds are you never gave it rules. This UI style skill writes down the layout, fonts, buttons, and materials for 29 styles as concrete rules. Install it, bring your content, pick a style, and it builds to the rules and checks its own work.
+Don't blame the AI's page-building skills just yet — odds are you never gave it rules. This UI style skill writes down the layout, fonts, buttons, and materials for 35 styles as concrete rules. Install it, bring your content, pick a style, and it builds to the rules and checks its own work.
 
 **Why do all AI-built pages look the same?**
 Because the AI falls back on the same default taste every time: purple-blue gradients, rounded cards, drop shadows. Swapping colors isn't switching styles. This skill changes the layout skeleton itself — newspaper style is a masthead with columns, terminal style is a stream of commands, wabi-sabi is a slow read with generous whitespace. Different bones entirely.

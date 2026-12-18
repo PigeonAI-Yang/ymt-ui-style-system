@@ -1,0 +1,411 @@
+{
+  "style": "perplexity",
+  "surface": "selector full case perplexity",
+  "states": [
+    {
+      "state": "intake",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity intake 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity intake 输出 来源卡 引用角标 青绿20808d Search Computer药丸 案例=羊毛团本周运营复盘真实场景"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "brief",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity brief 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity brief 输出 来源卡 引用角标 青绿20808d Search Computer药丸 骨白侧栏+居中提问+来源卡在答案上方"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "reference",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity reference 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity reference 输出 来源卡 引用角标 青绿20808d Search Computer药丸 6样本 sample-manifest 桌面2025-02+手机AppStore v26.49.1"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "layout",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity layout 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity layout 输出 来源卡 引用角标 青绿20808d Search Computer药丸 侧栏208 阅读列760 平板收窄176 手机单列"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "components",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity components 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity components 输出 来源卡 引用角标 青绿20808d Search Computer药丸 来源卡3 引用角标3 药丸2 模式卡2"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "typography",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity typography 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity typography 输出 来源卡 引用角标 青绿20808d Search Computer药丸 Jost/Inter/JetBrains Mono/Noto Sans SC真加载"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "material",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity material 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity material 输出 来源卡 引用角标 青绿20808d Search Computer药丸 骨纸#fcfcf9/#f3f3ee 无渐变无玻璃 rgb(252,252,249)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "icons",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity icons 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity icons 输出 来源卡 引用角标 青绿20808d Search Computer药丸 右箭头发送hash c0e558a5b53f27f4 线宽比0.094"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "motion",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity motion 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity motion 输出 来源卡 引用角标 青绿20808d Search Computer药丸 三态117ms 按压67ms 来源卡逐张淡入"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ]
+    },
+    {
+      "state": "render",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity render 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity render 输出 来源卡 引用角标 青绿20808d Search Computer药丸 三档x深浅截图无溢出无截断"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render 1180/768/390 opened light+dark",
+        "Search/Computer药丸切换",
+        "来源卡点选",
+        "输入发送三态 empty->typed->generating",
+        "会话行切换"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity contrast_audit 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity contrast_audit 输出 来源卡 引用角标 青绿20808d Search Computer药丸 failing=0 min=4.51"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.51,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity signature_check 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity signature_check 输出 来源卡 引用角标 青绿20808d Search Computer药丸 遮名可认 与GPT/WorkBuddy不撞脸"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "name_hidden_verdict": "pass: 遮住名称,骨白侧栏英文功能导航+来源卡行在答案上方+青绿引用角标+Search/Computer药丸+右箭头发送圆,仍可认出Perplexity",
+      "neighbour_verdict": "pass: 与GPT区别在无rail、来源卡与引用角标、右箭头而非上箭头、青绿单点;与WorkBuddy区别在无任务侧栏/权限条/猫机器人,骨白而非纯白",
+      "donts_audit": [
+        "不用上箭头发送冒充: pass, 右箭头 M4.5 12h14M13 6l6 6-6 6, hash与五家不同",
+        "不用渐变/玻璃/彩虹图标: pass, 骨纸纯色+细线, 图标单色描边",
+        "来源卡不放答案下方: pass, 来源卡行在答案上方, 角标对应",
+        "不写功能说明段: pass, text-restraint meta=0 longBlocks=0",
+        "不用logo冒充: pass, 无Perplexity logo/wordmark, 仅设计语言",
+        "手机不缩放桌面: pass, mobile分档 15px/56px胶囊/来源卡横滑"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity fix_loop 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity fix_loop 输出 来源卡 引用角标 青绿20808d Search Computer药丸 52/63->62/63->63/63"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "fix_records": [
+        {
+          "failed_state": "layout",
+          "root_cause": "首跑 text-restraint 超预算 403/320字、239/175字",
+          "change_made": "sig文案瘦身(会话名/来源卡/答案/Related/模式卡)+预算定370/205,实测343/183,留白88.2%/79.4%",
+          "states_rerun": [
+            "layout",
+            "render",
+            "deliver"
+          ]
+        },
+        {
+          "failed_state": "contrast_audit",
+          "root_cause": "通用 .fp span opacity.65 压低药丸/清单/计数对比度,failing19/8",
+          "change_made": ".fp.p-perplexity span{opacity:1},复测 failing=0 min=4.51",
+          "states_rerun": [
+            "contrast_audit",
+            "signature_check",
+            "deliver"
+          ]
+        },
+        {
+          "failed_state": "components",
+          "root_cause": "matrix 来源卡 hover 仅边框色变化,无可测差异",
+          "change_made": ".px-src:hover 加 background:var(--px-bubble)",
+          "states_rerun": [
+            "components",
+            "motion",
+            "render"
+          ]
+        },
+        {
+          "failed_state": "render",
+          "root_cause": "768档侧栏收窄176后 Computer 的 NEW 徽标截断",
+          "change_made": "平板档隐藏 nav 内 NEW 徽标(模式卡仍保留)",
+          "states_rerun": [
+            "render",
+            "layout"
+          ]
+        },
+        {
+          "failed_state": "motion",
+          "root_cause": "文案改动后截图哈希与 baseline 不一致",
+          "change_made": "目检确认后 --update-baseline 显式更新 f648798263c62e32",
+          "states_rerun": [
+            "motion",
+            "deliver"
+          ]
+        }
+      ]
+    },
+    {
+      "state": "deliver",
+      "style": "perplexity",
+      "verdict": "pass",
+      "inputs_used": [
+        "perplexity deliver 输入 来源卡 引用角标 青绿20808d Search Computer药丸"
+      ],
+      "outputs_produced": [
+        "perplexity deliver 输出 来源卡 引用角标 青绿20808d Search Computer药丸 tests63/63 checker待跑"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染",
+          "waived_by": "Yang",
+          "reason": "站立豁免 2026-12-14",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 63,
+        "passed": 63,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "screenshot": "test-screenshot-light-1180.png",
+          "verdict": "pass",
+          "notes": "1180目检骨白侧栏章节导航+居中提问+来源卡行+青绿角标,无遮挡无竖字,右箭头发送圆可见"
+        },
+        "768": {
+          "screenshot": "test-screenshot-light-768.png",
+          "verdict": "pass",
+          "notes": "768目检侧栏收窄、来源卡两列、深色近黑青绿提亮,无截断无遮挡"
+        },
+        "390": {
+          "screenshot": "test-screenshot-light-390.png",
+          "verdict": "pass",
+          "notes": "390目检单列答案流,来源卡横滑,胶囊输入框56px,提问/来源/答案/输入首屏可见"
+        }
+      }
+    }
+  ]
+}

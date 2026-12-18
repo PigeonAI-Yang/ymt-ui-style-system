@@ -1,0 +1,80 @@
+{
+  "style": "perplexity",
+  "ranAt": "2026-12-18T13:40:54.860Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-perplexity .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "来源卡",
+      "selector": ".sig-perplexity .px-src[data-px-src=\"2\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "shadow",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "Search药丸",
+      "selector": ".sig-perplexity [data-px-mode=\"Computer\"]",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "color"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "color",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-perplexity .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

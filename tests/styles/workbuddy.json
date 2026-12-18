@@ -1,0 +1,284 @@
+{
+  "style": "workbuddy",
+  "cardSelector": ".card[data-id=\"workbuddy\"]",
+  "fpClass": "p-workbuddy",
+  "fonts": [
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "对话输入框",
+      "selector": ".gpt-composer input",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "圆形发送按钮",
+      "selector": ".gpt-send",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "用户气泡",
+      "selector": ".gpt-user-bubble",
+      "min": 1,
+      "state": "components"
+    },
+    {
+      "name": "会话列表",
+      "selector": ".gpt-session",
+      "min": 2,
+      "state": "layout"
+    },
+    {
+      "name": "Working切换",
+      "selector": ".sig-workbuddy [data-gpt-switch]",
+      "min": 2,
+      "state": "components"
+    },
+    {
+      "name": "猫机器人",
+      "selector": ".wb-cat",
+      "min": 1,
+      "state": "signature_check"
+    },
+    {
+      "name": "工作区权限条",
+      "selector": ".wb-strip button",
+      "min": 2,
+      "state": "components"
+    }
+  ],
+  "neighbours": "与GPT区别在任务侧栏Working/Coding与权限条,与Muse区别在无蓝灰气泡五标签",
+  "material": {
+    "selector": ".sig-workbuddy",
+    "property": "backgroundColor",
+    "contains": "rgb(255, 255, 255)"
+  },
+  "motionCheck": {
+    "selector": ".gpt-send",
+    "property": "transitionDuration",
+    "contains": "0.12s"
+  },
+  "sigTest": {
+    "name": "输入框发送生成气泡",
+    "steps": [
+      {
+        "fill": [
+          ".gpt-composer input",
+          "验收怎么做"
+        ]
+      },
+      {
+        "click": ".gpt-send"
+      }
+    ],
+    "expect": {
+      "selector": ".gpt-sent",
+      "textIncludes": "验收怎么做"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "输入框圆角28",
+      "selector": ".gpt-composer",
+      "property": "borderRadius",
+      "contains": "28px",
+      "state": "layout"
+    },
+    {
+      "name": "用户气泡圆角24",
+      "selector": ".gpt-user-bubble",
+      "property": "borderRadius",
+      "contains": "24px",
+      "state": "layout"
+    },
+    {
+      "name": "侧栏行字号14",
+      "selector": ".gpt-session",
+      "property": "fontSize",
+      "contains": "14px",
+      "state": "typography"
+    },
+    {
+      "name": "手机发送钮视觉直径",
+      "kind": "send-diameter",
+      "selector": ".gpt-send .send-face",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "width": 390,
+      "state": "components"
+    },
+    {
+      "name": "手机输入框高度",
+      "kind": "composer-height",
+      "selector": ".gpt-composer",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "width": 390,
+      "state": "layout"
+    },
+    {
+      "name": "手机正文字号",
+      "kind": "mobile-body-font",
+      "selector": ".gpt-msg-assistant p",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "width": 390,
+      "state": "typography"
+    },
+    {
+      "name": "发送箭头图标存在",
+      "kind": "arrow-icon",
+      "selector": ".gpt-send",
+      "property": "arrow",
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送图标与另两家不同形",
+      "kind": "icon-distinct",
+      "selector": ".gpt-send",
+      "property": "iconHash",
+      "hash": "6fbd9f7934750ce4",
+      "notHashes": [
+        "73cb2775b86360a8",
+        "b4bd22b9d394c681"
+      ],
+      "width": 390,
+      "state": "icons"
+    },
+    {
+      "name": "发送三态空/有字/生成中",
+      "kind": "send-states",
+      "selector": ".gpt-send",
+      "input": ".gpt-composer input",
+      "property": "states",
+      "width": 390,
+      "state": "components"
+    },
+    {
+      "name": "侧栏图标线宽分档比例",
+      "selector": ".wb-strip .ico-svg",
+      "property": "strokeRatio",
+      "kind": "icon-stroke-ratio",
+      "maxRatio": 0.11,
+      "maxEffective": 2.0,
+      "width": 390,
+      "state": "icons"
+    }
+  ],
+  "mobile": {
+    "greeting": ".sig-workbuddy .gpt-thread",
+    "composer": ".gpt-composer",
+    "body": ".gpt-msg-assistant p"
+  },
+  "motionChecks": [
+    {
+      "name": "发送钮三态切换",
+      "trigger": {
+        "type": "type",
+        "selector": ".gpt-composer input",
+        "text": "你好"
+      },
+      "target": ".gpt-send .send-face",
+      "property": "backgroundColor",
+      "width": 390,
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "overshoot": [
+          0,
+          2
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间(2026-12-15实测时长116/116ms,中间位置7,过冲0)"
+    },
+    {
+      "name": "发送钮按压缩放",
+      "trigger": {
+        "type": "press",
+        "selector": ".gpt-send"
+      },
+      "target": ".gpt-send",
+      "property": "scale",
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          40,
+          450
+        ],
+        "overshoot": [
+          0,
+          0.02
+        ],
+        "minIntermediates": 2
+      },
+      "source": "推定: 样本无动画录屏,按现实现.12s transform scale(.92)量测后定区间(实测时长67/67ms,中间位置5,过冲0)"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".gpt-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "会话行",
+      "selector": ".gpt-session[data-q^=\"主提示词\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".gpt-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "工具钮",
+      "selector": ".gpt-tool",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊页面无头Chromium实测约61fps、最大帧间隔24ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".gpt-send"
+}

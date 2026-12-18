@@ -1,0 +1,88 @@
+{
+  "style": "xiaohongshu",
+  "ranAt": "2026-12-18T14:50:34.776Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-xiaohongshu .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "瀑布流卡",
+      "selector": ".sig-xiaohongshu .xhs-card",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "页签",
+      "selector": ".sig-xiaohongshu .xhs-tab",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "bg",
+          "outline",
+          "pressed"
+        ]
+      }
+    },
+    {
+      "name": "关注药丸",
+      "selector": ".sig-xiaohongshu .xhs-follow",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "bg"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "评论输入框",
+      "selector": ".sig-xiaohongshu .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

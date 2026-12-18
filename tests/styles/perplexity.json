@@ -1,0 +1,295 @@
+{
+  "cardSelector": ".card[data-id=\"perplexity\"]",
+  "fonts": [
+    "Jost",
+    "Inter",
+    "JetBrains Mono",
+    "Noto Sans SC"
+  ],
+  "fpClass": "p-perplexity",
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-perplexity .gpt-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "来源卡",
+      "selector": ".sig-perplexity .px-src[data-px-src=\"2\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "Search药丸",
+      "selector": ".sig-perplexity [data-px-mode=\"Computer\"]",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-perplexity .gpt-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "material": {
+    "contains": "rgb(252, 252, 249)",
+    "property": "backgroundColor",
+    "selector": ".sig-perplexity"
+  },
+  "mobile": {
+    "body": ".sig-perplexity .gpt-msg-assistant p",
+    "composer": ".sig-perplexity .gpt-composer",
+    "greeting": ".sig-perplexity .px-q"
+  },
+  "motionCheck": {
+    "contains": "0.12s",
+    "property": "transitionDuration",
+    "selector": ".sig-perplexity .gpt-send"
+  },
+  "motionChecks": [
+    {
+      "expect": {
+        "durationMs": [
+          60,
+          500
+        ],
+        "minIntermediates": 2,
+        "overshoot": [
+          0,
+          2
+        ]
+      },
+      "name": "发送钮三态切换",
+      "property": "backgroundColor",
+      "source": "推定: 样本无动画录屏,按现实现.15s background transition量测后定区间(2026-12-18实测时长117ms,中间位置7,过冲0)",
+      "target": ".sig-perplexity .gpt-send .send-face",
+      "trigger": {
+        "selector": ".sig-perplexity .gpt-composer input",
+        "text": "你好",
+        "type": "type"
+      },
+      "width": 390
+    },
+    {
+      "expect": {
+        "durationMs": [
+          40,
+          450
+        ],
+        "minIntermediates": 2,
+        "overshoot": [
+          0,
+          0.02
+        ]
+      },
+      "name": "发送钮按压缩放",
+      "property": "scale",
+      "source": "推定: 样本无动画录屏,按现实现.12s transform scale(.92)量测后定区间(2026-12-18实测时长67ms,中间位置5,过冲0)",
+      "target": ".sig-perplexity .gpt-send",
+      "trigger": {
+        "selector": ".sig-perplexity .gpt-send",
+        "type": "press"
+      },
+      "width": 1180
+    }
+  ],
+  "neighbours": "与GPT区别在骨白侧栏英文功能导航、来源卡在答案上方与青绿引用角标、右箭头发送;与WorkBuddy区别在无任务侧栏与权限条、青绿单点而非黑灰",
+  "numericChecks": [
+    {
+      "contains": "20px",
+      "name": "输入框圆角20",
+      "property": "borderRadius",
+      "selector": ".sig-perplexity .gpt-composer",
+      "state": "layout"
+    },
+    {
+      "contains": "20px",
+      "name": "用户气泡圆角20",
+      "property": "borderRadius",
+      "selector": ".sig-perplexity .gpt-user-bubble",
+      "state": "layout"
+    },
+    {
+      "contains": "14px",
+      "name": "侧栏行字号14",
+      "property": "fontSize",
+      "selector": ".sig-perplexity .gpt-session",
+      "state": "typography"
+    },
+    {
+      "kind": "send-diameter",
+      "name": "手机发送钮视觉直径",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "selector": ".sig-perplexity .gpt-send .send-face",
+      "state": "components",
+      "width": 390
+    },
+    {
+      "kind": "composer-height",
+      "name": "手机输入框高度",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "selector": ".sig-perplexity .gpt-composer",
+      "state": "layout",
+      "width": 390
+    },
+    {
+      "kind": "mobile-body-font",
+      "name": "手机正文字号",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "selector": ".sig-perplexity .gpt-msg-assistant p",
+      "state": "typography",
+      "width": 390
+    },
+    {
+      "kind": "arrow-icon",
+      "name": "发送右箭头图标存在",
+      "property": "arrow",
+      "selector": ".sig-perplexity .gpt-send",
+      "state": "icons",
+      "width": 390
+    },
+    {
+      "hash": "c0e558a5b53f27f4",
+      "kind": "icon-distinct",
+      "name": "发送图标与另五家不同形",
+      "notHashes": [
+        "d697763d49ef217f",
+        "b1e66be4d65a4d90",
+        "b4bd22b9d394c681",
+        "6fbd9f7934750ce4",
+        "dcb0a741bc7d13ed"
+      ],
+      "property": "iconHash",
+      "selector": ".sig-perplexity .gpt-send",
+      "state": "icons",
+      "width": 390
+    },
+    {
+      "input": ".sig-perplexity .gpt-composer input",
+      "kind": "send-states",
+      "name": "发送三态空/有字/生成中",
+      "property": "states",
+      "selector": ".sig-perplexity .gpt-send",
+      "state": "components",
+      "width": 390
+    },
+    {
+      "kind": "icon-stroke-ratio",
+      "maxEffective": 2.0,
+      "maxRatio": 0.1,
+      "name": "导航图标线宽分档比例",
+      "property": "strokeRatio",
+      "selector": ".sig-perplexity .px-nav-item[data-px-nav=\"Computer\"] .ico-svg",
+      "state": "icons",
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrameMs": 150,
+    "maxLongFrames": 2,
+    "minFps": 15,
+    "reason": "无模糊骨纸页面,无头Chromium实测约60fps、最大帧间隔24ms,按实测收紧于默认;真机渲染走站立豁免"
+  },
+  "reducedMotionSelector": ".sig-perplexity .gpt-send",
+  "sigTest": {
+    "expect": {
+      "selector": ".gpt-sent",
+      "textIncludes": "下周排期怎么排"
+    },
+    "name": "输入框发送生成气泡",
+    "steps": [
+      {
+        "fill": [
+          ".sig-perplexity .gpt-composer input",
+          "下周排期怎么排"
+        ]
+      },
+      {
+        "click": ".sig-perplexity .gpt-send"
+      }
+    ]
+  },
+  "signature": [
+    {
+      "min": 1,
+      "name": "对话输入框",
+      "selector": ".sig-perplexity .gpt-composer input",
+      "state": "components"
+    },
+    {
+      "min": 1,
+      "name": "右箭头发送圆钮",
+      "selector": ".sig-perplexity .gpt-send",
+      "state": "components"
+    },
+    {
+      "min": 1,
+      "name": "用户气泡",
+      "selector": ".sig-perplexity .gpt-user-bubble",
+      "state": "components"
+    },
+    {
+      "min": 2,
+      "name": "会话列表",
+      "selector": ".sig-perplexity .gpt-session",
+      "state": "layout"
+    },
+    {
+      "min": 2,
+      "name": "SearchComputer药丸",
+      "selector": ".sig-perplexity [data-px-mode]",
+      "state": "components"
+    },
+    {
+      "min": 2,
+      "name": "来源卡",
+      "selector": ".sig-perplexity .px-src",
+      "state": "signature_check"
+    },
+    {
+      "min": 2,
+      "name": "引用角标",
+      "selector": ".sig-perplexity .px-cite",
+      "state": "signature_check"
+    },
+    {
+      "min": 2,
+      "name": "模式卡",
+      "selector": ".sig-perplexity .px-card",
+      "state": "components"
+    }
+  ],
+  "style": "perplexity"
+}
