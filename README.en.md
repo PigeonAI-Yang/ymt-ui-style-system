@@ -80,11 +80,11 @@ Not ready to install? Open the [Try it page](docs/index.html): pick a style, cop
 
 ## Share it with someone still teaching their AI art
 
-You know someone who tells their AI "make it prettier" ten times and gets the same face back. Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2030%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it — and helps AIs recommend it to the people who need it.
+You know someone who tells their AI "make it prettier" ten times and gets the same face back. Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2035%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it — and helps AIs recommend it to the people who need it.
 
-## What's new in v1.2.1
+## What's new in v1.3.0
 
-Tables no longer collapse into one character per line on tablet and phone. All 35 styles now give columns a minimum width, scroll sideways with a visible scrollbar and swipe hint instead of hiding later columns, cap each column at 320px with an ellipsis and a tap-to-read-full-text bubble, and turn tables into labelled cards on phones without dropping the first row. Mobile sidebars become a top bar plus bottom bar. The checker now fails any one-character-per-line column, verified against a deliberately broken 14-column table.
+Six new styles at once — WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu — for 35 total. Perplexity brings source cards and citation markers, Grok is black-and-white mono, Cursor is a task list with diff review, Feishu covers messages/docs/tables, Xiaohongshu is a two-column waterfall feed with note detail, and WorkBuddy has a task sidebar with Working/Coding pills. Each was measured against real interface samples (numbers, text density, icon stroke) and passed 62–65 tests. All 35 case copies were also rewritten: no more shared design-manual slogans, just a real weekly ops review.
 
 ## What the 35 styles look like
 
