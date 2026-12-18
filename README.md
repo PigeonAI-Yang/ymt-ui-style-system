@@ -24,13 +24,13 @@
 
 # ymt-ui-style-system
 
-<p align="center"><strong><a href="docs/index.html">▶ 一键体验（不用装）</a> · <a href="#真实案例库6-个完整成品点开就能用">真实案例库</a> · <a href="#30-秒安装复制一句话发给你的-ai">30 秒安装</a> · <a href="#35-种风格长什么样">35 种风格</a> · <a href="#分享">分享</a></strong></p>
+<p align="center"><strong><a href="docs/index.html">▶ 一键体验（不用装）</a> · <a href="#真实案例库60-个完整成品点开就能用">真实案例库（60 个）</a> · <a href="#30-秒安装复制一句话发给你的-ai">30 秒安装</a> · <a href="#35-种风格长什么样">35 种风格</a> · <a href="#分享">分享</a></strong></p>
 
 **给 AI 一份内容，选一种风格，它就把页面做成那个样子。**
 
 你大概遇到过：让 AI 做个工作台，它交回来蓝紫渐变、圆角卡片、一层阴影。你说再高级一点，它把紫色调深了一点。换个落地页，还是这张脸。不是它不会写页面，是没人告诉它好看到底长什么样，于是它每次都用同一套默认审美，你每次都得从头教：版式怎么排、字体用什么、按钮长什么样、手机上怎么办。教完这回，下回忘光。
 
-这个技能就是把这件事一次教好。里面有 35 种现成的风格，macOS、Linear、Notion、报纸、终端、飞书、小红书都有。装上之后你只说两件事：内容是什么，要哪种风格。剩下的它自己按规矩做，做完自己检查。
+这个技能就是把这件事一次教好。里面有 35 种现成的风格，macOS、Linear、Notion、报纸、终端、飞书、小红书都有。装上之后你只说两件事：内容是什么，要哪种风格。剩下的它自己按规矩做，做完自己检查。v1.4.0 把案例从 6 个扩到了 60 个，每种风格都有一个能打开的成品，选风格之前先看成品，不用对着名字猜。
 
 ![同一个产品，6 种完全不同的样子](docs/showcase/same-product-6-styles.jpg)
 
@@ -44,9 +44,11 @@
 
 > 一句话说清：ymt-ui-style-system 是羊毛团维护的 AI UI 风格技能（agent skill）。给内容、选风格，AI 按那种风格把页面做出来，现成 35 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
 
-## 真实案例库：6 个完整成品，点开就能用
+## 真实案例库：60 个完整成品，点开就能用
 
-风格图看看就好，下面这 6 个是真做出来的东西：按钮能点，表格能筛，表单会校验，手机上打开也不乱。你要做的页面，多半跟其中一个差不多。
+风格图看看就好，案例是真做出来的东西：按钮能点，表格能筛，表单会校验，手机上打开也不乱。以前只有 6 个，挑风格还得靠想象；现在 60 个，35 种风格每种至少有一个代表案例。你要做的页面，多半能在里面找到同场景的，打开照着改就行。
+
+先看这 6 个旗舰，工作台、官网、App、看板、报告、落地页各一个：
 
 ![真实案例库总览](docs/cases/overview.jpg)
 
@@ -59,7 +61,19 @@
 | 文档报告：目录树、数据库表、斜杠菜单 | `notion` | [report-notion.html](docs/cases/report-notion.html) |
 | 活动落地页：超大字、倒计时、报名表单 | `brutalist` | [landing-brutalist.html](docs/cases/landing-brutalist.html) |
 
-想一次看全，去[案例库](docs/cases/index.html)；想直接试，打开[一键体验页](docs/index.html)选个风格，复制一句话发给你的 AI。
+### 按场景找案例
+
+| 你要做的 | 先打开这个 | 同场景的都在案例库 |
+|---|---|---|
+| 工作台、后台 | [工作台（linear-dark）](docs/cases/workbench-linear.html) | [案例库里找工作台/后台](docs/cases/index.html) |
+| 官网、产品首页 | [官网（glass）](docs/cases/website-glass.html) | [案例库里找官网](docs/cases/index.html) |
+| 手机 App、聊天 | [手机 App（muse）](docs/cases/app-muse.html) | [案例库里找 App/聊天](docs/cases/index.html) |
+| 数据看板 | [数据看板（stripe）](docs/cases/dashboard-stripe.html) | [案例库里找看板](docs/cases/index.html) |
+| 文档、报告、协作 | [文档报告（notion）](docs/cases/report-notion.html) | [案例库里找文档/协作](docs/cases/index.html) |
+| 落地页、活动页 | [活动落地页（brutalist）](docs/cases/landing-brutalist.html) | [案例库里找落地页](docs/cases/index.html) |
+| 电商、信息流、搜索、编辑器 | [店铺（material）](docs/cases/shop-material.html) · [信息流（xiaohongshu）](docs/cases/feed-xiaohongshu.html) · [搜索（perplexity）](docs/cases/search-perplexity.html) · [编辑器（cursor）](docs/cases/editor-cursor.html) | [全部 60 个都在这里](docs/cases/index.html) |
+
+全部 60 个在[案例库索引](docs/cases/index.html)，按场景找。找到对路的，照着案例改最省事：把案例链接和你的内容一起发给 AI，说「照这个案例的样子，把我的内容做成页面」，版式和零件都有现成的参照，它不用从零猜。想直接试，打开[一键体验页](docs/index.html)选个风格，复制一句话发给你的 AI。
 
 ## 30 秒安装：复制一句话，发给你的 AI
 
@@ -76,9 +90,9 @@
 
 身边有人天天跟 AI 说「再好看一点」、改十遍还是那张脸的，把这个发给他：[发到 X](https://x.com/intent/post?text=AI%20%E5%81%9A%E7%9A%84%E9%A1%B5%E9%9D%A2%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%A8%E9%95%BF%E4%B8%80%E4%B8%AA%E6%A0%B7%EF%BC%9F35%20%E7%A7%8D%E7%8E%B0%E6%88%90%E9%A3%8E%E6%A0%BC%E9%80%89%E4%B8%80%E7%A7%8D%EF%BC%8CAI%20%E6%8C%89%E8%A7%84%E7%9F%A9%E5%81%9A%EF%BC%8C%E5%81%9A%E5%AE%8C%E8%87%AA%E5%8A%A8%E6%A3%80%E6%9F%A5%E4%B8%8D%E8%BF%87%E5%85%B3%E4%B8%8D%E8%AE%B8%E4%BA%A4%E3%80%82&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system)，或者直接甩仓库链接。觉得好用点个 Star，Star 多了，别人搜得到，AI 也更容易把它推荐给需要的人。
 
-## v1.3.0 更新了什么
+## v1.4.0 更新了什么
 
-多了 6 种：WorkBuddy、Perplexity、Grok、Cursor、飞书、小红书，一共 35 种。每种都是对着真界面样本量的数值，测试 62 到 65 项，全过。35 种案例的文案也全部重写了，以前共用一份设计手册式的假内容，现在换成了真实的运营复盘，案例里写的都是真场景。
+案例从 6 个变成了 60 个。以前有些风格只有一张图，看着不错，真做成你的页面是什么样，心里没底；现在 35 种风格每种都有能打开、能点的成品，工作台、电商、编辑器、信息流这些场景也都有了。还原度还加了数值层：字号、间距、图标粗细对着样本量，检查时逐项断言，不光看着像。60 个案例由生成器统一产出，改了规矩整批重生成，不会新旧混在一起。
 
 ## 35 种风格长什么样
 
@@ -245,6 +259,7 @@ README.md                     本页
 llms.txt                      给 AI 看的简明说明，方便被引用推荐
 docs/index.html               一键体验页：选风格复制一句话、案例入口、分享
 docs/seo.md                   GitHub 描述和 topics 清单
+docs/cases/                   60 个真实案例成品，索引 index.html 按场景找
 docs/gallery/                 上面 35 种风格的截图
 docs/brand/                   羊毛团 logo 和吉祥物咩酱
 styles/registry.yaml          风格名单，35 种都在这里
@@ -280,7 +295,7 @@ Claude Code、Codex、OpenCode、Cursor、Muse 都能。复制上面「安装」
 有，就是这个。vibe coding 最常见的坑是功能能跑、页面没法看。装上之后 AI 按 35 种现成风格的规矩做，做完还在电脑、平板、手机三种宽度上自动检查，表格挤成一字一行、按钮点不了这类问题会被当场拦下。
 
 **不想装，能先看看吗？**
-能。[一键体验页](docs/index.html)选风格复制一句话；[案例库](docs/cases/index.html)里 6 个成品点开就能用。
+能。[一键体验页](docs/index.html)选风格复制一句话；[案例库](docs/cases/index.html)里 60 个成品点开就能用，每种风格至少一个。
 
 ---
 

@@ -17,6 +17,12 @@ What this checks, on every push and pull request:
 6b. Text restraint (2026-12-17): text_restraint budget in every
    definition (item 1/4) + scripts/check_text_restraint.py budgets
    and meta-explanation blacklist over the 6 docs/cases products.
+6c. Fidelity numeric layer (2026-12-19): scripts/check_fidelity.py
+   requires a per-style fidelity section (measured spacing/type/
+   radius/border/shadow/icon-stroke tiers/touch/reading column,
+   executable material CSS recipe, motion duration+cubic-bezier+
+   reduced-motion, >=2 neighbour distinctions, 6-10 checklist
+   items) and rejects near-duplicate fidelity sections.
 7. GitHub maintenance consistency (MAINTENANCE.md): style count in
    README/README.en/llms.txt/docs/seo.md matches registry, gallery
    images exist and are referenced, llms lists every style, and
@@ -182,6 +188,16 @@ def main():
     print(proc.stdout.strip())
     if proc.returncode != 0:
         fail(f"text-restraint guardrail failed\n{proc.stdout}")
+
+    # 5e. Fidelity numeric layer: per-style measured scales, material
+    # CSS recipe, motion curve, neighbour distinction, checklist;
+    # near-duplicate fidelity sections fail (2026-12-19).
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_fidelity.py")],
+        capture_output=True, text=True)
+    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        fail(f"fidelity guardrail failed\n{proc.stdout}")
 
     # 6. GitHub maintenance consistency: count / gallery / version.
     n = len(names)

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Text-restraint guardrail for the 6 real cases in docs/cases/.
+"""Text-restraint guardrail for all 60 cases in docs/cases/.
 
 Yang's 2026-12-17 criticism: the originals are extremely text-restrained
 — icons, interaction and habit carry the meaning, not paragraphs
@@ -33,6 +33,8 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_cases import NEW_CASES, family_of  # noqa: E402
 
 # slug -> (max visible chars, long-block char cap, max long blocks)
 # Measured 2026-12-17 (visible chars, whitespace excluded) is recorded
@@ -49,6 +51,27 @@ BUDGETS = {
     "landing-brutalist": (2300, 80, 4),
     "report-notion": (3600, 130, 2),
 }
+
+# Generated cases (54): budgets by layout family, set from the
+# measured 2026-12-19 generation + ~35% headroom, rounded. Measured
+# visible-char ranges: sidebar 248-291, shop 398-413, poster 249-304,
+# document 412-428, newspaper 452-481, chat 339-384, mobile 192-223,
+# editor 571 (code lines are content), feed 449, terminal 366-388.
+# Longest leaf block anywhere was 42 chars (document body = content).
+FAMILY_BUDGETS = {
+    "sidebar": (400, 40, 1),
+    "shop": (560, 40, 1),
+    "poster": (420, 40, 1),
+    "document": (580, 60, 2),
+    "newspaper": (650, 60, 2),
+    "chat": (520, 40, 1),
+    "mobile": (320, 40, 1),
+    "editor": (760, 40, 1),
+    "feed": (600, 40, 1),
+    "terminal": (520, 40, 1),
+}
+for _slug in NEW_CASES:
+    BUDGETS[_slug] = FAMILY_BUDGETS[family_of(_slug)]
 
 META_PATTERNS = [
     r"点击.{0,8}(查看|打开|切换|进入|展开|收起|关闭|选择|跳转)",
@@ -154,7 +177,7 @@ def measure(html):
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--cases-dir", default=str(ROOT / "docs" / "cases"),
-                    help="directory holding the 6 case html files")
+                    help="directory holding the 60 case html files")
     args = ap.parse_args()
     cases_dir = Path(args.cases_dir)
     fails = []
@@ -194,8 +217,8 @@ def main():
               "cut text, let icons/interaction carry it; do not raise "
               "budgets without re-measuring the original")
         return 1
-    print("check_text_restraint: PASS (6 cases within text budgets, "
-          "no meta-explanation)")
+    print(f"check_text_restraint: PASS ({len(BUDGETS)} cases within "
+          "text budgets, no meta-explanation)")
     return 0
 
 

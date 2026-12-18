@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "报纸栏线表,手机卡片如剪报条目带栏目标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径0/shadow none/米白纸#f4efe4);layout刊头+2-3栏+首字下沉
+  measured:
+    spacing_scale: 栏距32px,段距12px,信息行距8px,版心边距40px桌面/20px手机;分隔线距标题12px
+    type_scale: display刊名40px/800/1.1衬线;title 24px/700/1.25;body 15px/400/1.75衬线两端对齐;caption 12px/500/1.5灰#6b6558
+    radius_scale: sm 0px;md 0px;lg 0px;pill禁用
+    border_width: '栏线1px solid #1a1a1a;刊头双线:3px solid #1a1a1a+1px线距4px;框线callout 1px双框'
+    shadow_levels: none(tokens):油墨平面,无阴影无圆角
+    icon_scale: 线刻小图标16px黑单色;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.35px;线宽/字形比≤0.09;无彩色底
+    touch_target: 链接/钮命中≥44px手机,桌面版面链接行高≥32px
+    reading_column: 版心≤1080px,桌面正文2-3栏每栏≤340px,手机单栏行宽≤640px
+  material_recipe: '纸纹:background:#f4efe4;background-image:radial-gradient(rgba(26,26,26,.05) 1px,transparent 1px);background-size:3px 3px;衬线Georgia/Noto Serif SC;栏线border-left:1px solid #1a1a1a;红#b91c1c只作印章点缀transform:rotate(-4deg)描边框'
+  motion_curve: 淡入150ms cubic-bezier(.25,.1,.25,1)极弱或无;无计数无抬升;reduced-motion与常态一致直显
+  neighbour_distinction:
+  - vs wabi-sabi:报纸密栏油墨黑双线刊头,侘寂疏白陶土单列慢读;报纸标题40px刊名式
+  - vs swiss:报纸衬线米纸栏线,瑞士无衬线白面红编号网格;报纸有首字下沉
+  - vs claude:报纸黑白油墨多栏,Claude暖米单列对话+陶土橙发送
+  fidelity_checklist:
+  - 居中刊头大衬线+日期期号信息行
+  - 刊头下双线3px+1px,栏线1px分隔
+  - 正文桌面2-3栏,首字下沉drop cap 3行高
+  - 米白纸纹底,油墨黑字,红仅印章点缀
+  - 黑白条形/表格细线,广告式框线callout
+  - 圆角0阴影none,无彩色渐变
+  - caption 12px灰,正文15px/1.75两端对齐
+  - 手机单栏保留刊头栏线首字下沉

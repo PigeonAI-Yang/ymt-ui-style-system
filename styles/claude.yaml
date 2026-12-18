@@ -202,3 +202,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "暖米纸感表,手机卡片保持衬线标题与陶土标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测值(衬线32正文16/1.7阅读列720输入20发送36陶土);icon_system名义2.4与design_tokens 18px/1.7冲突时以design_tokens渲染值为准
+  measured:
+    spacing_scale: 4px/8px/12px/20px/28px(design_tokens);侧栏行内边距8px 12px,段距28px,输入内边距14px 18px
+    type_scale: display 34px/500/1.2衬线(typography);title 32px/500/1.2(design_tokens);body 16px/400/1.7;caption 12px/600/1.45;侧栏14px/400/1.45
+    radius_scale: sm 10px(侧栏行);md 16px(tokens);lg 20px(输入框);pill 999px药丸
+    border_width: '1px solid #e0d5c0输入框;面分隔1px #e8e0d0(tokens)'
+    shadow_levels: 0 1px 4px rgba(60,45,25,.08)(tokens)暖影一档;浮层0 8px 24px rgba(60,45,25,.12)
+    icon_scale: 18px图标圆端陶土点缀;≥24px线宽1.9px,≤22px线宽1.7px(design_tokens),≤21px线宽1.55px推定档;线宽/字形比≤0.095;弧形翼上箭头18px
+    touch_target: 发送钮视觉36px命中44px;侧栏行高38px,手机命中44px
+    reading_column: 纸面阅读列≤720px(design_tokens);手机正文15px/1.65边距16px
+  material_recipe: '暖纸:background:#faf9f5;噪点background-image:url(noise.svg) opacity .035;面#f5f0e8;输入框background:#ffffff;border:1px solid #e0d5c0;border-radius:20px;陶土橙#c15f3c只给发送与星形标记;非纯白非玻璃'
+  motion_curve: 缓慢淡入上移8px 320ms cubic-bezier(.25,.1,.3,1)如翻页;星形轻转12s linear infinite;reduced-motion:直显星形静止
+  neighbour_distinction:
+  - vs chatgpt:Claude暖米衬线陶土,GPT纯白无衬线黑白
+  - vs notion:Claude对话纸面列+发送钮,Notion文档块页面树无气泡
+  - vs wabi-sabi:Claude有侧栏会话与输入结构,侘寂极疏单列无控件
+  fidelity_checklist:
+  - 暖米底#faf9f5纸纹噪点,非纯白
+  - 衬线问候标题32px/500,正文16px/1.7
+  - 陶土橙#c15f3c发送36px与星形小标记
+  - 输入框20px圆角72px高框下项目模型强度
+  - 侧栏暖灰行高38px hover#f0e9dc选中#e9dfcd
+  - 阅读列720px段距28px
+  - 图标18px线宽1.7弧形翼箭头手写感
+  - 手机大标题25px输入56px气泡18px

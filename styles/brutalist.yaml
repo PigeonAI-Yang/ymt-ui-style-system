@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "粗黑边硬表,手机卡片粗边直角无阴影柔化"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径0/3px黑边/6px硬影/黄底#ffff00);motion 0ms
+  measured:
+    spacing_scale: 8px/16px/24px/32px/48px粗档;卡内边距20px,标题压边负边距-8px,区块距48px
+    type_scale: display 48px/800/1.05;title 28px/800/1.15;body 16px/400/1.55;caption 13px/700/1.4大写字距.06em
+    radius_scale: sm 0px;md 0px;lg 0px;pill禁用
+    border_width: '3px solid #000000全场统一;表内线2px solid #000'
+    shadow_levels: '硬影一档:6px 6px 0 #000000(tokens);hover位移后2px 2px 0 #000;无模糊半径'
+    icon_scale: 粗线几何符号24px;≥24px线宽3px,≤22px线宽2.6px,≤21px线宽2.4px;线宽/字形比≤0.14(粗野例外,须黑白/原色填充);禁细线图标
+    touch_target: 按钮高≥48px,链接命中≥44px,表行高≥48px
+    reading_column: 海报宽≤1180px满幅,正文行宽≤760px;标题可压边溢出色块
+  material_recipe: '纯色面规则:background:#ffff00/#ffffff/#ff0000平涂;border:3px solid #000;box-shadow:6px 6px 0 #000;无渐变无blur无柔影;链接color:#0000ee;text-decoration:underline原始蓝'
+  motion_curve: 0ms硬切 cubic-bezier(0,0,1,1) duration 0ms;hover阴影6px→2px硬跳无过渡;跑马灯可暂停;reduced-motion与常态一致(本无动画)
+  neighbour_distinction:
+  - vs bauhaus:粗野黄底红块原始链接蓝+超大标题压边,包豪斯米白底红蓝黄几何构成更克制有序
+  - vs memphis:粗野直角零圆角,孟菲斯圆角12px+锯齿波点拼贴粉彩
+  - vs swiss:粗野粗边硬影色块错位,瑞士细线网格红点缀无阴影无粗边
+  fidelity_checklist:
+  - 超大标题48px压边,色块错位叠放
+  - 3px黑边+6px硬影,圆角全场0
+  - 黄底#ffff00红块#ff0000白卡平涂
+  - 原始蓝下划线链接与默认按钮感元素
+  - 粗黑表格3px边表头色块
+  - 跑马灯/大字横幅可暂停
+  - hover阴影硬跳,无淡入无计数
+  - 手机大字色块堆叠不遮挡不溢出

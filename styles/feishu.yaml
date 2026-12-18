@@ -200,3 +200,31 @@ table_rules:
   phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
   form: 多维表格细线网格+单选彩签,手机卡片保持圆角8px与彩签,底栏不遮挡
   guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens样本量测(消息1200/文档1106/多维2358按2x);evidence/feishu/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);会话行内边距12px,气泡内边距10px 14px,工具栏钮距4px
+    type_scale: display 26px/600/1.35;title 18px/600/1.4;body 15px/400/1.65;caption 12px/500/1.45;会话题14.5px预览13px
+    radius_scale: sm 6px(分享钮);md 8px(tokens);lg 10px(输入框);pill 999px单选彩签
+    border_width: '1px solid #e5e6eb(tokens);自己气泡底#dbe7ff无边,对方白气泡1px细边'
+    shadow_levels: 0 2px 12px rgba(31,35,41,.08)(tokens)浮层;主区面无影靠薰衣草灰导航分层
+    icon_scale: 18px图标;≥24px线宽1.7px,≤22px线宽1.5px(design_tokens),≤21px线宽1.4px推定档,手机1.45;线宽/字形比0.08≤0.09;纸飞机18px线宽1.6
+    touch_target: 发送钮视觉34px命中44px;会话行高64px,分享钮高36px命中44px
+    reading_column: 阅读列820px;导航208px;手机底栏60px输入64px圆角10px
+  material_recipe: '协作面:background:#ffffff主区/#eef0f7导航;border:1px solid #e5e6eb;气泡自己background:#dbe7ff对方background:#fff;border:1px solid #e5e6eb;彩签浅底深字background:#e8f5e9;color:#1e7a34类;无渐变无玻璃'
+  motion_curve: 会话行逐行淡入180ms cubic-bezier(.22,.61,.36,1)间隔40ms;页签下划线滑动200ms;气泡左滑入8px 200ms;reduced-motion:行气泡直显下划线瞬时
+  neighbour_distinction:
+  - vs xiaohongshu:飞书会话列红徽标办公蓝,小红书双列瀑布红加号图文
+  - vs cursor:飞书气泡文档表格,Cursor diff行号编辑器
+  - vs material:飞书薰衣草灰导航纸飞机,Material蓝系统FAB涟漪
+  fidelity_checklist:
+  - 左208px浅薰衣草灰导航选中浅蓝底蓝字
+  - 会话列圆头像预览时间红徽标行高64px
+  - 全左气泡自己浅蓝#dbe7ff对方白细边同侧
+  - 消息文档多维表格三页签下划线滑动
+  - 文档卡蓝分享钮描边编辑钮
+  - 多维表格单选彩签浅底深字pill
+  - 工具栏输入10px圆角高72px三态纸飞机34/44
+  - 手机单列会话气泡表格卡底栏60px

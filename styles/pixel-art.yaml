@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "像素块表,手机卡片保持块状边框与像素标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径0/4px边#0f3460/4px硬影);material image-rendering pixelated
+  measured:
+    spacing_scale: 8px像素格倍数:8px/16px/24px/32px;面板内边距16px,状态栏高40px,格距8px
+    type_scale: display像素字28px/700/1.3;title 18px/700/1.4;body 14px/400/1.65可读字;caption 12px/600/1.5
+    radius_scale: sm 0px;md 0px;lg 0px;pill禁用,像素角阶梯代替
+    border_width: '4px solid #0f3460(tokens);内框2px solid #00ffcc阶梯角'
+    shadow_levels: '硬影4px 4px 0 #000000(tokens);阶梯影8px 8px 0 rgba(0,0,0,.45)大面板'
+    icon_scale: 像素块拼SVG rect网格16/24/32px,块单位2px;描边档:≥24px线宽2px(1块),≤22px线宽2px,≤21px线宽2px阶梯不变细;线宽/字形比≤0.125;无平滑曲线
+    touch_target: 游戏钮高≥48px(6格),方向键式命中≥48px
+    reading_column: 游戏窗≤960px,正文行宽≤640px;手机单列像素框正文≥14px
+  material_recipe: '像素面:background:#16213e;image-rendering:pixelated;边框4px solid #0f3460;box-shadow:4px 4px 0 #000;条形方块格repeating-linear-gradient(90deg,#00ffcc 0 10px,transparent 10px 12px);无圆角渐变平滑边缘,缩放整数倍'
+  motion_curve: steps阶梯动画100ms cubic-bezier(0,0,1,1)配steps(4)位移;光标闪烁800ms steps(1);reduced-motion:静态帧光标常亮
+  neighbour_distinction:
+  - vs terminal:像素方块拼图游戏窗状态栏,终端等宽字符流绿字;像素有HP分数指标
+  - vs brutalist:像素深蓝底阶梯角像素字,粗野黄底粗黑边大字海报
+  - vs hand-drawn:像素机器格点硬边,手绘抖动笔触纸面
+  fidelity_checklist:
+  - 像素边框面板4px+阶梯角
+  - 状态栏HP分数式指标40px高
+  - 像素字体标题数字,正文14px可读
+  - 方块格条形非平滑条
+  - 游戏对话框卡+▶光标
+  - image-rendering pixelated整数缩放
+  - 圆角0硬影4px,深蓝底#1a1a2e
+  - 手机单列像素框不糊边

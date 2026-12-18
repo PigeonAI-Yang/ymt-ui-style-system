@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "黑金对称表,手机卡片保持扇形金线标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径0/shadow none/黑#0a0a0a金#d4af37);layout中轴对称扇形双线
+  measured:
+    spacing_scale: 16px/24px/32px/48px对称档;标题距扇形纹24px,面板内边距32px,中轴留白≥64px
+    type_scale: display 36px/600/1.2字距.18em大写;title 22px/600/1.3字距.12em;body 15px/400/1.7;caption 12px/600/1.5字距.2em金#d4af37
+    radius_scale: sm 0px;md 0px;lg 0px;pill禁用,扇形弧只作纹样
+    border_width: '1px solid #d4af37(tokens);双线框外1px内1px距6px;阶梯转角多层细金线'
+    shadow_levels: none(tokens):金线平面,可选text-shadow:0 0 12px rgba(212,175,55,.25)仅刊名
+    icon_scale: 细金线菱形扇形框内符号20px;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.25px;线宽/字形比≤0.08;金单色
+    touch_target: 钮高≥48px金线框,链接命中≥44px
+    reading_column: 对称版心≤960px居中,正文行宽≤640px;手机保持对称纹样边框
+  material_recipe: '黑金面:background:#0a0a0a;color:#f5e6c8;金线border:1px solid #d4af37;双框box-shadow:inset 0 0 0 6px #0a0a0a,inset 0 0 0 7px #d4af37;扇形纹SVG放射线15度间隔;无圆角亮彩色随意不对称'
+  motion_curve: 优雅淡入250ms cubic-bezier(.25,.1,.25,1);金线描边展开stroke-dashoffset 900ms同曲线;reduced-motion:金线直显完整
+  neighbour_distinction:
+  - vs retro-newspaper:装饰黑金对称扇形,报纸米纸油墨多栏不对称栏线
+  - vs skeuomorphism:装饰平面金线几何,拟物皮革金属立体纹理
+  - vs cyberpunk:装饰金黑优雅对称,赛博青粉霓虹切角故障
+  fidelity_checklist:
+  - 中轴对称标题+扇形日出纹样SVG
+  - 双线金框成系统,阶梯转角
+  - 菱形序号金线菱形框内数字
+  - 黑面#0a0a0a金线#d4af37奶油字
+  - 标题字距.18em大写,display 36px
+  - 圆角0阴影none无亮彩色
+  - 正文15px/1.7居中列640px
+  - 手机保持对称与纹样边框

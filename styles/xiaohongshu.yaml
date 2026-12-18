@@ -204,3 +204,31 @@ table_rules:
   phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
   form: 白底细线表+灰药丸状态签,手机卡片保持圆角12px,底栏不遮挡
   guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens样本量测(商店图783x1392按393pt换算1.53/平板1104x828);evidence/xiaohongshu/reference/sample-manifest.md;tokens accent#d91b36为对比度加深,原版红#ff2442只给图形点睛
+  measured:
+    spacing_scale: 4px/6px/8px/12px/16px(design_tokens);双列列距8px行距12px,卡内边距10px,页签距24px
+    type_scale: display 24px/600/1.35手机;title详情17px/600/1.4;body 15px/400/1.65;caption 12px/500/1.45;页签17px/600卡题14.5px/500/1.45作者12.5px
+    radius_scale: sm 8px(tokens封面卡);md 10px(红加号);lg 16px(详情面板);pill 999px关注药丸高32px发布48px
+    border_width: '1px solid #eeeeee(tokens)卡边;页签红下划线3px #ff2442宽24px居中'
+    shadow_levels: 0 1px 6px rgba(38,38,38,.06)(tokens)卡影一档;发布面板0 -4px 20px rgba(38,38,38,.12)
+    icon_scale: 20px图标;≥24px线宽1.8px,≤22px线宽1.6px,≤21px线宽1.35px(design_tokens三档,21-23档1.6);线宽/字形比0.085≤0.09;红加号44x34px白十字
+    touch_target: 底栏高56px红加号命中≥48px;关注药丸高32px命中44px,心星命中40px桌面/44px手机
+    reading_column: 阅读列920px桌面双列+详情;手机边距14px双列保持,详情单列
+  material_recipe: '图文面:background:#ffffff;封面卡border:1px solid #eeeeee;border-radius:8px;灰药丸background:#f5f5f5;品牌红#ff2442只给下划线加号发布点赞激活,文字红用#d91b36保对比;无渐变无玻璃,封面数据卡色块为主角'
+  motion_curve: 双列卡逐张淡入上浮8px 200ms cubic-bezier(.22,.61,.36,1)间隔35ms;页签红下划线滑动220ms;点赞心弹跳scale1.3→1 320ms cubic-bezier(.34,1.56,.64,1)变红;reduced-motion:卡直显心不变形只变色
+  neighbour_distinction:
+  - vs feishu:小红书双列瀑布红加号,飞书会话列红徽标办公
+  - vs muse:小红书图文社区双列心数, Muse对话气泡五标签
+  - vs memphis:小红书白底真实图文卡克制红,孟菲斯奶油拼贴黑边硬影
+  fidelity_checklist:
+  - 双列瀑布流卡列距8px封面圆角8px
+  - 页签关注发现附近红下划线3px滑动
+  - 底栏五项红加号44x34圆角10px居中
+  - 卡题14.5px作者12.5px心形计数行
+  - 笔记详情关注药丸32px心星填充切换蓝色话题
+  - 频道行推荐直播穿搭旅行可点
+  - 发布面板上滑图片行标题话题药丸
+  - 手机双列保持不塌单列,边距14px

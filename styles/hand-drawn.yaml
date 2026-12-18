@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "手绘抖线表,手机卡片如便利贴带手写标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径16px/2px边#222/3px影);material纸面手绘线
+  measured:
+    spacing_scale: 12px/16px/24px/32px;便利贴内边距20px,贴纸旋转-2deg至2deg,涂鸦箭头距章节16px
+    type_scale: display手写感34px/700/1.25;title 22px/700/1.35;body 15px/400/1.65;caption 13px/600/1.5灰#666666
+    radius_scale: sm 12px;md 16px(tokens)不规则圆角border-radius:16px 14px 18px 15px;lg 20px;pill手绘胶囊999px抖边
+    border_width: '2px solid #222222(tokens)加抖动滤镜;虚线涂鸦1.5px dashed #ff6b35圈注'
+    shadow_levels: 3px 3px 0 rgba(0,0,0,.15)(tokens);便利贴影4px 6px 0 rgba(0,0,0,.12)
+    icon_scale: 手绘笔触符号22px抖动描边;≥24px线宽2.4px,≤22px线宽2.2px,≤21px线宽2px;线宽/字形比≤0.11;非几何精确图标
+    touch_target: 便利贴钮高≥48px,勾选框命中44px
+    reading_column: 笔记本版心≤1000px,正文行宽≤660px;手机单列便利贴不遮挡
+  material_recipe: 纸面:background:#fffdf5;background-image:repeating-linear-gradient(0deg,transparent 0 27px,rgba(70,130,220,.18) 27px 28px)横线;抖边filter:url(#roughen) feTurbulence baseFrequency .02 displacement scale 2.5;胶带条background:rgba(255,230,150,.75);transform:rotate(-3deg)压卡角
+  motion_curve: 笔触描边动画600ms cubic-bezier(.4,0,.2,1) stroke-dashoffset;贴纸hover微旋转250ms;reduced-motion:笔触直显完整不旋转
+  neighbour_distinction:
+  - vs memphis:手绘纸面抖边涂鸦箭头,孟菲斯平面几何黑边硬影拼贴
+  - vs wabi-sabi:手绘活泼便利贴橙#ff6b35,侘寂安静陶土极疏衬线
+  - vs claymorphism:手绘线条纸面,黏土光滑鼓面体积粉彩
+  fidelity_checklist:
+  - 笔记本横线纸面底#fffdf5
+  - 抖动边框feTurbulence位移2.5
+  - 便利贴卡微旋转±2deg胶带压角
+  - 涂鸦箭头圈注连接章节橙虚线
+  - 手写勾选SVG笔触勾
+  - 不规则圆角16/14/18/15px
+  - display手写34px正文15px
+  - 手机单列便利贴不遮挡

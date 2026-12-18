@@ -167,3 +167,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "深底霓虹表,手机卡片保持落日渐变标签与可读底"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径4px/影0 0 20px rgba(255,113,206,.4)/深紫落日渐变);layout条纹太阳+透视网格
+  measured:
+    spacing_scale: 12px/16px/24px/32px;面板内边距22px,场景标题距太阳≥32px
+    type_scale: display 36px/800/1.15字距.04em;title 22px/700/1.3;body 15px/400/1.65;caption 12px/600/1.5粉#ffd6ec等宽感
+    radius_scale: sm 4px(tokens);md 8px;lg 12px;pill仅标签999px
+    border_width: '1px solid #ff71ce(tokens);次级1px rgba(1,205,254,.6)'
+    shadow_levels: 辉光0 0 20px rgba(255,113,206,.4)(tokens);面板影0 8px 32px rgba(0,0,0,.35)垫底保对比
+    icon_scale: 霓虹描边+剪影图形20-28px;≥24px线宽1.9px,≤22px线宽1.7px,≤21px线宽1.55px;线宽/字形比≤0.09;drop-shadow粉青双色
+    touch_target: 钮高≥44px,场景图形不作命中
+    reading_column: 场景版心≤1100px,正文行宽≤660px深色垫底;手机场景保留文字垫底
+  material_recipe: 落日:background:linear-gradient(180deg,#20094d,#571c7d 46%,#93306e 80%,#b84a5e);条纹太阳radial-gradient(circle,#ffd319,#ff2975)加repeating-linear-gradient遮罩横条;透视网格background-image:linear-gradient(rgba(1,205,254,.5) 1px,transparent 1px),linear-gradient(90deg,rgba(1,205,254,.5) 1px,transparent 1px);background-size:40px 40px;transform:rotateX(62deg);面板background:rgba(43,16,85,.6)
+  motion_curve: 故障抖动300ms cubic-bezier(.36,.07,.19,.97)偶发;网格滚动8s linear infinite可关;reduced-motion:停抖动与滚动,场景静态
+  neighbour_distinction:
+  - vs cyberpunk:蒸汽波深紫落日粉青柔光怀旧,赛博黑底青粉HUD硬朗
+  - vs y2k:蒸汽波暗紫场景剪影,千禧银灰明亮塑料铬字
+  - vs glass:蒸汽波场景是落日网格非霜面,面板深紫半透非白霜
+  fidelity_checklist:
+  - 条纹落日圆渐变+横条遮罩SVG
+  - 透视网格地面rotateX62deg粉青线
+  - 棕榈罗马柱剪影SVG
+  - 故障标题RGB分离粉青
+  - 深紫渐变底#20094d至#b84a5e
+  - 面板rgba(43,16,85,.6)粉边辉光
+  - 正文15px白字深垫,标题36px
+  - 手机场景保留文字区深垫保对比

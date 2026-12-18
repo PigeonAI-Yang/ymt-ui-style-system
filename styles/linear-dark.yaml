@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "近黑面板发丝线表,手机卡片保持6px小圆角与等宽数字"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径6px/shadow none/1px#232528);icon_system 16px网格1.5px描边
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;列表行内边距8px 12px,分组距24px,主面板边距20px
+    type_scale: display 26px/600/1.25;title 17px/600/1.35;body 14px/400/1.55;caption 12px/500/1.4,等宽数字tabular-nums
+    radius_scale: sm 4px(kbd);md 6px(行/钮);lg 8px(面板);pill 999px仅状态标签
+    border_width: '1px solid #232528全场唯一边框档;焦点环1px #5e6ad2外扩2px'
+    shadow_levels: none(tokens):层级只靠#08090a底/#111214面/1px线,禁止任何box-shadow堆叠
+    icon_scale: 16px网格单色细线;≥24px线宽1.7px,≤22px线宽1.5px(icon_system),≤21px线宽1.35px;线宽/字形比≤0.09;仅选中态靛蓝#5e6ad2
+    touch_target: 列表行高≥36px桌面/44px手机;图标钮命中32px桌面扩至44px手机
+    reading_column: 主面板≤960px,正文行宽≤680px;左导航232px,平板图标栏56px
+  material_recipe: '纯色面规则:background:#111214;border:1px solid #232528;无渐变无blur无阴影;hover面提亮一档#17181c,选中行#1c1e24+左2px靛蓝条;发光只许焦点环0 0 0 2px rgba(94,106,210,.35)'
+  motion_curve: 高亮行瞬时切换120ms cubic-bezier(.2,0,0,1)仅背景色;页面淡入200ms(motion.fade_in);无hover抬升;reduced-motion:全部0ms直显
+  neighbour_distinction:
+  - vs terminal:Linear是灰阶产品UI+靛蓝点缀+列表行,终端是纯黑绿字等宽命令流,无卡片行
+  - vs cursor:Linear暗色全场#08090a,Cursor浅色暖灰编辑器+diff绿红;Linear无行号无文件标签
+  - vs chatgpt:Linear密列表+快捷键kbd,ChatGPT大留白居中对话列+气泡
+  fidelity_checklist:
+  - 底#08090a面#111214,全场无阴影无渐变
+  - 列表行而非卡片墙,行高36px上下1px线分隔
+  - 状态圆点8px+标题+灰标签pill+头像16px成行
+  - ⌘K命令面板居中,搜索框+结果行+kbd标记
+  - 图标16px细线灰阶,选中才靛蓝
+  - 正文14px密排,数字等宽对齐
+  - hover只提亮面色,不抬升不放大
+  - 手机命令清单式导航在正文流内

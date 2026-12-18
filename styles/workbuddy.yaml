@@ -192,3 +192,31 @@ table_rules:
   phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
   form: 白底细线表,手机卡片保持大圆角与黑标签,底栏不遮挡
   guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens官方样本量测(1992换算1180)+手机推定;evidence/workbuddy/reference/sample-manifest.md;typography title32与量测31冲突以量测31为准
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);侧栏行内边距8px 12px,输入内边距16px 20px,权限条高40px
+    type_scale: display 31px/600/1.25量测;title 22px/600/1.35;body 16px/400/1.65;caption 13px/500/1.45;侧栏15px/500/1.45
+    radius_scale: sm 10px(导航行);md 24px(tokens输入框);lg 24px封顶;pill 999px Working胶囊高37px
+    border_width: '1px solid #e5e5e5(tokens);权限条底#f3f3f3无边'
+    shadow_levels: 0 2px 12px rgba(0,0,0,.08)(tokens)输入框一档;侧栏无影靠#fcfefd底分层
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px(design_tokens),≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;发送箭头16px线宽1.5
+    touch_target: 发送钮视觉36px命中44px;导航行高40px,Working胶囊高37px命中44px
+    reading_column: 阅读列800px,输入框宽790px高约120px;侧栏263px;手机推定边距16px
+  material_recipe: '纯白主区background:#ffffff;侧栏background:#fcfefd;输入框border:1px solid #e5e5e5;border-radius:24px;box-shadow:0 2px 12px rgba(0,0,0,.08);Working胶囊background:#3b3b3b;color:#fff;Coding底#e6e6e6;猫机器人自绘探头非logo'
+  motion_curve: 猫探头bob上下2px 3000ms ease-in-out infinite;Working胶囊滑动切换240ms cubic-bezier(.32,.72,.24,1);任务行hover浅灰120ms;reduced-motion:关bob胶囊瞬时
+  neighbour_distinction:
+  - vs muse:WorkBuddy桌面任务侧栏+Working黑胶囊+猫探头,Muse手机五标签蓝灰气泡名牌
+  - vs chatgpt:WorkBuddy任务列表绿点状态+权限条,GPT对话气泡流
+  - vs cursor:WorkBuddy白底大标题居中任务,Cursor编辑器文件树diff行号
+  fidelity_checklist:
+  - 左263px浅灰任务侧栏导航+任务列表绿点
+  - Working黑胶囊/Coding浅灰胶囊高37px切换
+  - 大标题31px居中+输入框790x120圆角24px
+  - 猫机器人探头在输入框上自绘非logo
+  - 工作区权限灰条#f3f3f3高40px
+  - 发送36/44空态灰#cdcdcd三态
+  - 导航行高40px选中#e5e5e5 hover#f0f0f0
+  - 手机推定单列任务流胶囊高36px注明推定

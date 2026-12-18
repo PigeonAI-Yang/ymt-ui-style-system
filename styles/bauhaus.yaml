@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "几何色块表头表,手机卡片保持三原色几何标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径0/3px黑边/6px硬影/米白#f5f0e6红#e63946)
+  measured:
+    spacing_scale: 8px/16px/24px/32px/48px;色块咬合错位16-32px,卡内边距24px,标题距色块12px
+    type_scale: display 40px/800/1.05;title 24px/700/1.2;body 15px/400/1.6;caption 12px/700/1.45大写字距.08em
+    radius_scale: sm 0px;md 0px;lg 0px;pill禁用,圆只作几何图形非圆角
+    border_width: '3px solid #000000(tokens);斜线分隔3px黑'
+    shadow_levels: '硬影6px 6px 0 #000000(tokens)可选一档;色块本身无影'
+    icon_scale: 几何标记圆/方/三角成组24-40px原色填充;描边档:≥24px线宽2.6px,≤22px线宽2.3px,≤21px线宽2.1px;线宽/字形比≤0.12;非通用图标换色
+    touch_target: 色块导航钮高≥48px,链接命中≥44px
+    reading_column: 构成版心≤1120px,正文行宽≤680px;手机色块堆叠保留构成
+  material_recipe: '平涂规则:background:#f5f0e6;原色块background:#e63946/#1d4ed8/#f4c20d平涂无渐变无pastel;border:3px solid #000;box-shadow:6px 6px 0 #000;几何SVG圆方三角成组,斜线分隔transform:rotate(-2deg)黑条'
+  motion_curve: 硬切位移200ms cubic-bezier(.7,0,.2,1)几何块滑入无淡入;hover色块平移4px;reduced-motion:瞬时就位
+  neighbour_distinction:
+  - vs brutalist:包豪斯米白有序几何构成红蓝黄,粗野黄底原始蓝链接大字压边更野
+  - vs memphis:包豪斯直角原色严谨,孟菲斯粉彩锯齿波点拼贴圆角12px
+  - vs swiss:包豪斯色块图形主角,瑞士白面黑字红小点缀网格文字主角
+  fidelity_checklist:
+  - 红圆蓝方黄三角几何成组出现
+  - 标题与色块不对称咬合,斜线分隔
+  - 米白底#f5f0e6平涂原色无渐变
+  - 3px黑线+6px硬影,圆角全场0
+  - 色块导航原色块+黑字
+  - 几何图表:原色块条/圆面积图
+  - display 40px粗黑,正文15px
+  - 手机色块堆叠保留几何构成不遮字

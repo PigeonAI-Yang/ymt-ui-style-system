@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "网格红线表,手机卡片保持左对齐网格与红色序号"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径0/shadow none/红#e2001a);layout可见基线网格+红编号
+  measured:
+    spacing_scale: 8px基线网格:8px/16px/24px/32px/48px/64px;栏距24px,版心边距48px桌面/20px手机
+    type_scale: display 48px/700/1.05字距-.02em;title 24px/700/1.2;body 15px/400/1.6;caption 12px/600/1.45红编号等宽感
+    radius_scale: sm 0px;md 0px;lg 0px;pill禁用
+    border_width: '规则线2px solid #000;网格线1px rgba(0,0,0,.08);红线2px #e2001a'
+    shadow_levels: none(tokens):平面网格,无阴影无渐变
+    icon_scale: 黑红几何直角符号20px;≥24px线宽2px,≤22px线宽1.8px,≤21px线宽1.6px;线宽/字形比≤0.1;直角端点butt cap
+    touch_target: 链接/钮命中≥44px,编号行高≥40px
+    reading_column: 网格版心≤1180px 12栏,正文跨4-6栏行宽≤640px;手机单栏守边距20px
+  material_recipe: 白面规则:background:#ffffff;可见网格background-image:linear-gradient(rgba(0,0,0,.05) 1px,transparent 1px);background-size:100% 8px;红只给编号/规则线/色块小面积color:#e2001a;无圆角无阴影无纹理
+  motion_curve: 瞬时切换0-150ms cubic-bezier(0,0,1,1)(motion.fade_in 150ms上限);无装饰动效无抬升;reduced-motion一致直显
+  neighbour_distinction:
+  - vs bauhaus:瑞士白面文字网格红点缀,包豪斯原色几何块主角米白底
+  - vs retro-newspaper:瑞士无衬线大标题跨栏,报纸衬线多栏刊头米纸
+  - vs notion:瑞士海报48px红编号规则线,Notion文档28px封顶柔灰块
+  fidelity_checklist:
+  - 可见基线网格8px,内容按栏对齐
+  - 大标题48px跨栏,字距-.02em
+  - 红色编号01/02与2px规则线
+  - 白面黑字,红小面积点缀
+  - 网格表格细线数字对齐
+  - 圆角0阴影none无渐变
+  - 几何符号直角黑红,无圆端
+  - 手机单栏仍守网格边距20px

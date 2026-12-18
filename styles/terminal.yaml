@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "等宽ASCII感表,手机卡片保持终端提示符式标签,禁止圆角卡片墙"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径0/shadow none/绿#00ff66);typography等宽14px标题26px
+  measured:
+    spacing_scale: 字符格间距:行高1.5倍字号,段距1空行(21px),缩进2字符(约16.8px),窗内边距16px;不用4px卡片间距体系
+    type_scale: display 26px/700/1.3等宽;title 16px/700/1.5;body 14px/400/1.5;caption 12px/400/1.5暗绿#35b06f
+    radius_scale: sm 0px;md 0px;lg 0px;pill禁用——全场直角
+    border_width: '1px solid #1f1f1f窗框;内部分隔用虚线字符行而非CSS边框'
+    shadow_levels: none(tokens):无阴影无辉光堆叠;可选text-shadow:0 0 6px rgba(0,255,102,.35)仅标题
+    icon_scale: 命令符号>_/ $/~/[ ]以SVG或等宽字符14px;描边档:≥24px线宽1.8px,≤22px线宽1.6px,≤21px线宽1.4px;线宽/字形比≤0.1(等宽符号例外上限);不用图形图标集
+    touch_target: 命令行高≥36px桌面/44px手机;可点命令整行命中
+    reading_column: 全宽终端窗≤1080px,输出行≤100字符,手机字号≥14px代码可横滚
+  material_recipe: CRT面:background:#000000;扫描线repeating-linear-gradient(0deg,rgba(0,255,102,.03) 0 1px,transparent 1px 3px)叠加且不降对比度;选区background:#00ff66;color:#000;无圆角无渐变面
+  motion_curve: 打字机逐字18ms/字线性 cubic-bezier(0,0,1,1)可跳过;块光标闪烁1060ms steps(1);页面100ms直显;reduced-motion:全文直显,光标常亮不闪
+  neighbour_distinction:
+  - vs cyberpunk:终端纯黑绿单色等宽,赛博青粉霓虹+切角HUD+故障RGB;终端无面板发光边
+  - vs linear-dark:终端是命令输出流,Linear是产品列表UI灰阶靛蓝;终端无卡片无头像
+  - vs pixel-art:终端字符流+光标,像素风方块拼图+游戏状态栏;终端字体平滑等宽非像素字
+  fidelity_checklist:
+  - 标题栏$路径,正文是命令与输出流非卡片墙
+  - 提示符$/ >_开头,输出逐行跟随
+  - 闪烁块光标8x16px,输入可打字回车跳转
+  - ASCII条████░░░░+百分比,清单[ ]/[x]
+  - 全场等宽字体,绿#00ff66暗绿#35b06f两档
+  - 圆角0阴影none,扫描线极淡不降对比
+  - 原始链接感与退出码式状态短词
+  - 手机单列命令流字号≥14px

@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ymt-ui-style-system · AI 做的页面别再全长一个样</title>
-<meta name="description" content="35 种现成 UI 风格给 AI 用：macOS、Linear、Notion、报纸、终端、GPT、Claude、Gemini、Muse、Perplexity、Grok、Cursor、飞书、小红书。选风格、复制一句话、AI 做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。">
+<meta name="description" content="35 种现成 UI 风格给 AI 用：macOS、Linear、Notion、报纸、终端、GPT、Claude、Gemini、Muse、Perplexity、Grok、Cursor、飞书、小红书。60 个真实案例点开就能照着改，每种风格至少一个。选风格、复制一句话、AI 做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。">
 <style>
 *{box-sizing:border-box}body{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:#f5f5f7;color:#1d1d1f}
 header{position:sticky;top:0;z-index:9;background:rgba(251,251,253,.85);backdrop-filter:blur(20px) saturate(1.8);border-bottom:1px solid #d2d2d7;padding:12px 20px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
@@ -58,10 +58,10 @@ nav.bottom{display:none}
 <div class="hero">
 <img src="brand/miejiang.png" alt="咩酱，羊毛团吉祥物">
 <h1>AI 做的页面，<br>别再全长一个样</h1>
-<p class="sub">蓝紫渐变、圆角卡片、一眼 AI 味——不是 AI 不会做，是你每次都要重新教它。这个技能一次教好：35 种现成风格选一种，AI 按规矩做，做完自动检查，不过关不许交。</p>
+<p class="sub">蓝紫渐变、圆角卡片、一眼 AI 味——不是 AI 不会做，是你每次都要重新教它。这个技能一次教好：35 种现成风格选一种，60 个真实案例先打开看看，AI 按规矩做，做完自动检查，不过关不许交。</p>
 <div class="cta">
 <a class="btn primary" href="#try">先体验，不用装</a>
-<a class="btn ghost" href="#cases">看 6 个真成品</a>
+<a class="btn ghost" href="#cases">看 60 个真成品</a>
 <a class="btn ghost" href="#install">30 秒装好</a>
 </div>
 <p class="hint">Claude Code · Codex · OpenCode · Cursor · Muse 都能装 · 羊毛团维护 · <a href="https://ymtuan.live">ymtuan.live</a></p>
@@ -88,9 +88,9 @@ nav.bottom{display:none}
 </div></section>
 
 <section id="cases"><h2>真实案例库：不是效果图，是成品</h2>
-<p class="lead">6 个完整产品、6 种风格，按钮真能点、表格真能筛、表单真校验。点任意一张，进去自己点——这就是装上之后 AI 能给你做出来的东西。</p>
+<p class="lead">60 个完整产品，35 种风格每种至少一个，按钮真能点、表格真能筛、表单真校验。下面先放 6 个旗舰，点任意一张进去自己点；全部 60 个在案例库索引里按场景找——这就是装上之后 AI 能给你做出来的东西。</p>
 <div class="grid" id="grid"></div>
-<p class="hint" style="margin-top:16px">直接打开：<a href="cases/workbench-linear.html">工作台</a> · <a href="cases/website-glass.html">官网</a> · <a href="cases/app-muse.html">手机 App</a> · <a href="cases/dashboard-stripe.html">数据看板</a> · <a href="cases/report-notion.html">文档报告</a> · <a href="cases/landing-brutalist.html">活动落地页</a> · <a href="cases/index.html">案例库索引</a></p>
+<p class="hint" style="margin-top:16px">直接打开：<a href="cases/workbench-linear.html">工作台</a> · <a href="cases/website-glass.html">官网</a> · <a href="cases/app-muse.html">手机 App</a> · <a href="cases/dashboard-stripe.html">数据看板</a> · <a href="cases/report-notion.html">文档报告</a> · <a href="cases/landing-brutalist.html">活动落地页</a> · <a href="cases/index.html">案例库索引（全部 60 个，按场景找）</a></p>
 </section>
 
 <section id="install"><h2>30 秒安装：不用你动手</h2>
@@ -142,7 +142,7 @@ async function copyText(text,hintEl,ok){
 document.getElementById('copyPrompt').onclick=()=>copyText(promptEl.value,document.getElementById('copyHint'),'复制好了，粘贴发给你的 AI，把内容换成你自己的。');
 document.getElementById('copyInstall').onclick=()=>copyText(document.getElementById('installText').value,document.getElementById('installHint'),'复制好了，发给你的 AI 就行。');
 document.getElementById('copyLink').onclick=()=>copyText('https://github.com/PigeonAI-Yang/ymt-ui-style-system',document.getElementById('shareHint'),'链接复制好了。');
-const shareText='AI 做的页面为什么全长一个样？蓝紫渐变圆角卡片，一眼 AI 味。这个技能一次教好：35 种现成风格选一种，AI 按规矩做，做完自动检查不过关不许交。Claude Code/Codex/Cursor 都能装，复制一句话就装好：';
+const shareText='AI 做的页面为什么全长一个样？蓝紫渐变圆角卡片，一眼 AI 味。这个技能一次教好：35 种现成风格、60 个真案例，选一种照着改，AI 按规矩做，做完自动检查不过关不许交。Claude Code/Codex/Cursor 都能装，复制一句话就装好：';
 document.getElementById('shareX').href='https://x.com/intent/post?text='+encodeURIComponent(shareText)+'&url='+encodeURIComponent('https://github.com/PigeonAI-Yang/ymt-ui-style-system');
 const cases=[
 ['workbench-linear','工作台','linear-dark','内容队列、状态筛选、⌘K 命令框，每天盯着用的那种。'],

@@ -205,3 +205,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "黑白极简细线表,平板只留62px图标栏侧栏收起,手机卡片浅灰面黑标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测值(正文16/1.75阅读列760气泡24输入28发送32/44);typography title32为display档
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);侧栏行内边距8px 12px,段距24px,气泡内边距10px 16px
+    type_scale: display 32px/600/1.25;title 28px/600/1.25(design_tokens标题);body 16px/400/1.75;caption 12px/600/1.4分组标签;侧栏14px/400/1.4
+    radius_scale: sm 10px(侧栏行);md 24px(tokens气泡);lg 28px(输入框);pill 999px发送圆/药丸
+    border_width: '1px solid #e5e5e5(tokens);气泡无边框底#f4f4f4'
+    shadow_levels: 输入框0 2px 12px rgba(0,0,0,.08)(tokens)一档;其余面无影靠#f9f9f9侧栏分层
+    icon_scale: 20px线图标24网格圆端;≥24px线宽1.8px,≤22px线宽1.8px(design_tokens 20px档),≤21px线宽1.65px推定档;有效线宽/字形比≤0.095;窄长上箭头16px
+    touch_target: 发送钮视觉32px命中44px;侧栏行高36px桌面,手机图标命中44px
+    reading_column: 阅读列760px(design_tokens)居中;手机边距16px正文15px/1.65
+  material_recipe: '无材质纯色面:background:#ffffff主区/#f9f9f9侧栏;气泡background:#f4f4f4;border-radius:24px;输入框border:1px solid #e5e5e5;border-radius:28px;box-shadow:0 2px 12px rgba(0,0,0,.08);无渐变无光斑无玻璃,黑#0d0d0d白灰三色'
+  motion_curve: 打字机逐字显现回复,发送按压缩放.92后回弹160ms cubic-bezier(.2,.8,.3,1);页面淡入120ms;reduced-motion:回复整段直显,无缩放
+  neighbour_distinction:
+  - vs grok:GPT浅灰侧栏#f9f9f9+用户灰气泡, Grok近纯白黑白+波形Speak+建议行无卡;GPT发送窄长箭头
+  - vs claude:GPT纯白无衬线黑白,Claude暖米纸面衬线陶土橙
+  - vs workbuddy:GPT对话气泡流,WorkBuddy任务侧栏+Working黑胶囊+猫机器人探头
+  fidelity_checklist:
+  - 黑白灰三色,无彩色面无渐变光斑
+  - 用户浅灰气泡右24px圆角,助手无气泡纯文本
+  - 发送上箭头三态:空态灰圆/有字黑圆白箭头/生成停止方块,视觉32命中44
+  - 输入框28px圆角68px高,左加号右语音发送
+  - 侧栏#f9f9f9行高36px选中#ececec hover#f0f0f0
+  - 阅读列760px正文16px/1.75段距24px
+  - 图标20px线宽1.8圆端黑灰单色无填充
+  - 手机正文15px输入52px圆角26px气泡20px

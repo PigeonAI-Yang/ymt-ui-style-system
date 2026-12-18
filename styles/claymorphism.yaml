@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "黏土鼓面表,手机卡片保持内高光体积"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径32px/影8px 8px 20px粉影+inset内高光/粉彩#ff8fab)
+  measured:
+    spacing_scale: 16px/24px/32px/40px宽松;鼓卡内边距26px,卡距26px,按钮内边距14px 26px
+    type_scale: display 30px/800/1.25圆润字;title 21px/700/1.35;body 15px/500/1.65;caption 12px/600/1.5灰粉#7d5a6a
+    radius_scale: sm 20px;md 32px(tokens);lg 40px(大鼓卡);pill 999px黏土钮
+    border_width: 0px none(tokens border):无硬边,体积靠内高光+外彩影
+    shadow_levels: 鼓面:8px 8px 20px rgba(255,143,171,.25),inset 2px 2px 4px rgba(255,255,255,.8)(tokens);加深档inset -4px -4px 8px rgba(255,143,171,.35)造底影;按压影减半
+    icon_scale: 实心符号置鼓面色块44px内符号22px白/深保对比;描边档:≥24px线宽2.2px,≤22px线宽2px,≤21px线宽1.8px;线宽/字形比≤0.1
+    touch_target: 黏土钮高≥52px,图标鼓块≥48px
+    reading_column: 场景≤980px,正文行宽≤620px;手机单列鼓卡
+  material_recipe: 黏土面:background:#fff5f8;box-shadow:inset 3px 3px 6px rgba(255,255,255,.9),inset -5px -5px 10px rgba(255,143,171,.35),10px 12px 24px rgba(255,143,171,.28);粉彩底#fdeef4;高光在左上,底影右下,全场光源一致;无黑底尖角
+  motion_curve: 果冻回弹300ms cubic-bezier(.34,1.4,.5,1)hover上抬3px scale1.02,按压scale.97凹陷;reduced-motion:无回弹,按压只变影
+  neighbour_distinction:
+  - vs neumorphism:黏土粉彩鼓面彩影内高光,新拟态同色灰蓝双影;黏土半径32px对16px
+  - vs y2k:黏土哑光粉彩体积,千禧透明塑料铬字贴纸
+  - vs hand-drawn:黏土光滑鼓面机器圆角,手绘抖动描边纸面涂鸦
+  fidelity_checklist:
+  - 大圆角32-40px鼓面卡,无硬边
+  - 内高光左上+底影右下+外粉彩影
+  - 黏土按钮按压凹陷回弹
+  - 鼓面色块图标实心符号保对比
+  - 粉彩底#fdeef4面#fff5f8
+  - display 30px圆润粗字,正文15px/500
+  - 间距宽松卡距26px
+  - 手机单列鼓卡不挤影

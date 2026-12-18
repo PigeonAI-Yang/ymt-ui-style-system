@@ -165,3 +165,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "Acrylic面+Reveal行表,手机卡片用Fluent圆角"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径8px/影0 4px 16px);material Acrylic blur30 saturate1.5
+  measured:
+    spacing_scale: 4px/8px/12px/16px/20px/28px;导航行内边距8px 12px,命令栏钮距4px,内容边距24px
+    type_scale: display 28px/600/1.25;title 20px/600/1.3;body 15px/400/1.55;caption 12px/500/1.4灰#5a5a5a
+    radius_scale: sm 4px(钮);md 8px(tokens);lg 8px封顶(方角体系);pill仅搜索框999px
+    border_width: 1px solid rgba(255,255,255,.5)亚克力边;内容分隔1px rgba(0,0,0,.08)
+    shadow_levels: L1 0 2px 8px rgba(0,0,0,.06);L2 0 4px 16px rgba(0,0,0,.08)(tokens);浮层0 8px 28px rgba(0,0,0,.14)
+    icon_scale: 20px网格描边/填充双态;≥24px线宽1.8px,≤22px线宽1.6px,≤21px线宽1.45px;线宽/字形比≤0.09;选中填充蓝#0067b8
+    touch_target: 命令栏钮命中≥40px,导航行高40px,手机底栏钮44px
+    reading_column: 内容≤1024px,正文行宽≤700px;导航栏280px/平板图标栏48px
+  material_recipe: Acrylic:background:rgba(255,255,255,.6);backdrop-filter:blur(30px) saturate(1.5);叠噪点background-image:url(noise.svg) opacity .04;Mica底#e6eef7不透明微纹;Reveal边框高光radial-gradient(120px circle at var(--mx) var(--my),rgba(0,103,184,.35),transparent 70%)
+  motion_curve: Connected位移250ms cubic-bezier(.1,.9,.2,1)无弹跳;Reveal光跟随指针无延迟;reduced-motion:位移取消,光效关闭
+  neighbour_distinction:
+  - vs macos:Fluent选中是左3px蓝条+浅底,macOS整行蓝底;Fluent圆角封顶8px,macOS窗16px
+  - vs glass:Fluent亚克力贴在浅蓝灰Mica底,玻璃拟态深紫场景霜面;Fluent有命令栏与导航视图结构
+  - vs material:Fluent半透明blur+噪点,Material不透明纸面elevation+FAB涟漪
+  fidelity_checklist:
+  - NavigationView左侧栏,选中行左3px蓝条+浅底
+  - 亚克力面blur30 saturate1.5+细噪点可见
+  - 命令栏图标+文字钮组,溢出进菜单
+  - Reveal边框高光跟随指针位置
+  - 圆角全场≤8px,无大胶囊卡
+  - 图标20px双态,选中填充蓝#0067b8
+  - 正文15px Segoe/系统栈,标题28px
+  - 手机命令栏在顶/底,内容不被遮

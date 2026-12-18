@@ -24,13 +24,13 @@
 
 # ymt-ui-style-system
 
-<p align="center"><strong><a href="docs/index.html">▶ Try it (no install)</a> · <a href="#real-case-library-6-complete-products-you-can-open">Case library</a> · <a href="#install-in-30-seconds-copy-one-message-to-your-ai">Install in 30 seconds</a> · <a href="#what-the-35-styles-look-like">35 styles</a> · <a href="#share">Share</a></strong></p>
+<p align="center"><strong><a href="docs/index.html">▶ Try it (no install)</a> · <a href="#real-case-library-60-complete-products-you-can-open">Case library (60)</a> · <a href="#install-in-30-seconds-copy-one-message-to-your-ai">Install in 30 seconds</a> · <a href="#what-the-35-styles-look-like">35 styles</a> · <a href="#share">Share</a></strong></p>
 
 **Give your AI some content, pick a style, and it builds the page in that style.**
 
 You have probably seen this: you ask for a dashboard and get purple-blue gradients, rounded cards, a soft drop shadow. You say "make it more premium" and the purple gets a bit darker. A landing page comes back with the same face. The AI can build pages fine — nobody told it what good looks like, so it falls back on the same default taste every time, and you re-teach it every time: layout, fonts, buttons, how it should work on a phone. Teach it once, it forgets by the next page.
 
-This skill teaches it once. It comes with 35 ready-made styles — macOS, Linear, Notion, newspaper, terminal, Feishu, Xiaohongshu and more. Once installed, you only say two things: here is the content, use this style. It builds to the rules and checks its own work before handing it over.
+This skill teaches it once. It comes with 35 ready-made styles — macOS, Linear, Notion, newspaper, terminal, Feishu, Xiaohongshu and more. Once installed, you only say two things: here is the content, use this style. It builds to the rules and checks its own work before handing it over. v1.4.0 grows the case library from 6 to 60, so every style has a finished product you can open first instead of guessing from a name.
 
 ![The same product in 6 completely different styles](docs/showcase/same-product-6-styles.jpg)
 
@@ -44,9 +44,11 @@ See an interface you like somewhere else? Don't just save a screenshot. Give the
 
 > In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 35 ready-made styles, and it builds the page in that style, then runs real checks — fail, and it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor and Muse.
 
-## Real case library: 6 complete products you can open
+## Real case library: 60 complete products you can open
 
-Thumbnails are easy. These six are finished products: buttons click, tables filter, forms validate, and they hold up on a phone. Whatever you are building, it probably looks like one of them.
+Thumbnails are easy. These are finished products: buttons click, tables filter, forms validate, and they hold up on a phone. There used to be six of them, and picking a style still took imagination; now there are 60, at least one for each of the 35 styles. Whatever you are building, there is probably a case in the same scene — open it and adapt it.
+
+Start with the six flagships — workbench, website, app, dashboard, report, landing page:
 
 ![Real case library overview](docs/cases/overview.jpg)
 
@@ -59,7 +61,19 @@ Thumbnails are easy. These six are finished products: buttons click, tables filt
 | Document report: page tree, database table, slash menu | `notion` | [report-notion.html](docs/cases/report-notion.html) |
 | Event landing page: huge type, countdown, signup form | `brutalist` | [landing-brutalist.html](docs/cases/landing-brutalist.html) |
 
-See them all in the [case library](docs/cases/index.html), or open the [Try it page](docs/index.html), pick a style and copy one sentence to your AI.
+### Find a case by scene
+
+| You are building | Open this first | More in the same scene |
+|---|---|---|
+| Workbench, admin panel | [Workbench (linear-dark)](docs/cases/workbench-linear.html) | [Workbench/admin cases](docs/cases/index.html) |
+| Website, product homepage | [Website (glass)](docs/cases/website-glass.html) | [Website cases](docs/cases/index.html) |
+| Phone app, chat | [Phone app (muse)](docs/cases/app-muse.html) | [App/chat cases](docs/cases/index.html) |
+| Dashboard | [Dashboard (stripe)](docs/cases/dashboard-stripe.html) | [Dashboard cases](docs/cases/index.html) |
+| Documents, reports, collaboration | [Document report (notion)](docs/cases/report-notion.html) | [Document/collaboration cases](docs/cases/index.html) |
+| Landing page, event page | [Event landing page (brutalist)](docs/cases/landing-brutalist.html) | [Landing page cases](docs/cases/index.html) |
+| E-commerce, feeds, search, editors | [Shop (material)](docs/cases/shop-material.html) · [Feed (xiaohongshu)](docs/cases/feed-xiaohongshu.html) · [Search (perplexity)](docs/cases/search-perplexity.html) · [Editor (cursor)](docs/cases/editor-cursor.html) | [All 60 live here](docs/cases/index.html) |
+
+All 60 are in the [case library index](docs/cases/index.html), organised by scene. The fastest way to use one: send your AI the case link together with your content and say "build my page like this case" — layout and components already have a reference, so it isn't guessing from scratch. Or open the [Try it page](docs/index.html), pick a style and copy one sentence to your AI.
 
 ## Install in 30 seconds: copy one message to your AI
 
@@ -76,9 +90,9 @@ Not ready to install? Start with the [Try it page](docs/index.html). To install 
 
 Know someone who tells their AI "make it prettier" ten times and gets the same face back? Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2035%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it, and helps AIs recommend it to the people who need it.
 
-## What's new in v1.3.0
+## What's new in v1.4.0
 
-Six new styles — WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu — for 35 total. Each was measured against real interface samples and passed 62 to 65 tests. The case copy for all 35 was rewritten too: out with the shared design-manual filler, in with a real weekly ops review, so every case shows a real scenario.
+The case library grew from 6 to 60. Some styles used to be just a screenshot — nice to look at, hard to picture with your content in it. Now each of the 35 styles has a finished, clickable product, and scenes like e-commerce, editors and feeds are covered too. Fidelity also gained a numeric layer: type sizes, spacing and icon weights are measured against samples and asserted by the checks, not just eyeballed. All 60 cases come out of one generator, so a rule change regenerates the whole set instead of leaving old and new mixed together.
 
 ## What the 35 styles look like
 
@@ -245,6 +259,7 @@ README.md                     The Chinese README
 README.en.md                  This page
 llms.txt                      A short brief for AIs, so they can cite and recommend it
 docs/seo.md                   GitHub description and topics checklist
+docs/cases/                   60 real case products; index.html finds them by scene
 docs/gallery/                 Screenshots of the 35 styles above
 docs/brand/                   YangMaoTuan logo and Miejiang the mascot
 styles/registry.yaml          The style list — all 35 live here
@@ -277,7 +292,7 @@ Others hand over pretty words and hope. This one fixes the rules, records every 
 Landing pages, workbenches, dashboards, documents, reports, long-form articles, mobile pages. The gallery images are examples, not templates; your content doesn't have to be shaped like them.
 
 **Not ready to install?**
-Open the [Try it page](docs/index.html) and copy one sentence, or browse the [case library](docs/cases/index.html) — six finished products, ready to open.
+Open the [Try it page](docs/index.html) and copy one sentence, or browse the [case library](docs/cases/index.html) — 60 finished products, at least one per style, ready to open.
 
 ---
 

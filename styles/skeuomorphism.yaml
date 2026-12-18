@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "皮质黄铜表,手机卡片保持缝线与金属标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径8px/影inset高光+0 4px 8px rgba(0,0,0,.5)/皮革棕#3a2e25金#d4af37)
+  measured:
+    spacing_scale: 12px/16px/24px/32px;面板内边距24px,缝线内缩8px,工具栏钮距8px
+    type_scale: display 30px/700/1.25;title 21px/600/1.35;body 15px/400/1.65纸面深字;caption 12px/600/1.5
+    radius_scale: sm 6px;md 8px(tokens);lg 12px(纸面);pill仅金属开关999px
+    border_width: '2px solid #2a1f18(tokens);缝线1.5px dashed rgba(245,230,211,.75)内缩8px'
+    shadow_levels: 面板:inset 0 1px 0 rgba(255,255,255,.2),0 4px 8px rgba(0,0,0,.5)(tokens);按钮按下inset 0 2px 6px rgba(0,0,0,.55)深度变化
+    icon_scale: 浮雕符号置金属/皮革底36px内符号20px压印;描边档:≥24px线宽2px,≤22px线宽1.8px,≤21px线宽1.6px;线宽/字形比≤0.09;压印影0 1px 0 rgba(255,255,255,.35)
+    touch_target: 实物钮高≥48px,开关命中≥48px
+    reading_column: 实物场景≤1040px,纸面正文行宽≤680px;手机纹理保留文字垫纸
+  material_recipe: 皮革:background:#5a4636;background-image:radial-gradient(rgba(0,0,0,.18) 1px,transparent 1.4px);background-size:5px 5px颗粒;木纹repeating-linear-gradient(92deg,#6b5138 0 6px,#5a4230 6px 12px);金属钮linear-gradient(180deg,#f2f2f2,#b8b8b8 48%,#8a8a8a 52%,#d9d9d9);缝线outline:1.5px dashed rgba(245,230,211,.75);outline-offset:-8px
+  motion_curve: 按压深度200ms cubic-bezier(.4,0,.2,1)影inset加深位移1px;无漂浮抬升;reduced-motion:深度瞬时切换
+  neighbour_distinction:
+  - vs flat-design:拟物纹理浮雕投影光源,扁平纯色零影
+  - vs glass:拟物不透明实材质皮革金属,玻璃半透blur
+  - vs retro-newspaper:拟物立体实物场景,报纸平面油墨栏线
+  fidelity_checklist:
+  - 皮革颗粒/木纹/拉丝金属纹理非纯渐变
+  - 缝线虚线沿面板边缘内缩8px
+  - 金属按钮多层渐变+内高光+按下深度
+  - 投影符合左上光源全场一致
+  - 纸面垫文字区保可读,棕底#3a2e25
+  - 浮雕图标压印符号金属皮革底
+  - 半径8px,无大圆角霓虹玻璃
+  - 手机纹理保留但正文在纸面
