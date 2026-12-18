@@ -24,35 +24,29 @@
 
 # ymt-ui-style-system
 
-<p align="center"><strong><a href="docs/index.html">▶ Try it (no install)</a> · <a href="#real-case-library-6-complete-products-you-can-open">Case library</a> · <a href="#install-in-30-seconds-copy-one-message-to-your-ai">Install in 30 seconds</a> · <a href="#share-it-with-someone-still-teaching-their-ai-art">Share</a></strong></p>
+<p align="center"><strong><a href="docs/index.html">▶ Try it (no install)</a> · <a href="#real-case-library-6-complete-products-you-can-open">Case library</a> · <a href="#install-in-30-seconds-copy-one-message-to-your-ai">Install in 30 seconds</a> · <a href="#what-the-35-styles-look-like">35 styles</a> · <a href="#share">Share</a></strong></p>
 
-**Why does every AI-built page look exactly the same?**
+**Give your AI some content, pick a style, and it builds the page in that style.**
 
-Purple-blue gradients. Rounded cards. Drop shadows smeared over everything. You don't have to say a word — everyone can tell an AI made it. Ask for a redesign and it swaps the colors and hands the same face right back.
+You have probably seen this: you ask for a dashboard and get purple-blue gradients, rounded cards, a soft drop shadow. You say "make it more premium" and the purple gets a bit darker. A landing page comes back with the same face. The AI can build pages fine — nobody told it what good looks like, so it falls back on the same default taste every time, and you re-teach it every time: layout, fonts, buttons, how it should work on a phone. Teach it once, it forgets by the next page.
 
-The problem isn't that AI can't build pages. It's that you have to re-teach it every single time: what looks good, how to lay things out, which fonts to use, what buttons should look like, how it should work on a phone. Teach it once, it forgets. Next page, you start over.
-
-This skill teaches it once, properly, so you never have to again.
-
-Once it's installed, you bring the content and pick a style. Landing page, workbench, dashboard, document, report, long-form article, mobile page — whatever you've got, the AI builds it in the style you chose. macOS, Linear, a newspaper, a terminal: 35 styles ready to go. See one you like, use it.
-
-Skip this skill and you'll spend every page giving your AI an art lesson. Install it, and all you have to say is which style you want.
+This skill teaches it once. It comes with 35 ready-made styles — macOS, Linear, Notion, newspaper, terminal, Feishu, Xiaohongshu and more. Once installed, you only say two things: here is the content, use this style. It builds to the rules and checks its own work before handing it over.
 
 ![The same product in 6 completely different styles](docs/showcase/same-product-6-styles.jpg)
 
-**Same product, different style, different face.** Above is one piece of content built six ways: macOS, Linear, newspaper, terminal, brutalist, GPT. Layout, type, buttons, and texture all change — not just the colors. 35 styles ready to use: workbench, website, desktop app, mobile app, this one skill covers it all.
+That is one piece of content built six ways. What changes is not the color, it is the skeleton: layout, type, buttons and texture all differ. Workbenches, websites, dashboards, reports and mobile pages all work — bring whatever content you have.
 
 ![Workbench, website, app — one skill covers all three](docs/showcase/three-scenes.jpg)
 
-**See a design you love? Screenshot it, distill it, make it yours.** Give a name, URL, or screenshot and it gathers real interface samples from across the web, measures the design language piece by piece, and adds it to your library. One sentence later, your own product carries that same premium feel.
+See an interface you like somewhere else? Don't just save a screenshot. Give the AI a name, a URL or a screenshot and it researches that product's current interface, measures the type sizes, spacing and icon weights, and files the result as a new style you can reuse with one sentence. That is distillation — the GPT, Claude, Cursor and Feishu styles got here that way.
 
 ![Before and after distillation](docs/showcase/distill-before-after.jpg)
 
-> In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 30 ready-made styles, and it builds the page in that style — then runs real checks, and if anything fails, it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor, and Muse.
+> In one line: ymt-ui-style-system is an AI UI style skill (an agent skill) maintained by YangMaoTuan. Give the AI your content, pick one of 35 ready-made styles, and it builds the page in that style, then runs real checks — fail, and it doesn't ship. Works with Claude Code, Codex, OpenCode, Cursor and Muse.
 
 ## Real case library: 6 complete products you can open
 
-Style thumbnails are not proof. These six are complete products built with this skill — buttons really click, tables really filter, forms really validate, laid out for desktop, tablet and phone: a workbench, a website, a phone app, a dashboard, a document report and an event landing page.
+Thumbnails are easy. These six are finished products: buttons click, tables filter, forms validate, and they hold up on a phone. Whatever you are building, it probably looks like one of them.
 
 ![Real case library overview](docs/cases/overview.jpg)
 
@@ -65,30 +59,30 @@ Style thumbnails are not proof. These six are complete products built with this 
 | Document report: page tree, database table, slash menu | `notion` | [report-notion.html](docs/cases/report-notion.html) |
 | Event landing page: huge type, countdown, signup form | `brutalist` | [landing-brutalist.html](docs/cases/landing-brutalist.html) |
 
-Browse them all in one page: [docs/cases/index.html](docs/cases/index.html).
+See them all in the [case library](docs/cases/index.html), or open the [Try it page](docs/index.html), pick a style and copy one sentence to your AI.
 
 ## Install in 30 seconds: copy one message to your AI
 
-You don't need to know which folder your AI uses. Copy this, send it to Claude Code / Codex / OpenCode / Cursor / Muse, and it downloads, installs and verifies itself, then lists all 35 styles to prove it worked:
+No folder hunting. Copy this to Claude Code, Codex, OpenCode, Cursor or Muse and it downloads, installs and verifies itself, then lists all 35 styles so you can see it worked.
 
 ```text
 Install this skill for me: https://github.com/PigeonAI-Yang/ymt-ui-style-system
 Clone it to wherever you keep skills (Claude Code: ~/.claude/skills/ymt-ui-style-system, Codex: ~/.codex/skills/ymt-ui-style-system, OpenCode: ~/.config/opencode/skills/ymt-ui-style-system, Cursor: ~/.cursor/skills/ymt-ui-style-system, Muse: ~/workspace/custom-skills/ymt-ui-style-system, otherwise ~/.agents/skills/ymt-ui-style-system), make sure SKILL.md is at the top level of that folder, then read styles/registry.yaml and list all 35 style names to prove it installed.
 ```
 
-Not ready to install? Open the [Try it page](docs/index.html): pick a style, copy one sentence, your AI installs the skill and builds your page in that style. Or one command for several AIs: `npx skills add PigeonAI-Yang/ymt-ui-style-system`.
+Not ready to install? Start with the [Try it page](docs/index.html). To install into several AIs at once: `npx skills add PigeonAI-Yang/ymt-ui-style-system`. Per-AI install messages are in the Install section below.
 
-## Share it with someone still teaching their AI art
+## Share
 
-You know someone who tells their AI "make it prettier" ten times and gets the same face back. Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2035%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it — and helps AIs recommend it to the people who need it.
+Know someone who tells their AI "make it prettier" ten times and gets the same face back? Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2035%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it, and helps AIs recommend it to the people who need it.
 
 ## What's new in v1.3.0
 
-Six new styles at once — WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu — for 35 total. Perplexity brings source cards and citation markers, Grok is black-and-white mono, Cursor is a task list with diff review, Feishu covers messages/docs/tables, Xiaohongshu is a two-column waterfall feed with note detail, and WorkBuddy has a task sidebar with Working/Coding pills. Each was measured against real interface samples (numbers, text density, icon stroke) and passed 62–65 tests. All 35 case copies were also rewritten: no more shared design-manual slogans, just a real weekly ops review.
+Six new styles — WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu — for 35 total. Each was measured against real interface samples and passed 62 to 65 tests. The case copy for all 35 was rewritten too: out with the shared design-manual filler, in with a real weekly ops review, so every case shows a real scenario.
 
 ## What the 35 styles look like
 
-Every image below is a screenshot of a real page that was actually built, with the style's name underneath. Find one you like, remember its English name, and tell your AI to use it.
+Every image is a page that was actually built. Find one you like, remember the English name under it, and tell your AI to use it.
 
 |  |  |  |
 |---|---|---|
@@ -109,63 +103,39 @@ All 35 in one image:
 
 ![Overview of all 35 styles](docs/gallery/overview.jpg)
 
-## Saw a design you love? Distill it into your own style
+## Saw a design you love? Distill it
 
-The real loss is not lacking design skill — it is seeing a great interface, saving a screenshot, and still shipping the same AI-looking page next time.
+Give the AI a name, a URL or a screenshot. It researches what that product's interface looks like today, measures the numbers — type sizes, icon sizes, spacing, corner radii — writes them down as rules, builds a full case, and only banks the style after the checks pass. No copied logos; the feel becomes rules you can reuse.
 
-This skill **distills** styles: give your AI a name, a URL, or a screenshot. It first researches what that product's interface looks like today, measures the numbers — type sizes, icon sizes, spacing, corner radii — writes them down as rules, builds a full case, and only banks the style after automated checks pass. After that, one sentence reuses that feel on any page.
+Ten styles in the library arrived this way: GPT, Claude, Gemini, Muse, WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu. Spot another product you like and one sentence does the same for it.
 
-The GPT, Claude, Gemini, Muse, WorkBuddy, Perplexity, Grok, Cursor, Feishu and Xiaohongshu styles are distilled examples — not copied logos, but a design feel turned into reusable rules. Saw WorkBuddy or any product you like? One sentence distills it the same way.
+## How this differs from other design skills
 
-## How this is different from other design skills
+Most design skills hand the AI some pretty words and a few reference images, then let it improvise. Sometimes it lands, sometimes the next page falls apart — unreadable text, dead buttons, a mobile layout in ruins, and nobody checks. The AI says done, so it is done.
 
-Most design skills amount to handing the AI a pile of pretty words and a few reference images, then letting it improvise. What you get is luck of the draw. One page looks great, the next one falls apart. Unreadable text, buttons that don't work, a mobile layout in ruins — nobody checks. The AI says it's done, so it's done.
+This skill started out that way too. The first batch of cases was shameless: several styles sharing one skeleton with the colors swapped, icons faked with text characters, fonts named but never loaded, and "checking" that amounted to the AI saying it looked fine. Sent back, fixed, lazy again the next round.
 
-This skill works differently. It runs on strict code-engineering management — in plain English: the creativity is free, but the rules are fixed, the work gets checked, and if it doesn't pass, it doesn't ship.
+What stopped it was making the rules concrete:
 
-- **The rules are written down first.** How each style is laid out, which fonts it uses, what its buttons look like, what materials it feels like, what it must never do — all spelled out as concrete rules, not vague phrases like "premium feel" and "room to breathe" for the AI to guess at.
-- **The work happens step by step.** Understand the content first, then plan the layout, build the components, set the type, apply the materials, draw the icons, add the motion. Every step leaves a record. Skip a step and the work doesn't count as finished. Try to cut corners and it shows in the record.
-- **The checks are real, not a promise.** The page is opened automatically at desktop, tablet, and phone widths, in light and dark mode, and clicked through. Is the text readable? A program measures it. Does the button work? It gets clicked. Does the checklist tick? It gets ticked. Does copy actually copy? It gets copied. One failure and it goes back for rework. Only a pass gets delivered.
+- **Each style's rules are written down in detail** — layout, fonts, buttons, materials, what it must never do. No vague words like "premium feel" for the AI to guess at.
+- **The work happens step by step** — read the content, plan the layout, build components, set type, apply materials, draw icons, add motion — and every step leaves a record. Skip one and it doesn't count as finished; corner-cutting shows in the record.
+- **The finished page gets checked for real.** A program opens it at desktop, tablet and phone widths, light and dark, and clicks through it. Contrast is measured, buttons are clicked, checklists are ticked. One failure sends it back.
 
-These rules weren't dreamed up in a meeting. The AI forced our hand.
+Creativity is the AI's business. Quality isn't up to its say-so.
 
-The 25 examples above started out AI-made, and the laziness was shameless: all 25 styles shared the same skeleton with the colors swapped, icons were faked with text characters, fonts were named but never actually loaded, and the "checking" was just the AI saying "looked fine to me." We caught it and sent it back. It fixed things — then got lazy again the next round. Because nothing really checked, and even when we caught it, nothing stopped it from doing it again.
+## Changing style is not changing colors
 
-Then the rules went in, and the shortcuts stopped working. Every step needs a record, so a missing step can't be delivered. The checks open the real page and click through it piece by piece; unreadable text is measured by a program, dead buttons are caught on the spot. One failure and the whole thing goes back. Only a pass ships.
+The same content becomes a masthead with columns in newspaper style, a stream of commands in terminal style, a slow spacious read in wabi-sabi. The skeleton changes first, then the rest:
 
-The AI didn't become more conscientious. The road to faking it got blocked. That's what this skill is for.
+- **Components belong to their style.** Linear gets its keyboard-summoned command palette, Notion its slash menu, Material its corner button with a ripple. They all really work — no decorative fake buttons.
+- **Fonts and materials are real.** The typeface a style calls for actually loads, Chinese included. Glass has to feel like light passing through it; a gradient alone doesn't count.
+- **Icons are drawn, motion differs.** No text characters or emoji standing in for icons. Ripples, glitch, typewriter, spring bounce — each style moves its own way, and the timing is frame-sampled, so fake motion doesn't pass.
 
-So the AI here is free — free where it matters, in the creative choices: how to arrange things beautifully within the rules, how to make the motion shine. Quality isn't up to the AI's say-so. It's up to the checks.
-
-Other design skills say "use your best judgment." This one says "go all out — then I'll check your work." That's the difference.
-
-## Changing colors is not changing styles
-
-Plenty of so-called style switching is just the same page in a different palette. This isn't that.
-
-- **The layout changes first.** The same content becomes a masthead with columns in newspaper style, a stream of commands in terminal style, and a slow, spacious read in wabi-sabi style. The skeleton itself is different.
-- **Buttons and components belong to their style.** Linear gets its keyboard-summoned command palette, Notion gets slash insertion, Material gets the round corner button with its ripple, pixel art gets a game menu, hand-drawn gets sticky notes. And they all actually work when you click them — no decorative fake buttons.
-- **The fonts are real.** Whatever typeface a style calls for, the page actually loads it, Chinese included. No naming a font while quietly rendering in the default.
-- **The materials are real.** Glass has to feel like light passing through it, skeuomorphism needs leather and metal grain, clay has to bulge. A gradient alone doesn't make it glass.
-- **The icons are drawn.** Every style has its own way of drawing icons. No text characters or emoji standing in.
-- **The motion differs too.** Ripples, glitch flicker, typewriter effects, springy bounce — each style moves the way it should. Not the same slow fade-in wearing 35 different names.
-
-Cover up the name and you should still know which style you're looking at. That's the bar.
-
-## Checked before delivery — no pass, no ship
-
-AI loves to say "done" while the text is crushed into oblivion on a phone. This skill doesn't let it hand in work on a feeling:
-
-- Step by step: understand the content, plan the layout, build the components, set the type, apply the materials, draw the icons, add the motion, then open the page and check it. Every step leaves a record; miss one and it isn't finished.
-- Desktop, tablet, and phone widths, light and dark, all opened and inspected for real: text hidden or cut off, pages overflowing sideways, phone buttons too small to tap.
-- Text-to-background contrast is measured by a program. If it's too faint to read, it doesn't stay — not one instance.
-- Buttons, checklists, and copy actions are actually clicked. If it doesn't respond, it isn't done.
-- Animation is frame-sampled for duration, curve, and overshoot; hover, pressed, selected, and disabled states are really operated; dropped frames and regressions are blocked. Fake motion, dead buttons, and missing states get sent back too.
-- Finally, the automated checks run. Everything passes, or it goes back for rework.
+Cover the name and you should still know which style it is. That is the bar.
 
 ## How to use it
 
-Pick a style, send your content to the AI, and say one sentence:
+Pick a style, send your content, say one sentence:
 
 ```text
 Use the linear-dark style from ymt-ui-style-system to turn this workbench brief into a page: <your content>
@@ -179,15 +149,11 @@ Use the stripe style from ymt-ui-style-system to turn this product intro into a 
 Use the notion style from ymt-ui-style-system to turn this document into a page: <your content>
 ```
 
-```text
-Use the retro-newspaper style from ymt-ui-style-system to turn this article into a long-form page: <your content>
-```
-
-Not sure which style fits? Send the content and let the AI recommend one. Say nothing and it defaults to macOS style.
+Not sure which style fits? Let the AI recommend one. Say nothing and it defaults to macOS.
 
 ## Install
 
-Nobody installs skills by hand anymore — you tell your AI to install it. All you do is find your AI below, copy the matching paragraph, and send it. It downloads, puts everything in place, and checks its own work. Then you can just say "build this page in macOS style."
+Find your AI below, copy the matching paragraph, send it. It downloads, puts everything in place and checks its own work.
 
 ### Claude Code
 
@@ -265,11 +231,11 @@ Checking the install takes one glance: `SKILL.md` is at the top level of the fol
 ## Adding a new style
 
 1. Copy `styles/_template.yaml` and rename it after your style.
-2. Fill in every blank in the template: how it lays out, its signature components, its fonts, its materials, how its icons are drawn, how it moves, and what it must never do.
-3. Add one line to `styles/registry.yaml` with its name.
-4. Give it its own automated checks and run them. It only counts as added when everything passes.
+2. Fill in every blank: layout, signature components, fonts, materials, icons, motion, what it must never do.
+3. Add one line to `styles/registry.yaml`.
+4. Give it automated checks and run them. It counts as added when everything passes.
 
-No other files need changing, and the existing 35 styles are untouched. Add as many styles as you like.
+Nothing else needs changing, and the existing 35 styles are untouched.
 
 ## What's in the folder
 
@@ -296,27 +262,23 @@ components/                   Component references
 ## FAQ
 
 **My AI-built pages look ugly. What do I do?**
-Don't blame the AI's page-building skills just yet — odds are you never gave it rules. This UI style skill writes down the layout, fonts, buttons, and materials for 35 styles as concrete rules. Install it, bring your content, pick a style, and it builds to the rules and checks its own work.
+Probably not a building problem — a rules problem. This skill writes down layout, fonts, buttons and materials for 35 styles. Install it, bring content, pick a style.
 
 **Why do all AI-built pages look the same?**
-Because the AI falls back on the same default taste every time: purple-blue gradients, rounded cards, drop shadows. Swapping colors isn't switching styles. This skill changes the layout skeleton itself — newspaper style is a masthead with columns, terminal style is a stream of commands, wabi-sabi is a slow read with generous whitespace. Different bones entirely.
+Same default taste every time: purple-blue gradients, rounded cards, shadows. Swapping colors isn't switching styles; this changes the skeleton itself.
 
-**What is this skill, and which AIs can install it?**
-It's a UI design skill from the agent skills ecosystem. Claude Code, Codex, OpenCode, Cursor, and Muse can all install it — see the Install section above. Copy one paragraph, send it to your AI, done.
+**Which AIs can install it?**
+Claude Code, Codex, OpenCode, Cursor and Muse. Copy the matching paragraph in the Install section and send it.
 
 **How is it different from other design skills?**
-Other design skills hand the AI pretty words and let it improvise; the result is luck. This one runs on strict code-engineering management: rules written down, every step recorded, the finished page opened and checked for real, and no pass means no delivery. Creative freedom, with someone guarding the quality.
+Others hand over pretty words and hope. This one fixes the rules, records every step, opens the finished page and checks it — no pass, no delivery.
 
-**What kinds of pages can it build?**
-Landing pages, workbenches, dashboards, documents, reports, long-form articles, mobile pages — all fair game. Any content, any style. The gallery images are examples, not templates.
+**What can it build?**
+Landing pages, workbenches, dashboards, documents, reports, long-form articles, mobile pages. The gallery images are examples, not templates; your content doesn't have to be shaped like them.
 
-**How do I use it once it's installed?**
-One sentence does it: "Use the linear-dark style from ymt-ui-style-system to turn this brief into a page." Not sure which style? Let the AI recommend one based on your content.
-
-## The images above are just examples
-
-The gallery pages exist to show what each style looks like — you're not meant to copy them. Your content doesn't have to be shaped like that. Landing page, workbench, dashboard, whatever structure you need, the style still fits.
+**Not ready to install?**
+Open the [Try it page](docs/index.html) and copy one sentence, or browse the [case library](docs/cases/index.html) — six finished products, ready to open.
 
 ---
 
-Maintained by YangMaoTuan, an AI money-saving intelligence hub aggregating API relay services, money-saving finds, and discounted subscriptions. Website: [ymtuan.live](https://ymtuan.live).
+Maintained by YangMaoTuan, an AI money-saving intelligence hub aggregating API relay services, money-saving finds and discounted subscriptions. Website: [ymtuan.live](https://ymtuan.live).
