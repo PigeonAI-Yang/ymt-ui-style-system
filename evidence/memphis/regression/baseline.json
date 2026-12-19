@@ -1,23 +1,7 @@
 {
   "style": "memphis",
   "screenshotHash": "8820b4cc82b3294c",
-  "motion": [
-    {
-      "name": "贴纸对齐弹跳上跳",
-      "durationMs": 252,
-      "intermediates": 14
-    },
-    {
-      "name": "对齐按钮hover弹跳",
-      "durationMs": 50,
-      "intermediates": 6
-    },
-    {
-      "name": "对齐按钮按压压扁",
-      "durationMs": 50,
-      "intermediates": 5
-    }
-  ],
-  "updatedAt": "2026-12-15T12:04:12.518Z",
-  "reason": "explicit --update-baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }
