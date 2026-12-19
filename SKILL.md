@@ -1,6 +1,6 @@
 ---
 name: ymt-ui-style-system
-description: 给任意内容套上35种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
+description: 给任意内容套上85种现成UI风格做页面（macOS、Linear、Notion、Stripe、报纸、终端等），落地页/工作台/看板/文档/报告/长文/手机页面都能做。用户说做页面、换风格、美化界面、选UI风格、页面太丑/太像AI做的时使用。每种风格有自己的排版、零件、字体、质感、图标和动效，做完自动检查，不过关不许交。
 ---
 
 # YMT Infinite UI Style System
@@ -45,10 +45,10 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 
 - Cases use real scenario content only: workbench = task queue, chat = conversation, document = body text, dashboard = numbers. No slogan hero, no invented motto repeated across styles (the old shared "先定规则，再出图" design-manual content in all 35 cases was rejected).
 - No meta-explanation in case copy; labels are nouns, state shown by numbers/badges.
-- Case library first: `docs/cases/` holds 60 real cases (at least one per style, organised by scene in `docs/cases/index.html`). Before building a page, find a same-scene case and compare layout, components and numbers against it, then swap in the user's content — do not guess a scene the library already demonstrates.
+- Case library first: `docs/cases/` holds 110 real cases (at least one per style, organised by scene in `docs/cases/index.html`). Before building a page, find a same-scene case and compare layout, components and numbers against it, then swap in the user's content — do not guess a scene the library already demonstrates.
 - Shared content model must itself be a real artefact (e.g. weekly ops review with data, queue, schedule, checklist), labelled 示例数据 when invented.
 
-## 文字克制/高级感 (text restraint — mandatory, all 35 styles, 2026-12-17)
+## 文字克制/高级感 (text restraint — mandatory, all 85 styles, 2026-12-17)
 
 Yang's criticism, verbatim in substance: the originals are extremely
 text-restrained — meaning is carried by icons, interaction and habit,
@@ -77,7 +77,7 @@ whitespace, meaning you grasp without reading. Rules, no exceptions:
   words. Fields: 性格档， 首屏字数预算桌面1180/手机390,
   标签/按钮上限， 卡片描述上限， 说明段上限 （单段字数+首屏长块数）,
   图标代替文字， 留白下限桌面/手机. Copying one budget set to all
-  35 styles is the recoloured-skeleton failure in text form.
+  85 styles is the recoloured-skeleton failure in text form.
 - **First screen definition (measured):** from the case's top edge,
   desktop 800px tall / phone 700px tall; visible characters
   whitespace-excluded, partially-visible lines counted pro-rata;
@@ -101,7 +101,7 @@ whitespace, meaning you grasp without reading. Rules, no exceptions:
   (pre-2026-12-17 evidence follows the written transition rule in
   `scripts/check_state_machine.py` — old results warn, never silently
   pass as if measured). `scripts/check_text_restraint.py` applies the
-  same idea to the 60 real cases in `docs/cases/` (per-scene budgets +
+  same idea to the 110 real cases in `docs/cases/` (per-scene budgets +
   meta-explanation blacklist), wired into `scripts/ci_check.py`.
 - **Distillation must measure text density** (see 蒸馏 step 3):
   first-screen visible chars, label lengths, explanation lines,
@@ -191,13 +191,13 @@ node run.mjs --style <style>   # exit 0 only if every case passes
 - **Real interaction:** every button/checklist/tab/width switch responds; copy buttons really copy with feedback.
 - **Full fidelity:** complete content, real icons/charts, signature layer present. If full fidelity is heavy, say so and let the user choose — never silently substitute a reduced sample.
 
-## Table rules (all 35 styles, mandatory — 2026-12-16 lesson)
+## Table rules (all 85 styles, mandatory — 2026-12-16 lesson)
 
 A colleague applied the GPT template to a 14-column table: at 768/390,
 54 of 84 cells became one-character-per-line vertical text, rows ballooned
 to 169–190px, and every check stayed green — squeezed columns overflow
 *less*, so overflow/truncation checks cannot see it. Every style file
-carries `table_rules`; checker enforces it for all 35 styles, no
+carries `table_rules`; checker enforces it for all 85 styles, no
 grandfathering. Rules for any table in any style:
 
 - **Column floors, never squeeze:** title column ≥180px, ordinary text
@@ -232,7 +232,7 @@ grandfathering. Rules for any table in any style:
   ≥3 lines), text columns <72px, data rows >96px, and inputs/buttons
   occluded at their centre; `md-table-layout-1180/768/390` measure the
   MD document pane itself (wrapper, floors, vertical text, first row,
-  labels); `floating-bubble-overflow-390` fails when floating bubble/nameplate/identity/toast/tooltip/popover text (long-text stressed, shared probe included so all 35 styles are measured) extends outside its bubble or the case at 390 — wrap or ellipsis-clip inside, never overflow the pill (2026-12-17 Muse top nameplate); `table-overflow-768` injects a 14-column table into case + MD
+  labels); `floating-bubble-overflow-390` fails when floating bubble/nameplate/identity/toast/tooltip/popover text (long-text stressed, shared probe included so all 85 styles are measured) extends outside its bubble or the case at 390 — wrap or ellipsis-clip inside, never overflow the pill (2026-12-17 Muse top nameplate); `table-overflow-768` injects a 14-column table into case + MD
   pane and fails without scroll hint, 320px cap, ellipsis title and
   click bubble; `table-icons-cross-tier` fails when table
   icons vanish at smaller tiers. Checker requires these passing plus
