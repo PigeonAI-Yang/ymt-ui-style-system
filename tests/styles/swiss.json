@@ -42,7 +42,7 @@
     "expect": {
       "selector": ".sig-swiss",
       "classIncludes": "sig-on",
-      "textIncludes": "网格已显形"
+      "textIncludes": "栏线已显示"
     }
   },
   "motionChecks": [

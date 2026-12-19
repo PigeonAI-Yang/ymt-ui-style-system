@@ -41,7 +41,7 @@
     "expect": {
       "selector": ".sig-bau",
       "classIncludes": "sig-on",
-      "textIncludes": "已重排"
+      "textIncludes": "已按截止日期排：讯飞、Qoder在最前"
     }
   },
   "motionChecks": [

@@ -46,7 +46,7 @@
     ],
     "expect": {
       "selector": "[data-sig-status]",
-      "textIncludes": "对比度脚本清零"
+      "textIncludes": "复盘：本周21条，总阅读18.4万"
     }
   },
   "motionChecks": [

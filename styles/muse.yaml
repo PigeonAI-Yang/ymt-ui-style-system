@@ -217,3 +217,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "浅灰气泡感表,手机卡片保持大圆角与蓝标签,底栏不遮挡"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens手机真截图量测(930换算390)+桌面推定已注明;evidence/muse/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);气泡内边距12px 16px手机/14px 18px桌面,段距20px
+    type_scale: display 32px/600/1.3桌面推定;title 26px/600/1.3手机量测;body 16px/400/1.65桌面/15px手机;caption 13px/500/1.45
+    radius_scale: sm 18px(左轨);md 24px(tokens);lg 28px(气泡);pill 999px输入胶囊/名牌
+    border_width: '1px solid #e3e4e6(tokens);气泡无边框靠蓝灰底色'
+    shadow_levels: 0 2px 16px rgba(20,24,32,.10)(tokens);顶栏白钮影0 1px 6px rgba(20,24,32,.08)
+    icon_scale: 手机图标28px字形23.5px;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.3px(design_tokens三档);线宽/字形比0.074-0.076≤0.09;宽翼上箭头17px线宽1.45
+    touch_target: 发送钮视觉34px命中44px;顶栏圆钮48px,底栏五图标均分命中≥64px宽
+    reading_column: 阅读列800px桌面推定;手机边距16px,底栏高64px
+  material_recipe: 近白浅灰面:background:#f7f7f8;用户气泡background:#b9dbff;border-radius:28px;助手气泡/输入胶囊background:#e9eaec;border-radius:999px;顶栏钮background:#ffffff;border-radius:999px;毛绒圆团自绘SVG非logo,无渐变无玻璃
+  motion_curve: 头像轻bob上下3px 2800ms ease-in-out infinite;气泡淡入上浮8px 240ms cubic-bezier(.22,.61,.36,1);选项胶囊按压缩放.96/140ms;reduced-motion:关bob直显
+  neighbour_distinction:
+  - vs workbuddy:Muse手机五标签+蓝灰气泡+名牌,WorkBuddy桌面任务侧栏Working胶囊猫机器人;两者底色相近靠结构分
+  - vs chatgpt:Muse浅蓝用户气泡+灰胶囊输入,GPT灰气泡+白输入框黑发送
+  - vs gemini:Muse蓝灰克制无渐变星光,Gemini渐变问候四角星
+  fidelity_checklist:
+  - 顶栏左白圆汉堡48px+居中头像名牌胶囊+右白胶囊电话礼物
+  - 底栏五标签高64px聊天实心其余线框
+  - 用户浅蓝#b9dbff气泡右助手浅灰#e9eaec左,圆角28px
+  - 审批卡选项胶囊可点,只留决定短句
+  - 灰胶囊输入56px高999px加号麦克风三态发送34/44
+  - 图标线宽三档1.5/1.35/1.3比≤0.09
+  - 宽翼圆端上箭头翼展11.2竖杆12.2
+  - 手机正文15px标题26px边距16px

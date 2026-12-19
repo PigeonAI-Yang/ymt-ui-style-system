@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "纯色扁平表,手机卡片无阴影纯色标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径4px/shadow none/border none/蓝#3498db)
+  measured:
+    spacing_scale: 8px/12px/16px/24px/32px;磁贴内边距20px,磁贴距16px,区块距48px
+    type_scale: display 28px/700/1.25;title 20px/600/1.35;body 15px/400/1.6;caption 12px/600/1.45灰#666666
+    radius_scale: sm 4px(tokens);md 4px封顶;lg 6px仅大磁贴;pill仅标签999px
+    border_width: 0px none(tokens):色块相接分界,分隔靠底色差#f0f0f0对#fff
+    shadow_levels: none(tokens):全场零阴影,hover只换底色深一档
+    icon_scale: 扁平实心几何符号24px纯色;描边档:≥24px线宽2px,≤22px线宽1.8px,≤21px线宽1.6px;线宽/字形比≤0.09;无渐变填充
+    touch_target: 磁贴钮高≥48px,导航行高≥48px手机
+    reading_column: 色块版心≤1080px,正文行宽≤680px;手机磁贴堆叠
+  material_recipe: 纯平涂:background:#3498db/#2ecc71/#f39c12纯色磁贴;深底配白字对比≥4.5;无box-shadow无linear-gradient无backdrop-filter无纹理;border:none;box-shadow:none;hover底色加深10%如#2980b9
+  motion_curve: 150ms淡入 cubic-bezier(.25,.1,.25,1);无抬升无阴影变化;reduced-motion:0ms直显
+  neighbour_distinction:
+  - vs material:扁平零影纯色块,Material elevation影阶+涟漪+tonal
+  - vs bauhaus:扁平现代色块磁贴小圆角4px,包豪斯原色几何黑边硬影直角
+  - vs notion:扁平彩色磁贴分区,Notion纯白文档块灰阶
+  fidelity_checklist:
+  - 纯色顶栏侧栏+白内容区色块分区
+  - 指标纯色磁贴深底白字对比达标
+  - 扁平几何插画SVG纯色
+  - 无阴影按钮纯色填充hover加深
+  - 全场零渐变零纹理零玻璃
+  - 半径4px封顶6px
+  - display 28px,正文15px
+  - 手机磁贴逐张堆叠

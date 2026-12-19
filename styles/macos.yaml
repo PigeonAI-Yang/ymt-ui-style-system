@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "毛玻璃卡片内细线表,手机卡片用macOS圆角与蓝标签"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens/typography/material既有值(半径12px/阴影0 4px 16px/blur20 saturate1.8);侧栏224px取signature_layout
+  measured:
+    spacing_scale: 4px/8px/12px/16px/20px/28px;侧栏行内边距5px 10px,分组距18px,内容区边距24px
+    type_scale: display 28px/700/1.2;title 20px/600/1.3;body 15px/400/1.55;caption 12px/500/1.35,次级灰#6e6e73
+    radius_scale: sm 6px;md 10px;lg 12px(卡);xl 16px(窗);pill 999px(搜索框)
+    border_width: 1px solid rgba(0,0,0,0.08);选中行无边框靠#0071e3实底
+    shadow_levels: L1 0 1px 4px rgba(0,0,0,.06);L2 0 4px 16px rgba(0,0,0,.08)(tokens);L3窗口 0 12px 40px rgba(0,0,0,.18)
+    icon_scale: 彩色圆角方块18px网格内白实心符号14px;描边符号档:≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px;线宽/字形比≤0.085
+    touch_target: 工具栏钮命中≥36px桌面/44px手机;侧栏行高≥32px桌面,手机胶囊高44px
+    reading_column: 内容列≤880px,正文行宽≤720px;侧栏224px/平板图标栏56px
+  material_recipe: background:rgba(255,255,255,.7);backdrop-filter:blur(20px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 4px 16px rgba(0,0,0,.08);背后壁纸色晕radial-gradient(600px 400px at 15% 0%,rgba(0,113,227,.18),transparent 60%)供模糊,无色晕不许上玻璃
+  motion_curve: 选中行背景滑动250ms cubic-bezier(.32,.72,.24,1)弹簧感;卡hover上抬2px/180ms;滚动淡入上移8px/250ms;reduced-motion:取消滑动与上抬,选中瞬时切换
+  neighbour_distinction:
+  - vs liquid-glass:macos是半透明白vibrancy+彩色方块图标+红黄绿窗点,液态玻璃更高透+折射亮边+悬浮胶囊,无窗点
+  - vs fluent:macos选中行整行蓝底白字,Fluent是左侧3px蓝条+亚克力噪点;macos圆角12-16px大于Fluent的8px
+  - vs glass:macos底是浅灰#f5f5f7壁纸晕,玻璃拟态是深紫场景+霜面白字
+  fidelity_checklist:
+  - 红黄绿三圆点12px直径间距8px在标题栏左,非装饰图
+  - 侧栏224px半透明,彩色圆角方块图标18px+≤6字名词
+  - 选中行#0071e3整行蓝底白字,滑动过渡非跳变
+  - 工具栏搜索框灰底胶囊+放大镜SVG,无描边框
+  - 内容卡半径12px,阴影不超过0 4px 16px一档
+  - 正文15px,SF/PingFang栈,标题28px不放大字报
+  - 玻璃面背后必有柔和色晕,纯白底上不用backdrop blur
+  - 手机两排毛玻璃胶囊在正文流内,不悬浮遮字

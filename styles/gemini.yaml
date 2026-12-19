@@ -205,3 +205,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "蓝紫渐变点缀表,手机卡片保持星形标签与可读底"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测值(问候36渐变正文16阅读列800输入32发送40);icon_system名义2.6与design_tokens 20px/1.8冲突时以design_tokens为准
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);chips内边距8px 16px,段距24px,侧栏行内边距8px 14px
+    type_scale: display问候36px/500/1.2渐变字;title 24px/500/1.3;body 16px/400/1.65;caption 12px/600/1.45;侧栏14px/500/1.4
+    radius_scale: sm 18px(chips);md 28px(tokens);lg 32px(输入框);pill 999px侧栏行全胶囊20px高40
+    border_width: '1px solid #dbe4f0(tokens);chips边1px #dbe4f0'
+    shadow_levels: 0 2px 16px rgba(66,133,244,.14)(tokens)蓝调影;星形辉光drop-shadow(0 0 6px rgba(155,114,203,.45))
+    icon_scale: 功能图标20px圆润;≥24px线宽2px,≤22px线宽1.8px(design_tokens),≤21px线宽1.65px推定档;线宽/字形比≤0.095;四角星24px渐变填充
+    touch_target: 发送钮40px命中44px;chips高36px桌面/44px手机
+    reading_column: 阅读列800px(design_tokens);手机正文15px输入56px圆角28px
+  material_recipe: '星光渐变:问候字background:linear-gradient(90deg,#4285f4,#9b72cb,#d96570);-webkit-background-clip:text;光晕垫底radial-gradient(560px 320px at 50% 0%,rgba(66,133,244,.14),transparent 65%);白卡面#f0f4f9侧栏;输入框border-radius:32px;border:1px solid #dbe4f0'
+  motion_curve: 星光微闪2400ms ease-in-out infinite opacity .75-1;光晕漂移12s ease-in-out infinite alternate;发送按压缩放160ms cubic-bezier(.2,.8,.3,1);reduced-motion:星光光晕静止
+  neighbour_distinction:
+  - vs chatgpt:Gemini蓝紫粉渐变星光,GPT黑白克制无彩
+  - vs material:Gemini对话问候Ask胶囊,Material通用系统FAB涟漪无星光
+  - vs muse:Gemini渐变星形, Muse浅蓝灰气泡+毛绒名牌+五标签
+  fidelity_checklist:
+  - 蓝紫粉渐变问候标题36px+四角星
+  - Ask胶囊输入32px圆角68px高
+  - 建议chips高36px圆角18px可点发送
+  - 侧栏#f0f4f9行全胶囊选中#d3e3fd
+  - 发送40px蓝紫渐变圆短粗上箭头非纸飞机
+  - 阅读列800px正文16px/1.65
+  - 图标20px线宽1.8圆润,星24px渐变
+  - 手机标题25px chips高44px换行

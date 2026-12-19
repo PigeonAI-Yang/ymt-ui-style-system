@@ -166,3 +166,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "留白细线表,手机卡片大留白慢读不堆密度"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径4px/shadow none/米灰#efece5陶土#7a6a53);typography衬线30/16行高1.9中文
+  measured:
+    spacing_scale: 24px/32px/48px/64px/96px疏档;章节距96px,段距24px,指标行内距32px;不用密间距
+    type_scale: display 30px/500/1.4衬线;title 21px/500/1.5;body 16px/400/1.9;caption 13px/400/1.7灰褐#6f675a
+    radius_scale: sm 2px;md 4px(tokens);lg 6px封顶;pill禁用
+    border_width: '1px solid #d8d2c4(tokens)或微抖手绘线SVG;分隔线不完美非直尺'
+    shadow_levels: none(tokens):留白即材质,无硬影无浮起
+    icon_scale: 极简线条陶土单色20px少而精;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.2px;线宽/字形比≤0.075
+    touch_target: 链接命中≥48px疏排,导航字≤4字行高≥48px
+    reading_column: 单列窄文宽≤600px,指标弱化行内数字;手机同单列禁仪表盘塞满
+  material_recipe: 米灰纸面:background:#efece5;手工纸纹SVG噪点opacity .05;面#f7f4ee;陶土标记background:#7a6a53小印章8x8px微旋转-2deg;无鲜艳色硬阴影,留白占比首屏≥84%桌面
+  motion_curve: 400ms慢淡入 cubic-bezier(.25,.1,.25,1)(motion.fade_in);无计数无抬升;reduced-motion:直显
+  neighbour_distinction:
+  - vs retro-newspaper:侘寂疏白单列陶土,报纸密栏油墨刊头;侘寂章节距96px
+  - vs claude:侘寂无对话结构无发送钮陶土灰褐,Claude暖纸对话陶土橙#c15f3c
+  - vs notion:侘寂衬线慢读极疏,Notion无衬线文档块功能密
+  fidelity_checklist:
+  - 单列窄文宽600px,章节距96px
+  - 米灰纸面手工纸纹极淡噪点
+  - 不完美微抖分隔线SVG
+  - 印章式陶土小标记8px
+  - 衬线display 30px正文16px/1.9
+  - 指标弱化为行内数字非磁贴
+  - 阴影none圆角≤6px无鲜艳色
+  - 手机同单列不塞仪表盘

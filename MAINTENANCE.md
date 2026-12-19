@@ -21,6 +21,7 @@
 - [ ] `CHANGELOG.md`：「未发布」改成 `## x.y.z - 日期` 并写清亮点
 - [ ] `README.md` + `README.en.md`：「vX.Y.Z 更新亮点 / What's new」更新为本版卖点（先讲新版新东西，不讲旧的）
 - [ ] 风格数/画廊/overview/llms/About 与本版一致（同上清单）
+- [ ] 案例数一致：README 中英文、llms.txt、docs/seo.md、docs/index.html、SKILL.md 写的案例数与 `docs/cases/` 实际成品数一致（当前 60 个，35 种风格每种至少一个），6 个旗舰案例链接在双 README 与体验页保留
 - [ ] GitHub Release：tag `vx.y.z` 指向 main 最新，标题+说明中文强钩子，标 Latest
 - [ ] topics 复查：新能力（如蒸馏）有没有对应词，没有就换掉最不重要的
 

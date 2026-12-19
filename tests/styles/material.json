@@ -46,7 +46,7 @@
     ],
     "expect": {
       "selector": "[data-sig-status]",
-      "textIncludes": "Tonal"
+      "textIncludes": "12:30实测对比，截图已备好"
     }
   },
   "motionChecks": [

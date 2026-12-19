@@ -200,3 +200,31 @@ table_rules:
   phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
   form: 黑白单色细线表,手机卡片保持圆角16px与黑标签,底栏不遮挡
   guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens样本量测(aiux2560按2x/saasframe1600换算1180);evidence/grok/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);建议行内边距10px 4px,输入内边距14px 18px
+    type_scale: display提问28px/550/1.3;title 20px/550/1.35;body 16px/400/1.7;caption 13px/500/1.45;模式标签14px/600
+    radius_scale: sm 10px(导航行);md 16px(tokens);lg 32px(输入胶囊);pill 999px模式药丸
+    border_width: '1px solid #e8e8e8;用户描边气泡1px #d9d9d9无底色'
+    shadow_levels: 0 2px 16px rgba(0,0,0,.06)(tokens)输入框;其余无影黑白分层
+    icon_scale: 20px图标;≥24px线宽1.7px,≤22px线宽1.5px(design_tokens),≤21px线宽1.4px推定档;线宽/字形比0.075≤0.09;上箭头18px线宽1.9短粗,加号1.8
+    touch_target: 发送钮视觉38px命中44px;建议行高44px,图标轨钮48px
+    reading_column: 阅读列760px;图标轨56px展开侧栏208px;手机顶药丸高36px
+  material_recipe: '黑白单色:background:#fdfdfd浅/#1d1d1d深;框面#f8f8f8/#181818;border:1px solid #e8e8e8;蓝#1680f3只给New加号与波形单点;无渐变无玻璃无彩色卡面'
+  motion_curve: 波形呼吸律动条高缩放1200ms ease-in-out infinite;建议行逐行淡入200ms cubic-bezier(.22,.61,.36,1)间隔50ms;模式菜单上浮180ms;reduced-motion:波形静止行直显
+  neighbour_distinction:
+  - vs chatgpt:Grok黑白+波形Speak+三行建议无卡,GPT灰侧栏灰气泡;Grok发送空态波形非灰箭头
+  - vs perplexity:Grok无来源卡无引用角标,Perplexity骨白青绿来源在上
+  - vs cursor:Grok对话提问居中,Cursor编辑器diff行号文件树
+  fidelity_checklist:
+  - 近纯白/近黑黑白单色,蓝#1680f3单点
+  - 大胶囊输入32px圆角高64px Fast模式麦克风波形
+  - 发送三态:黑圆波形→黑圆白上箭头→停止方块38/44
+  - 框下三行建议图标+短句无卡片高44px
+  - 左56px图标轨或208px展开侧栏选中#ececec
+  - 用户描边气泡助手无气泡答案流
+  - 提问28px/550正文16px/1.7阅读列760px
+  - 手机Ask/Imagine/Build药丸+Expert/Speak药丸

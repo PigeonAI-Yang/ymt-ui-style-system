@@ -165,3 +165,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "同色凸起表,手机卡片双柔影但文字对比达标"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: 'tokens既有值(半径16px/双影8px 8px 16px #b8bcc4,-8px -8px 16px #fff/底面同色#e0e5ec)'
+  measured:
+    spacing_scale: 12px/16px/24px/32px/40px宽松档;卡内边距24px,卡距28px(留阴影呼吸),控件距20px
+    type_scale: display 28px/700/1.3;title 20px/600/1.4;body 15px/500/1.6(加重保对比);caption 12px/600/1.45灰蓝#5a6274
+    radius_scale: sm 12px;md 16px(tokens);lg 24px(大卡);pill 999px开关轨道
+    border_width: 0px none(tokens border):禁止边框,轮廓只靠双向软影
+    shadow_levels: '凸起:8px 8px 16px #b8bcc4,-8px -8px 16px #ffffff(tokens);小凸:5px 5px 10px #b8bcc4,-5px -5px 10px #fff;凹陷:inset 6px 6px 12px #b8bcc4,inset -6px -6px 12px #fff'
+    icon_scale: 灰蓝单色符号置凸起圆40px内符号20px;描边档:≥24px线宽1.9px,≤22px线宽1.7px,≤21px线宽1.55px;线宽/字形比≤0.09
+    touch_target: 凸起钮≥48px,开关轨道64x36px命中扩至48px高
+    reading_column: 画布≤960px,正文行宽≤640px;手机单列卡距≥24px显影
+  material_recipe: '同色材质:background:#e0e5ec与底同色;box-shadow:8px 8px 16px #b8bcc4,-8px -8px 16px #ffffff;按下换inset双影;光源左上固定全场一致;禁鲜艳色块,强调色#4a90d9只给小面积状态'
+  motion_curve: 按下凹陷250ms cubic-bezier(.4,0,.2,1)阴影凸→凹过渡;无抬升无弹跳;reduced-motion:阴影瞬时切换
+  neighbour_distinction:
+  - vs claymorphism:新拟态同色灰蓝双影无边框,黏土粉彩鼓面+内高光+彩色外影;黏土半径32px更大
+  - vs glass:新拟态不透明同色面,玻璃半透明blur透景
+  - vs flat-design:新拟态靠软影造体积,扁平零影纯色块
+  fidelity_checklist:
+  - 面与底同色#e0e5ec,无边框无色块
+  - 左上亮影右下暗影,光源全场一致
+  - 凸起按钮按下变凹陷inset双影
+  - 凹陷输入框/轨道+凸起滑块
+  - 圆形凸起播放/开关控件48px
+  - 文字加重500保4.5:1,说明淡浮雕取舍
+  - 卡半径16px,卡距28px留影呼吸
+  - 手机单列凸卡,间距足够显阴影

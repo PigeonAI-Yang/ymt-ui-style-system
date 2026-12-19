@@ -40,7 +40,7 @@
     ],
     "expect": {
       "selector": "[data-sig-status]",
-      "textIncludes": "Mica"
+      "textIncludes": "排期表：6个选题按截止日期排，前两个20号截止"
     }
   },
   "motionChecks": [

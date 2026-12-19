@@ -41,7 +41,7 @@
     "expect": {
       "selector": ".sig-skeuo",
       "classIncludes": "sig-on",
-      "textIncludes": "已按下"
+      "textIncludes": "已开始：先发讯飞那条"
     }
   },
   "motionChecks": [

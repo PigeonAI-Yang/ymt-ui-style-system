@@ -167,3 +167,31 @@ table_rules:
   phone: "手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)"
   form: "亮折射胶囊表,手机卡片保持液态边缘与深色文字"
   guardrail: "tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕"
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: tokens既有值(半径24px/影0 8px 32px/面rgba(255,255,255,.35));material高透+折射高光
+  measured:
+    spacing_scale: 8px/12px/16px/20px/28px;胶囊内边距10px 18px,卡内边距24px,悬浮导航距边16px
+    type_scale: display 28px/700/1.25深字#1a1a2e;title 20px/600/1.35;body 15px/400/1.6;caption 12px/500/1.45灰#4a4a68
+    radius_scale: sm 16px;md 24px(tokens);lg 32px(大卡);pill 999px胶囊为默认形
+    border_width: 1px solid rgba(255,255,255,.6);折射亮边inset 0 1px 1px rgba(255,255,255,.9),inset 0 -1px 1px rgba(255,255,255,.35)
+    shadow_levels: L1 0 8px 32px rgba(0,0,0,.12)(tokens);L2按压0 4px 16px rgba(0,0,0,.10);边缘内影造厚度
+    icon_scale: 深色实心符号置通透胶囊,符号20px;描边档:≥24px线宽1.8px,≤22px线宽1.6px,≤21px线宽1.45px;线宽/字形比≤0.09
+    touch_target: 悬浮胶囊钮高≥48px,底栏胶囊高64px含安全区
+    reading_column: 内容≤1000px,正文行宽≤680px;手机胶囊在预留区不遮正文
+  material_recipe: 液态玻璃:background:rgba(255,255,255,.35);backdrop-filter:blur(24px) saturate(1.9) brightness(1.08);box-shadow:inset 0 1px 1px rgba(255,255,255,.9),inset 1px 0 1px rgba(255,255,255,.5),0 8px 32px rgba(0,0,0,.12);与普通玻璃区别=更高透(面alpha≤.35)+边缘折射双亮线+按压形变,非深紫霜面;明亮壁纸linear-gradient(135deg,#a8d8ff,#e0c3fc,#ffd6a5)
+  motion_curve: 胶囊滑动弹簧420ms cubic-bezier(.34,1.4,.4,1)带形变scaleX1.06→1;按压缩放.96回弹300ms同曲线;reduced-motion:无形变无回弹,位置瞬时
+  neighbour_distinction:
+  - vs glass:液态明亮壁纸高透折射深字,玻璃拟态深紫霜面白字;液态边缘有双亮线厚度感
+  - vs macos:液态悬浮胶囊+形变弹簧,macOS窗口侧栏vibrancy结构;液态无红黄绿无彩色方块图标
+  - vs y2k:液态通透克制,千禧银灰塑料+铬字+贴纸粉蓝渐变
+  fidelity_checklist:
+  - 明亮壁纸场景,内容在玻璃下滚动透出
+  - 面alpha≤.35高透,blur24 saturate1.9
+  - 边缘折射双亮线:上亮下次亮内影
+  - 悬浮胶囊导航999px,选中胶囊滑动形变
+  - 深色实心符号,无彩色方块底
+  - 按压scale.96回弹,弹簧曲线带过冲
+  - 卡半径24-32px,影0 8px 32px一档
+  - 手机胶囊预留区,不悬浮遮正文

@@ -45,6 +45,7 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 
 - Cases use real scenario content only: workbench = task queue, chat = conversation, document = body text, dashboard = numbers. No slogan hero, no invented motto repeated across styles (the old shared "先定规则，再出图" design-manual content in all 35 cases was rejected).
 - No meta-explanation in case copy; labels are nouns, state shown by numbers/badges.
+- Case library first: `docs/cases/` holds 60 real cases (at least one per style, organised by scene in `docs/cases/index.html`). Before building a page, find a same-scene case and compare layout, components and numbers against it, then swap in the user's content — do not guess a scene the library already demonstrates.
 - Shared content model must itself be a real artefact (e.g. weekly ops review with data, queue, schedule, checklist), labelled 示例数据 when invented.
 
 ## 文字克制/高级感 (text restraint — mandatory, all 35 styles, 2026-12-17)
@@ -100,7 +101,7 @@ whitespace, meaning you grasp without reading. Rules, no exceptions:
   (pre-2026-12-17 evidence follows the written transition rule in
   `scripts/check_state_machine.py` — old results warn, never silently
   pass as if measured). `scripts/check_text_restraint.py` applies the
-  same idea to the 6 real cases in `docs/cases/` (per-scene budgets +
+  same idea to the 60 real cases in `docs/cases/` (per-scene budgets +
   meta-explanation blacklist), wired into `scripts/ci_check.py`.
 - **Distillation must measure text density** (see 蒸馏 step 3):
   first-screen visible chars, label lengths, explanation lines,

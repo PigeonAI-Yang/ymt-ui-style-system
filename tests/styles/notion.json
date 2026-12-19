@@ -47,7 +47,7 @@
     ],
     "expect": {
       "selector": ".notion-inserted",
-      "textIncludes": "文本块"
+      "textIncludes": "备注：标题写清截止日，别堆形容词"
     }
   },
   "motionChecks": [
