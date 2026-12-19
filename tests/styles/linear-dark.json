@@ -47,14 +47,14 @@
       {
         "fill": [
           ".cmdk-input",
-          "验收"
+          "选题"
         ]
       }
     ],
     "expect": {
       "selector": ".cmdk",
       "visible": true,
-      "textIncludes": "验收表"
+      "textIncludes": "选题队列"
     }
   },
   "motionChecks": [

@@ -42,7 +42,7 @@
     "expect": {
       "selector": ".sig-deco",
       "classIncludes": "sig-on",
-      "textIncludes": "金线已展开"
+      "textIncludes": "详情已展开：6个选题，2个20号截止"
     }
   },
   "motionChecks": [

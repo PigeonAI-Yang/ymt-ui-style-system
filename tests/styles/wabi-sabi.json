@@ -41,7 +41,7 @@
     "expect": {
       "selector": ".sig-wabi",
       "classIncludes": "sig-on",
-      "textIncludes": "已盖印"
+      "textIncludes": "已读完本周复盘"
     }
   },
   "motionChecks": [

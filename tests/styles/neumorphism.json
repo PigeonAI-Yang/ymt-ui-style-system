@@ -47,7 +47,7 @@
     "expect": {
       "selector": ".sig-neu",
       "classIncludes": "sig-on",
-      "textIncludes": "内凹"
+      "textIncludes": "正在播放：本周复盘语音版"
     }
   },
   "motionChecks": [

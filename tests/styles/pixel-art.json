@@ -47,7 +47,7 @@
     ],
     "expect": {
       "selector": "[data-sig-status]",
-      "textIncludes": "关卡三"
+      "textIncludes": "第三关：阅读18.4万，涨粉312"
     }
   },
   "motionChecks": [

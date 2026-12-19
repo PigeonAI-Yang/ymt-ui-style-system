@@ -41,7 +41,7 @@
     "expect": {
       "selector": ".sig-clay",
       "classIncludes": "sig-on",
-      "textIncludes": "已压扁"
+      "textIncludes": "已打卡：今天第一条发了"
     }
   },
   "motionChecks": [

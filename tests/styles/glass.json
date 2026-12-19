@@ -47,7 +47,7 @@
     "expect": {
       "selector": ".sig-glass",
       "classIncludes": "sig-on",
-      "textIncludes": "霜面加深"
+      "textIncludes": "夜间模式已开"
     }
   },
   "motionChecks": [

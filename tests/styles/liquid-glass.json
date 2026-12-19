@@ -46,7 +46,7 @@
     ],
     "expect": {
       "selector": "[data-sig-status]",
-      "textIncludes": "手机档"
+      "textIncludes": "20:00 打包清单类，晚间转发高峰"
     }
   },
   "motionChecks": [

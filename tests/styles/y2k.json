@@ -47,7 +47,7 @@
     "expect": {
       "selector": ".sig-y2k",
       "classIncludes": "sig-on",
-      "textIncludes": "已静止"
+      "textIncludes": "闪烁已关"
     }
   },
   "motionChecks": [

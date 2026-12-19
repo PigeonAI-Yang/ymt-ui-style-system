@@ -49,7 +49,7 @@
     ],
     "expect": {
       "selector": "[data-sig-status]",
-      "textIncludes": "便利贴三"
+      "textIncludes": "中转站对比表27家，周五核一遍价格"
     }
   },
   "motionChecks": [

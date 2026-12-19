@@ -40,7 +40,7 @@
     ],
     "expect": {
       "selector": "[data-sig-status]",
-      "textIncludes": "规则磁贴"
+      "textIncludes": "排期：每天3条，时段固定"
     }
   },
   "motionChecks": [
