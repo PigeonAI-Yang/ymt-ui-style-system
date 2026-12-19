@@ -1,0 +1,18 @@
+{
+  "style": "reddit",
+  "screenshotHash": "e5cf89ca48f8366e",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 107,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 43,
+      "intermediates": 4
+    }
+  ],
+  "updatedAt": "2026-12-19T09:45:23.943Z",
+  "reason": "initial baseline"
+}

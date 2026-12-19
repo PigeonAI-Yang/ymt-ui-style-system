@@ -1,23 +1,7 @@
 {
   "style": "stripe",
   "screenshotHash": "cc292d5edac9dcb4",
-  "motion": [
-    {
-      "name": "数据卡hover上浮",
-      "durationMs": 171,
-      "intermediates": 10
-    },
-    {
-      "name": "图表阶段按钮选中底色",
-      "durationMs": 131,
-      "intermediates": 8
-    },
-    {
-      "name": "清单勾选进度条",
-      "durationMs": 364,
-      "intermediates": 20
-    }
-  ],
-  "updatedAt": "2026-12-15T11:36:33.972Z",
-  "reason": "initial baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

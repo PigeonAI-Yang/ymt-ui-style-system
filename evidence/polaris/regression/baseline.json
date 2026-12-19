@@ -1,0 +1,18 @@
+{
+  "style": "polaris",
+  "screenshotHash": "f60a34444bafda53",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 118,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 46,
+      "intermediates": 4
+    }
+  ],
+  "updatedAt": "2026-12-19T11:19:34.564Z",
+  "reason": "initial baseline"
+}
