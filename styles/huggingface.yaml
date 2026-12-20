@@ -217,3 +217,12 @@ fidelity:
   - 标题32px/700正文15px/1.55主列920px
   - 图标18px线宽1.6/1.4下载心形
   - 手机筛选标签横滑模型行72px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "model-catalog-directory"
+  regions: [search-header, category-rail, repo-list, gallery-grid]
+  flow: "顶栏居中搜索加 Models/Datasets/Spaces 导航，左筛选栏按任务/参数/许可勾选过滤，主区模型行等宽 org/name 带黄任务标签与下载点赞，下接 Spaces 卡行"
+  signature_blocks: ["search-header", "repo-list", "gallery-grid"]
+  forbidden_blocks: [composer, chat-bubbles, hero, kpi-row, bottom-tabs]
+  alt_regions: [search-header, tab-header, doc-body, detail-panel]

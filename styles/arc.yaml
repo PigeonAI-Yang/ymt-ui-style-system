@@ -216,3 +216,12 @@ fidelity:
   - 命令栏⌘T浮层
   - 图标18px线宽1.5图钉分屏
   - 手机底部地址栏胶囊
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "browser-space-sidebar"
+  regions: [window-sidebar, command-bar, file-list, doc-body]
+  flow: "在垂直侧栏的Favorites/Pinned/Today里切标签，右侧悬浮网页卡阅读"
+  signature_blocks: ["垂直侧栏即标签条", "Spaces色点切整窗主题", "悬浮圆角网页卡"]
+  forbidden_blocks: [top-nav, kpi-row, data-table, hero]
+  alt_regions: [window-sidebar, tab-header, gallery-grid, doc-body]

@@ -221,3 +221,12 @@ fidelity:
   - 记录展开右侧字段表单卡
   - 手机记录卡字段标签:值单列
   - 图标16px描边线宽1.5/1.35分档
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "database-grid"
+  regions: [tab-header, library-sidebar, table-toolbar, data-table, detail-panel]
+  flow: "切表与视图后在网格里筛选分组，点行展开记录改字段"
+  signature_blocks: ["彩色药丸单选字段", "视图切换同一数据", "分组折叠计数行"]
+  forbidden_blocks: [kpi-row, hero, composer, chat-bubbles]
+  alt_regions: [tab-header, table-toolbar, kanban, detail-panel]

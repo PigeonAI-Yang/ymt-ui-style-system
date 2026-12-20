@@ -158,3 +158,12 @@ execution:
     signature_check: {in: ["reference_checklist+acceptance+donts"], out: ["遮名辨识结论+邻居区分结论+donts逐条核查"]}
     fix_loop: {in: ["任一状态fail证据与原因"], out: ["fix_record:failed_state/root_cause/change/states_rerun,回退重做"]}
     deliver: {in: ["全部前序状态pass证据"], out: ["delivery_evidence_package全清单,缺一状态=未完成,未验项明说"]}
+
+# 排版语法(必填,2026-12-21):区域序列/主流程/标志组件/禁用通用块
+layout_grammar:
+  archetype: "待填:这个产品自己的信息架构名"
+  regions: [app-topbar, feed-list, bottom-tabs]
+  flow: "待填:用户主流程一句话"
+  signature_blocks: ["待填"]
+  forbidden_blocks: [kpi-row, save-button]
+  alt_regions: [app-topbar, detail-panel, bottom-tabs]

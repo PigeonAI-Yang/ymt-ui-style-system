@@ -219,3 +219,12 @@ fidelity:
   - 楼层纵排标题+更多>统一
   - 手机秒杀横滑+双列+底栏5格
   - 图标24px规整线宽1.6/1.4分档
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "ecommerce-floors-seckill"
+  regions: [search-header, category-rail, product-list, order-list, bottom-tabs]
+  flow: "顶部红描边搜索框加购物车与热词，品类导航与活动入口排下楼层纵排：秒杀楼层红标题倒计时横滑商品卡在前，猜你喜欢双列商品网格在后，手机五格底栏收尾"
+  signature_blocks: ["search-header", "product-list", "product-grid"]
+  forbidden_blocks: [composer, chat-bubbles, kpi-row, checklist, save-button]
+  alt_regions: [store-header, tab-header, product-grid, order-list, bottom-tabs]

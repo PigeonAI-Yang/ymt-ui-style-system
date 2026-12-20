@@ -230,3 +230,12 @@ fidelity:
   - 阅读列720px段距28px
   - 图标18px线宽1.7弧形翼箭头手写感
   - 手机大标题25px输入56px气泡18px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "paper-chat-artifact"
+  regions: [thread-sidebar, mode-switch, poster-type, composer]
+  flow: "暖灰侧栏进项目或最近，Chat/Code切换后在纸面列慢读对话"
+  signature_blocks: ["衬线问候标题", "陶土橙点缀", "框下模型与思考强度"]
+  forbidden_blocks: [kpi-row, save-button, data-table, bottom-tabs]
+  alt_regions: [thread-sidebar, chat-plain, detail-panel, composer]

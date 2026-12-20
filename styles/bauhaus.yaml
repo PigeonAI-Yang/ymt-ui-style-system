@@ -194,3 +194,12 @@ fidelity:
   - 几何图表:原色块条/圆面积图
   - display 40px粗黑,正文15px
   - 手机色块堆叠保留几何构成不遮字
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "constructivist-composition"
+  regions: [poster-type, geometric-blocks, category-rail, gallery-grid, timeline]
+  flow: "不对称标题与原色几何咬合，按色块导航看展品与年表"
+  signature_blocks: ["红圆蓝方黄三角成组", "原色块导航", "斜线分隔构成"]
+  forbidden_blocks: [search-bar, bottom-tabs, chat-bubbles, save-button]
+  alt_regions: [masthead, geometric-blocks, chart-panel, poster-type]

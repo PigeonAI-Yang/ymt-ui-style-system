@@ -228,3 +228,12 @@ fidelity:
   - 用户描边气泡助手无气泡答案流
   - 提问28px/550正文16px/1.7阅读列760px
   - 手机Ask/Imagine/Build药丸+Expert/Speak药丸
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "minimal-ai-ask"
+  regions: [icon-rail, tab-header, composer, suggestion-chips, chat-plain]
+  flow: "56px 图标轨收起历史，主区顶 Ask/Imagine/Build 药丸切换，居中大胶囊输入框内切 Fast/Auto/Expert 模式，框下三行纯文字建议，回答时用户描边气泡、助手无气泡正文"
+  signature_blocks: ["tab-header", "composer", "suggestion-chips"]
+  forbidden_blocks: [kpi-row, save-button, data-table, hero]
+  alt_regions: [icon-rail, gallery-grid, prompt-box, detail-panel]

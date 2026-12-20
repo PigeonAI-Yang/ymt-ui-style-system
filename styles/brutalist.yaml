@@ -194,3 +194,12 @@ fidelity:
   - 跑马灯/大字横幅可暂停
   - hover阴影硬跳,无淡入无计数
   - 手机大字色块堆叠不遮挡不溢出
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "raw-poster-table"
+  regions: [masthead, poster-type, geometric-blocks, data-table, form-panel]
+  flow: "超大标题压边抓住眼球，粗线表格与原始表单直接办事"
+  signature_blocks: ["粗黑边硬偏移阴影", "原始链接蓝下划线", "3px粗黑表格"]
+  forbidden_blocks: [bottom-tabs, chat-bubbles, kpi-row]
+  alt_regions: [masthead, poster-type, checklist, form-panel]

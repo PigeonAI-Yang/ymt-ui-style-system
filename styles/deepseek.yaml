@@ -219,3 +219,12 @@ fidelity:
   - 问候28px/600正文16px/1.75阅读列768px
   - 图标20px线宽1.6/1.4灯泡地球
   - 手机开关行随输入框贴底高92px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "reasoning-search-chat"
+  regions: [thread-sidebar, timeline, chat-plain, composer]
+  flow: "侧栏按日期选会话，展开推理折叠与搜索来源核对答案后追问"
+  signature_blocks: ["深度思考智能搜索双开关", "推理折叠左蓝条", "已搜索N个网页来源行"]
+  forbidden_blocks: [kpi-row, save-button, data-table, bottom-tabs]
+  alt_regions: [thread-sidebar, poster-type, prompt-box, mode-switch]

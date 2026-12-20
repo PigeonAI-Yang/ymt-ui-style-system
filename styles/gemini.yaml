@@ -233,3 +233,12 @@ fidelity:
   - 阅读列800px正文16px/1.65
   - 图标20px线宽1.8圆润,星24px渐变
   - 手机标题25px chips高44px换行
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "ai-chat-greeting-home"
+  regions: [thread-sidebar, hero, composer, suggestion-chips, mode-switch]
+  flow: "左浅蓝灰侧栏管搜索/新对话/库/笔记本，主区渐变问候标题下居中 Ask 胶囊输入框，框内选模型与思考级别，框下建议 chips 点选即发、聊天与任务可切换"
+  signature_blocks: ["hero", "composer", "suggestion-chips"]
+  forbidden_blocks: [kpi-row, save-button, data-table, bottom-tabs]
+  alt_regions: [thread-sidebar, chat-plain, composer, suggestion-chips]

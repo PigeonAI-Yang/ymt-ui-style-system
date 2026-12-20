@@ -228,3 +228,12 @@ fidelity:
   - 输入框16px圆角高92px两行三态发送32/44
   - 正文15px代码13px等宽阅读列820px
   - 手机任务页单列底栏60px模式药丸32px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "agent-code-editor"
+  regions: [file-tree, tab-header, breadcrumb-bar, code-editor, diff-panel, composer]
+  flow: "文件树定位，标签与面包屑确认路径，审diff后在Agent输入框下指令"
+  signature_blocks: ["Agent模式药丸", "Completed绿勾加diff计数", "行号代码绿红diff行"]
+  forbidden_blocks: [kpi-row, hero, bottom-tabs, save-button]
+  alt_regions: [file-tree, task-queue, checklist, composer]

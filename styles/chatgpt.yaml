@@ -233,3 +233,12 @@ fidelity:
   - 阅读列760px正文16px/1.75段距24px
   - 图标20px线宽1.8圆端黑灰单色无填充
   - 手机正文15px输入52px圆角26px气泡20px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "chat-thread-plain"
+  regions: [icon-rail, thread-sidebar, model-bar, chat-plain, composer]
+  flow: "侧栏选历史对话，顶部选模型，在居中窄列里纯文本轮次对话"
+  signature_blocks: ["用户灰气泡助手无气泡", "大圆角输入框", "置顶项目最近分组"]
+  forbidden_blocks: [kpi-row, save-button, data-table, chart-panel]
+  alt_regions: [icon-rail, thread-sidebar, prompt-box, suggestion-chips]

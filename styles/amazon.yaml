@@ -220,3 +220,12 @@ fidelity:
   - 黄钮#ffd814加购橙钮#ffa41c立即买黑字
   - 手机深蓝顶搜索+双列+底栏4格
   - 图标24px描边线宽1.6/1.4分档
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "storefront-shelves"
+  regions: [store-header, search-header, chip-row, hero, product-grid]
+  flow: "三段搜索或品类进入，横滑货架与商品卡比价后加购"
+  signature_blocks: ["三段搜索框", "星级加价格大数字商品卡", "黄加购橙立即买双钮"]
+  forbidden_blocks: [sidebar, kpi-row, composer, data-table]
+  alt_regions: [store-header, breadcrumb-bar, gallery-grid, detail-panel, comment-list]
