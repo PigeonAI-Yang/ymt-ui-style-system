@@ -1,0 +1,18 @@
+{
+  "style": "v0",
+  "screenshotHash": "b6fcd98040de2051",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 114,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 50,
+      "intermediates": 4
+    }
+  ],
+  "updatedAt": "2026-12-19T11:16:16.860Z",
+  "reason": "initial baseline"
+}

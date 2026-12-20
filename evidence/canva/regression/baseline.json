@@ -1,0 +1,18 @@
+{
+  "style": "canva",
+  "screenshotHash": "04514b7dcf58fd69",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 117,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 45,
+      "intermediates": 4
+    }
+  ],
+  "updatedAt": "2026-12-19T11:19:34.034Z",
+  "reason": "initial baseline"
+}

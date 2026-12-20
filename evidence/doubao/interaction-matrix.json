@@ -1,0 +1,72 @@
+{
+  "style": "doubao",
+  "ranAt": "2026-12-19T10:12:45.997Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-doubao .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-doubao .gen-tab",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "transform",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-doubao .gen-card",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-doubao .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

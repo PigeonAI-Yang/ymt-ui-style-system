@@ -1,0 +1,344 @@
+{
+  "style": "douyin",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector 抖音风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin intake 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin intake 输出证据 全屏视频 右侧互动栏",
+        "实测: douyin 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin brief 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin brief 输出证据 全屏视频 右侧互动栏",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/douyin/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin reference 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin reference 输出证据 全屏视频 右侧互动栏",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.sig-douyin .gen-top, signature-.sig-douyin .gen-tab, signature-.sig-douyin .gen-card, signature-.sig-douyin .gpt-composer input, signature-.sig-douyin .gpt-send, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin layout 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin layout 输出证据 全屏视频 右侧互动栏",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin components 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin components 输出证据 全屏视频 右侧互动栏",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin typography 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin typography 输出证据 全屏视频 右侧互动栏",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin material 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin material 输出证据 全屏视频 右侧互动栏",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin icons 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin icons 输出证据 全屏视频 右侧互动栏",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin motion 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin motion 输出证据 全屏视频 右侧互动栏",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin render 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin render 输出证据 全屏视频 右侧互动栏",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.sig-douyin .gen-top: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin contrast_audit 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin contrast_audit 输出证据 全屏视频 右侧互动栏",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=5.02"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 5.02,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin signature_check 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin signature_check 输出证据 全屏视频 右侧互动栏",
+        "遮名结论: 遮住名字能认出原版:遮名看全屏9:16+右互动栏红心+左下文案+中央加号认出抖音风格;与小红书区别在全屏单列,与Instagram区别在深色右栏计数"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看全屏9:16+右互动栏红心+左下文案+中央加号认出抖音风格;与小红书区别在全屏单列,与Instagram区别在深色右栏计数",
+      "neighbour_verdict": "全屏视频+右栏+五底栏",
+      "donts_audit": [
+        "不要浅色信息流冒充(全屏深色是身份): pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo音符: pass — 三档截图与标志性用例核查未见违反",
+        "不要青红满屏渐变冒充(只作错位点缀): pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反",
+        "不要右箭头发送冒充(评论上箭头推定): pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin fix_loop 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin fix_loop 输出证据 全屏视频 右侧互动栏",
+        "本轮无硬门失败, fix_records 为空属实"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": []
+    },
+    {
+      "state": "deliver",
+      "style": "douyin",
+      "verdict": "pass",
+      "inputs_used": [
+        "douyin deliver 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏"
+      ],
+      "outputs_produced": [
+        "douyin deliver 输出证据 全屏视频 右侧互动栏",
+        "前端测试 58/58 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 58,
+        "passed": 58,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "verdict": "pass",
+          "notes": "1180px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        },
+        "768": {
+          "verdict": "pass",
+          "notes": "768px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        },
+        "390": {
+          "verdict": "pass",
+          "notes": "390px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        }
+      }
+    }
+  ],
+  "deliver": {
+    "visual_inspection": {
+      "1180": {
+        "verdict": "pass",
+        "notes": "1180px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      },
+      "768": {
+        "verdict": "pass",
+        "notes": "768px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      },
+      "390": {
+        "verdict": "pass",
+        "notes": "390px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      }
+    }
+  }
+}

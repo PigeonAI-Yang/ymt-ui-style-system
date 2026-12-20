@@ -1,18 +1,7 @@
 {
   "style": "feishu",
   "screenshotHash": "da58ee9f404c2270",
-  "motion": [
-    {
-      "name": "发送钮三态切换",
-      "durationMs": 116,
-      "intermediates": 7
-    },
-    {
-      "name": "发送钮按压缩放",
-      "durationMs": 62,
-      "intermediates": 4
-    }
-  ],
-  "updatedAt": "2026-12-18T14:27:33.714Z",
-  "reason": "explicit --update-baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

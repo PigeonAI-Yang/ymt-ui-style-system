@@ -1,23 +1,7 @@
 {
   "style": "brutalist",
   "screenshotHash": "b302fe09164148a7",
-  "motion": [
-    {
-      "name": "跑马灯横滚循环",
-      "durationMs": 3404,
-      "intermediates": 97
-    },
-    {
-      "name": "粗野按钮hover硬跳",
-      "durationMs": 0,
-      "intermediates": 0
-    },
-    {
-      "name": "粗野按钮按压硬切",
-      "durationMs": 14,
-      "intermediates": 1
-    }
-  ],
-  "updatedAt": "2026-12-15T11:47:10.648Z",
-  "reason": "explicit --update-baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

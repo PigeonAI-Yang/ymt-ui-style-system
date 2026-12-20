@@ -1,15 +1,15 @@
 {
   "style": "macos",
-  "ranAt": "2026-12-18T16:17:34.492Z",
+  "ranAt": "2026-12-18T19:28:23.221Z",
   "summary": {
     "axis": "ty",
     "start": 54,
     "end": 318,
     "travel": 264,
     "sampleCount": 19,
-    "distinctIntermediates": 4,
+    "distinctIntermediates": 5,
     "monotonicToPeak": true,
-    "overshoot": 10.45,
+    "overshoot": 10.77,
     "tailSpread": 0,
     "finalDelta": {
       "dx": 0,
@@ -22,7 +22,7 @@
   },
   "samples": [
     {
-      "t": 4,
+      "t": 2,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -30,7 +30,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 19,
+      "t": 18,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -38,7 +38,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 36,
+      "t": 35,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -46,7 +46,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 53,
+      "t": 52,
       "tx": 12,
       "ty": 54,
       "left": 53,
@@ -54,55 +54,47 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 138,
+      "t": 133,
       "tx": 12,
-      "ty": 233.85,
+      "ty": 203.75,
       "left": 53,
-      "top": 528.85,
+      "top": 498.75,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 220,
+      "t": 210,
       "tx": 12,
-      "ty": 317.95,
+      "ty": 309.53,
       "left": 53,
-      "top": 539.95,
+      "top": 531.53,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 307,
+      "t": 287,
       "tx": 12,
-      "ty": 328.45,
+      "ty": 328.77,
       "left": 53,
-      "top": 425.45,
+      "top": 425.77,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 362,
+      "t": 364,
       "tx": 12,
-      "ty": 325.27,
+      "ty": 325.26,
       "left": 53,
-      "top": 422.27,
+      "top": 422.26,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 409,
+      "t": 462,
       "tx": 12,
-      "ty": 321.53,
+      "ty": 318.92,
       "left": 53,
-      "top": 418.53,
+      "top": 415.92,
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 499,
-      "tx": 12,
-      "ty": 318.1,
-      "left": 53,
-      "top": 415.1,
-      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
-    },
-    {
-      "t": 576,
+      "t": 539,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -110,7 +102,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 639,
+      "t": 649,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -118,7 +110,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 710,
+      "t": 724,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -126,7 +118,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 791,
+      "t": 794,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -134,7 +126,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 862,
+      "t": 865,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -142,7 +134,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 933,
+      "t": 941,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -150,7 +142,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1004,
+      "t": 1018,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -158,7 +150,7 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1079,
+      "t": 1022,
       "tx": 12,
       "ty": 318,
       "left": 53,
@@ -166,7 +158,15 @@
       "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
     },
     {
-      "t": 1155,
+      "t": 1098,
+      "tx": 12,
+      "ty": 318,
+      "left": 53,
+      "top": 415,
+      "transition": "transform, width, height, opacity 0.45s, 0.3s, 0.3s, 0.2s"
+    },
+    {
+      "t": 1174,
       "tx": 12,
       "ty": 318,
       "left": 53,
