@@ -1,0 +1,15 @@
+{
+  "style": "zhihu",
+  "failing_groups": 0,
+  "min_ratio": 5.53,
+  "tiers": [
+    1180,
+    768,
+    390
+  ],
+  "schemes": [
+    "light",
+    "dark"
+  ],
+  "source": "tests/run.mjs contrast cases (composited backgrounds)"
+}

@@ -1,0 +1,218 @@
+name: raycast
+label: Raycast风格
+best_for:
+- 启动器
+- 命令面板
+- 扩展商店
+keywords:
+- Raycast
+- 命令面板
+- ⌘K
+- 键帽
+- 珊瑚红
+original_reference:
+- 2026-12-19查证Raycast风格当前界面(见reference_evidence.sources):桌面1180:近黑#07080a虚空+居中悬浮命令面板(宽640px圆角12px发线边+大影):顶部搜索输入(放大镜+占位),结果行(彩色扩展图标块+命令名+类型灰字+快捷键键帽)
+- 签名组件:Clipboard History、Search Snippets、Window Management、Calculator;导航:Clipboard History/Snippets/Window Management/Calculator/Extensions
+- 样本取色:bg#07080a,surface#17171a,ink#f9f9f9,muted#9c9ca3,accent#ff6363,line#2a2a2e
+signature_layout: 桌面1180:近黑#07080a虚空+居中悬浮命令面板(宽640px圆角12px发线边+大影):顶部搜索输入(放大镜+占位),结果行(彩色扩展图标块+命令名+类型灰字+快捷键键帽),选中行白8%底,底栏动作提示(Open ↵/Actions ⌘K键帽),珊瑚红#ff6363单点;平板768面板收窄;手机390面板全屏
+signature_components:
+- 命令面板:搜索框+结果行+选中白8%底,键盘上下导航
+- 键帽kbd:渐变底+发线边+底影,物理按键感
+- 扩展图标彩色圆角块28px+命令名+类型灰字右对齐
+- 底栏动作条:Open ↵ Actions ⌘K,红只给品牌点/主动作
+tokens:
+  background: '#07080a'
+  surface: '#17171a'
+  border: '1px solid #2a2a2e'
+  text: '#f9f9f9'
+  muted: '#9c9ca3'
+  accent: '#ff6363'
+  accent_ink: '#1a0505'
+  chart_palette:
+  - '#ff6363'
+  - '#9c9ca3'
+  - '#f9f9f9'
+  radius: 12px
+  shadow: 面板0 24px 80px rgba(0,0,0,.6)
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: 近黑虚空+炭面板层阶+发线边+微噪点,珊瑚红单点,紧凑键盘优先
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter真加载+JetBrains Mono键帽,中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 32px
+  body_size: 14px
+  rule: 字体真加载,专有字体替代须注明
+material: 暗色启动器材质:近黑虚空+炭面板层阶+发线边+微噪点,珊瑚红单点,紧凑键盘优先
+design_tokens:
+  desktop: 字号 对着源:面板搜索18px/400/1.4,结果行14px/500/1.4,类型灰字13px,底栏12px;图标20px线宽分档1.5(有效1.25px比0.075≤0.09),≥24px档1.7,图标文字比20:14间距12px;间距4/8/12/16/24;面板宽640px圆角12px,搜索行高56px,结果行高48px圆角8px内缩8px,键帽高22px圆角6px;虚空居中 hover#1f1f23选中rgba(255,255,255,.08)
+  mobile: 字号 手机:搜索17px,结果14px/500,边距16px;图标20px线宽1.5(比0.075≤0.09),图标文字比20:14间距10px;面板全幅圆角16px,结果行52px,底栏键帽行保留 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19查证:stringers.io Raycast设计系统2026-12抓取(底#07080a,红#ff6363,选中白8%,面板等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:stringers.io Raycast设计系统2026-12抓取(底#07080a,红#ff6363,选中白8%,面板影0 24 80,动效<200ms,键帽)
+  - 来源2:taylormade-portfolio.com/design-md/raycast.html 2026-12抓取(命令面板卡,结果行类型灰字,底栏Navigate/Open/Actions,按钮8px圆角36px)
+  - 来源3:claude-design-skills.convoke.software/styles/raycast-command-dark 2026-12抓取(炭面板#17171a,噪点,珊瑚红单点,扩展网格)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着源:面板搜索18px/400/1.4,结果行14px/500/1.4,类型灰字13px,底栏12px;图标20px线宽分档1.5(有效1.25px比0.075≤0.09),≥24px档1.7,图标文字比20:14间距12px;间距;文字密度:桌面首屏约140字(面板命令名),手机约110字,标签≤28字命令名,说明行0,图标:文字比高(图标块+命令名),留白约70%桌面(虚空)/45%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:面板宽640px/行高48px按截图比例推定;生成中态推定;噪点≤4%推定
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Raycast图标语言:20px描边线宽分档(≥24px档1.7,≤22px线宽1.5px,≤21px线宽1.3px),圆端,形状=剪贴板/片段括号/窗口分屏/计算器;扩展图标为彩色块字形;禁止对方logo冒充
+send_icon_path: M9 6l6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状键帽圆角6px;视觉高24px;空态深灰键帽灰↵,有字态珊瑚红#ff6363键帽深字↵,生成中态红键帽方块(推定);回车箭头14px线宽1.7;出现时机底栏动作条常驻
+components:
+  card: 命令面板:搜索框+结果行+选中白8%底,键盘上下导航
+  button: accent#ff6363底#1a0505字圆角12px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: Clipboard History/Snippets/Window Management/Calculator
+  mobile_navigation: 手机390命令面板全屏化:搜索框+结果行+键帽行保留
+  section_number: accent底accentInk字
+  phase_card: surface#17171a面
+  pill: 选中soft#212126底
+  code_block: surface面ink字
+motion:
+  signature: 面板入场缩放淡入<200ms,选中行即时切换,键帽按下
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要全页后台冒充(面板悬浮签名)
+- 不要多色渐变冒充(红单点)
+- 不要对方logo
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看近黑虚空+悬浮命令面板+键帽底栏+珊瑚红认出Raycast风格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:raycast;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'raycast intake 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast intake 输出证据 Raycast 命令面板 ⌘K
+    brief:
+      in:
+      - 'raycast brief 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast brief 输出证据 Raycast 命令面板 ⌘K
+    reference:
+      in:
+      - 'raycast reference 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast reference 输出证据 Raycast 命令面板 ⌘K
+    layout:
+      in:
+      - 'raycast layout 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast layout 输出证据 Raycast 命令面板 ⌘K
+    components:
+      in:
+      - 'raycast components 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast components 输出证据 Raycast 命令面板 ⌘K
+    typography:
+      in:
+      - 'raycast typography 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast typography 输出证据 Raycast 命令面板 ⌘K
+    material:
+      in:
+      - 'raycast material 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast material 输出证据 Raycast 命令面板 ⌘K
+    icons:
+      in:
+      - 'raycast icons 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast icons 输出证据 Raycast 命令面板 ⌘K
+    motion:
+      in:
+      - 'raycast motion 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast motion 输出证据 Raycast 命令面板 ⌘K
+    render:
+      in:
+      - 'raycast render 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast render 输出证据 Raycast 命令面板 ⌘K
+    contrast_audit:
+      in:
+      - 'raycast contrast_audit 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast contrast_audit 输出证据 Raycast 命令面板 ⌘K
+    signature_check:
+      in:
+      - 'raycast signature_check 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast signature_check 输出证据 Raycast 命令面板 ⌘K
+    fix_loop:
+      in:
+      - 'raycast fix_loop 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast fix_loop 输出证据 Raycast 命令面板 ⌘K
+    deliver:
+      in:
+      - 'raycast deliver 输入: styles/raycast.yaml 对应字段 Raycast 命令面板 ⌘K'
+      out:
+      - raycast deliver 输出证据 Raycast 命令面板 ⌘K
+text_restraint:
+  profile: 键盘档:Raycast靠命令名/键帽/选中行传意,零说明行
+  first_screen_budget: 桌面1180≤370字,手机390≤215字(样本估算桌面约140字/手机约110字)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约70%/手机约45%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 暗色结果行表,手机行堆叠保留键帽
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/raycast/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;面板内边距8px,结果行48px,搜索行56px
+    type_scale: display32px/600/1.2;title18px/500/1.4;body14px/500/1.4;caption12px/500/1.35
+    radius_scale: sm 6px(键帽);md 8px(结果行);lg 12px(面板);pill 999px徽章
+    border_width: 1px solid rgba(255,255,255,.08)发线;选中无边白8%底
+    shadow_levels: 面板0 24px 80px rgba(0,0,0,.6);键帽inset 0 -2px 0 rgba(0,0,0,.4)
+    icon_scale: 20px图标;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.3px;线宽/字形比0.075≤0.09;剪贴板分屏计算器形状
+    touch_target: 结果行48px;底栏动作命中40px
+    reading_column: 面板640px居中;结果列全宽;底栏动作条40px
+  material_recipe: 'background:#07080a虚空/#17171a面板;border:1px solid rgba(255,255,255,.08);border-radius:12px;box-shadow:0 24px 80px rgba(0,0,0,.6);红color:#ff6363单点'
+  motion_curve: 面板入场160ms cubic-bezier(.2,.8,.2,1)缩放.98→1;选中切换0ms即时;键帽按下80ms;reduced-motion:直显
+  neighbour_distinction:
+  - vs linear-dark:Raycast悬浮命令面板+键帽珊瑚红,Linear全页列表紫灰
+  - vs terminal:Raycast图形面板结果行,Terminal纯文本命令流
+  fidelity_checklist:
+  - 近黑虚空居中悬浮面板640px圆角12
+  - 搜索行56px结果行48px选中白8%
+  - 彩色扩展图标块28px+类型灰字
+  - 底栏键帽Open↵ Actions⌘K
+  - 珊瑚红#ff6363单点
+  - 发线边+大影0 24px 80px
+  - 图标20px线宽1.5
+  - 手机面板全屏键帽行保留

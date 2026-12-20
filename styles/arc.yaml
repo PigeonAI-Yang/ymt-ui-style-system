@@ -1,0 +1,218 @@
+name: arc
+label: Arc风格
+best_for:
+- 浏览器外壳
+- 工作空间
+- 标签管理
+keywords:
+- Arc
+- Spaces
+- 垂直标签
+- 命令栏
+- Boosts
+original_reference:
+- 2026-12-19查证Arc风格当前界面(见reference_evidence.sources):桌面1180:整窗Space渐变主题底(暖桃渐变),左垂直侧栏240px(顶部地址/命令入口+Favorites图标行+Pinned文件夹+Today标签列表+底部Spaces色点
+- 签名组件:Pinned 标签、Today 标签、Split View、Little Arc;导航:Favorites/Pinned/Today/Spaces/Library
+- 样本取色:bg#fdf3ec,surface#ffffff,ink#2b2118,muted#6b5a4e,accent#b33a1f,line#ecd9cc
+signature_layout: 桌面1180:整窗Space渐变主题底(暖桃渐变),左垂直侧栏240px(顶部地址/命令入口+Favorites图标行+Pinned文件夹+Today标签列表+底部Spaces色点行),右侧网页内容白卡圆角14px内缩8px悬浮于渐变上,无横向标签条;平板768侧栏收窄;手机390底部地址栏+标签卡
+signature_components:
+- 垂直侧栏即标签条:Favorites行+Pinned+Today分组,选中白胶囊
+- Spaces底部色点行切换整窗渐变主题
+- 网页内容卡悬浮渐变底,圆角14px内缩8px
+- 命令栏⌘T浮层+Split View双页并排
+tokens:
+  background: '#fdf3ec'
+  surface: '#ffffff'
+  border: '1px solid #ecd9cc'
+  text: '#2b2118'
+  muted: '#6b5a4e'
+  accent: '#b33a1f'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#b33a1f'
+  - '#6b5a4e'
+  - '#2b2118'
+  radius: 14px
+  shadow: 内容卡0 4px 24px rgba(90,50,20,.14)
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: 整窗暖色渐变主题+半透侧栏+白内容卡悬浮,圆润14px,个人化色彩
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter真加载(近系统栈),中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 14px
+  rule: 字体真加载,专有字体替代须注明
+material: Space渐变材质:整窗暖色渐变主题+半透侧栏+白内容卡悬浮,圆润14px,个人化色彩
+design_tokens:
+  desktop: 字号 结构源推定量测:侧栏标签14px/500/1.35,分组题12px/600,内容题20px/600/1.3,正文14px/400/1.55;图标18px线宽分档1.5(有效1.13px比0.075≤0.09),≥24px档1.7,图标文字比18:14间距8px;间距4/8/12/16;侧栏240px,标签行高36px圆角10px,内容卡圆角14px内缩8px,Spaces色点28px;内容列自适应 hoverrgba(255,255,255,.5)选中#ffffff
+  mobile: 字号 手机:正文15px/400/1.5,标题20px/600,边距16px;图标20px线宽1.5(比0.075≤0.09),图标文字比20:13间距6px;底部地址栏高52px胶囊,标签卡圆角14px双列 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19查证:byearc.com/browsers/arc/ 2026-12-18更新(垂直侧栏Favorites/Pinned/T等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:byearc.com/browsers/arc/ 2026-12-18更新(垂直侧栏Favorites/Pinned/Today,Spaces渐变主题,地址栏在侧栏,2026-12-22停服注)
+  - 来源2:basaltbrowser.com Arc 2026分析2026-12抓取(无横标签条,Spaces分上下文,12h自动归档,⌘T命令栏,Split View)
+  - 来源3:supasidebar.com Arc侧栏2026-11-01更新(四区结构,Spaces色图标行,侧栏可隐藏)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 结构源推定量测:侧栏标签14px/500/1.35,分组题12px/600,内容题20px/600/1.3,正文14px/400/1.55;图标18px线宽分档1.5(有效1.13px比0.075≤0.09),≥24px档1.7,图标;文字密度:桌面首屏约300字(侧栏标签+内容),手机约180字,标签≤24字页题,说明行0,图标:文字比高(站点图标+页题),留白约58%桌面/55%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:渐变色值/侧栏240px/行高36px无像素源按结构推定;accent深橙#b33a1f为保对比推定(原版主题可变);发送三态推定;Arc已停更维护,风格按冻结版蒸馏
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Arc图标语言:18px描边线宽分档(≥24px档1.7,≤22px线宽1.5px,≤21px线宽1.3px),圆端,形状=图钉/文件夹/分屏/魔棒Boost;站点图标16px圆角4px;禁止对方logo冒充
+send_icon_path: M5.4 12h13M13 6l6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角方形10px;视觉36px;空态半透白底灰右箭头,有字态深橙#b33a1f底白右箭头,生成中态深橙底白方块(推定);右箭头16px线宽1.7;命令栏回车前往
+components:
+  card: 垂直侧栏即标签条:Favorites行+Pinned+Today分组,选中白胶囊
+  button: accent#b33a1f底#ffffff字圆角14px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: Favorites/Pinned/Today/Spaces
+  mobile_navigation: 手机390底部地址栏+标签卡网格,Spaces色点行保留
+  section_number: accent底accentInk字
+  phase_card: surface#ffffff面
+  pill: 选中soft#ffe8dc底
+  code_block: 深底浅字
+motion:
+  signature: Space切换侧栏滑动+渐变交叉淡入,标签归档淡出,命令栏缩放入场
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要横向标签条冒充
+- 不要灰白系统窗冒充(渐变主题签名)
+- 不要对方logo
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看整窗渐变+垂直标签侧栏+Spaces色点+内容卡悬浮认出Arc风格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:arc;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'arc intake 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc intake 输出证据 Arc Spaces 垂直标签
+    brief:
+      in:
+      - 'arc brief 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc brief 输出证据 Arc Spaces 垂直标签
+    reference:
+      in:
+      - 'arc reference 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc reference 输出证据 Arc Spaces 垂直标签
+    layout:
+      in:
+      - 'arc layout 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc layout 输出证据 Arc Spaces 垂直标签
+    components:
+      in:
+      - 'arc components 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc components 输出证据 Arc Spaces 垂直标签
+    typography:
+      in:
+      - 'arc typography 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc typography 输出证据 Arc Spaces 垂直标签
+    material:
+      in:
+      - 'arc material 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc material 输出证据 Arc Spaces 垂直标签
+    icons:
+      in:
+      - 'arc icons 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc icons 输出证据 Arc Spaces 垂直标签
+    motion:
+      in:
+      - 'arc motion 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc motion 输出证据 Arc Spaces 垂直标签
+    render:
+      in:
+      - 'arc render 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc render 输出证据 Arc Spaces 垂直标签
+    contrast_audit:
+      in:
+      - 'arc contrast_audit 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc contrast_audit 输出证据 Arc Spaces 垂直标签
+    signature_check:
+      in:
+      - 'arc signature_check 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc signature_check 输出证据 Arc Spaces 垂直标签
+    fix_loop:
+      in:
+      - 'arc fix_loop 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc fix_loop 输出证据 Arc Spaces 垂直标签
+    deliver:
+      in:
+      - 'arc deliver 输入: styles/arc.yaml 对应字段 Arc Spaces 垂直标签'
+      out:
+      - arc deliver 输出证据 Arc Spaces 垂直标签
+text_restraint:
+  profile: 空间档:Arc靠Spaces色/标签分组/站点图标传意,零说明行
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算桌面约300字/手机约180字)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约58%/手机约55%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 内容卡内表,手机卡堆叠保留Spaces色点
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/arc/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px;侧栏内边距12px,标签行36px,内容内缩8px
+    type_scale: display20px/600/1.3;title16px/600/1.4;body14px/400/1.55;caption12px/600/1.4
+    radius_scale: sm 8px(站点图标);md 10px(标签行);lg 14px(内容卡);pill 999px地址胶囊
+    border_width: 1px solid #ecd9cc;侧栏半透无硬边
+    shadow_levels: 内容卡0 4px 24px rgba(90,50,20,.14);命令栏0 16px 48px rgba(0,0,0,.2)
+    icon_scale: 18px图标;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.3px;线宽/字形比0.075≤0.09;图钉文件夹分屏形状
+    touch_target: 标签行36px命中44px;Spaces色点28px命中44px
+    reading_column: 内容卡自适应;侧栏240px;命令栏560px
+  material_recipe: 'background:linear-gradient(160deg,#ffe3d3,#ffd9e8 55%,#e3ecff)整窗;侧栏background:rgba(255,255,255,.45);backdrop-filter:blur(18px);内容卡background:#ffffff;border-radius:14px'
+  motion_curve: Space切换320ms cubic-bezier(.32,.72,0,1)滑动+渐变交叉;命令栏180ms缩放;reduced-motion:直切
+  neighbour_distinction:
+  - vs macos:Arc整窗渐变+垂直标签侧栏+内容卡悬浮,macOS窗口灰侧栏
+  - vs cursor:Arc浏览器Spaces渐变,Cursor编辑器暗色代码
+  fidelity_checklist:
+  - 无横标签条垂直侧栏240px
+  - Favorites+Pinned+Today分组
+  - 底部Spaces色点行切换渐变
+  - 内容白卡圆角14px悬浮渐变内缩8
+  - 标签行36px选中白胶囊
+  - 命令栏⌘T浮层
+  - 图标18px线宽1.5图钉分屏
+  - 手机底部地址栏胶囊

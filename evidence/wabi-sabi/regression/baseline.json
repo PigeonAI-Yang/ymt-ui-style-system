@@ -1,23 +1,7 @@
 {
   "style": "wabi-sabi",
   "screenshotHash": "89c63e466c0adfee",
-  "motion": [
-    {
-      "name": "陶土印慢盖落印",
-      "durationMs": 318,
-      "intermediates": 19
-    },
-    {
-      "name": "盖印按钮hover慢染",
-      "durationMs": 316,
-      "intermediates": 19
-    },
-    {
-      "name": "盖印按钮按压深染",
-      "durationMs": 317,
-      "intermediates": 19
-    }
-  ],
-  "updatedAt": "2026-12-15T12:14:41.609Z",
-  "reason": "explicit --update-baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

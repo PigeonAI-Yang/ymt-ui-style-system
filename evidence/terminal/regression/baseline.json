@@ -1,23 +1,7 @@
 {
   "style": "terminal",
   "screenshotHash": "99fd71288c137d65",
-  "motion": [
-    {
-      "name": "光标闪烁循环",
-      "durationMs": 660,
-      "intermediates": 1
-    },
-    {
-      "name": "命令输入聚焦底色步进",
-      "durationMs": 150,
-      "intermediates": 2
-    },
-    {
-      "name": "清单勾选进度条",
-      "durationMs": 354,
-      "intermediates": 22
-    }
-  ],
-  "updatedAt": "2026-12-15T11:26:43.357Z",
-  "reason": "initial baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

@@ -1,0 +1,222 @@
+name: midjourney
+label: Midjourney风格
+best_for:
+- AI生图画廊
+- 提示词创作台
+- 图片资产整理
+keywords:
+- Midjourney
+- Imagine提示条
+- 四宫格
+- Explore画廊
+- 近黑画布
+original_reference:
+- 2026-12-19查证Midjourney当前版(2026-11指南+2026-12 V9报道):左菜单Explore/Create/Edit/Organize,顶部Imagine bar占位What will you imagine?,回车或发送箭头出图,一次四张网格
+- Create签名:任务按时间堆叠,四图网格可点大图翻看,Upscale/Vary/Rerun/Use悬停按钮,设置面板宽高比/版本/Stylization/Weirdness/Variety滑杆
+- Explore签名:社区图瀑布/网格,Hot/Random/Top筛选,点图看提示词与参数,心形喜欢,Image/Style/Prompt复用按钮
+- 样本取色两源:画布#000000-#111111,面#090a0c-#1a1a1a,墨#ebecef,弱字#8f94a3,幽灵边rgba(255,255,255,.06),字体DM Sans+JetBrains Mono
+signature_layout: 桌面1180对着样本:左200px近黑导航(Explore/Create/Edit/Organize英文名词+文件夹),顶栏全宽Imagine提示条(What will you imagine?+设置滑杆钮+右箭头发送),主区四宫格任务流与Explore图墙,悬停浮出Upscale/Vary/Rerun;平板768导航收图标栏图墙三列;手机390顶提示条+双列图墙+底栏,四宫格保持2x2
+signature_components:
+- Imagine提示条:全宽置顶,占位What will you imagine?,右端设置钮+发送箭头,回车出四图
+- 四宫格任务卡:一次四张2x2,进度百分比,点开大图左右翻,悬停Upscale/Vary/Rerun/Use
+- Explore图墙:Hot/Random/Top页签+搜索,图卡悬停显提示词摘录与心形
+- 参数面板:宽高比方块组+版本下拉+Stylization/Weirdness/Variety三滑杆可拖
+tokens:
+  background: '#0a0b0d'
+  surface: '#17191f'
+  border: '1px solid #2a2d36'
+  text: '#eceef2'
+  muted: '#a8adb8'
+  accent: '#ffffff'
+  accent_ink: '#0a0b0d'
+  chart_palette:
+  - '#eceef2'
+  - '#7aa2f7'
+  - '#bb9af7'
+  radius: 12px
+  shadow: 0 8px 32px rgba(0,0,0,.45)
+  chrome: 近黑画布+细线顶栏Imagine条,自绘四格标记,不放对方logo
+  background_decoration: 纯近黑#0a0b0d,图片本身供色,chrome无渐变无光晕
+typography:
+  font: DM Sans
+  display_font: DM Sans
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载DM Sans+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 14px
+  rule: 字体真加载;提示词与参数用JetBrains Mono等宽呈现
+material: 暗房材质:近黑#0a0b0d画布+#17191f面+幽灵边#2a2d36,白只给发送钮与选中态,饱和色全部来自生成图,chrome冷灰退后
+design_tokens:
+  desktop: 字号 对着样本量测(2026-11桌面截图描述+设计令牌两源换算1180)。导航14px/500,提示条15px/400,图卡提示词13px/1.5,参数标签12px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≥24px档1.8,≤22px档1.4,图标文字比20:14间距10px;间距4/8/12/16/24;左栏200px,导航行高36px圆角8px,Imagine条高52px圆角12px,四宫格间隙8px图圆角8px,发送钮视觉34px命中44px箭头17px;阅读列1040px hover#1e2027选中#262a33
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机推定量测(无官方手机App样本,网页窄屏推定)。 正文15px/400/行高1.65;大标题22px/600/1.35;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角12px;发送钮视觉34px命中44px箭头17px;底栏高56px;图墙双列间隙6px hover#1e2027
+reference_source: 2026-12-19 查证:2026-11网页版指南(mnogobukof)+2026-11截图版指南(founderz)+2026-12 V9改版报道(pjfp)+设计令牌两源(withfudge/arcanea RESEARCH 2026-03)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://mnogobukof.com/en/blog/midjourney-web-version-guide/ 2026-11更新(Explore/Create/Organise/Edit+Imagine bar+四图)
+  - 来源2:https://founderz.com/blog/what-is-midjourney/ 2026-11截图说明(左菜单Explore/Create/Edit/Organize+顶部提示条)
+  - 来源3:https://pjfp.com/midjourney-v9-thinking-mode-4k-upscaler/ 2026-12-09 V9改版(提示条实时预览+create/organize合并,旧版legacy保留)
+  - 来源4:https://withfudge.com/share/midjourney.com-design 令牌量测(画布#000000面#090a0c墨#ebecef弱#8f94a3,DM Sans+JetBrains Mono,圆角16/12/6/8)
+  - 来源5:https://github.com/frankxai/arcanea-records/blob/HEAD/apps/web/public/design-lab/RESEARCH.md 2026-03(底#111111面#1a1a1a幽灵边)
+  measurement: 桌面结构按2026-11两源截图描述:左栏约200px,Imagine条通栏高约52px,四宫格单图约260px间隙8px;取色画布#000000/#111111两源取#0a0b0d折中,面#17191f,墨#eceef2,弱字#8f94a3收紧#a8adb8保对比;图标线宽分档:导航图标20px线宽约1.6,线宽/字形比例约0.07,≥24px档1.8,≤22px档1.4,≤21px档1.3,比例上限0.09;文字密度:桌面首屏可见字数约120字(导航4词+占位+页签+图卡悬停前几乎无字,1180x800口径),手机首屏可见字数约70字(推定),标签≤12字典型英文名词,说明行数0(无功能解释,提示词是内容),图标:文字比极高(图墙纯图,导航图标+1词),留白占比约88%桌面(近黑空场)/约80%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机端无官方App样本,窄屏双列图墙+底栏为网页响应式推定;V9实时预览与合并视图2026-12刚滚动,案例按2026-11稳定版四区结构;有字态发送钮白底黑箭头与生成中进度环无像素样本推定;弱字#8f94a3收紧#a8adb8保对比推定
+icon_system: Midjourney图标语言:24网格细描边线宽分档(≥24px档1.8,21-23px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给心形喜欢;特征形状=指南针Explore+魔杖Create+裁切Edit+文件夹Organize+滑杆设置+右箭头发送;禁止对方logo与帆船标记
+send_icon_path: M5 12h13M13.5 6.5 19 12l-5.5 5.5
+send_control: 形状圆角方形钮;视觉直径34px;空态深灰底#262a33灰右箭头,有字态白底#ffffff黑右箭头,生成中态深灰底白进度环加方块;右箭头宽翼圆端线宽分档1.7px,箭头/按钮比例17:34;出现时机打字后灰钮翻白(推定)
+components:
+  card: 近黑面细边圆角12px图卡
+  button: 白底黑字胶囊或深灰药丸
+  chart: 冷灰/蓝/紫条
+  checklist: 细线方框白勾选
+  navigation: 桌面左栏200px英文名词
+  mobile_navigation: 手机底栏+顶提示条
+  section_number: 白底黑字圆
+  phase_card: 深灰分档面
+  pill: Hot/Random页签选中深灰
+  code_block: 纯黑底等宽提示词
+motion:
+  signature: 四图逐张模糊到清晰显影+进度百分比跳动,图卡悬停按钮上浮
+  fade_in: 240ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关显影模糊
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要彩虹渐变光晕冒充(原版chrome近黑无色)
+- 不要放对方logo或帆船标记
+- 不要浅色底冒充(暗房是身份)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要上箭头发送冒充(原版Imagine条右箭头)
+acceptance:
+- 遮住名字能认出原版:遮名看近黑画布+顶Imagine条+四宫格+Explore图墙认出Midjourney风格;与Runway区别在四图网格与提示条置顶,与Suno区别在图墙无波形
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,近黑暗房材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:midjourney;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'midjourney intake 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney intake 输出证据 Imagine提示条 四宫格
+    brief:
+      in:
+      - 'midjourney brief 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney brief 输出证据 Imagine提示条 四宫格
+    reference:
+      in:
+      - 'midjourney reference 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney reference 输出证据 Imagine提示条 四宫格
+    layout:
+      in:
+      - 'midjourney layout 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney layout 输出证据 Imagine提示条 四宫格
+    components:
+      in:
+      - 'midjourney components 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney components 输出证据 Imagine提示条 四宫格
+    typography:
+      in:
+      - 'midjourney typography 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney typography 输出证据 Imagine提示条 四宫格
+    material:
+      in:
+      - 'midjourney material 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney material 输出证据 Imagine提示条 四宫格
+    icons:
+      in:
+      - 'midjourney icons 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney icons 输出证据 Imagine提示条 四宫格
+    motion:
+      in:
+      - 'midjourney motion 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney motion 输出证据 Imagine提示条 四宫格
+    render:
+      in:
+      - 'midjourney render 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney render 输出证据 Imagine提示条 四宫格
+    contrast_audit:
+      in:
+      - 'midjourney contrast_audit 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney contrast_audit 输出证据 Imagine提示条 四宫格
+    signature_check:
+      in:
+      - 'midjourney signature_check 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney signature_check 输出证据 Imagine提示条 四宫格
+    fix_loop:
+      in:
+      - 'midjourney fix_loop 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney fix_loop 输出证据 Imagine提示条 四宫格
+    deliver:
+      in:
+      - 'midjourney deliver 输入: styles/midjourney.yaml 对应字段 Imagine提示条 四宫格'
+      out:
+      - midjourney deliver 输出证据 Imagine提示条 四宫格
+text_restraint:
+  profile: 极克制档:Midjourney靠图墙与四宫格传意,chrome只有英文名词与占位句,提示词是内容不是说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约120字/手机约70字推定,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:设置/喜欢/下载纯图标,导航图标+≤10字英文名词,图卡默认无字悬停才显提示词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算桌面约88%/手机约80%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 近黑细线表,手机卡片保持圆角12px与白标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-11桌面截图描述两源+令牌量测);evidence/midjourney/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);四宫格间隙8px,图墙间隙10px,段距24px
+    type_scale: display提示条15px/400/1.5;title 20px/600/1.35;body 14px/400/1.6;caption 12px/500/1.45;图卡提示词13px/400/1.5等宽
+    radius_scale: sm 8px(导航行/图);md 12px(Imagine条/卡);lg 16px(弹层);pill 999px 页签高32px
+    border_width: '1px solid #2a2d36(tokens);幽灵边rgba(255,255,255,.06)图卡'
+    shadow_levels: 0 8px 32px rgba(0,0,0,.45)(tokens)弹层;图卡无影靠幽灵边
+    icon_scale: 20px图标;≥24px线宽1.8px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;右箭头发送17px线宽1.7
+    touch_target: 发送钮视觉34px命中44px;导航行高36px,图卡悬停钮高32px命中44px
+    reading_column: 主区1040px图墙;左栏200px;手机双列图墙间隙6px
+  material_recipe: '暗房面:background:#0a0b0d画布/#17191f面;border:1px solid #2a2d36;color:#eceef2;白#ffffff只给发送与选中;无渐变无光晕,饱和色来自图片'
+  motion_curve: 四图显影blur12px到0 480ms cubic-bezier(.22,.61,.36,1)间隔90ms;悬停钮上浮2px 180ms;reduced-motion:图直显无模糊
+  neighbour_distinction:
+  - vs grok:Midjourney近黑图墙+四宫格+Imagine条,Grok黑白对话波形建议行
+  - vs cursor:Midjourney图片资产墙,Cursor代码编辑器文件树
+  - vs perplexity:Midjourney暗房图墙,Perplexity骨白来源卡引用
+  fidelity_checklist:
+  - Imagine条通栏置顶占位What will you imagine?高52px圆角12px
+  - 四宫格2x2间隙8px进度百分比逐张显影
+  - 左200px导航Explore/Create/Edit/Organize英文名词
+  - Explore图墙Hot/Random/Top页签悬停显提示词
+  - 参数滑杆Stylization/Weirdness/Variety可拖
+  - 近黑#0a0b0d画布白发送钮无彩色chrome
+  - 图标20px线宽1.6/1.4指南针魔杖文件夹
+  - 手机双列图墙输入52px发送34px

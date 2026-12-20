@@ -1,0 +1,222 @@
+name: trello
+label: Trello风格
+best_for:
+- 看板
+- 任务流转
+- 项目阶段管理
+- 卡片清单
+keywords:
+- Trello
+- 看板
+- 列表卡片
+- 彩色标签条
+- 拖拽
+original_reference:
+- 2026-12-19查证Trello当前版:看板背景定调(经典蓝#0079bf/渐变/照片整屏底),浅灰列表#f1f2f4浮于底上,白卡堆叠,无底栏
+- 行动蓝#0c66e4(Atlassian时代)做主钮/链接/激活,经典蓝#0079bf只做默认看板底;墨#172b4d在白卡上保证任意底可读
+- 卡片:标题+顶部彩色标签条(固定色板绿黄橙红紫蓝)+底徽章(截止日/清单x/y/附件/评论)+圆成员头像;拖拽浮起缩放加影占位
+- 系统字体紧凑层级11-24px权重400/600/700;列表宽约272px圆角12px,卡圆角8px微影
+signature_layout: 桌面1180:整屏看板蓝#0079bf底,顶栏半透明深条(看板名白字+成员头像+Share),主区列表横排每列272px浅灰#f1f2f4圆角12px(列头标题+计数+菜单,白卡堆叠间距8px,列底加卡行),横向滚动;平板768两列半;手机390单列表全宽,左右滑切列,顶栏看板名
+signature_components:
+- 卡片拖拽:浮起缩放1.03加影,目标列占位空隙,放下回弹
+- 标签条点开展开成带字标签
+- 加卡行展开输入+蓝色Add钮真加卡
+- 列头菜单/计数,卡底徽章行
+tokens:
+  background: '#0079bf'
+  surface: '#f1f2f4'
+  border: '1px solid #dfe1e6'
+  text: '#172b4d'
+  muted: '#44546f'
+  accent: '#0c66e4'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0c66e4'
+  - '#216e4e'
+  - '#e2b203'
+  radius: 12px
+  shadow: 0 1px 2px rgba(23,43,77,.16)
+  chrome: 顶栏看板名+成员头像行,无侧栏,列表横向排布(自绘几何标记,不放对方logo)
+  background_decoration: 蓝底浮卡材质:看板蓝#0079bf整屏底,列表#f1f2f4圆角12px,白卡圆角8px微影0 1px 2px,标签条固定色板,蓝#0c66e4只给行动,墨#172b4d只在浅面
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter(系统字替代)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 14px
+  rule: 原版系统字体,Inter真加载替代;卡标题14px紧凑
+material: 蓝底浮卡材质:看板蓝#0079bf整屏底,列表#f1f2f4圆角12px,白卡圆角8px微影0 1px 2px,标签条固定色板,蓝#0c66e4只给行动,墨#172b4d只在浅面
+design_tokens:
+  desktop: 字号 看板名18px/700/1.3白字,列头14px/600/1.4,卡题14px/400/1.45,徽章12px/500;图标16px线宽分档24网格1.5圆端(有效1.0px,线宽/字形比0.07≤0.09),≤22px档1.35,图标文字比16:12间距4px;间距4/8/12/16;列表宽272px圆角12px内边距8px,卡圆角8px内边距8px12px间距8px,标签条高8px宽40px圆角4px;按钮高32px圆角4px蓝#0c66e4;hover卡微影加深,列hover不变;看板横滚
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题20px/700/1.35;边距16px;图标20px线宽分档1.35(有效1.13px比0.065≤0.09),图标文字比20:13间距6px;单列表宽calc(100vw-24px)圆角12px;加卡钮高48px圆角8px命中48px加号20px;顶栏高52px;hover/按下卡影加深
+reference_source: 2026-12-19 查证:来源1:aiwebstyle.com/styles/trello.html 2026-11更新2026-12-17抓取(看板蓝#0079bf/列表#f1f2f4;来源2:designbycurio.com/learn/trello-kanban-2011 2026-11更新(蓝画布
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:aiwebstyle.com/styles/trello.html 2026-11更新2026-12-17抓取(看板蓝#0079bf/列表#f1f2f4/行动蓝#0c66e4/墨#172b4d/标签色板/拖拽浮起)
+  - 来源2:designbycurio.com/learn/trello-kanban-2011 2026-11更新(蓝画布灰列表白卡三角色/标签条/徽章/头像)
+  - 来源3:clickup.com/learn/topic/project-management/tools/trello 2026评测(卡片元素/标签色码/多视图互证)
+  - 来源4:uiskillbook.com/design-md/trello 2026-10更新(蓝#0c66e4/墨#172b4d/弱字#44546f/边#dfe1e6 token互证)
+  measurement: 取色两源互证,像素档推定:列表272px/卡间距8px推定;取色看板蓝#0079bf列表#f1f2f4行动蓝#0c66e4墨#172b4d弱字#44546f(来源1/4);图标线宽分档:16px档24网格1.5有效1.0比0.07,≤22px档1.35,≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约340字推定(多列卡题,1180x800口径),手机首屏约160字推定,标签≤6字或纯色条,说明行数0,图标:文字比中(徽章图标+数字),留白占比约46%桌面/约44%手机推定(蓝底占面)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:列表宽/卡间距像素档;手机单列横滑布局推定;加卡三态(空加卡行/输入蓝钮/添加中)推定;标签色板具体色值按语义推定
+icon_system: 线宽分档圆端点描边特征形状; Trello图标语言:24网格描边线宽分档(≥24px档1.5,≤22px档1.35,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆端,灰蓝描边;特征形状=日历截止+清单勾选+回形针+评论气泡+加号加卡+三点菜单;禁止对方logo与彩色图标(彩色只在标签条)
+send_icon_path: M12 6v12M6 12h12
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角4px矩形Add钮;视觉高32px桌面/48px手机加卡行命中48px;空态半透明深底白字加卡行,有字态蓝#0c66e4白字Add钮,生成中态蓝钮内白环旋转推定;加号20px线宽分档1.8,图标/按钮比例20:48;出现时机点加卡行展开输入后蓝钮出现
+components:
+  card: 白卡圆角8px微影
+  button: 蓝钮白字圆角4px
+  chart: 蓝/绿/黄条
+  checklist: 方框蓝勾选带进度
+  navigation: 顶栏看板名+头像行
+  mobile_navigation: 手机单列表滑切列无底栏
+  section_number: 蓝底白字圆
+  phase_card: 浅灰列表面
+  pill: 徽章药丸
+  code_block: 深蓝底白字等宽
+motion:
+  signature: 拖卡浮起缩放加影+占位空隙,放下回弹
+  fade_in: 180ms
+  hover_lift: 3px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;拖拽浮起150ms,放下回弹220ms,标签展开200ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要白底看板(看板底必须定调,经典蓝)
+- 不要卡片彩色底(白卡+标签条)
+- 不要蓝字压蓝底(墨只在浅面,底上白字)
+- 不要放对方logo或冒充官网
+- 不要同一骨架换色冒充本风格
+acceptance:
+- 遮住名字能认出原版:遮名看蓝整屏底+浅灰列表+白卡+彩色标签条+徽章头像认出Trello风格;与飞书区别在看板底定调与拖卡,与Notion区别在列表卡片流转而非文档
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:trello;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'trello intake 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello intake 输出证据 Trello 看板 列表卡片
+    brief:
+      in:
+      - 'trello brief 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello brief 输出证据 Trello 看板 列表卡片
+    reference:
+      in:
+      - 'trello reference 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello reference 输出证据 Trello 看板 列表卡片
+    layout:
+      in:
+      - 'trello layout 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello layout 输出证据 Trello 看板 列表卡片
+    components:
+      in:
+      - 'trello components 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello components 输出证据 Trello 看板 列表卡片
+    typography:
+      in:
+      - 'trello typography 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello typography 输出证据 Trello 看板 列表卡片
+    material:
+      in:
+      - 'trello material 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello material 输出证据 Trello 看板 列表卡片
+    icons:
+      in:
+      - 'trello icons 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello icons 输出证据 Trello 看板 列表卡片
+    motion:
+      in:
+      - 'trello motion 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello motion 输出证据 Trello 看板 列表卡片
+    render:
+      in:
+      - 'trello render 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello render 输出证据 Trello 看板 列表卡片
+    contrast_audit:
+      in:
+      - 'trello contrast_audit 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello contrast_audit 输出证据 Trello 看板 列表卡片
+    signature_check:
+      in:
+      - 'trello signature_check 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello signature_check 输出证据 Trello 看板 列表卡片
+    fix_loop:
+      in:
+      - 'trello fix_loop 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello fix_loop 输出证据 Trello 看板 列表卡片
+    deliver:
+      in:
+      - 'trello deliver 输入: styles/trello.yaml 对应字段 Trello 看板 列表卡片 #0c66e4'
+      out:
+      - trello deliver 输出证据 Trello 看板 列表卡片
+text_restraint:
+  profile: 中密档:Trello卡题是内容,chrome列头名词+徽章数字不解释
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 卡片描述≤20字/2行; 标签/按钮≤12字;卡题≤40字/3行;列头只用名词+计数
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:徽章图标+数字,标签纯色条,头像代替人名
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约46%/手机约44%,蓝底不算文字)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 蓝底浅灰表,手机卡片保持圆角8px与标签条,顶栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/trello/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/12px/16px;列表272px,卡间距8px,列表内边距8px
+    type_scale: display看板名18px/700/1.3;title列头14px/600/1.4;body卡题14px/400/1.45;caption徽章12px/500/1.4
+    radius_scale: sm 4px(按钮/标签条);md 8px(卡);lg 12px(列表);pill 999px头像/徽章
+    border_width: '1px solid #dfe1e6;卡无边靠微影'
+    shadow_levels: 卡0 1px 2px rgba(23,43,77,.16);拖拽0 12px 24px rgba(23,43,77,.28)
+    icon_scale: 16px图标;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.3px;线宽/字形比0.07≤0.09;加号20px线宽1.8
+    touch_target: 卡命中≥44px高;加卡行命中48px;列头菜单命中36px
+    reading_column: 列表272px横滚;手机单列全宽
+  material_recipe: 'background:#0079bf看板底/#f1f2f4列表/#ffffff卡;border-radius:12px列表8px卡;box-shadow:0 1px 2px rgba(23,43,77,.16)'
+  motion_curve: 拖卡浮起150ms cubic-bezier(.2,.9,.3,1.2)缩放1.03;放下回弹220ms;reduced-motion:不缩放直放
+  neighbour_distinction:
+  - vs feishu:Trello蓝底列表白卡拖拽看板,飞书蓝白文档侧栏
+  - vs notion:Trello阶段列表卡片,Notion文档块页面
+  fidelity_checklist:
+  - 整屏看板蓝#0079bf底,顶栏白字看板名
+  - 列表272px浅灰#f1f2f4圆角12px横排横滚
+  - 白卡圆角8px微影堆叠间距8px
+  - 卡顶彩色标签条高8px固定色板
+  - 卡底徽章截止/清单/附件+圆头像
+  - 拖卡浮起缩放加影占位空隙
+  - 手机单列表全宽滑切列
+  - 图标16px描边线宽1.5/1.35分档

@@ -1,0 +1,218 @@
+name: netflix
+label: Netflix风格
+best_for:
+- 影音首页
+- 内容货架
+- 排行榜
+keywords:
+- Netflix
+- 海报行
+- Billboard
+- Top10
+- 红黑
+original_reference:
+- 2026-12-19查证Netflix风格当前界面(见reference_evidence.sources):桌面1180:全黑#141414影院,顶部透明导航(红字标位以自绘红块代+栏目+搜索/头像),Billboard全幅主视觉(渐变压暗+片名大字+简介+白播放钮/灰更多信息),下方1
+- 签名组件:继续观看、Top 10 本周、因为你看过、新上架;导航:Home/TV Shows/Movies/New & Popular/My List
+- 样本取色:bg#141414,surface#1f1f1f,ink#ffffff,muted#b3b3b3,accent#e50914,line#333333
+signature_layout: 桌面1180:全黑#141414影院,顶部透明导航(红字标位以自绘红块代+栏目+搜索/头像),Billboard全幅主视觉(渐变压暗+片名大字+简介+白播放钮/灰更多信息),下方16:9卡片横排行(行题+横滑),Top10描边大数字;平板768行卡收窄;手机390全幅Hero+2:3竖海报行+底栏
+signature_components:
+- Billboard主视觉:全幅图+左下渐变+片名大字+白播放/灰信息双钮
+- 横排行:行题20px+16:9卡横滑,hover放大1.05展开详情
+- Top10描边大数字压海报左下+红TOP10徽章
+- 继续观看红进度条贴卡底,红#e50914只给播放/徽章/进度
+tokens:
+  background: '#141414'
+  surface: '#1f1f1f'
+  border: '1px solid #333333'
+  text: '#ffffff'
+  muted: '#b3b3b3'
+  accent: '#e50914'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#e50914'
+  - '#b3b3b3'
+  - '#ffffff'
+  radius: 8px
+  shadow: hover卡0 12px 32px rgba(0,0,0,.6)
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: #141414炭黑画布+海报图为界面+黑渐变压字,单红#e50914,无边框卡无阴影,图密度压倒文字
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter真加载(近Netflix Sans,专有字体替代注明),中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 48px
+  body_size: 16px
+  rule: 字体真加载,专有字体替代须注明
+material: 暗色影院材质:#141414炭黑画布+海报图为界面+黑渐变压字,单红#e50914,无边框卡无阴影,图密度压倒文字
+design_tokens:
+  desktop: 字号 对着量测源:Billboard片名48px/800/1.1,行题20px/500/1.3,正文16px/400/1.5,卡元信息13px;图标24px线宽分档1.8(有效1.5px比0.075≤0.09),≤22px档1.6,图标文字比24:14间距8px;间距4/8/16/24/48;边距60px,行卡16:9宽300px圆角8px卡距8px,播放钮高40px圆角4px,Top10数字100px/700描边4px;阅读列无(全幅) hover卡放大1.05
+  mobile: 字号 手机样本:Hero片名32px/800/1.15,正文15px/400/1.5,行题17px/600,边距16px;图标22px线宽1.6(比0.08≤0.09),图标文字比22:11间距4px;竖海报2:3宽112px圆角4px,底栏56px,播放钮高44px 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19查证:brands.nickharty.com/netflix 2026-12抓取(#141414应用底,#e50914单红,等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:brands.nickharty.com/netflix 2026-12抓取(#141414应用底,#e50914单红,Billboard+横排行,渐变压字)
+  - 来源2:styles.vizney.com/netflix 2026-11-03浏览器量测(黑底,行题24px/500,红钮4px圆角,Top10海报180x252数字100px描边4px)
+  - 来源3:aiwebstyle.com/styles/netflix.html 2026-12抓取iOS面(2:3竖海报4pt圆角,底栏Home/New & Hot/My Netflix)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着量测源:Billboard片名48px/800/1.1,行题20px/500/1.3,正文16px/400/1.5,卡元信息13px;图标24px线宽分档1.8(有效1.5px比0.075≤0.09),≤22px档1.6,图标文字;文字密度:桌面首屏约120字(图密度高文字极低),手机约70字,标签≤20字片名,说明行≤2(Billboard简介),图标:文字比高(纯图标工具行),留白约35%桌面(图占满)/30%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:登录态Billboard像素用公开量测+结构描述推定(边距60px/卡宽300px);生成中态无样本推定;海报图以自绘色块/渐变代,不用真剧照
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Netflix图标语言:24px细描边线宽分档(≥24px档1.8,≤22px档1.6,≤21px档1.4),圆端,形状=播放三角/加号片单/竖大拇指/搜索放大镜/铃铛;播放三角为填充形;禁止对方logo字标冒充
+send_icon_path: M8 5v14l11-7z
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角矩形播放钮;视觉高40px;空态白底黑播放三角,有字态(选中片)红#e50914底白三角,生成中态灰底旋转圈(推定);三角17px填充;出现时机Billboard与详情页第一动作
+components:
+  card: Billboard主视觉:全幅图+左下渐变+片名大字+白播放/灰信息双钮
+  button: accent#e50914底#ffffff字圆角8px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: Home/TV Shows/Movies/New & Popular
+  mobile_navigation: 手机390全幅海报Hero+2:3竖版海报横滑行+底栏(Home/New & Hot/My Netflix)
+  section_number: accent底accentInk字
+  phase_card: surface#1f1f1f面
+  pill: 选中soft#2d2d2d底
+  code_block: surface面ink字
+motion:
+  signature: 行卡hover放大1.05展开+邻卡让位,Billboard预告淡入,行横滑分页
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要浅色模式冒充(产品无浅色)
+- 不要多色强调冒充(红只给播放/徽章/进度)
+- 不要真剧照与对方字标
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看炭黑+Billboard+横排行+Top10描边数字+单红认出Netflix风格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:netflix;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'netflix intake 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix intake 输出证据 Netflix 海报行 Billboard
+    brief:
+      in:
+      - 'netflix brief 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix brief 输出证据 Netflix 海报行 Billboard
+    reference:
+      in:
+      - 'netflix reference 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix reference 输出证据 Netflix 海报行 Billboard
+    layout:
+      in:
+      - 'netflix layout 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix layout 输出证据 Netflix 海报行 Billboard
+    components:
+      in:
+      - 'netflix components 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix components 输出证据 Netflix 海报行 Billboard
+    typography:
+      in:
+      - 'netflix typography 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix typography 输出证据 Netflix 海报行 Billboard
+    material:
+      in:
+      - 'netflix material 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix material 输出证据 Netflix 海报行 Billboard
+    icons:
+      in:
+      - 'netflix icons 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix icons 输出证据 Netflix 海报行 Billboard
+    motion:
+      in:
+      - 'netflix motion 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix motion 输出证据 Netflix 海报行 Billboard
+    render:
+      in:
+      - 'netflix render 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix render 输出证据 Netflix 海报行 Billboard
+    contrast_audit:
+      in:
+      - 'netflix contrast_audit 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix contrast_audit 输出证据 Netflix 海报行 Billboard
+    signature_check:
+      in:
+      - 'netflix signature_check 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix signature_check 输出证据 Netflix 海报行 Billboard
+    fix_loop:
+      in:
+      - 'netflix fix_loop 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix fix_loop 输出证据 Netflix 海报行 Billboard
+    deliver:
+      in:
+      - 'netflix deliver 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard'
+      out:
+      - netflix deliver 输出证据 Netflix 海报行 Billboard
+text_restraint:
+  profile: 图主导档:Netflix靠海报/Billboard/行题传意,文字只剩片名与一行简介
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算桌面约120字/手机约70字)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(图占满,样本估算桌面约35%/手机约30%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 暗色行表,手机转海报卡堆叠,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/netflix/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/16px/24px/48px;边距60px,行距40px,卡距8px
+    type_scale: display片名48px/800/1.1;title行题20px/500/1.3;body16px/400/1.5;caption13px/400/1.4
+    radius_scale: sm 4px(按钮/竖海报);md 8px(行卡);lg 16px(详情弹窗);pill 999px年龄徽章
+    border_width: 1px solid #333333分隔;行卡无边框靠图面
+    shadow_levels: hover卡0 12px 32px rgba(0,0,0,.6);常态无影
+    icon_scale: 24px图标;≥24px线宽1.8px,≤22px线宽1.6px,≤21px线宽1.4px;线宽/字形比0.075≤0.09;播放三角填充17px
+    touch_target: 播放钮高40px命中44px;行卡命中≥160px宽
+    reading_column: 全幅无阅读列;Billboard简介列520px;边距60px
+  material_recipe: 'background:#141414画布;Billboard background:linear-gradient(77deg,rgba(0,0,0,.8),transparent 60%);color:#ffffff;红background:#e50914只给播放徽章进度;border:none行卡'
+  motion_curve: 行卡hover放大1.05 300ms cubic-bezier(.5,0,.1,1)延迟400ms展开;行横滑600ms;reduced-motion:不放大直显详情
+  neighbour_distinction:
+  - vs cyberpunk:Netflix炭黑单红海报行,赛博朋克霓虹多色故障
+  - vs xiaohongshu:Netflix暗色横排行16:9卡,小红书浅色双列瀑布流
+  fidelity_checklist:
+  - '#141414炭黑画布单红#e50914填充'
+  - Billboard全幅渐变压字片名48px/800
+  - 白播放钮+灰更多信息双钮高40px
+  - 横排行题20px+16:9卡横滑hover放大
+  - Top10描边大数字100px压海报
+  - 继续观看红进度条贴卡底
+  - 图标24px线宽1.8播放三角填充
+  - 手机2:3竖海报行+底栏

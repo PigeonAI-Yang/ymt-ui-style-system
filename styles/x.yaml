@@ -1,0 +1,220 @@
+name: x
+label: X风格
+best_for:
+- 实时时间线
+- 热点趋势栏
+- 短帖与回复串
+keywords:
+- X
+- 时间线
+- For You
+- 纯黑
+- 转赞评
+original_reference:
+- 2026-12-19查证X当前版(2026-11拆解三源):纯黑#000000画布,发丝线#2f3336,字#e7e9ea弱#71767b,蓝#1d9bf0链接页签下划线,主钮白药丸黑字,转绿#00ba7c赞粉#f91880
+- 桌面签名:三栏左导航275px图标+20px名词+白Post药丸,中600px时间线双边线,右350px搜索灰药丸+趋势卡+关注推荐
+- 帖子签名:40px圆头像+昵称700/@handle/时间灰,正文15px/1.33,媒体圆角16px,底回复/转发/喜欢/浏览/分享五图标计数灰,悬停染角色色
+- 手机:顶头像+For You/Following页签蓝下划线,底栏五图标,右下蓝/白发帖浮钮
+signature_layout: 桌面1180对着样本:左240px导航(图标+名词+白Post药丸),中600px时间线(For You/Following页签+发帖框+帖子行发丝线分隔),右300px搜索+趋势卡;平板768左栏收图标右栏隐藏;手机390顶页签+单列时间线+五底栏+发帖浮钮
+signature_components:
+- 时间线帖行:头像+昵称handle时间+正文+五互动计数,悬停染角色色
+- For You/Following页签:选中粗字蓝下划线可切换流
+- 发帖框:头像+有什么新鲜事+图标行+白Post药丸,字数环
+- 趋势卡:灰面圆角16px排名话题帖数行
+tokens:
+  background: '#000000'
+  surface: '#16181c'
+  border: '1px solid #2f3336'
+  text: '#e7e9ea'
+  muted: '#9aa3a8'
+  accent: '#1d9bf0'
+  accent_ink: '#04121f'
+  chart_palette:
+  - '#1d9bf0'
+  - '#00ba7c'
+  - '#f91880'
+  radius: 16px
+  shadow: 0 8px 32px rgba(0,0,0,.6)
+  chrome: 纯黑+发丝线+白药丸,自绘斜线标记,不放对方X logo
+  background_decoration: 纯黑#000000,蓝#1d9bf0只给链接页签,绿粉只给转赞状态
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: 字体真加载;原版Chirp无公开加载以Inter替代并注明,昵称700导航20px
+material: 电报纸材质:纯黑#000000+#16181c灰面卡+发丝线#2f3336,无卡片阴影,白药丸主钮,角色色只在互动悬停
+design_tokens:
+  desktop: 字号 对着样本量测(2026-11拆解三源令牌换算1180)。正文15px/400/1.33,昵称15px/700,导航20px,元信息13px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≥24px档1.9,≤22px档1.4,图标文字比20:13间距4px;间距4/8/12/16;左栏240px行高50px圆角999px,中栏600px帖内距12px16px头像40px,Post钮高48px圆角999,发送钮视觉34px命中44px箭头17px;阅读列600px hover#080808选中蓝下划线
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机样本量测(拆解令牌换算390)。 正文15px/400/行高1.65;大标题20px/700/1.35;边距16px;图标22px线宽分档1.5(有效1.38px比0.075≤0.09),图标文字比22:13间距4px;输入框高56px圆角24px;发送钮视觉34px命中44px箭头17px;底栏高54px;帖内距12px hover#080808
+reference_source: 2026-12-19 查证:2026-11 X拆解三源(uigrammer/brands/aiwebstyle)令牌互证
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://uigrammer.com/teardowns/x/ 三栏拆解(左275中600右350,纯黑蓝#1d9bf0,头像40元12-13px)
+  - 来源2:https://brands.nickharty.com/x 2026-11令牌(黑#000000面#16181c线#2f3336字#e7e9ea弱#71767b,白药丸,转绿赞粉)
+  - 来源3:https://www.aiwebstyle.com/styles/x-twitter.html 2026-11(手机帖行五互动角色色,正文15pt/20行高,Chirp)
+  measurement: 令牌三源一致:黑#000000面#16181c搜索#202327线#2f3336字#e7e9ea弱#71767b收紧#9aa3a8保对比蓝#1d9bf0转#00ba7c赞#f91880,正文15px/1.33头像40px帖内距12px,导航20px;图标线宽分档:互动图标20px线宽约1.6,线宽/字形比例约0.07,≥24px档1.9,≤22px档1.4,≤21px档1.3,比例上限0.09;文字密度:桌面首屏可见字数约360字(导航+3帖正文+趋势,1180x800口径),手机首屏可见字数约220字(3-5帖),标签≤12英文名词,说明行数0,图标:文字比中(五互动图标+计数),留白占比约58%桌面/约50%手机(高密时间线)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:弱字#71767b在灰面对比临界收紧#9aa3a8推定;DM发送蓝圆箭头三态推定;Chirp以Inter替代推定;浅色模式白底仅作切换推定
+icon_system: X图标语言:24网格描边线宽分档(≥24px档1.9,21-23px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主激活填充角色色;特征形状=房子+放大镜+铃铛+信封+回复气泡+转发双箭头+心+浏览柱;禁止对方X logo复刻
+send_icon_path: M4.8 12h13.4M13.2 5.6 19.6 12l-6.4 6.4
+send_control: 形状圆形;视觉直径34px;空态深灰圆#202327灰右箭头,有字态蓝圆#1d9bf0深字右箭头,生成中态蓝圆白方块(推定);右箭头圆端线宽分档1.7px,箭头/按钮比例17:34;出现时机DM打字后灰圆变蓝(推定)
+components:
+  card: 灰面圆角16px趋势卡
+  button: 白药丸黑字Post
+  chart: 蓝/绿/粉条
+  checklist: 细线圆框蓝勾选
+  navigation: 桌面左栏240px图标名词
+  mobile_navigation: 手机五底栏+发帖浮钮
+  section_number: 白底黑字圆
+  phase_card: 灰面分档
+  pill: 搜索灰药丸#202327
+  code_block: 灰面等宽字
+motion:
+  signature: 互动图标悬停染角色色+计数滚动,新帖顶部滑入,页签下划线滑动
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,计数直显
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要深灰底冒充(纯黑#000000是身份)
+- 不要放对方X logo
+- 不要卡片阴影冒充(发丝线行是身份)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要蓝Post钮冒充(主钮白药丸黑字)
+acceptance:
+- 遮住名字能认出原版:遮名看纯黑三栏+600时间线+五互动计数+白Post药丸认出X风格;与微博区别在纯黑英文导航,与Grok区别在时间线帖行
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,纯黑发丝线材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:x;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'x intake 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x intake 输出证据 时间线 For You
+    brief:
+      in:
+      - 'x brief 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x brief 输出证据 时间线 For You
+    reference:
+      in:
+      - 'x reference 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x reference 输出证据 时间线 For You
+    layout:
+      in:
+      - 'x layout 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x layout 输出证据 时间线 For You
+    components:
+      in:
+      - 'x components 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x components 输出证据 时间线 For You
+    typography:
+      in:
+      - 'x typography 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x typography 输出证据 时间线 For You
+    material:
+      in:
+      - 'x material 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x material 输出证据 时间线 For You
+    icons:
+      in:
+      - 'x icons 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x icons 输出证据 时间线 For You
+    motion:
+      in:
+      - 'x motion 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x motion 输出证据 时间线 For You
+    render:
+      in:
+      - 'x render 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x render 输出证据 时间线 For You
+    contrast_audit:
+      in:
+      - 'x contrast_audit 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x contrast_audit 输出证据 时间线 For You
+    signature_check:
+      in:
+      - 'x signature_check 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x signature_check 输出证据 时间线 For You
+    fix_loop:
+      in:
+      - 'x fix_loop 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x fix_loop 输出证据 时间线 For You
+    deliver:
+      in:
+      - 'x deliver 输入: styles/x.yaml 对应字段 时间线 For You'
+      out:
+      - x deliver 输出证据 时间线 For You
+text_restraint:
+  profile: 高密内容档:X帖子正文就是产品,chrome只有导航名词与计数,无说明文字
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约360字/手机约220字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤80字/4行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:五互动图标+计数,导航图标+英文名词,趋势只留话题与帖数
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;高密线样本约58%桌面,案例壳内下限取70%防堆字)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 纯黑发丝线表,手机卡片保持圆角16px与蓝标签,五底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-11拆解三源令牌);evidence/x/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px(design_tokens);帖内距12px16px,互动行均分,导航行距4px
+    type_scale: display导航20px/400/1.35;title 17px/700/1.4;body 15px/400/1.6;caption 13px/400/1.45;昵称15px/700/1.33
+    radius_scale: sm 8px(小卡);md 16px(媒体/趋势卡tokens);lg 24px(弹层);pill 999px Post高48px
+    border_width: '1px solid #2f3336(tokens);帖分隔发丝线同色'
+    shadow_levels: 0 8px 32px rgba(0,0,0,.6)(tokens)弹层;时间线无影
+    icon_scale: 20px图标;≥24px线宽1.9px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;右箭头发送17px线宽1.7
+    touch_target: 发送钮视觉34px命中44px;导航行高50px,互动命中36px,底栏高54px
+    reading_column: 中栏600px;左栏240px;右栏300px趋势;手机单列边距16px
+  material_recipe: '电报面:background:#000000画布/#16181c灰面;border:1px solid #2f3336;color:#e7e9ea;蓝#1d9bf0链接页签,白药丸黑字Post,转绿#00ba7c赞粉#f91880'
+  motion_curve: 页签下划线滑动220ms cubic-bezier(.22,.61,.36,1);互动染色160ms计数滚动360ms;新帖滑入260ms;reduced-motion:下划线直切计数直显
+  neighbour_distinction:
+  - vs grok:X时间线帖行五互动,Grok对话建议波形
+  - vs linear-dark:X纯黑社交线,Linear深灰工单
+  - vs terminal:X帖行计数,Terminal等宽命令流
+  fidelity_checklist:
+  - 三栏左240中600右300趋势
+  - For You Following页签蓝下划线
+  - 帖行头像40昵称700正文15px五互动
+  - 发帖框白Post药丸字数环
+  - 纯黑#000000发丝线#2f3336无影
+  - 蓝#1d9bf0转绿赞粉角色色
+  - 图标20px线宽1.6/1.4房子铃铛信封
+  - 手机单列边距16px底栏54px浮钮

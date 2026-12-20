@@ -1,0 +1,18 @@
+{
+  "style": "spotify",
+  "screenshotHash": "6c681ee6fa112956",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 98,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 61,
+      "intermediates": 3
+    }
+  ],
+  "updatedAt": "2026-12-19T10:51:30.868Z",
+  "reason": "initial baseline"
+}

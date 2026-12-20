@@ -1,0 +1,221 @@
+name: douyin
+label: 抖音风格
+best_for:
+- 全屏短视频流
+- 直播与评论面板
+- 创作者数据页
+keywords:
+- 抖音
+- 全屏视频
+- 右侧互动栏
+- 红心
+- 青红错位
+original_reference:
+- 2026-12-19查证抖音当前版(41.4.0实机适配记录2026-12-03+令牌量测2026-09-22):深色优先画布#161823,面#252632,主红#fe2c55,青#25f4ee只作错位点缀,文字白75%透明档
+- 播放签名:9:16全屏单视频上下滑一条,顶关注/推荐页签+搜索,右栏头像加号关注/红心点赞数/评论气泡数/收藏星/分享箭头纵排,左下作者+文案+音乐名滚动,底进度细线
+- 底栏签名:首页/商城/中央加号发布/消息/我,加号青红错位底,评论面板上滑半屏白/深面+输入框
+- 令牌:圆角12px最常用,文字白alpha分档,红hover#d21b46
+signature_layout: 桌面1180对着样本:左200px深色导航(推荐/关注/直播/搜索),中竖屏视频舞台9:16居中(右互动栏+左下文案+顶页签),右评论面板360px;平板768导航收图标栏舞台居中;手机390全屏视频+顶页签+右互动栏+左下文案+五底栏中央加号
+signature_components:
+- 全屏视频舞台:9:16画面+顶关注/推荐页签+搜索,上下滑换一条
+- 右互动栏:头像关注加号/红心数/评论数/收藏/分享纵排,点心变红计数加一
+- 左下信息:作者名+文案两行+音乐名滚动+话题蓝字
+- 评论面板:上滑半屏列表+底输入框发送,底栏中央青红加号
+tokens:
+  background: '#161823'
+  surface: '#252632'
+  border: '1px solid #343644'
+  text: '#ffffff'
+  muted: '#c2c4d0'
+  accent: '#d81e42'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#fe2c55'
+  - '#25f4ee'
+  - '#facc15'
+  radius: 12px
+  shadow: 0 12px 40px rgba(0,0,0,.55)
+  chrome: 深蓝黑画布+白字浮层,自绘音符标记,不放对方logo
+  background_decoration: 画布#161823视频供色,红#fe2c55收紧#d81e42保白字,青#25f4ee只作加号错位与状态
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: 字体真加载;原版系统苹方以Inter+Noto Sans SC替代,计数用等宽数字
+material: 夜场材质:深蓝黑#161823+#252632面+细边#343644,白字浮在视频上带阴影,红心与加号青红错位是签名
+design_tokens:
+  desktop: 字号 对着样本量测(令牌量测2026-09-22+41.4实机记录换算1180)。页签17px/600,作者16px/600,文案15px/1.5,计数13px;图标28px线宽分档:24网格线宽1.9圆端(有效1.58px,线宽/字形比0.085≤0.09),≥24px档2.0,≤22px档1.5,图标文字比28:13间距4px;间距4/8/12/16/20;左栏200px行高44px圆角12px,舞台宽420px圆角16px,右栏图标48px命中,评论面板360px,发送钮视觉34px命中44px箭头17px;阅读列1080px hover#2e2f3b选中红字
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机样本量测(41.4实机+令牌换算390)。 正文15px/400/行高1.65;大标题20px/600/1.35;边距16px;图标28px线宽分档1.9(有效1.58px比0.085≤0.09),图标文字比28:13间距4px;输入框高56px圆角999px(评论栏总高56px);发送钮视觉34px命中44px箭头17px;底栏高56px中央加号44x32px;右栏距右12px hover#2e2f3b
+reference_source: 2026-12-19 查证:抖音41.4.0实机适配记录2026-12-03(lsposed)+douyin.com令牌量测2026-09-22(oh-my-design)+TikTok设计系统互证(shadcn)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://modules.lsposed.org/module/io.github.jhihhe.doula/ 2026-12-03(抖音41.4.0实机:深色外观/沉浸播放/评论消息分享入口/发布加号)
+  - 来源2:https://oh-my-design.kr/design-systems/douyin 2026-09-22量测douyin.com(画布#161823面#252632红#fe2c55圆角12白alpha文字)
+  - 来源3:https://www.shadcn.io/design/tiktok 设计系统互证(9:16单列全屏,右栏头像红心评论分享,红#fe2c55青#25f4ee)
+  - 来源4:https://colorarchive.org/brands/douyin/ 2026-05-03色板(黑/青#25f4ee/红#fe2c55)
+  measurement: 令牌量测:画布#161823面#252632抬升#33343f红#fe2c55 hover#d21b46圆角12px占81处,文字白75%/34% alpha档;右栏头像约48px图标28-32px计数13px,底栏56px加号约44x32px;图标线宽分档:右栏图标28px线宽约1.9填充为主,线宽/字形比例约0.085,≥24px档2.0,≤22px档1.5,≤21px档1.4,比例上限0.09;文字密度:手机首屏可见字数约80字(页签+作者文案音乐+计数+底栏,390x700口径,视频是内容),桌面首屏可见字数约180字(导航+舞台+评论),标签≤4字典型2字,说明行数0,图标:文字比极高(右栏纯图标+计数),留白占比约86%手机(视频画面)/约78%桌面
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:桌面三栏为网页版结构推定(手机全屏为真样本);红#fe2c55白字对比不足收紧#d81e42推定;评论发送钮上箭头红圆三态推定;浅色模式用户中心白底仅作切换推定
+icon_system: 抖音图标语言:24网格填充为主线宽分档(≥24px档2.0,21-23px档1.9,≤22px档1.5,≤21px档1.4;线宽/字形比例上限0.09,字形占网格20单位),圆角端点,填充白图标浮视频红心填充红;特征形状=红心+评论气泡+收藏星+分享弯箭头+青红错位加号+旋转唱片;禁止对方logo音符复刻
+send_icon_path: M12 18V7M7 12l5-5 5 5
+send_control: 形状圆形;视觉直径34px;空态深灰圆#33343f灰上箭头,有字态红圆#d81e42白上箭头,生成中态红圆白方块(推定);上箭头圆端线宽分档1.8px,箭头/按钮比例17:34;出现时机评论打字后灰圆变红(推定)
+components:
+  card: 深面圆角12px评论卡
+  button: 红底白字胶囊关注
+  chart: 红/青/黄条
+  checklist: 细线圆框红勾选
+  navigation: 桌面左栏200px
+  mobile_navigation: 手机五底栏中央加号
+  section_number: 红底白字圆
+  phase_card: 深面分档
+  pill: 页签选中白字下划线
+  code_block: 纯黑底白字
+motion:
+  signature: 上下滑整屏吸附换片+双击红心爆开,唱片旋转,计数滚动
+  fade_in: 200ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关唱片旋转与心爆
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要浅色信息流冒充(全屏深色是身份)
+- 不要放对方logo音符
+- 不要青红满屏渐变冒充(只作错位点缀)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要右箭头发送冒充(评论上箭头推定)
+acceptance:
+- 遮住名字能认出原版:遮名看全屏9:16+右互动栏红心+左下文案+中央加号认出抖音风格;与小红书区别在全屏单列,与Instagram区别在深色右栏计数
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,深蓝黑材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:douyin;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'douyin intake 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin intake 输出证据 全屏视频 右侧互动栏
+    brief:
+      in:
+      - 'douyin brief 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin brief 输出证据 全屏视频 右侧互动栏
+    reference:
+      in:
+      - 'douyin reference 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin reference 输出证据 全屏视频 右侧互动栏
+    layout:
+      in:
+      - 'douyin layout 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin layout 输出证据 全屏视频 右侧互动栏
+    components:
+      in:
+      - 'douyin components 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin components 输出证据 全屏视频 右侧互动栏
+    typography:
+      in:
+      - 'douyin typography 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin typography 输出证据 全屏视频 右侧互动栏
+    material:
+      in:
+      - 'douyin material 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin material 输出证据 全屏视频 右侧互动栏
+    icons:
+      in:
+      - 'douyin icons 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin icons 输出证据 全屏视频 右侧互动栏
+    motion:
+      in:
+      - 'douyin motion 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin motion 输出证据 全屏视频 右侧互动栏
+    render:
+      in:
+      - 'douyin render 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin render 输出证据 全屏视频 右侧互动栏
+    contrast_audit:
+      in:
+      - 'douyin contrast_audit 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin contrast_audit 输出证据 全屏视频 右侧互动栏
+    signature_check:
+      in:
+      - 'douyin signature_check 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin signature_check 输出证据 全屏视频 右侧互动栏
+    fix_loop:
+      in:
+      - 'douyin fix_loop 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin fix_loop 输出证据 全屏视频 右侧互动栏
+    deliver:
+      in:
+      - 'douyin deliver 输入: styles/douyin.yaml 对应字段 全屏视频 右侧互动栏'
+      out:
+      - douyin deliver 输出证据 全屏视频 右侧互动栏
+text_restraint:
+  profile: 极克制档:抖音靠全屏视频与右栏图标传意,文字只有作者文案计数,chrome近乎隐形
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约180字/手机约80字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:红心/评论/收藏/分享纯图标+计数,底栏图标+≤4字,页签2字名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算桌面约78%/手机约86%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 深面细线表,手机卡片保持圆角12px与红标签,五底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-09-22令牌量测+41.4实机记录);evidence/douyin/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/20px(design_tokens);右栏图标距18px,底栏内距12px,文案距6px
+    type_scale: display页签20px/600/1.35;title 17px/600/1.4;body 15px/400/1.6;caption 13px/500/1.45;作者16px/600/1.4
+    radius_scale: sm 8px(评论卡);md 12px(面/tokens);lg 16px(舞台);pill 999px 评论输入高44px
+    border_width: '1px solid #343644(tokens);视频浮层无边靠阴影'
+    shadow_levels: 0 12px 40px rgba(0,0,0,.55)(tokens)面板;浮字影0 1px 4px rgba(0,0,0,.6)
+    icon_scale: 28px图标;≥24px线宽2.0px,≤22px线宽1.5px,≤21px线宽1.4px推定档;线宽/字形比0.085≤0.09;上箭头发送17px线宽1.8
+    touch_target: 发送钮视觉34px命中44px;右栏图标命中48px,底栏高56px加号44x32px
+    reading_column: 舞台420px居中;左栏200px;评论面板360px;手机全屏390px
+  material_recipe: '夜场面:background:#161823画布/#252632面;border:1px solid #343644;color:#ffffff;红#d81e42只给红心关注发送,青#25f4ee只作加号错位'
+  motion_curve: 整屏吸附换片320ms cubic-bezier(.22,.61,.36,1);双击红心爆开420ms;唱片旋转6s线性;reduced-motion:换片直切唱片停
+  neighbour_distinction:
+  - vs xiaohongshu:抖音全屏单视频右栏,小红书白底双列瀑布
+  - vs cyberpunk:抖音深蓝黑克制红心,Cyberpunk霓虹网格
+  - vs grok:抖音视频舞台计数,Grok黑白对话
+  fidelity_checklist:
+  - 9:16全屏舞台顶关注推荐页签
+  - 右栏头像关注红心评论收藏分享纵排计数
+  - 左下作者文案音乐名话题
+  - 五底栏中央青红错位加号44x32px
+  - 评论面板上滑半屏输入999px
+  - 画布#161823面#252632圆角12px
+  - 图标28px填充线宽2.0/1.5红心气泡星
+  - 手机全屏边距16px发送34px

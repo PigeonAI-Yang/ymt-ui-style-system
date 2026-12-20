@@ -1,0 +1,266 @@
+{
+  "style": "v0",
+  "cardSelector": ".card[data-id=\"v0\"]",
+  "fpClass": "p-v0",
+  "fonts": [
+    "Inter",
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "标志区",
+      "selector": ".sig-v0 .gen-top",
+      "state": "components",
+      "min": 1
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-v0 .gen-tab",
+      "state": "layout",
+      "min": 3
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-v0 .gen-card",
+      "state": "components",
+      "min": 3
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-v0 .gpt-composer input",
+      "state": "components",
+      "min": 1
+    },
+    {
+      "name": "发送钮",
+      "selector": ".sig-v0 .gpt-send",
+      "state": "components",
+      "min": 1
+    }
+  ],
+  "material": {
+    "selector": ".sig-v0",
+    "property": "backgroundColor",
+    "contains": "rgb"
+  },
+  "motionCheck": {
+    "selector": ".sig-v0 .gen-card",
+    "property": "transitionDuration",
+    "contains": "0.18s"
+  },
+  "reducedMotionSelector": ".sig-v0 .gen-card",
+  "mobile": {
+    "body": ".sig-v0 .gpt-msg-assistant p",
+    "composer": ".sig-v0 .gpt-composer",
+    "greeting": ".sig-v0 .gen-top b"
+  },
+  "neighbours": "手机390顶栏Preview/Code切换+预览单列,对话抽屉底部输入框,Deploy黑钮",
+  "sigTest": {
+    "name": "输入发送生成气泡",
+    "steps": [
+      {
+        "fill": [
+          ".sig-v0 .gpt-composer input",
+          "下周排期怎么排"
+        ]
+      },
+      {
+        "click": ".sig-v0 .gpt-send"
+      }
+    ],
+    "expect": {
+      "selector": ".gpt-sent",
+      "textIncludes": "下周排期怎么排"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "卡片圆角",
+      "selector": ".sig-v0 .gen-card",
+      "property": "borderRadius",
+      "contains": "12px",
+      "state": "layout"
+    },
+    {
+      "name": "手机发送钮直径",
+      "kind": "send-diameter",
+      "selector": ".sig-v0 .gpt-send .send-face",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "state": "components",
+      "width": 390
+    },
+    {
+      "name": "手机输入框高度",
+      "kind": "composer-height",
+      "selector": ".sig-v0 .gpt-composer",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "state": "layout",
+      "width": 390
+    },
+    {
+      "name": "手机正文字号",
+      "kind": "mobile-body-font",
+      "selector": ".sig-v0 .gpt-msg-assistant p",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "state": "typography",
+      "width": 390
+    },
+    {
+      "name": "发送箭头存在",
+      "kind": "arrow-icon",
+      "selector": ".sig-v0 .gpt-send",
+      "property": "arrow",
+      "state": "icons",
+      "width": 390
+    },
+    {
+      "name": "发送三态",
+      "kind": "send-states",
+      "input": ".sig-v0 .gpt-composer input",
+      "selector": ".sig-v0 .gpt-send",
+      "property": "states",
+      "state": "components",
+      "width": 390
+    },
+    {
+      "name": "图标线宽比例",
+      "kind": "icon-stroke-ratio",
+      "selector": ".sig-v0 .gpt-send .ico-svg",
+      "property": "strokeRatio",
+      "maxRatio": 0.12,
+      "maxEffective": 2.2,
+      "state": "icons",
+      "width": 1180
+    },
+    {
+      "name": "发送图标与其它品牌不同形",
+      "kind": "icon-distinct",
+      "selector": ".sig-v0 .gpt-send",
+      "property": "iconHash",
+      "hash": "f7e679b0f772e1ab",
+      "notHashes": [
+        "6c9b7e4be661ec45",
+        "2a83fc98716356eb",
+        "45e969d1f18b4f89",
+        "82aaa3ee3e28dd11",
+        "6c9b7e4be661ec45",
+        "45e969d1f18b4f89",
+        "6c9b7e4be661ec45",
+        "6c9b7e4be661ec45",
+        "459b4865909af076",
+        "792ff617745d0904"
+      ],
+      "state": "icons",
+      "width": 390
+    }
+  ],
+  "motionChecks": [
+    {
+      "name": "发送钮三态",
+      "target": ".sig-v0 .gpt-send .send-face",
+      "property": "backgroundColor",
+      "trigger": {
+        "type": "type",
+        "selector": ".sig-v0 .gpt-composer input",
+        "text": "你好"
+      },
+      "width": 390,
+      "expect": {
+        "durationMs": [
+          20,
+          600
+        ],
+        "minIntermediates": 1,
+        "overshoot": [
+          0,
+          2
+        ]
+      },
+      "source": "推定:样本无动画录屏,按.15s transition量测区间"
+    },
+    {
+      "name": "发送按压缩放",
+      "target": ".sig-v0 .gpt-send",
+      "property": "scale",
+      "trigger": {
+        "type": "press",
+        "selector": ".sig-v0 .gpt-send"
+      },
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          20,
+          500
+        ],
+        "minIntermediates": 1,
+        "overshoot": [
+          0,
+          0.05
+        ]
+      },
+      "source": "推定:按.12s scale(.92)量测区间"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-v0 .gpt-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-v0 .gen-tab",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-v0 .gen-card",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-v0 .gpt-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrames": 3,
+    "maxLongFrameMs": 200,
+    "minFps": 12,
+    "reason": "无头Chromium实测后定,真机走站立豁免"
+  }
+}

@@ -1,0 +1,221 @@
+name: deepseek
+label: DeepSeek风格
+best_for:
+- 推理问答
+- 长文解析
+- 代码推导
+keywords:
+- DeepSeek
+- 深度思考
+- 智能搜索
+- 推理折叠
+- 鲸鱼蓝
+original_reference:
+- 2026-12-19查证当前版(ylem转引App Store截图+IT之家2026-09-10):2026-09-11 App 2.5.0后快速/专家/识图三模式合并为一个入口,只剩输入框下深度思考与智能搜索两个开关,思考过程默认折叠
+- 智能搜索签名:回答前显示已搜索到N个网页,点开列来源;深度思考与搜索可同时开(aigc.cn网页版说明互证chat.deepseek.com同构)
+- 取色两源核:品牌蓝#4D6BFE(aiwebstyle/shadcn设计拆解),浅色白底#FFFFFF/深色近黑#0E0E10,蓝只给标记/用户气泡/发送/激活开关;案例accent压深至#3656d6保对比度≥4.5
+- 官网入口页签名:雾蓝渐变天幕+巨字wordmark+开始对话/API平台两张毛玻璃卡(shadcn拆解,卡圆角18px)
+signature_layout: 桌面1180:左260px浅蓝灰侧栏(开启新对话蓝边药丸+按日期分组历史会话),主区白底居中问候+大圆角输入框(底行深度思考/智能搜索双开关+附件+蓝圆发送),框下免责小字;答案态推理折叠面板在正文上方左蓝条;平板768侧栏收窄;手机390顶栏+单列+底部输入框开关行
+signature_components:
+- 双开关药丸:深度思考/智能搜索可点切换,激活浅蓝底#e9efff蓝边蓝字
+- 推理折叠面板:已深度思考(用时)标题行可点展开/收起灰字推理链,左2px蓝条
+- 来源行:已搜索N个网页可点展开来源列表
+- 历史会话侧栏:日期分组+选中浅蓝灰,开启新对话药丸
+tokens:
+  background: '#ffffff'
+  surface: '#f5f7fd'
+  border: '1px solid #e1e7f5'
+  text: '#1a1d26'
+  muted: '#4b5568'
+  accent: '#3656d6'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#3656d6'
+  - '#4b5568'
+  - '#1a1d26'
+  radius: 18px
+  shadow: 0 2px 16px rgba(26,29,38,.06)
+  chrome: 细线顶栏+自绘蓝色水滴几何标记(非鲸鱼logo),不放对方logo
+  background_decoration: 纯白主区+浅蓝灰侧栏,蓝单点,无装饰渐变
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 28px
+  body_size: 16px
+  rule: 字体真加载;原版系统无衬线以Inter替代并注明
+material: 白纸+鲸鱼蓝单点:主区#ffffff侧栏#f5f7fd细线#e1e7f5,品牌蓝#4D6BFE只给标记/激活开关/发送/链接(文字accent压深#3656d6),无渐变(官网雾蓝天幕仅入口页)
+design_tokens:
+  desktop: 字号 推定档(无可下载真截图量测,按两源文字结构+通用对话密度定档并标推定)。问候标题28px/600/1.35,正文16px/400/1.75,侧栏会话14px/400,开关标签13.5px/500;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:13.5间距6px;间距4/8/12/16/24;侧栏宽260px,会话行高40px圆角10px选中#e9efff;输入框圆角24px细边高约112px,发送钮视觉34px命中44px箭头17px空态浅灰;开关药丸高34px;阅读列768px hover#f0f3fb
+  mobile: 字号 推定档(App Store截图文字描述定档)。正文15.5px/400/行高1.65;问候24px/600/1.35;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角22px含开关行;发送钮视觉34px命中44px箭头17px;顶栏高52px hover#f0f3fb 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:ylem.si/zh/products/deepseek 转引App Store截图+IT之家2026-09-10,2026-12-19查证(双开关/三模式合并/来源行);来源2:www.aigc.cn/deepseek/index.html 网页版说明,2026-12-19查证(chat.deepseek.com单对话框+双开关);来源3:www.aiwebstyle.com/styles/deepseek.html 设计拆解,2026-12-19查证(#4D6BFE/推理面板/双开关药丸);来源4:www.shadcn.io/design/deepseek 官网拆解,2026-12-19查证(雾蓝天幕/双毛玻璃卡18px圆角)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:ylem.si/zh/products/deepseek 转引App Store截图+IT之家2026-09-10,2026-12-19查证(双开关/三模式合并/来源行)
+  - 来源2:www.aigc.cn/deepseek/index.html 网页版说明,2026-12-19查证(chat.deepseek.com单对话框+双开关)
+  - 来源3:www.aiwebstyle.com/styles/deepseek.html 设计拆解,2026-12-19查证(#4D6BFE/推理面板/双开关药丸)
+  - 来源4:www.shadcn.io/design/deepseek 官网拆解,2026-12-19查证(雾蓝天幕/双毛玻璃卡18px圆角)
+  measurement: 比例见量测; 说明行数0-1; 无可下载真截图做像素量测:结构/命名/颜色四源文字互证,数值除入口卡圆角18px(shadcn拆解)与品牌蓝#4D6BFE(两源核)外均为推定档,按对话类通用密度定并在design_tokens标推定;图标线宽分档24网格1.6/≤22px档1.4,线宽/字形比0.07上限0.09;文字密度:首屏可见字数估算桌面约120字(侧栏会话+问候+开关+占位),手机约80字,标签字典型2-6字中文名词,说明行0-1(仅免责小字),图标:文字比中(开关图标+短标签),留白占比约88%桌面/约80%手机(推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:全部像素数值(侧栏260/输入112/发送34等)无真图量测为推定档;有字态发送蓝圆白上箭头、生成中停止方块无样本推定;手机空态按App Store截图文字描述推定;桌面历史分组命名按通用形态推定
+icon_system: DeepSeek图标语言:24网格细描边线宽分档(≥24px档1.6,≤22px档1.4,发送上箭头17px档1.8;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点;特征形状=灯泡深度思考+地球智能搜索+回形针附件+上箭头发送;禁止鲸鱼logo冒充
+send_icon_path: M12 19V5m-6.5 6.5L12 5l6.5 6.5
+send_control: 形状圆形;视觉直径34px;空态浅灰圆#d9deea白上箭头(推定),有字态品牌蓝圆#4D6BFE白上箭头,生成中态深蓝圆#2b44a8白方块(推定);上箭头宽翼圆端线宽分档1.8px,箭头/按钮比例17:34;出现时机打字后灰变蓝(推定)
+components:
+  card: 浅蓝灰细边圆角14px推理/来源卡
+  button: 蓝药丸白字或开关药丸激活浅蓝底
+  chart: 鲸鱼蓝/石板/青条
+  checklist: 细线圆框蓝勾选
+  navigation: 桌面浅蓝灰侧栏260px中文名词
+  mobile_navigation: 手机顶栏+底部输入框
+  section_number: 蓝底白字圆
+  phase_card: 浅蓝灰分档面
+  pill: 深度思考/智能搜索开关药丸
+  code_block: 深蓝灰底浅字
+motion:
+  signature: 推理面板展开高度过渡+开关药丸底色滑动,来源行逐条淡入
+  fade_in: 200ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要蓝紫渐变星光冒充
+- 不要放鲸鱼logo或冒充官网
+- 不要把深度思考做成模式下拉(原版是开关药丸)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要右箭头发送冒充(原版上箭头推定)
+acceptance:
+- 遮住名字能认出原版:遮名看白底+双开关药丸(深度思考/智能搜索)+推理折叠左蓝条+鲸鱼蓝单点认出DeepSeek风格;与千问区别在无生活服务入口排,与豆包区别在无功能按钮排和语音通话
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:deepseek;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'deepseek intake 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek intake 输出证据 DeepSeek 深度思考 智能搜索
+    brief:
+      in:
+      - 'deepseek brief 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek brief 输出证据 DeepSeek 深度思考 智能搜索
+    reference:
+      in:
+      - 'deepseek reference 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek reference 输出证据 DeepSeek 深度思考 智能搜索
+    layout:
+      in:
+      - 'deepseek layout 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek layout 输出证据 DeepSeek 深度思考 智能搜索
+    components:
+      in:
+      - 'deepseek components 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek components 输出证据 DeepSeek 深度思考 智能搜索
+    typography:
+      in:
+      - 'deepseek typography 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek typography 输出证据 DeepSeek 深度思考 智能搜索
+    material:
+      in:
+      - 'deepseek material 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek material 输出证据 DeepSeek 深度思考 智能搜索
+    icons:
+      in:
+      - 'deepseek icons 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek icons 输出证据 DeepSeek 深度思考 智能搜索
+    motion:
+      in:
+      - 'deepseek motion 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek motion 输出证据 DeepSeek 深度思考 智能搜索
+    render:
+      in:
+      - 'deepseek render 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek render 输出证据 DeepSeek 深度思考 智能搜索
+    contrast_audit:
+      in:
+      - 'deepseek contrast_audit 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek contrast_audit 输出证据 DeepSeek 深度思考 智能搜索
+    signature_check:
+      in:
+      - 'deepseek signature_check 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek signature_check 输出证据 DeepSeek 深度思考 智能搜索
+    fix_loop:
+      in:
+      - 'deepseek fix_loop 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek fix_loop 输出证据 DeepSeek 深度思考 智能搜索
+    deliver:
+      in:
+      - 'deepseek deliver 输入: styles/deepseek.yaml 对应字段 DeepSeek 深度思考 智能搜索'
+      out:
+      - deepseek deliver 输出证据 DeepSeek 深度思考 智能搜索
+text_restraint:
+  profile: 克制档:DeepSeek靠双开关+推理折叠传意,导航中文短名词,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本文字结构估算桌面约120字/手机约80字,预算为棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:附件/发送纯图标,开关图标+≤6字标签
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定样本桌面约88%/手机约80%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角14px与蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 四源文字结构+品牌蓝两源核;像素数值推定档见evidence/deepseek/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens推定档);开关药丸距8px,输入内边距16px,段距18px
+    type_scale: display问候28px/600/1.35;title 20px/600/1.4;body 16px/400/1.75;caption 12.5px/400/1.5;开关标签13.5px/500
+    radius_scale: sm 10px(会话行);md 14px(推理卡);lg 18px(tokens)/24px输入框;pill 999px开关药丸高34px
+    border_width: '1px solid #e1e7f5(tokens);推理面板左条2px solid #4D6BFE'
+    shadow_levels: 0 2px 16px rgba(26,29,38,.06)(tokens)输入框;推理卡无影靠浅底
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;上箭头发送17px线宽1.8
+    touch_target: 发送钮视觉34px命中44px;开关药丸高34px命中44px;会话行高40px
+    reading_column: 阅读列768px;侧栏260px浅蓝灰;手机输入框含开关行高92px
+  material_recipe: 'background:#ffffff主区/#f5f7fd侧栏;border:1px solid #e1e7f5;color:#3656d6只给激活开关与链接;发送圆background:#4D6BFE;推理面板background:#f5f7fd;border-left:2px solid #4D6BFE'
+  motion_curve: 推理面板展开260ms cubic-bezier(.4,0,.2,1)高度+透明度;开关底色160ms;reduced-motion:面板直显无过渡
+  neighbour_distinction:
+  - vs chatgpt:DeepSeek双开关药丸+推理折叠左蓝条,GPT无推理面板纯对话
+  - vs perplexity:DeepSeek鲸鱼蓝白底开关,Perplexity骨白青绿来源卡引用角标
+  - vs grok:DeepSeek中文开关药丸,Grok黑白英文建议行
+  fidelity_checklist:
+  - 深度思考/智能搜索双开关药丸在输入框底行,激活浅蓝底蓝边
+  - 推理折叠面板左2px蓝条,标题行可展开收起
+  - 已搜索N个网页来源行可展开
+  - 左260px浅蓝灰侧栏日期分组历史+开启新对话药丸
+  - 输入框24px圆角上箭头发送三态灰→蓝→停止
+  - 问候28px/600正文16px/1.75阅读列768px
+  - 图标20px线宽1.6/1.4灯泡地球
+  - 手机开关行随输入框贴底高92px

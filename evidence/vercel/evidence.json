@@ -1,0 +1,343 @@
+{
+  "style": "vercel",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector Vercel风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel intake 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel intake 输出证据 Vercel Geist 黑白",
+        "实测: vercel 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel brief 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel brief 输出证据 Vercel Geist 黑白",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/vercel/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel reference 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel reference 输出证据 Vercel Geist 黑白",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.sig-vercel .gen-top, signature-.sig-vercel .gen-tab, signature-.sig-vercel .gen-card, signature-.sig-vercel .gpt-composer input, signature-.sig-vercel .gpt-send, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel layout 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel layout 输出证据 Vercel Geist 黑白",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel components 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel components 输出证据 Vercel Geist 黑白",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel typography 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel typography 输出证据 Vercel Geist 黑白",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel material 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel material 输出证据 Vercel Geist 黑白",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel icons 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel icons 输出证据 Vercel Geist 黑白",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel motion 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel motion 输出证据 Vercel Geist 黑白",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel render 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel render 输出证据 Vercel Geist 黑白",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.sig-vercel .gen-top: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel contrast_audit 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel contrast_audit 输出证据 Vercel Geist 黑白",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=7.54"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 7.54,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel signature_check 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel signature_check 输出证据 Vercel Geist 黑白",
+        "遮名结论: 遮住名字能认出原版:遮名看纯黑底+发丝线+白实心钮+状态点部署行+等宽域名认出Vercel风格;与Linear区别在部署状态语义与Geist负字距,与Cursor区别在控制台列表而非代码编辑器"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看纯黑底+发丝线+白实心钮+状态点部署行+等宽域名认出Vercel风格;与Linear区别在部署状态语义与Geist负字距,与Cursor区别在控制台列表而非代码编辑器",
+      "neighbour_verdict": "手机顶栏+项目卡单列,部署行堆叠,底栏4格(项目/部署/分析/设置)",
+      "donts_audit": [
+        "不要品牌彩色/渐变装饰(黑白+状态色): pass — 三档截图与标志性用例核查未见违反",
+        "不要大圆角/软阴影(6px发丝线): pass — 三档截图与标志性用例核查未见违反",
+        "不要等宽字体写正文(等宽只给精确文本): pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo或冒充官网: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel fix_loop 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel fix_loop 输出证据 Vercel Geist 黑白",
+        "本轮无硬门失败, fix_records 为空属实"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": []
+    },
+    {
+      "state": "deliver",
+      "style": "vercel",
+      "verdict": "pass",
+      "inputs_used": [
+        "vercel deliver 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff"
+      ],
+      "outputs_produced": [
+        "vercel deliver 输出证据 Vercel Geist 黑白",
+        "前端测试 58/58 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 58,
+        "passed": 58,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "verdict": "pass",
+          "notes": "1180px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        },
+        "768": {
+          "verdict": "pass",
+          "notes": "768px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        },
+        "390": {
+          "verdict": "pass",
+          "notes": "390px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        }
+      }
+    }
+  ],
+  "deliver": {
+    "visual_inspection": {
+      "1180": {
+        "verdict": "pass",
+        "notes": "1180px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      },
+      "768": {
+        "verdict": "pass",
+        "notes": "768px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      },
+      "390": {
+        "verdict": "pass",
+        "notes": "390px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      }
+    }
+  }
+}

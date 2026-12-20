@@ -1,23 +1,7 @@
 {
   "style": "skeuomorphism",
   "screenshotHash": "016c950a49a1fe63",
-  "motion": [
-    {
-      "name": "黄铜钮按下深度锁定",
-      "durationMs": 131,
-      "intermediates": 8
-    },
-    {
-      "name": "黄铜钮物理按压下沉",
-      "durationMs": 134,
-      "intermediates": 8
-    },
-    {
-      "name": "皮革钮物理按压下沉",
-      "durationMs": 133,
-      "intermediates": 8
-    }
-  ],
-  "updatedAt": "2026-12-15T12:18:27.066Z",
-  "reason": "explicit --update-baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

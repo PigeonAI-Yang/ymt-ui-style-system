@@ -1,0 +1,218 @@
+name: ant-design
+label: Ant Design风格
+best_for:
+- 企业后台
+- 数据表格
+- 表单系统
+keywords:
+- Ant Design
+- antd
+- 破晓蓝
+- ProTable
+- 企业级
+original_reference:
+- 2026-12-19查证Ant Design风格当前界面(见reference_evidence.sources):桌面1180:深蓝灰侧栏(Logo位自绘+菜单图标中文)+白顶栏(面包屑/搜索/头像),#f5f5f5布局底上白卡:查询表单行(标签+输入+查询蓝钮/重置)+ProTable(工具
+- 签名组件:规则名称、描述、服务调用次数、状态;导航:工作台/表单页/列表页/详情页/结果页
+- 样本取色:bg#f5f5f5,surface#ffffff,ink#1f1f1f,muted#595959,accent#0958d9,line#d9d9d9
+signature_layout: 桌面1180:深蓝灰侧栏(Logo位自绘+菜单图标中文)+白顶栏(面包屑/搜索/头像),#f5f5f5布局底上白卡:查询表单行(标签+输入+查询蓝钮/重置)+ProTable(工具栏+列设置+状态圆点+分页),破晓蓝#1677ff签名(小字链接加深#0958d9保对比);平板768侧栏收图标;手机390顶栏+卡片表
+signature_components:
+- ProTable:查询表单+工具栏(新建蓝钮/密度/列设置)+分页器
+- 状态圆点Badge(绿运行/灰关闭)+操作列链接蓝
+- 侧栏菜单选中蓝浅底#e6f4ff+蓝字,子菜单展开
+- 表单标签右对齐+必填红星+校验红字,6px圆角控件高32px
+tokens:
+  background: '#f5f5f5'
+  surface: '#ffffff'
+  border: '1px solid #d9d9d9'
+  text: '#1f1f1f'
+  muted: '#595959'
+  accent: '#0958d9'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0958d9'
+  - '#595959'
+  - '#1f1f1f'
+  radius: 6px
+  shadow: 卡0 1px 2px rgba(0,0,0,.03)
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: #f5f5f5布局灰+白容器+alpha黑字,破晓蓝单主色,6px小圆角,无渐变,密度与规整优先
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter真加载(近系统栈),中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 14px
+  rule: 字体真加载,专有字体替代须注明
+material: 企业后台材质:#f5f5f5布局灰+白容器+alpha黑字,破晓蓝单主色,6px小圆角,无渐变,密度与规整优先
+design_tokens:
+  desktop: 字号 对着token源:页题20px/600/1.4,正文14px/400/1.5715,表头14px/600,辅助12px;图标16px线宽分档1.6(有效1.07px比0.08≤0.09),≥24px档1.8,图标文字比16:14间距10px;间距8/16/24;侧栏208px深#001529,顶栏48px,控件高32px圆角6px,表行高54px,卡圆角8px;内容列自适应 hover#fafafa选中#e6f4ff
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 手机推定:正文15px/400/1.57,大标题20px/600,边距16px;图标18px线宽1.6(比0.08≤0.09),图标文字比18:14间距8px;顶栏48px,控件高40px,卡片圆角8px
+reference_source: 2026-12-19查证:claude-design-skills.convoke.software/styles/ant-design-5 20等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:claude-design-skills.convoke.software/styles/ant-design-5 2026-12抓取(colorPrimary#1677ff,布局#f5f5f5,6px圆角,14px/1.5715,蓝对比约3.8注明)
+  - 来源2:docs-image-style.ant-design.pages.dev Customize Theme 2026-12抓取(Seed/Map/Alias三层token,ConfigProvider)
+  - 来源3:blog.lijovijayan.dev Ant5 token迁移 2026-12抓取(算法派生hover/active/暗色)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着token源:页题20px/600/1.4,正文14px/400/1.5715,表头14px/600,辅助12px;图标16px线宽分档1.6(有效1.07px比0.08≤0.09),≥24px档1.8,图标文字比16:14间距1;文字密度:桌面首屏约520字(企业表密集),手机约300字,标签≤12字,说明行0-1,图标:文字比中(菜单图标+中文),留白约48%桌面/55%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:侧栏深#001529与菜单结构按ProLayout惯例推定(源未给像素);accent小字用colorPrimaryText#0958d9保4.5,签名蓝#1677ff只给大面/圆点;发送三态推定
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Ant图标语言:16px描边线宽分档(≥24px档1.8,≤22px档1.6,≤21px档1.4),方圆端点,形状=仪表盘/表格/表单/设置齿轮;菜单图标16px+14px中文;禁止蚂蚁logo冒充
+send_icon_path: M5.4 12h13M13 6l6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角方形6px;视觉32px;空态白底灰边灰右箭头,有字态蓝#0958d9底白右箭头,生成中态蓝底白方块(推定);右箭头15px线宽1.8;查询场景以文字按钮为主
+components:
+  card: ProTable:查询表单+工具栏(新建蓝钮/密度/列设置)+分页器
+  button: accent#0958d9底#ffffff字圆角6px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: 工作台/表单页/列表页/详情页
+  mobile_navigation: 手机390顶栏+查询折叠+表格转卡片,分页保留
+  section_number: accent底accentInk字
+  phase_card: surface#ffffff面
+  pill: 选中soft#e6f4ff底
+  code_block: 深底浅字
+motion:
+  signature: 菜单展开高度动画,表格行hover,抽屉右滑,消息顶部滑入
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要大圆角胶囊冒充(控件6px)
+- 不要蓝#1677ff小字直用不保对比
+- 不要蚂蚁logo
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看深侧栏+查询表单+ProTable+破晓蓝6px圆角认出Ant Design风格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:ant-design;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'ant-design intake 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design intake 输出证据 Ant Design antd 破晓蓝
+    brief:
+      in:
+      - 'ant-design brief 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design brief 输出证据 Ant Design antd 破晓蓝
+    reference:
+      in:
+      - 'ant-design reference 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design reference 输出证据 Ant Design antd 破晓蓝
+    layout:
+      in:
+      - 'ant-design layout 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design layout 输出证据 Ant Design antd 破晓蓝
+    components:
+      in:
+      - 'ant-design components 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design components 输出证据 Ant Design antd 破晓蓝
+    typography:
+      in:
+      - 'ant-design typography 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design typography 输出证据 Ant Design antd 破晓蓝
+    material:
+      in:
+      - 'ant-design material 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design material 输出证据 Ant Design antd 破晓蓝
+    icons:
+      in:
+      - 'ant-design icons 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design icons 输出证据 Ant Design antd 破晓蓝
+    motion:
+      in:
+      - 'ant-design motion 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design motion 输出证据 Ant Design antd 破晓蓝
+    render:
+      in:
+      - 'ant-design render 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design render 输出证据 Ant Design antd 破晓蓝
+    contrast_audit:
+      in:
+      - 'ant-design contrast_audit 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design contrast_audit 输出证据 Ant Design antd 破晓蓝
+    signature_check:
+      in:
+      - 'ant-design signature_check 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design signature_check 输出证据 Ant Design antd 破晓蓝
+    fix_loop:
+      in:
+      - 'ant-design fix_loop 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design fix_loop 输出证据 Ant Design antd 破晓蓝
+    deliver:
+      in:
+      - 'ant-design deliver 输入: styles/ant-design.yaml 对应字段 Ant Design antd 破晓蓝'
+      out:
+      - ant-design deliver 输出证据 Ant Design antd 破晓蓝
+text_restraint:
+  profile: 密集档:Ant靠查询表单/表格/状态点传意,中文标签短,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算桌面约520字/手机约300字)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约48%/手机约55%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: ProTable横滚保列宽,手机卡片堆叠保留状态点
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/ant-design/reference/sample-manifest.md
+  measured:
+    spacing_scale: 8px/16px/24px;卡内边距24px,表单项距16px,表行高54px
+    type_scale: display页题20px/600/1.4;title16px/600/1.5;body14px/400/1.5715;caption12px/400/1.5
+    radius_scale: sm 4px(标签);md 6px(控件);lg 8px(卡);pill 999px状态徽章
+    border_width: 1px solid #d9d9d9控件边;表分隔1px #f0f0f0
+    shadow_levels: 卡0 1px 2px rgba(0,0,0,.03);抽屉-6px 0 16px rgba(0,0,0,.08)
+    icon_scale: 16px图标;≥24px线宽1.8px,≤22px线宽1.6px,≤21px线宽1.4px;线宽/字形比0.08≤0.09;菜单仪表盘表格形状
+    touch_target: 控件高32px命中40px;菜单行40px,表行54px
+    reading_column: 内容列自适应;侧栏208px;查询表单三列栅格
+  material_recipe: 'background:#f5f5f5布局/#ffffff容器;border:1px solid #d9d9d9;border-radius:6px;主按钮background:#0958d9;color:#ffffff;选中background:#e6f4ff'
+  motion_curve: 菜单展开200ms cubic-bezier(.645,.045,.355,1);抽屉300ms同曲线;消息滑入240ms;reduced-motion:直显
+  neighbour_distinction:
+  - vs feishu:Ant深侧栏+ProTable查询表单,飞书浅侧栏协作消息
+  - vs fluent:Ant破晓蓝6px圆角中文后台,Fluent亚克力英文办公
+  fidelity_checklist:
+  - 深侧栏208px菜单选中#e6f4ff蓝字
+  - 查询表单标签右对齐+查询蓝钮重置
+  - ProTable工具栏+状态圆点+分页
+  - 控件高32px圆角6px正文14px/1.5715
+  - 破晓蓝签名小字链接#0958d9
+  - 必填红星校验红字
+  - 图标16px线宽1.6
+  - 手机表格转卡分页保留

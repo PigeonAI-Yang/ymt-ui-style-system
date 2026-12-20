@@ -1,0 +1,344 @@
+{
+  "style": "netflix",
+  "surface": "ymt-ui-feng-ge-xuan-ze-qi selector Netflix风格 case",
+  "states": [
+    {
+      "state": "intake",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix intake 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix intake 输出证据 Netflix 海报行 Billboard",
+        "实测: netflix 完整案例 12 章齐全 (content-12-chapters 通过), 未删减"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "brief",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix brief 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix brief 输出证据 Netflix 海报行 Billboard",
+        "实测: 三档 1180/768/390 深浅共 6 张截图已存 evidence/netflix/, 手机自动切 390 档通过"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "reference",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix reference 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix reference 输出证据 Netflix 海报行 Billboard",
+        "实测: original_reference 每条均有落点, 标志性元素用例全部通过: signature-.sig-netflix .gen-top, signature-.sig-netflix .gen-tab, signature-.sig-netflix .gen-card, signature-.sig-netflix .gpt-composer input, signature-.sig-netflix .gpt-send, signature-interaction, signature-motion"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "layout",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix layout 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix layout 输出证据 Netflix 海报行 Billboard",
+        "实测: 三档打开无横向溢出/无截断/标题不被遮挡 (render 用例 6/6), 手机触控宽高均≥44px"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "components",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix components 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix components 输出证据 Netflix 海报行 Billboard",
+        "实测: 标志性组件真交互用例通过 (signature-interaction), 清单勾选/复制剪贴板通过, 无死按钮"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "typography",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix typography 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix typography 输出证据 Netflix 海报行 Billboard",
+        "实测: document.fonts 核查字体真加载 (fonts-loaded 通过), 非只写名字"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "material",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix material 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix material 输出证据 Netflix 海报行 Billboard",
+        "实测: 材质计算样式核查通过 (material 用例), 非渐变冒充"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "icons",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix icons 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix icons 输出证据 Netflix 海报行 Billboard",
+        "实测: 案例内 SVG 图标计数达标且无 emoji 凑图标 (icons-svg 通过)"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "motion",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix motion 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix motion 输出证据 Netflix 海报行 Billboard",
+        "实测: 标志性动效计算样式核查通过 (signature-motion), 悬停/键盘聚焦通过, reduced-motion 全局关闭过渡"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": []
+    },
+    {
+      "state": "render",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix render 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix render 输出证据 Netflix 海报行 Billboard",
+        "实测: 截图 {'1180': 'screenshot-1180.png', '768': 'screenshot-768.png', '390': 'screenshot-390.png'} 已存并逐档核查, 交互日志见下"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "screenshot-1180.png",
+        "screenshot-768.png",
+        "screenshot-390.png"
+      ],
+      "screenshots": {
+        "1180": "screenshot-1180.png",
+        "768": "screenshot-768.png",
+        "390": "screenshot-390.png"
+      },
+      "interaction_log": [
+        "render-light-1180: shot=test-screenshot-light-1180.png widthValue=1180",
+        "render-light-768: shot=test-screenshot-light-768.png widthValue=768",
+        "render-light-390: shot=test-screenshot-light-390.png widthValue=390",
+        "render-dark-1180: shot=test-screenshot-dark-1180.png widthValue=1180",
+        "render-dark-768: shot=test-screenshot-dark-768.png widthValue=768",
+        "render-dark-390: shot=test-screenshot-dark-390.png widthValue=390",
+        "mobile-auto-tier: widthValue=390",
+        "signature-.sig-netflix .gen-top: count=1"
+      ]
+    },
+    {
+      "state": "contrast_audit",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix contrast_audit 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix contrast_audit 输出证据 Netflix 海报行 Billboard",
+        "实测: 对比度脚本三档深浅 failing_groups=0, min_ratio=4.79"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "contrast-report.json"
+      ],
+      "contrast_report": {
+        "failing_groups": 0,
+        "min_ratio": 4.79,
+        "file": "contrast-report.json"
+      }
+    },
+    {
+      "state": "signature_check",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix signature_check 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix signature_check 输出证据 Netflix 海报行 Billboard",
+        "遮名结论: 遮住名字能认出原版:遮名看炭黑+Billboard+横排行+Top10描边数字+单红认出Netflix风格"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "name_hidden_verdict": "遮住名字能认出原版:遮名看炭黑+Billboard+横排行+Top10描边数字+单红认出Netflix风格",
+      "neighbour_verdict": "手机390全幅海报Hero+2:3竖版海报横滑行+底栏(Home/New & Hot/My Netflix)",
+      "donts_audit": [
+        "不要浅色模式冒充(产品无浅色): pass — 三档截图与标志性用例核查未见违反",
+        "不要多色强调冒充(红只给播放/徽章/进度): pass — 三档截图与标志性用例核查未见违反",
+        "不要真剧照与对方字标: pass — 三档截图与标志性用例核查未见违反",
+        "不要同一骨架换色冒充本风格: pass — 三档截图与标志性用例核查未见违反",
+        "不要文字/emoji凑图标,不要只写字体名不加载: pass — 三档截图与标志性用例核查未见违反",
+        "不要放对方logo或冒充官网: pass — 三档截图与标志性用例核查未见违反"
+      ]
+    },
+    {
+      "state": "fix_loop",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix fix_loop 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix fix_loop 输出证据 Netflix 海报行 Billboard",
+        "本轮无硬门失败, fix_records 为空属实"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [],
+      "fix_records": []
+    },
+    {
+      "state": "deliver",
+      "style": "netflix",
+      "verdict": "pass",
+      "inputs_used": [
+        "netflix deliver 输入: styles/netflix.yaml 对应字段 Netflix 海报行 Billboard"
+      ],
+      "outputs_produced": [
+        "netflix deliver 输出证据 Netflix 海报行 Billboard",
+        "前端测试 58/58 全过, 证据包齐全交付"
+      ],
+      "checked_at_widths": [
+        1180,
+        768,
+        390
+      ],
+      "evidence_files": [
+        "test-results.json"
+      ],
+      "unchecked_items": [
+        "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)"
+      ],
+      "waivers": [
+        {
+          "item": "真机 Safari/iOS/Android 渲染 (云端浏览器验不了真机材质与容器查询)",
+          "waived_by": "Yang",
+          "reason": "站立豁免 (2026-12-14): 真机渲染类以后自动豁免, 能自动测的不豁免",
+          "date": "2026-12-14"
+        }
+      ],
+      "test_results": {
+        "file": "test-results.json",
+        "total": 58,
+        "passed": 58,
+        "failed": 0
+      },
+      "visual_inspection": {
+        "1180": {
+          "verdict": "pass",
+          "notes": "1180px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        },
+        "768": {
+          "verdict": "pass",
+          "notes": "768px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        },
+        "390": {
+          "verdict": "pass",
+          "notes": "390px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+        }
+      }
+    }
+  ],
+  "deliver": {
+    "visual_inspection": {
+      "1180": {
+        "verdict": "pass",
+        "notes": "1180px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      },
+      "768": {
+        "verdict": "pass",
+        "notes": "768px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      },
+      "390": {
+        "verdict": "pass",
+        "notes": "390px contact sheet eyeballed 2026-12-19: no overflow/occlusion, brand colours/nav distinct, text restrained"
+      }
+    }
+  }
+}

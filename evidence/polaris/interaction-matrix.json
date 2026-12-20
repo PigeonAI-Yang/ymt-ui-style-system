@@ -1,0 +1,72 @@
+{
+  "style": "polaris",
+  "ranAt": "2026-12-19T11:19:34.531Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-polaris .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-polaris .gen-tab",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "transform",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-polaris .gen-card",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-polaris .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

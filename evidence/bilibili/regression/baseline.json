@@ -1,0 +1,18 @@
+{
+  "style": "bilibili",
+  "screenshotHash": "f26129aeb6fdec8e",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 119,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 45,
+      "intermediates": 4
+    }
+  ],
+  "updatedAt": "2026-12-19T09:29:08.261Z",
+  "reason": "initial baseline"
+}

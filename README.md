@@ -18,19 +18,19 @@
   <a href="https://ymtuan.live"><img src="https://img.shields.io/badge/%E5%AE%98%E7%BD%91-ymtuan.live-f5c518?style=flat-square" alt="官网 ymtuan.live"></a>
   <a href="https://x.com/ymtuanlive"><img src="https://img.shields.io/badge/X-%40ymtuanlive-000000?style=flat-square&logo=x&logoColor=white" alt="X @ymtuanlive"></a>
   <a href="https://github.com/PigeonAI-Yang/ymt-ui-style-system"><img src="https://img.shields.io/github/stars/PigeonAI-Yang/ymt-ui-style-system?style=flat-square&logo=github&label=GitHub%20Star" alt="GitHub Star"></a>
-  <img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-35%20%E7%A7%8D%E7%8E%B0%E6%88%90-2563eb?style=flat-square" alt="35 种风格">
+  <img src="https://img.shields.io/badge/%E9%A3%8E%E6%A0%BC-85%20%E7%A7%8D%E7%8E%B0%E6%88%90-2563eb?style=flat-square" alt="85 种风格">
   <img src="https://img.shields.io/badge/%E6%A3%80%E6%9F%A5-%E5%81%9A%E5%AE%8C%E7%9C%9F%E6%A3%80%E6%9F%A5%EF%BC%8C%E4%B8%8D%E8%BF%87%E5%85%B3%E4%B8%8D%E8%AE%B8%E4%BA%A4-16a34a?style=flat-square" alt="做完真检查，不过关不许交">
 </p>
 
 # ymt-ui-style-system
 
-<p align="center"><strong><a href="docs/index.html">▶ 一键体验（不用装）</a> · <a href="#真实案例库60-个完整成品点开就能用">真实案例库（60 个）</a> · <a href="#30-秒安装复制一句话发给你的-ai">30 秒安装</a> · <a href="#35-种风格长什么样">35 种风格</a> · <a href="#分享">分享</a></strong></p>
+<p align="center"><strong><a href="docs/index.html">▶ 一键体验（不用装）</a> · <a href="#真实案例库110-个完整成品点开就能用">真实案例库（110 个）</a> · <a href="#30-秒安装复制一句话发给你的-ai">30 秒安装</a> · <a href="#85-种风格长什么样">85 种风格</a> · <a href="#分享">分享</a></strong></p>
 
 **给 AI 一份内容，选一种风格，它就把页面做成那个样子。**
 
 你大概遇到过：让 AI 做个工作台，它交回来蓝紫渐变、圆角卡片、一层阴影。你说再高级一点，它把紫色调深了一点。换个落地页，还是这张脸。不是它不会写页面，是没人告诉它好看到底长什么样，于是它每次都用同一套默认审美，你每次都得从头教：版式怎么排、字体用什么、按钮长什么样、手机上怎么办。教完这回，下回忘光。
 
-这个技能就是把这件事一次教好。里面有 35 种现成的风格，macOS、Linear、Notion、报纸、终端、飞书、小红书都有。装上之后你只说两件事：内容是什么，要哪种风格。剩下的它自己按规矩做，做完自己检查。v1.4.0 把案例从 6 个扩到了 60 个，每种风格都有一个能打开的成品，选风格之前先看成品，不用对着名字猜。
+这个技能就是把这件事一次教好。里面有 85 种现成的风格，macOS、Linear、Notion、报纸、终端、飞书、小红书都有。装上之后你只说两件事：内容是什么，要哪种风格。剩下的它自己按规矩做，做完自己检查。v1.5.0 把风格从 35 种扩到 85 种、案例从 60 个扩到了 110 个，每种风格都有一个能打开的成品，选风格之前先看成品，不用对着名字猜。
 
 ![同一个产品，6 种完全不同的样子](docs/showcase/same-product-6-styles.jpg)
 
@@ -42,11 +42,11 @@
 
 ![蒸馏前后对比](docs/showcase/distill-before-after.jpg)
 
-> 一句话说清：ymt-ui-style-system 是羊毛团维护的 AI UI 风格技能（agent skill）。给内容、选风格，AI 按那种风格把页面做出来，现成 35 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
+> 一句话说清：ymt-ui-style-system 是羊毛团维护的 AI UI 风格技能（agent skill）。给内容、选风格，AI 按那种风格把页面做出来，现成 85 种，做完自动检查，不过关不许交。Claude Code、Codex、OpenCode、Cursor、Muse 都能装。
 
-## 真实案例库：60 个完整成品，点开就能用
+## 真实案例库：110 个完整成品，点开就能用
 
-风格图看看就好，案例是真做出来的东西：按钮能点，表格能筛，表单会校验，手机上打开也不乱。以前只有 6 个，挑风格还得靠想象；现在 60 个，35 种风格每种至少有一个代表案例。你要做的页面，多半能在里面找到同场景的，打开照着改就行。
+风格图看看就好，案例是真做出来的东西：按钮能点，表格能筛，表单会校验，手机上打开也不乱。以前只有 6 个，挑风格还得靠想象；现在 110 个，85 种风格每种至少有一个代表案例。你要做的页面，多半能在里面找到同场景的，打开照着改就行。
 
 先看这 6 个旗舰，工作台、官网、App、看板、报告、落地页各一个：
 
@@ -71,30 +71,30 @@
 | 数据看板 | [数据看板（stripe）](docs/cases/dashboard-stripe.html) | [案例库里找看板](docs/cases/index.html) |
 | 文档、报告、协作 | [文档报告（notion）](docs/cases/report-notion.html) | [案例库里找文档/协作](docs/cases/index.html) |
 | 落地页、活动页 | [活动落地页（brutalist）](docs/cases/landing-brutalist.html) | [案例库里找落地页](docs/cases/index.html) |
-| 电商、信息流、搜索、编辑器 | [店铺（material）](docs/cases/shop-material.html) · [信息流（xiaohongshu）](docs/cases/feed-xiaohongshu.html) · [搜索（perplexity）](docs/cases/search-perplexity.html) · [编辑器（cursor）](docs/cases/editor-cursor.html) | [全部 60 个都在这里](docs/cases/index.html) |
+| 电商、信息流、搜索、编辑器 | [店铺（material）](docs/cases/shop-material.html) · [信息流（xiaohongshu）](docs/cases/feed-xiaohongshu.html) · [搜索（perplexity）](docs/cases/search-perplexity.html) · [编辑器（cursor）](docs/cases/editor-cursor.html) | [全部 110 个都在这里](docs/cases/index.html) |
 
-全部 60 个在[案例库索引](docs/cases/index.html)，按场景找。找到对路的，照着案例改最省事：把案例链接和你的内容一起发给 AI，说「照这个案例的样子，把我的内容做成页面」，版式和零件都有现成的参照，它不用从零猜。想直接试，打开[一键体验页](docs/index.html)选个风格，复制一句话发给你的 AI。
+全部 110 个在[案例库索引](docs/cases/index.html)，按场景找。找到对路的，照着案例改最省事：把案例链接和你的内容一起发给 AI，说「照这个案例的样子，把我的内容做成页面」，版式和零件都有现成的参照，它不用从零猜。想直接试，打开[一键体验页](docs/index.html)选个风格，复制一句话发给你的 AI。
 
 ## 30 秒安装：复制一句话，发给你的 AI
 
-不用自己找文件夹。把下面这段复制给 Claude Code、Codex、OpenCode、Cursor、Muse 任意一个，它自己下载、自己放好，装完把 35 种风格列给你看，列得出来就是装好了。
+不用自己找文件夹。把下面这段复制给 Claude Code、Codex、OpenCode、Cursor、Muse 任意一个，它自己下载、自己放好，装完把 85 种风格列给你看，列得出来就是装好了。
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-按你这个 AI 放技能的位置克隆好（Claude Code 放 ~/.claude/skills/ymt-ui-style-system，Codex 放 ~/.codex/skills/ymt-ui-style-system，OpenCode 放 ~/.config/opencode/skills/ymt-ui-style-system，Cursor 放 ~/.cursor/skills/ymt-ui-style-system，Muse 放 ~/workspace/custom-skills/ymt-ui-style-system，其他通用放 ~/.agents/skills/ymt-ui-style-system），确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 35 种风格的名字列给我，证明装好了。
+按你这个 AI 放技能的位置克隆好（Claude Code 放 ~/.claude/skills/ymt-ui-style-system，Codex 放 ~/.codex/skills/ymt-ui-style-system，OpenCode 放 ~/.config/opencode/skills/ymt-ui-style-system，Cursor 放 ~/.cursor/skills/ymt-ui-style-system，Muse 放 ~/workspace/custom-skills/ymt-ui-style-system，其他通用放 ~/.agents/skills/ymt-ui-style-system），确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 85 种风格的名字列给我，证明装好了。
 ```
 
 还不想装就先去[一键体验页](docs/index.html)看看。想一条命令装到几个 AI 上，用 `npx skills add PigeonAI-Yang/ymt-ui-style-system`。每个 AI 单独的安装话术在下面「安装」一节。
 
 ## 分享
 
-身边有人天天跟 AI 说「再好看一点」、改十遍还是那张脸的，把这个发给他：[发到 X](https://x.com/intent/post?text=AI%20%E5%81%9A%E7%9A%84%E9%A1%B5%E9%9D%A2%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%A8%E9%95%BF%E4%B8%80%E4%B8%AA%E6%A0%B7%EF%BC%9F35%20%E7%A7%8D%E7%8E%B0%E6%88%90%E9%A3%8E%E6%A0%BC%E9%80%89%E4%B8%80%E7%A7%8D%EF%BC%8CAI%20%E6%8C%89%E8%A7%84%E7%9F%A9%E5%81%9A%EF%BC%8C%E5%81%9A%E5%AE%8C%E8%87%AA%E5%8A%A8%E6%A3%80%E6%9F%A5%E4%B8%8D%E8%BF%87%E5%85%B3%E4%B8%8D%E8%AE%B8%E4%BA%A4%E3%80%82&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system)，或者直接甩仓库链接。觉得好用点个 Star，Star 多了，别人搜得到，AI 也更容易把它推荐给需要的人。
+身边有人天天跟 AI 说「再好看一点」、改十遍还是那张脸的，把这个发给他：[发到 X](https://x.com/intent/post?text=AI%20%E5%81%9A%E7%9A%84%E9%A1%B5%E9%9D%A2%E4%B8%BA%E4%BB%80%E4%B9%88%E5%85%A8%E9%95%BF%E4%B8%80%E4%B8%AA%E6%A0%B7%EF%BC%9F85%20%E7%A7%8D%E7%8E%B0%E6%88%90%E9%A3%8E%E6%A0%BC%E9%80%89%E4%B8%80%E7%A7%8D%EF%BC%8CAI%20%E6%8C%89%E8%A7%84%E7%9F%A9%E5%81%9A%EF%BC%8C%E5%81%9A%E5%AE%8C%E8%87%AA%E5%8A%A8%E6%A3%80%E6%9F%A5%E4%B8%8D%E8%BF%87%E5%85%B3%E4%B8%8D%E8%AE%B8%E4%BA%A4%E3%80%82&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system)，或者直接甩仓库链接。觉得好用点个 Star，Star 多了，别人搜得到，AI 也更容易把它推荐给需要的人。
 
-## v1.4.0 更新了什么
+## v1.5.0 更新了什么
 
-案例从 6 个变成了 60 个。以前有些风格只有一张图，看着不错，真做成你的页面是什么样，心里没底；现在 35 种风格每种都有能打开、能点的成品，工作台、电商、编辑器、信息流这些场景也都有了。还原度还加了数值层：字号、间距、图标粗细对着样本量，检查时逐项断言，不光看着像。60 个案例由生成器统一产出，改了规矩整批重生成，不会新旧混在一起。
+风格从 35 种变成了 85 种，案例从 60 个变成了 110 个。以前有些风格只有一张图，看着不错，真做成你的页面是什么样，心里没底；现在 85 种风格每种都有能打开、能点的成品，工作台、电商、编辑器、信息流这些场景也都有了。还原度还加了数值层：字号、间距、图标粗细对着样本量，检查时逐项断言，不光看着像。110 个案例由生成器统一产出，改了规矩整批重生成，不会新旧混在一起。
 
-## 35 种风格长什么样
+## 85 种风格长什么样
 
 每张图都是真做出来的页面。看中哪张，记住图下的英文名，用的时候告诉 AI 就行。
 
@@ -113,9 +113,27 @@
 | ![Perplexity风格](docs/gallery/perplexity.jpg)<br>**Perplexity风格** `perplexity`<br>AI搜索、研究问答、带来源的报告 | ![Grok风格](docs/gallery/grok.jpg)<br>**Grok风格** `grok`<br>AI对话、实时问答、语音与生成工具 | ![Cursor风格](docs/gallery/cursor.jpg)<br>**Cursor风格** `cursor`<br>AI编辑器、代码与Agent工作台、diff审查 |
 | ![飞书风格](docs/gallery/feishu.jpg)<br>**飞书风格** `feishu`<br>协作办公、文档与多维表格、团队复盘 | ![小红书风格](docs/gallery/xiaohongshu.jpg)<br>**小红书风格** `xiaohongshu`<br>图文社区、笔记详情、种草分享 |  |
 
-一张图看全 35 种：
+| ![DeepSeek风格](docs/gallery/deepseek.jpg)<br>**DeepSeek风格** `deepseek`<br>推理问答、长文解析、代码推导 | ![Kimi风格](docs/gallery/kimi.jpg)<br>**Kimi风格** `kimi`<br>长文档问答、深度研究、文件处理 | ![豆包风格](docs/gallery/doubao.jpg)<br>**豆包风格** `doubao`<br>日常问答、语音通话、AI创作 |
+| ![通义千问风格](docs/gallery/qwen.jpg)<br>**通义千问风格** `qwen`<br>带来源问答、生活办事、思考研究 | ![Copilot风格](docs/gallery/copilot.jpg)<br>**Copilot风格** `copilot`<br>办公问答、文件总结、学习辅导 | ![Windsurf风格](docs/gallery/windsurf.jpg)<br>**Windsurf风格** `windsurf`<br>多文件改代码、终端命令审查、代码问答 |
+| ![Trae风格](docs/gallery/trae.jpg)<br>**Trae风格** `trae`<br>从零建项目、中文编程问答、代码补全 | ![Lovable风格](docs/gallery/lovable.jpg)<br>**Lovable风格** `lovable`<br>一句话建站、原型发布、非技术创业 | ![v0风格](docs/gallery/v0.jpg)<br>**v0风格** `v0`<br>生成UI组件、Next.js应用、设计稿转代码 |
+| ![Hugging Face风格](docs/gallery/huggingface.jpg)<br>**Hugging Face风格** `huggingface`<br>模型榜单、数据集目录、Spaces演示 | ![Midjourney风格](docs/gallery/midjourney.jpg)<br>**Midjourney风格** `midjourney`<br>AI生图画廊、提示词创作台、图片资产整理 | ![Runway风格](docs/gallery/runway.jpg)<br>**Runway风格** `runway`<br>AI视频生成台、影视分镜工作台、素材与会话管理 |
+| ![Suno风格](docs/gallery/suno.jpg)<br>**Suno风格** `suno`<br>AI音乐创作台、歌曲列表与播放器、歌词风格编辑 | ![微信风格](docs/gallery/wechat.jpg)<br>**微信风格** `wechat`<br>聊天与会话列表、服务号通知卡、发现页分组列表 | ![抖音风格](docs/gallery/douyin.jpg)<br>**抖音风格** `douyin`<br>全屏短视频流、直播与评论面板、创作者数据页 |
+| ![B站风格](docs/gallery/bilibili.jpg)<br>**B站风格** `bilibili`<br>视频卡网格与分区、弹幕播放页、UP主主页与动态 | ![知乎风格](docs/gallery/zhihu.jpg)<br>**知乎风格** `zhihu`<br>问答与长文阅读、热榜与话题、专栏文章页 | ![微博风格](docs/gallery/weibo.jpg)<br>**微博风格** `weibo`<br>信息流与热搜榜、超话社区页、舆情热点看板 |
+| ![Instagram风格](docs/gallery/instagram.jpg)<br>**Instagram风格** `instagram`<br>图文信息流、Stories与Reels、个人主页网格 | ![X风格](docs/gallery/x.jpg)<br>**X风格** `x`<br>实时时间线、热点趋势栏、短帖与回复串 | ![YouTube风格](docs/gallery/youtube.jpg)<br>**YouTube风格** `youtube`<br>视频库、课程频道、内容发现 |
+| ![Spotify风格](docs/gallery/spotify.jpg)<br>**Spotify风格** `spotify`<br>音乐播放器、播客库、媒体收藏 | ![Discord风格](docs/gallery/discord.jpg)<br>**Discord风格** `discord`<br>社区聊天、游戏社群、频道讨论 | ![Telegram风格](docs/gallery/telegram.jpg)<br>**Telegram风格** `telegram`<br>即时通讯、频道订阅、轻量聊天 |
+| ![Reddit风格](docs/gallery/reddit.jpg)<br>**Reddit风格** `reddit`<br>社区论坛、帖子流、讨论串 | ![Pinterest风格](docs/gallery/pinterest.jpg)<br>**Pinterest风格** `pinterest`<br>灵感图墙、收藏画板、视觉发现 | ![钉钉风格](docs/gallery/dingtalk.jpg)<br>**钉钉风格** `dingtalk`<br>企业协作、审批考勤、工作通知 |
+| ![企业微信风格](docs/gallery/wecom.jpg)<br>**企业微信风格** `wecom`<br>企业通讯、客户联系、办公消息 | ![Slack风格](docs/gallery/slack.jpg)<br>**Slack风格** `slack`<br>团队频道、话题串、工作沟通 | ![Figma风格](docs/gallery/figma.jpg)<br>**Figma风格** `figma`<br>设计编辑器、画布工具、组件库 |
+| ![Canva风格](docs/gallery/canva.jpg)<br>**Canva风格** `canva`<br>海报设计、模板编辑器、社媒配图 | ![GitHub风格](docs/gallery/github.jpg)<br>**GitHub风格** `github`<br>代码仓库、开源项目页、Issue/PR列表 | ![Vercel风格](docs/gallery/vercel.jpg)<br>**Vercel风格** `vercel`<br>部署控制台、开发者落地页、项目列表 |
+| ![Supabase风格](docs/gallery/supabase.jpg)<br>**Supabase风格** `supabase`<br>数据库控制台、表格编辑器、SQL工作台 | ![Airtable风格](docs/gallery/airtable.jpg)<br>**Airtable风格** `airtable`<br>多维表格、项目数据库、内容排期表 | ![Trello风格](docs/gallery/trello.jpg)<br>**Trello风格** `trello`<br>看板、任务流转、项目阶段管理 |
+| ![淘宝风格](docs/gallery/taobao.jpg)<br>**淘宝风格** `taobao`<br>电商首页、商品信息流、促销活动页 | ![京东风格](docs/gallery/jd.jpg)<br>**京东风格** `jd`<br>电商首页、秒杀活动、3C商品列表 | ![拼多多风格](docs/gallery/pinduoduo.jpg)<br>**拼多多风格** `pinduoduo`<br>低价商品流、补贴活动页、拼单页面 |
+| ![Amazon风格](docs/gallery/amazon.jpg)<br>**Amazon风格** `amazon`<br>电商商城、商品搜索结果、品类货架 | ![Shopify风格](docs/gallery/shopify.jpg)<br>**Shopify风格** `shopify`<br>商家后台、订单管理、商品列表 | ![Netflix风格](docs/gallery/netflix.jpg)<br>**Netflix风格** `netflix`<br>影音首页、内容货架、排行榜 |
+| ![iOS风格](docs/gallery/ios.jpg)<br>**iOS风格** `ios`<br>手机App、设置列表、原生感界面 | ![Ant Design风格](docs/gallery/ant-design.jpg)<br>**Ant Design风格** `ant-design`<br>企业后台、数据表格、表单系统 | ![Carbon风格](docs/gallery/carbon.jpg)<br>**Carbon风格** `carbon`<br>企业数据产品、工业后台、数据表 |
+| ![Atlassian风格](docs/gallery/atlassian.jpg)<br>**Atlassian风格** `atlassian`<br>项目看板、工单系统、协作工具 | ![Polaris风格](docs/gallery/polaris.jpg)<br>**Polaris风格** `polaris`<br>组件库陈列、商家应用、资源列表 | ![Raycast风格](docs/gallery/raycast.jpg)<br>**Raycast风格** `raycast`<br>启动器、命令面板、扩展商店 |
+| ![Arc风格](docs/gallery/arc.jpg)<br>**Arc风格** `arc`<br>浏览器外壳、工作空间、标签管理 | ![Obsidian风格](docs/gallery/obsidian.jpg)<br>**Obsidian风格** `obsidian`<br>知识库、双链笔记、图谱视图 |  |
 
-![35 种风格总览](docs/gallery/overview.jpg)
+一张图看全 85 种：
+
+![85 种风格总览](docs/gallery/overview.jpg)
 
 ## 看到好设计，蒸馏成你的
 
@@ -173,35 +191,35 @@
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.claude/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 35 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.claude/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 85 种风格的名字列给我，证明装好了。
 ```
 
 ### Codex
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.codex/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 35 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.codex/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 85 种风格的名字列给我，证明装好了。
 ```
 
 ### OpenCode
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.config/opencode/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 35 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.config/opencode/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 85 种风格的名字列给我，证明装好了。
 ```
 
 ### Cursor
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.cursor/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 35 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.cursor/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 85 种风格的名字列给我，证明装好了。
 ```
 
 ### Muse
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/workspace/custom-skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹），并把它设为每次对话都带上。装完读一下 styles/registry.yaml，把 35 种风格的名字列给我，证明装好了。
+把它克隆到 ~/workspace/custom-skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹），并把它设为每次对话都带上。装完读一下 styles/registry.yaml，把 85 种风格的名字列给我，证明装好了。
 ```
 
 ### 其他 AI（通用）
@@ -210,7 +228,7 @@
 
 ```text
 帮我安装这个技能：https://github.com/PigeonAI-Yang/ymt-ui-style-system
-把它克隆到 ~/.agents/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 35 种风格的名字列给我，证明装好了。
+把它克隆到 ~/.agents/skills/ymt-ui-style-system，确认 SKILL.md 就在这个文件夹的顶层（不要多套一层文件夹）。装完读一下 styles/registry.yaml，把 85 种风格的名字列给我，证明装好了。
 ```
 
 ### 一条命令装到多个 AI
@@ -240,7 +258,7 @@ git clone https://github.com/PigeonAI-Yang/ymt-ui-style-system <上面对应的�
 
 只想给某个项目用，就把技能放进项目里：Claude Code 放 `.claude/skills/`，OpenCode 放 `.opencode/skills/`，Cursor 放 `.cursor/skills/` 或 `.agents/skills/`，都放在项目根目录下。
 
-装好没有，看一眼就知道：那个文件夹顶层有 `SKILL.md`，`styles/registry.yaml` 里能数出 35 种风格。然后重启或新开一个对话，跟 AI 说“列一下 ymt-ui-style-system 有哪些风格”，它能列出来，就是装好了。
+装好没有，看一眼就知道：那个文件夹顶层有 `SKILL.md`，`styles/registry.yaml` 里能数出 85 种风格。然后重启或新开一个对话，跟 AI 说“列一下 ymt-ui-style-system 有哪些风格”，它能列出来，就是装好了。
 
 ## 想加一种新风格
 
@@ -249,7 +267,7 @@ git clone https://github.com/PigeonAI-Yang/ymt-ui-style-system <上面对应的�
 3. 在 `styles/registry.yaml` 里加一行。
 4. 给它配上自动检查，跑一遍，全过才算加好。
 
-不用改别的文件，现有的 35 种不受影响。想加多少加多少。
+不用改别的文件，现有的 85 种不受影响。想加多少加多少。
 
 ## 文件夹里都是什么
 
@@ -259,10 +277,10 @@ README.md                     本页
 llms.txt                      给 AI 看的简明说明，方便被引用推荐
 docs/index.html               一键体验页：选风格复制一句话、案例入口、分享
 docs/seo.md                   GitHub 描述和 topics 清单
-docs/cases/                   60 个真实案例成品，索引 index.html 按场景找
-docs/gallery/                 上面 35 种风格的截图
+docs/cases/                   110 个真实案例成品，索引 index.html 按场景找
+docs/gallery/                 上面 85 种风格的截图
 docs/brand/                   羊毛团 logo 和吉祥物咩酱
-styles/registry.yaml          风格名单，35 种都在这里
+styles/registry.yaml          风格名单，85 种都在这里
 styles/<style>.yaml           每种风格的详细说明，一种一个文件
 styles/_template.yaml         加新风格时复制的模板
 execution-state-machine.yaml  一步一步检查的流程定义
@@ -277,7 +295,7 @@ components/                   零件参考
 ## 常见问题
 
 **AI 做的页面太丑，怎么办？**
-多半不是它不会写，是你没给它规矩。这个技能把 35 种风格的排版、字体、按钮、质感都写成了明确规矩，装上之后你只管给内容、选风格。
+多半不是它不会写，是你没给它规矩。这个技能把 85 种风格的排版、字体、按钮、质感都写成了明确规矩，装上之后你只管给内容、选风格。
 
 **为什么 AI 做的页面全长一个样？**
 它每次都用同一套默认审美：蓝紫渐变、圆角卡片、阴影。换颜色不算换风格，这里换的是骨架本身。
@@ -292,10 +310,10 @@ Claude Code、Codex、OpenCode、Cursor、Muse 都能。复制上面「安装」
 落地页、工作台、数据看板、文档、报告、长文、手机页面都行。画廊里的图只是例子，不是模板，你的内容不用长成那样。
 
 **vibe coding 做的页面太丑，有现成的 UI 技能吗？**
-有，就是这个。vibe coding 最常见的坑是功能能跑、页面没法看。装上之后 AI 按 35 种现成风格的规矩做，做完还在电脑、平板、手机三种宽度上自动检查，表格挤成一字一行、按钮点不了这类问题会被当场拦下。
+有，就是这个。vibe coding 最常见的坑是功能能跑、页面没法看。装上之后 AI 按 85 种现成风格的规矩做，做完还在电脑、平板、手机三种宽度上自动检查，表格挤成一字一行、按钮点不了这类问题会被当场拦下。
 
 **不想装，能先看看吗？**
-能。[一键体验页](docs/index.html)选风格复制一句话；[案例库](docs/cases/index.html)里 60 个成品点开就能用，每种风格至少一个。
+能。[一键体验页](docs/index.html)选风格复制一句话；[案例库](docs/cases/index.html)里 110 个成品点开就能用，每种风格至少一个。
 
 ---
 

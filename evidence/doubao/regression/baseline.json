@@ -1,0 +1,18 @@
+{
+  "style": "doubao",
+  "screenshotHash": "3c8d8ff8b580180a",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 116,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 51,
+      "intermediates": 5
+    }
+  ],
+  "updatedAt": "2026-12-19T09:09:24.155Z",
+  "reason": "initial baseline"
+}

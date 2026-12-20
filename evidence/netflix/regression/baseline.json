@@ -1,0 +1,18 @@
+{
+  "style": "netflix",
+  "screenshotHash": "fae3a9a23be700e6",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 111,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 43,
+      "intermediates": 4
+    }
+  ],
+  "updatedAt": "2026-12-19T10:28:45.288Z",
+  "reason": "initial baseline"
+}

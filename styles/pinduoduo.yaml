@@ -1,0 +1,221 @@
+name: pinduoduo
+label: 拼多多风格
+best_for:
+- 低价商品流
+- 补贴活动页
+- 拼单页面
+- 限时秒杀
+keywords:
+- 拼多多
+- 百亿补贴
+- 拼单价
+- 红色
+- 双列流
+original_reference:
+- 2026-12-19查证拼多多当前版:品牌红#f23030白#ffffff黄#ffe100,首页顶长条搜索框+频道入口(百亿补贴红标醒目)+瀑布流双列商品卡
+- 底栏4格:首页/分类/聊天/个人中心;搜索结果排序综合/销量/价格/信用+筛选(包邮/发货地/7天无理由)
+- 商品双价:拼单价低红大字+单买价高灰字,底部拼单/单买双钮;百亿补贴商品图左上红角标+补贴价+假一赔十标
+- 已拼件数/限时秒杀/立减标签制造紧迫;官方/品牌黑标在店铺名旁
+signature_layout: 桌面1180:顶搜索区(长条搜索框+红搜索钮+热词),频道横滑条(百亿补贴红标打头),主区双/多列瀑布商品卡(图上角标+题+拼单价红大字+已拼件数);平板768三列;手机390顶搜索+频道横滑+双列瀑布流+底栏4格
+signature_components:
+- 百亿补贴角标卡:红角标+补贴价+假一赔十小标
+- 双价切换:拼单价/单买价点选,底部双钮
+- 频道横滑选中红字,商品流真切换
+- 已拼件数滚动增长小字,限时秒杀倒计时标签
+tokens:
+  background: '#f4f4f4'
+  surface: '#ffffff'
+  border: '1px solid #eeeeee'
+  text: '#151515'
+  muted: '#666666'
+  accent: '#cc2222'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#cc2222'
+  - '#b58900'
+  - '#666666'
+  radius: 8px
+  shadow: 无影靠底分层
+  chrome: 顶搜索+频道横滑,手机底栏4格(首页/分类/聊天/个人中心)(自绘几何标记,不放对方logo)
+  background_decoration: 白卡红标材质:底#f4f4f4白卡圆角8px,红#f23030(小字加深#cc2222)给角标/拼单价/主钮,黄#ffe100只给小面积点缀黑字,灰阶辅助,密排瀑布
+typography:
+  font: Noto Sans SC
+  display_font: Noto Sans SC
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Noto Sans SC+JetBrains Mono(价格数字)
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 24px
+  body_size: 14px
+  rule: 中文直白,Noto Sans SC真加载;价格数字特大加粗
+material: 白卡红标材质:底#f4f4f4白卡圆角8px,红#f23030(小字加深#cc2222)给角标/拼单价/主钮,黄#ffe100只给小面积点缀黑字,灰阶辅助,密排瀑布
+design_tokens:
+  desktop: 字号 标题24px/700/1.35,商品题14px/400/1.45两行,拼单价22px/800红,已拼小字12px灰;图标24px线宽分档24网格1.7圆端(有效1.7px,线宽/字形比0.085≤0.09),≤22px档1.5,图标文字比24:12间距4px;间距4/8/12/16;搜索框高44px圆角999px红钮宽88px;商品卡圆角8px图比1:1角标高22px红底白字圆角0 0 8px 0;频道条高44px选中红字700;hover卡影0 4px 14px;内容列1180px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题22px/700/1.35;边距16px;图标24px线宽分档1.5(有效1.5px比0.075≤0.09),图标文字比24:10间距2px;搜索框高40px圆角999px;双列卡间距8px拼单价20px/800;底栏高56px4格;搜索钮视觉40px命中44px放大镜20px;hover/按下红洗#fde8e8
+reference_source: 2026-12-19 查证:来源1:colorcodeguide.com/official/pinduoduo 2026-08更新(品牌红#f23030/白/黄#ffe100色码);来源2:08gf.com 拼多多新手指南 2026-12-17(底栏4格/顶搜索/瀑布流/百亿补贴频道/双价拼单单买)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:colorcodeguide.com/official/pinduoduo 2026-08更新(品牌红#f23030/白/黄#ffe100色码)
+  - 来源2:08gf.com 拼多多新手指南 2026-12-17(底栏4格/顶搜索/瀑布流/百亿补贴频道/双价拼单单买)
+  - 来源3:zhengruan.com/news/748076 2026-08-16(百亿补贴红标入口/商品图左上红角标/补贴价/假一赔十/官方黑标)
+  measurement: 结构两源互证,像素档推定:双列间距8px/角标22px推定;取色红#f23030黄#ffe100(来源1);图标线宽分档:24px档1.7,≤22px档1.5,≤21px档1.4,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约620字推定(商品题+已拼件数,1180x800口径,极密),手机首屏约370字推定,标签≤6字,说明行数0,图标:文字比中低(价格数字为主),留白占比约36%桌面/约32%手机推定
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:卡片/角标像素档;桌面版布局按手机结构放大推定(原版以手机为主);搜索三态推定;红小字加深#cc2222保对比,大拼单价可用原红#f23030
+icon_system: 线宽分档圆端点描边特征形状; 拼多多图标语言:24网格圆润填充/描边混用线宽分档(≥24px档1.7,≤22px档1.5,≤21px档1.4;线宽/字形比例上限0.09,字形占网格19-20单位),底栏图标选中红填充;特征形状=分类网格+聊天泡+人形+补贴¥标;禁止对方logo拼字标冒充
+send_icon_path: M10 3.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM14.8 14.8L20.5 20.5M7.5 10h5
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状胶囊搜索钮;视觉高40px命中44px;空态红洗底红放大镜+热词占位,有字态红#cc2222底白放大镜,生成中态红钮内白环旋转推定;放大镜20px线宽分档1.8,图标/按钮比例20:40;出现时机输入后搜索钮变实红
+components:
+  card: 白卡圆角8px
+  button: 红钮白字胶囊
+  chart: 红/黄/灰条
+  checklist: 圆框红勾选
+  navigation: 顶搜索+频道横滑
+  mobile_navigation: 手机底栏4格
+  section_number: 红底白字圆
+  phase_card: 红洗分档面
+  pill: 补贴/秒杀标签
+  code_block: 深灰底白字
+motion:
+  signature: 商品卡入场淡入+已拼数字滚动,热闹快节奏
+  fade_in: 180ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;角标呼吸脉冲1600ms,卡入场间隔30ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要做成规整楼层(拼多多是瀑布双列密流)
+- 不要隐藏双价(拼单价必须大红字打头)
+- 不要放对方logo或冒充官网
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标
+acceptance:
+- 遮住名字能认出原版:遮名看红角标百亿补贴+拼单价大红字+已拼件数+底栏4格认出拼多多风格;与淘宝区别在补贴角标双价与4格底栏,与京东区别在瀑布密流而非楼层
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:pinduoduo;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'pinduoduo intake 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo intake 输出证据 拼多多 百亿补贴 拼单价
+    brief:
+      in:
+      - 'pinduoduo brief 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo brief 输出证据 拼多多 百亿补贴 拼单价
+    reference:
+      in:
+      - 'pinduoduo reference 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo reference 输出证据 拼多多 百亿补贴 拼单价
+    layout:
+      in:
+      - 'pinduoduo layout 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo layout 输出证据 拼多多 百亿补贴 拼单价
+    components:
+      in:
+      - 'pinduoduo components 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo components 输出证据 拼多多 百亿补贴 拼单价
+    typography:
+      in:
+      - 'pinduoduo typography 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo typography 输出证据 拼多多 百亿补贴 拼单价
+    material:
+      in:
+      - 'pinduoduo material 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo material 输出证据 拼多多 百亿补贴 拼单价
+    icons:
+      in:
+      - 'pinduoduo icons 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo icons 输出证据 拼多多 百亿补贴 拼单价
+    motion:
+      in:
+      - 'pinduoduo motion 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo motion 输出证据 拼多多 百亿补贴 拼单价
+    render:
+      in:
+      - 'pinduoduo render 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo render 输出证据 拼多多 百亿补贴 拼单价
+    contrast_audit:
+      in:
+      - 'pinduoduo contrast_audit 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo contrast_audit 输出证据 拼多多 百亿补贴 拼单价
+    signature_check:
+      in:
+      - 'pinduoduo signature_check 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo signature_check 输出证据 拼多多 百亿补贴 拼单价
+    fix_loop:
+      in:
+      - 'pinduoduo fix_loop 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo fix_loop 输出证据 拼多多 百亿补贴 拼单价
+    deliver:
+      in:
+      - 'pinduoduo deliver 输入: styles/pinduoduo.yaml 对应字段 拼多多 百亿补贴 拼单价 #cc2222'
+      out:
+      - pinduoduo deliver 输出证据 拼多多 百亿补贴 拼单价
+text_restraint:
+  profile: 极密档:拼多多价格件数即内容,chrome频道名词不解释
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 卡片描述≤20字/2行; 标签/按钮≤12字;商品题≤30字/2行;频道只用名词
+  explanation_limit: 说明段单段≤30字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:角标代替活动说明,已拼数字代替口碑句
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约36%/手机约32%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白卡红标签表,手机卡片保持圆角8px与拼单价,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/pinduoduo/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 3px/6px/10px/14px阶梯;瀑布双列沟宽8px,频道条高44px,卡内留白7px,角标贴图左上0偏移
+    type_scale: display频道题22px/800/1.3;title商品名14px/500/1.4;body拼单说明13px/400/1.5;caption已拼件数11px/400/1.35
+    radius_scale: sm 3px(立减小标);md 7px(瀑布卡);lg 10px(补贴频道卡);pill 999px顶部搜索长条
+    border_width: '1px solid #eeeeee卡边;角标无边红底'
+    shadow_levels: 瀑布卡平贴无投影;悬停0 6px 18px rgba(204,34,34,.12)带红晕
+    icon_scale: 24px图标;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.4px;线宽/字形比0.085≤0.09;放大镜20px线宽1.8
+    touch_target: 频道横滑项热区高44px;四格底栏热区56px;搜索钮热区44px;双价钮热区48px
+    reading_column: 桌面货架列1180px;手机瀑布单卡约186px宽不等高
+  material_recipe: 'background:#f4f4f4货架底/#ffffff瀑布卡;border:1px solid #f0e6e6;border-radius:7px;补贴角标background:#cc2222,拼单价color:#cc2222,黄#ffe100仅小标'
+  motion_curve: 瀑布卡上浮入场170ms cubic-bezier(.3,.7,.4,1)错峰25ms;补贴角标呼吸1400ms;reduced-motion:角标静止卡直显
+  neighbour_distinction:
+  - vs xiaohongshu:拼多多商品双列红价角标,小红书笔记双列无价格
+  - vs feishu:拼多多低价信息流密排,飞书文档协作疏排
+  fidelity_checklist:
+  - 长条搜索框+红搜索钮+频道横滑百亿补贴打头
+  - 商品图左上红角标高22px
+  - 拼单价22px/800红+单买价灰双价
+  - 已拼件数小字社交证明
+  - 黄#ffe100小面积点缀黑字
+  - 底栏4格首页/分类/聊天/个人中心
+  - 手机双列瀑布流间距8px
+  - 图标24px圆润线宽1.7/1.5分档

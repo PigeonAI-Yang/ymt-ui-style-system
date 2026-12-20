@@ -1,0 +1,72 @@
+{
+  "style": "atlassian",
+  "ranAt": "2026-12-19T10:35:11.143Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-atlassian .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-atlassian .gen-tab",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "transform",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-atlassian .gen-card",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-atlassian .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

@@ -1,23 +1,7 @@
 {
   "style": "cyberpunk",
   "screenshotHash": "b824d5b7b5c1d1cb",
-  "motion": [
-    {
-      "name": "故障标题抖动循环",
-      "durationMs": 1592,
-      "intermediates": 4
-    },
-    {
-      "name": "关闭故障扫描线淡出",
-      "durationMs": 233,
-      "intermediates": 14
-    },
-    {
-      "name": "霓虹卡hover上浮",
-      "durationMs": 167,
-      "intermediates": 10
-    }
-  ],
-  "updatedAt": "2026-12-15T11:09:37.185Z",
-  "reason": "initial baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

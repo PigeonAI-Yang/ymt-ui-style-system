@@ -1,0 +1,218 @@
+name: doubao
+label: 豆包风格
+best_for:
+- 日常问答
+- 语音通话
+- AI创作
+keywords:
+- 豆包
+- 对话工作切换
+- AI创作
+- 语音通话
+- 功能按钮排
+original_reference:
+- 2026-12-19查证当前版(猎者2026-10-25实操截图描述):左栏新工作任务/新对话/项目/API服务/AI创作,中间顶部对话/工作切换,输入框下按钮排对话/PPT生成/图像生成/帮我写作/视频生成/录音转写/音乐生成/更多
+- 手机签名(ylem转引App Store截图):打电话/视频通话入口突出,对话框旁相机,快速/专家/任务三模式(2026-06-12起)
+- 取色推定:白底+蓝强调无官方色值源,accent#2456c8保对比度;简单清爽界面(App Store官方描述)
+signature_layout: 桌面1180:左248px浅灰侧栏(新对话+AI创作+项目+历史),主区白底顶部对话/工作双段切换居中,大输入框+框下功能按钮排(图标+名词药丸横排),右上下载/登录;平板768侧栏收窄按钮排横滑;手机390顶栏模式名+单列+底部输入框(相机/麦克风/打电话)
+signature_components:
+- 对话/工作双段切换:可点滑动,下方功能排同步换组
+- 功能按钮排:PPT生成/图像生成/帮我写作/视频生成/录音转写药丸可点高亮
+- 打电话入口:听筒图标圆钮+语音波形,点开语音态面板
+- AI创作侧栏入口+历史会话选中浅蓝灰
+tokens:
+  background: '#ffffff'
+  surface: '#f6f7f9'
+  border: '1px solid #e4e7ec'
+  text: '#1c1e24'
+  muted: '#4e5563'
+  accent: '#2456c8'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#2456c8'
+  - '#4e5563'
+  - '#1c1e24'
+  radius: 16px
+  shadow: 0 2px 16px rgba(28,30,36,.06)
+  chrome: 细线顶栏+自绘圆点几何标记(非logo),不放对方logo
+  background_decoration: 纯白+浅灰面,蓝单点,功能药丸成排
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 26px
+  body_size: 16px
+  rule: 字体真加载;原版无衬线以Inter替代并注明
+material: 白纸+生活蓝:主区#ffffff侧栏#f6f7f9细线#e4e7ec,蓝#2456c8给选中/发送/切换,功能药丸浅灰底,圆润亲和无渐变大色块
+design_tokens:
+  desktop: 字号 推定档(猎者截图文字描述定档,无像素量测)。标题26px/600/1.35,正文16px/400/1.7,侧栏导航14px/500,功能药丸13.5px/500;图标20px线宽分档:24网格线宽1.7圆端(有效1.42px,线宽/字形比0.075≤0.09),≤22px档1.5,图标文字比20:13.5间距6px;间距4/8/12/16/24;侧栏宽248px,导航行高42px圆角12px选中#eaf0ff;输入框圆角22px细边高约104px,发送钮视觉36px命中44px箭头17px;功能药丸高38px;阅读列760px hover#f0f2f6
+  mobile: 字号 推定档(App Store截图文字描述)。正文15.5px/400/行高1.65;标题23px/600/1.35;边距16px;图标23px线宽分档1.5(有效1.44px比0.07≤0.09),图标文字比23:13间距6px;输入框高56px圆角30px;发送钮视觉36px命中44px箭头17px;打电话钮44px;底栏高60px hover#f0f2f6 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:www.liezhe.com/doubao-ceping/ 2026-10-25实操截图描述,2026-12-19查证(左栏/对话工作切换/功能按钮排);来源2:ylem.si/zh/products/doubao/ 转引App Store截图,2026-12-19查证(打电话/相机/快速专家任务三模式);来源3:apps.apple.com豆包App页 v16.1.1,2026-12-19查证(简单清爽界面/语音通话官方描述)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:www.liezhe.com/doubao-ceping/ 2026-10-25实操截图描述,2026-12-19查证(左栏/对话工作切换/功能按钮排)
+  - 来源2:ylem.si/zh/products/doubao/ 转引App Store截图,2026-12-19查证(打电话/相机/快速专家任务三模式)
+  - 来源3:apps.apple.com豆包App页 v16.1.1,2026-12-19查证(简单清爽界面/语音通话官方描述)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 无像素量测:结构三源文字互证,数值推定档;图标线宽分档24网格1.7/≤22px档1.5比0.075上限0.09(亲和圆润略粗于DeepSeek);文字密度估算桌面首屏约190字(侧栏+切换+功能排8药丸),手机约110字,标签2-6字,说明行0,图标:文字比中高,留白约82%桌面/约74%手机(推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:全部像素数值与蓝取色推定;有字态蓝圆白上箭头/生成中停止推定;桌面语音态形态按手机描述推定
+icon_system: 豆包图标语言:24网格圆润描边线宽分档(≥24px档1.7,≤22px档1.5,发送上箭头17px档1.9;线宽/字形比例上限0.09),大圆角端点;特征形状=听筒打电话+相机+幻灯片PPT+图片图像+波形录音;禁止对方logo冒充
+send_icon_path: M12 19V5m-6 6 6-6 6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径36px;空态浅灰圆#dde1e8白上箭头(推定),有字态蓝圆#2456c8白上箭头,生成中态深蓝圆白方块(推定);上箭头圆端线宽分档1.9px,箭头/按钮比例17:36
+components:
+  card: 浅灰细边圆角16px功能卡
+  button: 蓝药丸白字或功能药丸浅灰底
+  chart: 生活蓝/橙/绿条
+  checklist: 细线圆框蓝勾选
+  navigation: 桌面浅灰侧栏248px中文名词
+  mobile_navigation: 手机顶栏+底部输入框与打电话钮
+  section_number: 蓝底白字圆
+  phase_card: 浅灰分档面
+  pill: 功能按钮药丸排
+  code_block: 深灰蓝底浅字
+motion:
+  signature: 对话/工作切换滑动+功能药丸逐个淡入,语音波形律动
+  fade_in: 220ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要深色极客风冒充(原版白底亲和)
+- 不要放对方logo或冒充官网
+- 不要去掉功能按钮排只剩输入框
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看对话/工作切换+输入框下功能按钮排+打电话入口认出豆包风格;与DeepSeek区别在功能排与语音,与千问区别在创作排而非生活服务入口
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:doubao;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'doubao intake 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao intake 输出证据 豆包 对话工作切换 AI创作
+    brief:
+      in:
+      - 'doubao brief 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao brief 输出证据 豆包 对话工作切换 AI创作
+    reference:
+      in:
+      - 'doubao reference 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao reference 输出证据 豆包 对话工作切换 AI创作
+    layout:
+      in:
+      - 'doubao layout 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao layout 输出证据 豆包 对话工作切换 AI创作
+    components:
+      in:
+      - 'doubao components 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao components 输出证据 豆包 对话工作切换 AI创作
+    typography:
+      in:
+      - 'doubao typography 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao typography 输出证据 豆包 对话工作切换 AI创作
+    material:
+      in:
+      - 'doubao material 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao material 输出证据 豆包 对话工作切换 AI创作
+    icons:
+      in:
+      - 'doubao icons 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao icons 输出证据 豆包 对话工作切换 AI创作
+    motion:
+      in:
+      - 'doubao motion 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao motion 输出证据 豆包 对话工作切换 AI创作
+    render:
+      in:
+      - 'doubao render 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao render 输出证据 豆包 对话工作切换 AI创作
+    contrast_audit:
+      in:
+      - 'doubao contrast_audit 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao contrast_audit 输出证据 豆包 对话工作切换 AI创作
+    signature_check:
+      in:
+      - 'doubao signature_check 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao signature_check 输出证据 豆包 对话工作切换 AI创作
+    fix_loop:
+      in:
+      - 'doubao fix_loop 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao fix_loop 输出证据 豆包 对话工作切换 AI创作
+    deliver:
+      in:
+      - 'doubao deliver 输入: styles/doubao.yaml 对应字段 豆包 对话工作切换 AI创作'
+      out:
+      - doubao deliver 输出证据 豆包 对话工作切换 AI创作
+text_restraint:
+  profile: 生活档:豆包靠功能排/语音入口传意,标签中文短名词,比纯对话多一排药丸
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约190字/手机约110字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:相机/听筒/发送纯图标,功能药丸图标+≤6字
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约82%/手机约74%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角16px与蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 三源文字结构(实操截图描述+App Store);像素推定档见evidence/doubao/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens推定档);功能药丸距8px,输入内边距16px,段距18px
+    type_scale: display标题26px/600/1.35;title 20px/600/1.4;body 16px/400/1.7;caption 12.5px/400/1.5;药丸标签13.5px/500
+    radius_scale: sm 12px(导航行);md 16px(功能卡);lg 16px(tokens)/22px输入框;pill 999px功能药丸高38px
+    border_width: '1px solid #e4e7ec(tokens);功能药丸边#e0e4ea'
+    shadow_levels: 0 2px 16px rgba(28,30,36,.06)(tokens)输入框;功能卡影0 1px 4px rgba(28,30,36,.05)
+    icon_scale: 20px图标;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.4px推定档;线宽/字形比0.075≤0.09;上箭头发送17px线宽1.9
+    touch_target: 发送钮视觉36px命中44px;功能药丸高38px命中44px;打电话钮44px
+    reading_column: 阅读列760px;侧栏248px浅灰;手机输入框60px圆角30px
+  material_recipe: 'background:#ffffff主区/#f6f7f9侧栏;border:1px solid #e4e7ec;color:#2456c8给选中与发送;功能药丸background:#f6f7f9;border-radius:999px;发送圆background:#2456c8'
+  motion_curve: 双段切换滑块220ms cubic-bezier(.4,0,.2,1);功能药丸淡入间隔40ms;语音波形900ms律动;reduced-motion:波形静止切换直达
+  neighbour_distinction:
+  - vs chatgpt:豆包功能按钮排+对话工作切换,GPT无功能排
+  - vs feishu:豆包白底生活蓝创作排,飞书办公蓝文档协作
+  - vs xiaohongshu:豆包蓝白问答创作,小红书红白双列笔记流
+  fidelity_checklist:
+  - 对话/工作双段切换在主区顶部可滑动
+  - 输入框下功能按钮排8药丸可高亮
+  - 打电话听筒入口与语音波形面板
+  - 左248px侧栏新对话/AI创作/项目
+  - 输入框22px圆角蓝圆上箭头三态
+  - 标题26px/600正文16px/1.7阅读列760px
+  - 图标20px线宽1.7/1.5听筒相机
+  - 手机输入60px圆角30px相机打电话钮

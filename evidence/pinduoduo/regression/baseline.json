@@ -1,0 +1,18 @@
+{
+  "style": "pinduoduo",
+  "screenshotHash": "32fe38a50b6ce539",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 116,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 52,
+      "intermediates": 5
+    }
+  ],
+  "updatedAt": "2026-12-19T10:31:56.735Z",
+  "reason": "initial baseline"
+}

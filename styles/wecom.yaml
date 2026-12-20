@@ -1,0 +1,218 @@
+name: wecom
+label: 企业微信风格
+best_for:
+- 企业通讯
+- 客户联系
+- 办公消息
+keywords:
+- 企业微信
+- 浅蓝气泡
+- 会话列表
+- 客户群
+- 蓝白
+original_reference:
+- 2026-12-19查证当前版:桌面三栏——左主导航(消息/通讯录/工作台/文档图标栏)+中间会话列表约304px+右聊天区,本人浅蓝气泡#c9e7ff右/他人白气泡左,聊天底#ebedf0
+- 签名:蓝白克制,方形圆角头像(单字/九宫格群头像),外部联系人橙@企业名标,微信互通绿标,置顶消息栏共x条
+- 样本取色:官方色值表blue_btn#267ef0(文本档加深#1a6fd6)标准蓝#3d8bf2蓝气泡#c9e7ff白气泡#ffffff聊天底#ebedf0页底#f5f6f7红通知#ff4650绿#15b628
+- 手机:底栏消息/通讯录/工作台/我,消息列表白底,进会话灰底气泡
+signature_layout: 桌面1180:左72px图标导航+304px会话列表(搜索+会话行)+聊天区#ebedf0(顶栏名+置顶栏+浅蓝/白气泡+底部输入工具行);平板768列表260px;手机390列表会话两屏+四格底栏
+signature_components:
+- 浅蓝出气泡#c9e7ff右+白入气泡左,方圆角头像42px
+- 外部橙标:@企业名橙#ff8214,微信互通绿#15b628小标
+- 置顶消息栏:顶部置顶条+共x条展开
+- 会话行:方头像+名+灰预览+时间+未读红胶囊,选中浅蓝灰底
+tokens:
+  background: '#ebedf0'
+  surface: '#ffffff'
+  border: '1px solid #dde3ea'
+  text: '#1a1d21'
+  muted: '#5f6b7a'
+  accent: '#1a6fd6'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#1a6fd6'
+  - '#15b628'
+  - '#ff8214'
+  radius: 8px
+  shadow: 0 2px 8px rgba(26,29,33,.07)
+  chrome: 白顶栏+自绘蓝方气泡标非logo,不放对方logo
+  background_decoration: 灰蓝聊天底白列表,蓝单点橙绿小标
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+Noto Sans SC(400/500/700)
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: 原版系统苹方,案例Noto Sans SC真加载
+material: 蓝白克制材质:聊天底#ebedf0+白列表卡+浅蓝#c9e7ff自己气泡+蓝#267ef0动作(文本#1a6fd6),方圆角头像,细线
+design_tokens:
+  desktop: 字号 会话名15px/500预览13px灰,气泡15px/400/1.55,顶栏名16px/600,导航小字11px;图标22px线宽分档:24网格线宽1.6圆端(线宽/字形比0.068≤0.09),≤22px档1.4,图标文字比22:11间距4px;间距4/8/12/16;左导航72px;会话列表304px行高68px hover#f0f4f9选中#e6eef7;头像42px圆角8px方;气泡圆角8px;输入区高92px工具行20px图标
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题17px/600/1.3;边距16px;图标24px线宽分档1.5(线宽/字形比0.065≤0.09),图标文字比24:11间距4px;输入框高56px圆角26px;发送钮视觉34px命中44px箭头18px;底栏高56px四格;气泡圆角8px hover#f0f4f9
+reference_source: 2026-12-19 查证:企业微信官方深色色值表(2021-08-10原表2026-02-17抓)+5.x桌面三栏还原源(304px列表/浅蓝气泡)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:github.com/kevinshicn/wxworkapi/blob/HEAD/docs/工具与资源/企业微信应用深色模式色值表.md 官方色值表(#267ef0/#c9e7ff/#ebedf0)
+  - 来源2:github.com/samsamsue/wecom_v2linuxdo 2026-12-11(5.x三栏304px/浅蓝气泡/九宫格头像)
+  - 来源3:baogao.store/blogs/137904.html 企微4.1.28桌面置顶栏实测
+  measurement: 桌面数值取5.x源:列表304px三栏气泡浅蓝#c9e7ff;官方色表定色;手机按App四格推定390;取色#267ef0文本#1a6fd6/#c9e7ff/#ebedf0/#5f6b7a;图标线宽分档:22px图标线宽约1.6px,线宽/字形比例约0.068,≤22px档1.4,比例上限0.09;文字密度:桌面首屏可见字数约390字(会话预览+气泡),手机首屏可见字数约185字,标签≤12字,说明行数0,图标:文字比中(导航图标+小字),留白占比约44%桌面/约47%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:左导航宽度72px按窄栏推定;手机像素推定;生成中态推定;官方色表为应用色值非桌面逐像素
+icon_system: 企业微信图标语言:24网格描边线宽分档(≥24px档1.6,≤22px档1.4,≤21px档1.2;线宽/字形比例上限0.09),圆角端点,选中填充蓝;特征形状=气泡消息+通讯录人形+宫格工作台+文档+加号,禁止对方logo冒充
+send_icon_path: M3.5 12.2 21 5.2l-4.8 13.6-4.1-5.2z
+send_control: 形状蓝色发送钮纸飞机;视觉直径34px;空态灰飞机#93a1b0无填充,有字态蓝飞机#267ef0,生成中态蓝底白方块(推定);纸飞机填充线宽分档1.6px,箭头/按钮比例18:34;出现时机打字后发送钮灰变蓝(推定)
+components:
+  card: 白卡圆角8px细边
+  button: 蓝方钮圆角6px白字
+  chart: 蓝/绿/橙条
+  checklist: 方框蓝勾
+  navigation: 左72px图标导航+304px会话列表
+  mobile_navigation: 四格底栏消息通讯录工作台我
+  section_number: 蓝底白字圆
+  phase_card: 白面分档
+  pill: 未读红胶囊
+  code_block: '#1a1d21底浅字'
+motion:
+  signature: 气泡入场上移+置顶栏展开+未读弹跳
+  fade_in: 200ms
+  hover_lift: 6px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要深蓝气泡冒充(浅蓝#c9e7ff才是签名)
+- 不要放对方logo冒充
+- 不要圆头像冒充(方圆角头像/九宫格群标)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看浅蓝右气泡+方头像+灰蓝聊天底+外部橙标认出企业微信风格;与钉钉区别在浅蓝气泡/客户外部标,与Telegram区别在方头像/灰底
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:wecom;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'wecom intake 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom intake 输出证据 浅蓝气泡 会话列表 客户群
+    brief:
+      in:
+      - 'wecom brief 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom brief 输出证据 浅蓝气泡 会话列表 客户群
+    reference:
+      in:
+      - 'wecom reference 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom reference 输出证据 浅蓝气泡 会话列表 客户群
+    layout:
+      in:
+      - 'wecom layout 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom layout 输出证据 浅蓝气泡 会话列表 客户群
+    components:
+      in:
+      - 'wecom components 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom components 输出证据 浅蓝气泡 会话列表 客户群
+    typography:
+      in:
+      - 'wecom typography 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom typography 输出证据 浅蓝气泡 会话列表 客户群
+    material:
+      in:
+      - 'wecom material 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom material 输出证据 浅蓝气泡 会话列表 客户群
+    icons:
+      in:
+      - 'wecom icons 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom icons 输出证据 浅蓝气泡 会话列表 客户群
+    motion:
+      in:
+      - 'wecom motion 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom motion 输出证据 浅蓝气泡 会话列表 客户群
+    render:
+      in:
+      - 'wecom render 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom render 输出证据 浅蓝气泡 会话列表 客户群
+    contrast_audit:
+      in:
+      - 'wecom contrast_audit 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom contrast_audit 输出证据 浅蓝气泡 会话列表 客户群
+    signature_check:
+      in:
+      - 'wecom signature_check 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom signature_check 输出证据 浅蓝气泡 会话列表 客户群
+    fix_loop:
+      in:
+      - 'wecom fix_loop 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom fix_loop 输出证据 浅蓝气泡 会话列表 客户群
+    deliver:
+      in:
+      - 'wecom deliver 输入: styles/wecom.yaml 对应字段 浅蓝气泡 会话列表 客户群 #1a6fd6'
+      out:
+      - wecom deliver 输出证据 浅蓝气泡 会话列表 客户群
+text_restraint:
+  profile: 克制办公档:企微靠会话预览+气泡传意,外部橙标小字,零说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 灰蓝细线表,手机卡片保持圆角8px与蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 官方色值表定色+5.x三栏源定304px列表;evidence/wecom/reference/sample-manifest.md,余量推定
+  measured:
+    spacing_scale: 6px/10px/14px/20px客户会话节奏;列表行高66px,气泡上下距9px,头像与气泡间隙10px
+    type_scale: display客户群名17px/600/1.32;title联系人名15px/500/1.42;body消息文15px/400/1.58;caption外部企业标12px/400/1.35
+    radius_scale: sm 5px(小钮);md 8px(方头像与气泡);lg 14px(客户资料卡);pill 999px未读计数与搜索框
+    border_width: '1px solid #dde3ea分隔会话行;气泡靠底色差无描边'
+    shadow_levels: 0 1px 6px rgba(26,29,33,.06)资料卡;消息区零投影
+    icon_scale: 21px导航图标;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.15px推定档;线宽/字形比0.064≤0.09;发送飞机17px
+    touch_target: 发送键视觉33px命中45px;会话行66px整行可点,底栏每格58px
+    reading_column: 消息气泡上限460px;中栏304px;手机气泡上限288px
+  material_recipe: background:#ebedf0灰蓝消息底/#ffffff会话白栏;color:#1a1d21;自己气泡background:#c9e7ff,动作蓝#267ef0,外部橙#ff8214仅企业标
+  motion_curve: 新消息自下8px浮入190ms cubic-bezier(.25,.75,.35,1);置顶条展开240ms;reduced-motion:消息直达置顶瞬开
+  neighbour_distinction:
+  - vs feishu:企微浅蓝右气泡方头像客户外部标,飞书蓝纸飞机云文档
+  - vs notion:企微灰蓝聊天底会话栏,Notion纯白文档层级
+  fidelity_checklist:
+  - 自己消息浅蓝#c9e7ff靠右
+  - 对方白气泡贴#ebedf0灰蓝底
+  - 42px方圆角头像群九宫格
+  - 中栏304px选中浅蓝灰#e6eef7
+  - 外部联系人橙色@企业名
+  - 置顶条显示共x条可展开
+  - 导航图标21px线宽1.35
+  - 未读红胶囊计数靠右

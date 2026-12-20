@@ -1,0 +1,218 @@
+name: obsidian
+label: Obsidian风格
+best_for:
+- 知识库
+- 双链笔记
+- 图谱视图
+keywords:
+- Obsidian
+- 图谱
+- 双链
+- Vault
+- Markdown
+original_reference:
+- 2026-12-19查证Obsidian风格当前界面(见reference_evidence.sources):桌面1180:深炭#1e1e1e工坊,最左图标带48px+文件树侧栏240px(Vault名+文件夹/笔记行),中央编辑器(标签页+Markdown行,[[双链]]紫字#标签药丸,
+- 签名组件:[[双链笔记]]、#标签、关系图谱、反向链接;导航:文件/搜索/书签/图谱/日历
+- 样本取色:bg#1e1e1e,surface#262626,ink#dcddde,muted#a8a8a8,accent#a78bfa,line#363636
+signature_layout: 桌面1180:深炭#1e1e1e工坊,最左图标带48px+文件树侧栏240px(Vault名+文件夹/笔记行),中央编辑器(标签页+Markdown行,[[双链]]紫字#标签药丸,语法符暗显),右栏反向链接/大纲,图谱视图节点连线紫高亮当前;平板768右栏收;手机390抽屉+单列编辑
+signature_components:
+- 关系图谱:节点圆点+连线,当前节点紫#a78bfa发光可拖物理漂移
+- 双链[[笔记]]紫字+#标签紫药丸,悬停预览卡
+- 文件树:文件夹折叠+笔记行选中深灰底,图标带48px
+- 命令面板⌘P+快速切换,等宽字体模糊行
+tokens:
+  background: '#1e1e1e'
+  surface: '#262626'
+  border: '1px solid #363636'
+  text: '#dcddde'
+  muted: '#a8a8a8'
+  accent: '#a78bfa'
+  accent_ink: '#1e1e2e'
+  chart_palette:
+  - '#a78bfa'
+  - '#a8a8a8'
+  - '#dcddde'
+  radius: 8px
+  shadow: 面板0 8px 32px rgba(0,0,0,.45)
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: 炭阶#1e1e1e→#262626→#2d2d2d+1px分隔#363636,紫单点连结,无光泽无渐变
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter界面+JetBrains Mono源码真加载,中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 26px
+  body_size: 16px
+  rule: 字体真加载,专有字体替代须注明
+material: 暗色工坊材质:炭阶#1e1e1e→#262626→#2d2d2d+1px分隔#363636,紫单点连结,无光泽无渐变
+design_tokens:
+  desktop: 字号 对着源:笔记题26px/700/1.3,编辑正文16px/400/1.75,文件行14px/400/1.4,标签12px;图标18px线宽分档1.5(有效1.13px比0.075≤0.09),≥24px档1.7,图标文字比18:14间距6px;间距4/8/12/16/24;图标带48px,文件树240px行高28px,编辑列750px内边距40px,标签页高36px;hover#2d2d2d选中#363636;圆角12px
+  mobile: 字号 手机:编辑15px/400/1.7,标题22px/700,边距16px;图标20px线宽1.5(比0.075≤0.09),图标文字比20:13间距6px;底部工具栏52px,抽屉宽300px 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19查证:aiwebstyle.com/styles/obsidian.html 2026-12抓取(炭#1e1e1e,面阶#26等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:aiwebstyle.com/styles/obsidian.html 2026-12抓取(炭#1e1e1e,面阶#262626/#2d2d2d,分隔#363636,紫#7c3aed/#a78bfa,图谱/文件树/标签)
+  - 来源2:uiskillbook.com/design-md/obsidian 2026-12抓取(主紫#7c6df5,侧栏#252525,字#dcddde,编辑16px/1.75列750px)
+  - 来源3:community.obsidian.md/themes/ouroboros 2026-12抓取(图谱/命令面板/快速切换/文件树为原生结构面)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着源:笔记题26px/700/1.3,编辑正文16px/400/1.75,文件行14px/400/1.4,标签12px;图标18px线宽分档1.5(有效1.13px比0.075≤0.09),≥24px档1.7,图标文字比18:14间;文字密度:桌面首屏约520字(编辑正文主导),手机约300字,标签≤20字文件名,说明行0,图标:文字比低(正文主导),留白约45%桌面/50%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:文件树240px/行高28px/图标带48px按桌面惯例推定;紫accent取亮档#a78bfa保暗底对比,深紫#7c3aed只给大面;发送三态推定
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Obsidian图标语言:18px描边线宽分档(≥24px档1.7,≤22px线宽1.5px,≤21px线宽1.3px),圆端,形状=文件夹/搜索/书签/图谱节点/日历;图标带图标20px;禁止对方晶石logo冒充
+send_icon_path: M5.5 12h13M13 6l6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角方形6px;视觉32px;空态深灰底灰右箭头,有字态紫#a78bfa底深字右箭头,生成中态紫底深方块(推定);右箭头15px线宽1.7;命令面板回车执行
+components:
+  card: 关系图谱:节点圆点+连线,当前节点紫#a78bfa发光可拖物理漂移
+  button: accent#a78bfa底#1e1e2e字圆角8px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: 文件/搜索/书签/图谱
+  mobile_navigation: 手机390文件抽屉+编辑单列+底部工具栏,图谱全屏
+  section_number: accent底accentInk字
+  phase_card: surface#262626面
+  pill: 选中soft#2d2d3a底
+  code_block: surface面ink字
+motion:
+  signature: 图谱节点物理漂移 settle,面板滑入,双链悬停预览淡入
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要浅色文档冒充默认暗工坊
+- 不要彩色多强调冒充(紫单点连结)
+- 不要对方晶石logo
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看炭阶+文件树+双链紫字+图谱节点认出Obsidian风格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:obsidian;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'obsidian intake 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian intake 输出证据 Obsidian 图谱 双链
+    brief:
+      in:
+      - 'obsidian brief 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian brief 输出证据 Obsidian 图谱 双链
+    reference:
+      in:
+      - 'obsidian reference 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian reference 输出证据 Obsidian 图谱 双链
+    layout:
+      in:
+      - 'obsidian layout 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian layout 输出证据 Obsidian 图谱 双链
+    components:
+      in:
+      - 'obsidian components 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian components 输出证据 Obsidian 图谱 双链
+    typography:
+      in:
+      - 'obsidian typography 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian typography 输出证据 Obsidian 图谱 双链
+    material:
+      in:
+      - 'obsidian material 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian material 输出证据 Obsidian 图谱 双链
+    icons:
+      in:
+      - 'obsidian icons 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian icons 输出证据 Obsidian 图谱 双链
+    motion:
+      in:
+      - 'obsidian motion 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian motion 输出证据 Obsidian 图谱 双链
+    render:
+      in:
+      - 'obsidian render 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian render 输出证据 Obsidian 图谱 双链
+    contrast_audit:
+      in:
+      - 'obsidian contrast_audit 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian contrast_audit 输出证据 Obsidian 图谱 双链
+    signature_check:
+      in:
+      - 'obsidian signature_check 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian signature_check 输出证据 Obsidian 图谱 双链
+    fix_loop:
+      in:
+      - 'obsidian fix_loop 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian fix_loop 输出证据 Obsidian 图谱 双链
+    deliver:
+      in:
+      - 'obsidian deliver 输入: styles/obsidian.yaml 对应字段 Obsidian 图谱 双链'
+      out:
+      - obsidian deliver 输出证据 Obsidian 图谱 双链
+text_restraint:
+  profile: 工坊档:Obsidian靠文件树/双链/图谱传意,chrome零说明正文即内容
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算桌面约520字/手机约300字,正文计入)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约45%/手机约50%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 暗色Markdown表,手机卡堆叠保留双链紫
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/obsidian/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;编辑内边距40px,文件行28px,段距16px
+    type_scale: display26px/700/1.3;title20px/600/1.4;body16px/400/1.75;caption12px/400/1.45
+    radius_scale: sm 4px(标签);md 6px(文件行);lg 8px(面板);pill 999px#标签药丸
+    border_width: 1px solid #363636分隔;标签页底边1px #363636
+    shadow_levels: 面板0 8px 32px rgba(0,0,0,.45);常态无影靠炭阶
+    icon_scale: 18px图标;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.3px;线宽/字形比0.075≤0.09;文件夹图谱节点形状
+    touch_target: 文件行28px命中36px;图标带项40px,底栏52px
+    reading_column: 编辑列750px;文件树240px;图标带48px
+  material_recipe: 'background:#1e1e1e编辑/#262626侧栏;border:1px solid #363636;border-radius:8px;color:#dcddde;双链color:#a78bfa'
+  motion_curve: 图谱漂移物理settle 900ms cubic-bezier(.22,.61,.36,1);面板滑入200ms;预览淡入150ms;reduced-motion:图谱静止直显
+  neighbour_distinction:
+  - vs notion:Obsidian暗炭双链图谱本地文件,Notion浅色块编辑协作
+  - vs cursor:Obsidian笔记图谱紫连结,Cursor代码编辑器AI面板
+  fidelity_checklist:
+  - 炭阶#1e1e1e/#262626分隔#363636
+  - 图标带48px+文件树240px行28px
+  - 编辑列750px正文16px/1.75
+  - '[[双链]]紫字#标签药丸'
+  - 图谱节点连线当前紫发光
+  - 命令面板⌘P等宽行
+  - 图标18px线宽1.5
+  - 手机抽屉+底部工具栏

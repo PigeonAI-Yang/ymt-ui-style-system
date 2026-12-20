@@ -1,0 +1,18 @@
+{
+  "style": "atlassian",
+  "screenshotHash": "21c4df1d764be6a1",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 117,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 43,
+      "intermediates": 4
+    }
+  ],
+  "updatedAt": "2026-12-19T10:35:11.242Z",
+  "reason": "initial baseline"
+}

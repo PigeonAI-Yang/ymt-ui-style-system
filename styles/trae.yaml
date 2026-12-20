@@ -1,0 +1,218 @@
+name: trae
+label: Trae风格
+best_for:
+- 从零建项目
+- 中文编程问答
+- 代码补全
+keywords:
+- Trae
+- Builder
+- Chat
+- 中文IDE
+- 豆包模型
+original_reference:
+- 2026-12-19查证当前版(zeeklog 2026-06-30/2026-12-17更新):字节Trae左文件导航中代码编辑右AI区,Chat问答修复与Builder从零建项目双模式,Cmd+U唤起侧栏顶部切换
+- Builder签名:先生成成功能清单确认后自动建项目结构写代码装依赖,命令询问是否运行,预览Webview,每轮可回退(zeeklog实战互证)
+- 中文签名:全中文界面,国内版默认豆包模型可切DeepSeek,#关联文件上下文;取色推定深底亮绿强调
+signature_layout: 桌面1180:左活动栏+文件树208px,中编辑器标签+行号代码,右AI面板352px(顶部Chat/Builder双标签+功能清单/对话+底部输入框模型名+#上下文);平板768文件树收图标栏;手机390顶双标签+单列清单/代码+底部输入框
+signature_components:
+- Chat/Builder双标签:可点切换,Builder态显示功能清单与确认钮
+- 功能清单卡:勾选确认后开始生成,步骤状态逐行
+- 命令询问卡:是否运行命令两钮+终端输出
+- 模型切换:豆包/DeepSeek下拉同步标签,#上下文药丸
+tokens:
+  background: '#16181d'
+  surface: '#1f222a'
+  border: '1px solid #2e323c'
+  text: '#eceef2'
+  muted: '#a9b0bc'
+  accent: '#4ade80'
+  accent_ink: '#0a2415'
+  chart_palette:
+  - '#4ade80'
+  - '#a9b0bc'
+  - '#1d2f24'
+  radius: 8px
+  shadow: 0 2px 14px rgba(0,0,0,.35)
+  chrome: 编辑器窗:文件标签行+底状态栏,不放对方logo,自绘绿色三角标记
+  background_decoration: 深灰蓝面+细线,亮绿单点
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 22px
+  body_size: 14.5px
+  rule: 字体真加载;中文Noto Sans SC,代码JetBrains Mono
+material: 深色中文IDE材质:底#16181d面板#1f222a细线#2e323c,亮绿#4ade80给Builder激活/发送/完成勾,小圆角8px,中文标签密度高于英文IDE
+design_tokens:
+  desktop: 字号 推定档(无真截图量测,按VS Code系+中文密度定档)。标题22px/600/1.35,正文14.5px/400/1.65,文件树13px中文,代码13px/1.65等宽;图标17px线宽分档:24网格线宽1.5圆端(有效1.06px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比17:13间距7px;间距4/8/12/16;文件树宽208px,AI面板352px,清单行高38px圆角6px选中#1d2f24;输入框圆角12px细边高约86px,发送钮视觉31px命中44px箭头15px;双标签高34px;阅读列820px hover#262a33
+  mobile: 字号 推定档。正文15px/400/行高1.65;标题21px/600/1.35;边距14px;图标20px线宽分档1.45(有效1.21px比0.075≤0.09),图标文字比20:13间距6px;输入框高56px圆角12px;发送钮视觉32px命中44px箭头16px;双标签高38px;底栏高56px hover#262a33 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:zeeklog.com上手Trae 2026-06-30发布2026-12-17更新,2026-12-19查证(Chat/Builder/功能清单/回退);来源2:zeeklog.com Trae实战Chatbot 2026-04-06发布2026-12-12更新,2026-12-19查证(左文件导航中编辑右AI区/预览Webview);来源3:cnblogs.com/tlnshuju Trae CN教程 2026-01-10,2026-12-19查证(五区布局/#上下文/全中文)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:zeeklog.com上手Trae 2026-06-30发布2026-12-17更新,2026-12-19查证(Chat/Builder/功能清单/回退)
+  - 来源2:zeeklog.com Trae实战Chatbot 2026-04-06发布2026-12-12更新,2026-12-19查证(左文件导航中编辑右AI区/预览Webview)
+  - 来源3:cnblogs.com/tlnshuju Trae CN教程 2026-01-10,2026-12-19查证(五区布局/#上下文/全中文)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 无像素量测:结构三源文字互证,数值推定档;图标线宽分档24网格1.5/≤22px档1.4比0.07上限0.09;文字密度估算桌面首屏约540字(文件树中文+代码+清单),手机约270字,标签中文名词,说明行0,图标:文字比中,留白约37%桌面/约44%手机(推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:像素数值与亮绿取色推定;发送/生成中状态推定;手机形态推定(桌面IDE为主)
+icon_system: Trae图标语言:24网格细描边线宽分档(≥24px档1.5,≤22px档1.4,发送上箭头15px档1.7;线宽/字形比例上限0.09),圆角端点;特征形状=锤子Builder+气泡Chat+清单勾选+井号上下文;禁止对方logo冒充
+send_icon_path: M12.2 19V5m-6.5 6.5L12 5l6.5 6.5
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径31px;空态深灰圆#2e323c浅上箭头(推定),有字态亮绿圆#4ade80深上箭头,生成中态亮绿圆深方块(推定);上箭头线宽分档1.7px,箭头/按钮比例15:31
+components:
+  card: 深灰细边圆角8px清单卡
+  button: 亮绿药丸深字或深灰药丸
+  chart: 亮绿/蓝/橙条
+  checklist: 细线方框绿勾选
+  navigation: 桌面活动栏+文件树208px中文
+  mobile_navigation: 手机顶双标签+底部输入框
+  section_number: 绿底深字方
+  phase_card: 深灰分档面
+  pill: Chat/Builder双标签
+  code_block: 近黑底等宽浅字
+motion:
+  signature: 清单行逐条勾选入场+生成步骤状态推进,双标签滑动
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 14.5px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要浅色冒充(原版深色IDE)
+- 不要放对方logo或冒充官网
+- 不要把Builder做成普通对话(须功能清单确认)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看深色中文IDE+Chat/Builder双标签+功能清单确认+亮绿认出Trae风格;与Windsurf区别在中文双标签与清单,与Cursor区别在深色右面板
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:trae;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'trae intake 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae intake 输出证据 Trae Builder Chat
+    brief:
+      in:
+      - 'trae brief 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae brief 输出证据 Trae Builder Chat
+    reference:
+      in:
+      - 'trae reference 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae reference 输出证据 Trae Builder Chat
+    layout:
+      in:
+      - 'trae layout 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae layout 输出证据 Trae Builder Chat
+    components:
+      in:
+      - 'trae components 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae components 输出证据 Trae Builder Chat
+    typography:
+      in:
+      - 'trae typography 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae typography 输出证据 Trae Builder Chat
+    material:
+      in:
+      - 'trae material 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae material 输出证据 Trae Builder Chat
+    icons:
+      in:
+      - 'trae icons 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae icons 输出证据 Trae Builder Chat
+    motion:
+      in:
+      - 'trae motion 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae motion 输出证据 Trae Builder Chat
+    render:
+      in:
+      - 'trae render 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae render 输出证据 Trae Builder Chat
+    contrast_audit:
+      in:
+      - 'trae contrast_audit 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae contrast_audit 输出证据 Trae Builder Chat
+    signature_check:
+      in:
+      - 'trae signature_check 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae signature_check 输出证据 Trae Builder Chat
+    fix_loop:
+      in:
+      - 'trae fix_loop 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae fix_loop 输出证据 Trae Builder Chat
+    deliver:
+      in:
+      - 'trae deliver 输入: styles/trae.yaml 对应字段 Trae Builder Chat'
+      out:
+      - trae deliver 输出证据 Trae Builder Chat
+text_restraint:
+  profile: 编辑器档:Trae靠文件树/代码/清单传意,中文真实内容无说明墙
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约540字/手机约270字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤28字/2行;导航只用名词
+  explanation_limit: 说明段单段≤40字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:活动栏纯图标,双标签图标+英文词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约37%/手机约44%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 深灰细线表,手机卡片保持圆角8px与绿标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 中文IDE三源实测文字(功能清单确认/命令询问/预览Webview);尺寸推定见evidence/trae/reference/sample-manifest.md
+  measured:
+    spacing_scale: 面板内边距14px,清单行间隔7px,标签组距10px,区块距18px,页面边距20px(推定档)
+    type_scale: display面板题21px/650/1.32;title清单题16px/620/1.42;body中文正文14px/420/1.7;caption状态小字11.5px/450/1.45;终端输出12.5px等宽
+    radius_scale: sm 5px(状态徽标);md 9px(清单容器);lg 14px(中文输入区);pill 999px(模型名胶囊高30px)
+    border_width: '清单容器描边1px #30363f;当前步骤左侧3px亮绿竖线;标签下划线2px'
+    shadow_levels: 浮层投影0 10px 28px rgba(0,0,0,.42);清单容器无投影靠底色差#1f222a对#16181d
+    icon_scale: 活动栏图标18px;≥24px线宽1.55px,≤22px线宽1.35px,≤21px线宽1.25px推定档;线宽/字形比0.068≤0.09;发送箭头15px线宽1.75
+    touch_target: 发送圆视觉31px命中区46px;双标签点击高40px;清单勾选框命中40px
+    reading_column: 代码区自适应至860px;右侧AI区352px;手机清单全宽减28px边距
+  material_recipe: 'background:#16181d编辑区/#1f222a右栏;color:#4ade80仅标Builder当前态与完成勾;border:1px solid #30363f;清单完成行background:rgba(74,222,128,.10);border-radius:9px'
+  motion_curve: 功能清单逐项勾亮间隔70ms,单项160ms cubic-bezier(.33,1,.68,1);生成进度条线性推进;reduced-motion:清单一次全显进度条静止
+  neighbour_distinction:
+  - vs cursor:Trae中文双标签加功能清单先确认,Cursor英文Agents任务行加diff计数
+  - vs feishu:Trae深色代码生成右栏,飞书浅色文档协作左导航
+  - vs terminal:Trae图形清单与预览窗,终端只有命令行文本
+  fidelity_checklist:
+  - 右栏顶部Chat与Builder两标签,当前态亮绿下划线
+  - Builder先出功能清单,勾选确认才开始建项目
+  - 生成中逐项状态:建结构/写代码/装依赖/起预览
+  - 命令执行前询问卡,运行与跳过两钮
+  - 井号引用文件成上下文胶囊,模型名可切换豆包与DeepSeek
+  - 中文界面标签,代码区行号加文件标签页
+  - 活动栏图标18px线宽1.55/1.35锤子气泡清单
+  - 手机顶部双标签,清单单列,输入区贴底

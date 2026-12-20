@@ -1,0 +1,218 @@
+name: reddit
+label: Reddit风格
+best_for:
+- 社区论坛
+- 帖子流
+- 讨论串
+keywords:
+- Reddit
+- 投票pill
+- 橙红
+- 社区帖
+- 评论串
+original_reference:
+- 2026-12-19查证当前版:白顶栏56px(自绘橙圆标+居中搜索pill+Log In橙pill),左导航栏(Home/Popular/Explore+社区列表),中帖子流卡,右社区/趋势栏;帖卡:社区圆标+r/名+时间,标题18/600,媒体圆角16px,底部动作pill行
+- 签名:投票pill(上箭头+计数+下箭头灰底#e5ebee,上投橙#d93900下投紫#6a5cff)+评论pill+分享pill,全pill几何,橙只给动作
+- 样本取色:底#ffffff卡白边#dce3e6,墨#181c1f正文#333d42次级#5c6c74,橙红品牌#ff4500动作#d93900,动作pill底#e5ebee侧栏灰#edeff1,深色面#181c1f
+- 手机:单列帖流,顶栏搜索,底栏Home/Communities/Create/Chat/Inbox,投票pill在卡底
+signature_layout: 桌面1180:56px白顶栏搜索pill居中,左240px导航(功能+社区行),中640px帖流(排序chips+帖卡16px圆角),右300px趋势社区卡;平板768右栏收起;手机390单列帖流+五格底栏
+signature_components:
+- 投票pill:上箭头计数下箭头一体灰底,点上橙点下紫计数变色
+- 帖卡:r/社区行+18/600标题+媒体16px圆角+动作pill行(评论/分享/收藏)
+- 搜索pill居中顶栏+Log In橙pill,橙不铺底
+- 评论串:左竖线缩进+投票小pill+回复,楼主蓝标
+tokens:
+  background: '#ffffff'
+  surface: '#edeff1'
+  border: '1px solid #dce3e6'
+  text: '#181c1f'
+  muted: '#5c6c74'
+  accent: '#d93900'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#d93900'
+  - '#6a5cff'
+  - '#1870f4'
+  radius: 16px
+  shadow: 0 4px 12px rgba(0,0,0,.12)
+  chrome: 56px白顶栏细线+自绘橙圆上箭头标非Snoo
+  background_decoration: 白画布冷灰pill,橙红单点动作
+typography:
+  font: Reddit Sans
+  display_font: Reddit Sans
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Reddit Sans(400/600/700)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: Reddit Sans已开源上Google Fonts真加载
+material: 冷白论坛材质:白#ffffff画布+冷灰#edeff1侧栏搜索+#e5ebee动作pill+橙#d93900动作单点,发丝边,无渐变无卡影
+design_tokens:
+  desktop: 字号 帖标题18px/600/1.33,正文14px/400/1.5,社区名14px/600,元数据12px/600灰#5c6c74,侧栏14px;图标20px线宽分档:24网格线宽1.7圆端(线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:14间距8px;间距4/8/12/16;顶栏56px搜索pill高40px;左栏240px行高40px圆角8px hover#edeff1;帖卡圆角16px内边距12px16px卡距8px;动作pill高32px#e5ebee投票箭头20px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题20px/600/1.35;边距16px;图标22px线宽分档1.4(线宽/字形比0.065≤0.09),图标文字比22:12间距4px;输入框高56px圆角26px(评论框);发送钮视觉34px命中44px箭头18px(上投箭头);底栏高56px五格;帖卡全宽圆角16px hover#edeff1
+reference_source: 2026-12-19 查证:designmdpro Reddit(2026-11-21抓reddit.com token)+brands.nickharty Reddit+oh-my-design RPL
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:designmdpro.app/websites/reddit 2026-11-21抓取(顶栏56/三栏1125/帖卡16/pill)
+  - 来源2:brands.nickharty.com/reddit 2026-11更新(#ff4500/#d93900/Reddit Sans)
+  - 来源3:oh-my-design.kr/design-systems/reddit 2026抓取(RPL token/下投#6a5cff)
+  measurement: 桌面数值取抓取源:顶栏56px三栏约1125px帖题18/600正文14动作pill32px卡16px;手机按App五格推定换算390;取色#ffffff/#edeff1/#e5ebee/#181c1f/#5c6c74/#d93900;图标线宽分档:20px图标线宽约1.7px,线宽/字形比例约0.07,≤22px档1.4,比例上限0.09;文字密度:桌面首屏可见字数约420字(3帖标题+社区行+侧栏),手机首屏可见字数约200字,标签≤16字,说明行数0,图标:文字比中(动作pill图标+计数),留白占比约40%桌面/约44%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:reddit.com机器人墙,产品值两源标注approx交叉;手机像素推定;评论发送钮以上投箭头形态推定;左栏宽度按三栏比例推定
+icon_system: Reddit图标语言:24网格描边线宽分档(≥24px档1.7,≤22px档1.4,≤21px档1.2;线宽/字形比例上限0.09),圆角端点,投票箭头填充;特征形状=上下投票箭头+评论气泡+分享箭头+房屋+罗盘,禁止Snoo logo冒充
+send_icon_path: M12 4.2 19 12h-4.4v7.8H9.4V12H5z
+send_control: 形状投票pill内上箭头钮;视觉直径34px;空态灰箭头#5c6c74灰底#e5ebee,有字态橙箭头#d93900计数橙,生成中态橙底白方块(推定);上箭头填充线宽分档1.7px,箭头/按钮比例18:34;出现时机点击上投后灰变橙计数+1(样本)
+components:
+  card: 白帖卡圆角16px细边
+  button: 橙pill白字/灰pill
+  chart: 橙/紫/蓝条
+  checklist: 灰圆框橙勾
+  navigation: 左导航240px社区行
+  mobile_navigation: 五格底栏
+  section_number: 橙底白字圆
+  phase_card: '#edeff1灰面'
+  pill: 动作pill#e5ebee高32px
+  code_block: '#181c1f底浅字'
+motion:
+  signature: 投票计数弹跳+箭头橙填充+帖卡hover边框加深
+  fade_in: 150ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要橙铺满底(橙只给动作/上投)
+- 不要放Snoo logo冒充
+- 不要方按钮冒充(全pill几何是签名)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看投票pill橙紫+帖卡动作pill行+r/社区行认出Reddit风格;与小红书区别在文字帖投票非双列图,与Notion区别在社区流非文档
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:reddit;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'reddit intake 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit intake 输出证据 投票pill 橙红 社区帖
+    brief:
+      in:
+      - 'reddit brief 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit brief 输出证据 投票pill 橙红 社区帖
+    reference:
+      in:
+      - 'reddit reference 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit reference 输出证据 投票pill 橙红 社区帖
+    layout:
+      in:
+      - 'reddit layout 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit layout 输出证据 投票pill 橙红 社区帖
+    components:
+      in:
+      - 'reddit components 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit components 输出证据 投票pill 橙红 社区帖
+    typography:
+      in:
+      - 'reddit typography 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit typography 输出证据 投票pill 橙红 社区帖
+    material:
+      in:
+      - 'reddit material 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit material 输出证据 投票pill 橙红 社区帖
+    icons:
+      in:
+      - 'reddit icons 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit icons 输出证据 投票pill 橙红 社区帖
+    motion:
+      in:
+      - 'reddit motion 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit motion 输出证据 投票pill 橙红 社区帖
+    render:
+      in:
+      - 'reddit render 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit render 输出证据 投票pill 橙红 社区帖
+    contrast_audit:
+      in:
+      - 'reddit contrast_audit 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit contrast_audit 输出证据 投票pill 橙红 社区帖
+    signature_check:
+      in:
+      - 'reddit signature_check 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit signature_check 输出证据 投票pill 橙红 社区帖
+    fix_loop:
+      in:
+      - 'reddit fix_loop 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit fix_loop 输出证据 投票pill 橙红 社区帖
+    deliver:
+      in:
+      - 'reddit deliver 输入: styles/reddit.yaml 对应字段 投票pill 橙红 社区帖 #d93900'
+      out:
+      - reddit deliver 输出证据 投票pill 橙红 社区帖
+text_restraint:
+  profile: 论坛密档:Reddit靠帖标题+投票计数传意,社区名一行,零说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底冷灰细线表,手机卡片保持圆角16px与橙标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/reddit/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px;帖卡距8px,动作pill距8px,侧栏行40px
+    type_scale: display社区头28px/700/1.2;title帖题18px/600/1.33;body正文14px/400/1.5;caption元数据12px/600/1.33
+    radius_scale: sm 8px(侧栏行);md 16px(帖卡媒体);lg 20px(大卡);pill 999px搜索动作投票
+    border_width: '1px solid #dce3e6(tokens);动作pill无边#e5ebee'
+    shadow_levels: 0 4px 12px rgba(0,0,0,.12)菜单;帖卡无影
+    icon_scale: 20px图标;≥24px线宽1.7px,≤22px线宽1.4px,≤21px线宽1.2px推定档;线宽/字形比0.07≤0.09;投票箭头18px
+    touch_target: 投票钮视觉34px命中44px;动作pill高32px命中40px
+    reading_column: 帖流列640px;左240右300px;手机单列
+  material_recipe: 'background:#ffffff/#edeff1侧栏;border:1px solid #dce3e6;橙#d93900只给上投主钮,下投#6a5cff'
+  motion_curve: 投票计数弹跳150ms cubic-bezier(.3,1.4,.4,1);箭头填充120ms;reduced-motion:计数直变不弹
+  neighbour_distinction:
+  - vs xiaohongshu:Reddit文字帖投票pill单列,小红书双列图瀑布红加号
+  - vs notion:Reddit社区帖流橙动作,Notion文档留白层级
+  fidelity_checklist:
+  - 投票pill上箭头计数下箭头灰底
+  - 上投橙#d93900下投紫#6a5cff
+  - 帖卡r/社区行+18/600标题
+  - 动作pill行评论分享收藏高32px
+  - 顶栏56px搜索pill居中橙LogIn
+  - 左导航社区行hover#edeff1
+  - 图标20px线宽1.7评论分享
+  - 评论串左竖线缩进

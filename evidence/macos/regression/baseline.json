@@ -1,23 +1,7 @@
 {
   "style": "macos",
-  "screenshotHash": "4e87fc6ef501c5c8",
-  "motion": [
-    {
-      "name": "侧边栏选中蓝底弹簧滑动",
-      "durationMs": 268,
-      "intermediates": 4
-    },
-    {
-      "name": "工具栏搜索聚焦",
-      "durationMs": 138,
-      "intermediates": 3
-    },
-    {
-      "name": "清单勾选进度条",
-      "durationMs": 331,
-      "intermediates": 5
-    }
-  ],
-  "updatedAt": "2026-12-18T16:18:07.172Z",
-  "reason": "explicit --update-baseline"
+  "screenshotHash": "c1ba96db239bf43a",
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

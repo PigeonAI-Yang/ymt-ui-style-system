@@ -1,0 +1,218 @@
+name: atlassian
+label: Atlassian风格
+best_for:
+- 项目看板
+- 工单系统
+- 协作工具
+keywords:
+- Atlassian
+- Jira
+- 看板
+- 品牌蓝
+- 工单
+original_reference:
+- 2026-12-19查证Atlassian风格当前界面(见reference_evidence.sources):桌面1180:白顶栏(应用切换九宫格+产品名+搜索+Create蓝钮+头像)+左导航240px,主区看板:沉井灰#f7f8f9列(列题大写小字+计数),白工单卡(键号PROJ-12
+- 签名组件:TO DO、IN PROGRESS、IN REVIEW、DONE;导航:For you/Recent/Starred/Projects/Filters
+- 样本取色:bg#ffffff,surface#f7f8f9,ink#292a2e,muted#505258,accent#1868db,line#dfe1e6
+signature_layout: 桌面1180:白顶栏(应用切换九宫格+产品名+搜索+Create蓝钮+头像)+左导航240px,主区看板:沉井灰#f7f8f9列(列题大写小字+计数),白工单卡(键号PROJ-123+类型图标+优先级箭头+头像),品牌蓝#1868db单主动作,标题653字重;平板768列横滑;手机390顶栏+列横滑+底栏
+signature_components:
+- 看板列:沉井灰井+大写列题计数,工单卡可拖
+- 工单卡:键号+类型方图标(故事绿/任务蓝/缺陷红)+优先级+头像
+- 状态胶囊下拉(To Do灰/In Progress蓝/Done绿浅底)
+- Create蓝钮+全局搜索,左导航选中#e9f2fe
+tokens:
+  background: '#ffffff'
+  surface: '#f7f8f9'
+  border: '1px solid #dfe1e6'
+  text: '#292a2e'
+  muted: '#505258'
+  accent: '#1868db'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#1868db'
+  - '#505258'
+  - '#292a2e'
+  radius: 8px
+  shadow: 卡0 1px 2px rgba(9,30,66,.13)
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: 白面+沉井灰列+半透明灰边,品牌蓝单点,小圆角4-8px,平静密度
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter可变字重真加载(近Atlassian Sans,标题653),中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 24px
+  body_size: 14px
+  rule: 字体真加载,专有字体替代须注明
+material: 协作中性材质:白面+沉井灰列+半透明灰边,品牌蓝单点,小圆角4-8px,平静密度
+design_tokens:
+  desktop: 字号 对着ADS token:标题24px/653/1.17,正文14px/400/1.43,小字12px/400/1.33,列题12px/700大写字距0.5px;图标24px线宽分档1.8(有效1.5px比0.075≤0.09),≤22px档1.6,图标文字比24:14间距8px;间距2/4/6/8/12/16/24/32(8px基);左导航240px,顶栏56px,按钮高32px圆角6px,工单卡圆角8px内边距12px,列宽288px;内容列1280px hover#f7f8f9选中#e9f2fe
+  mobile: 字号 手机:正文15px/400/1.43,标题20px/653,边距16px;图标24px线宽1.6(比0.075≤0.09),图标文字比24:12间距4px;看板列宽272px横滑,底栏56px,卡圆角8px 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19查证:brands.nickharty.com/atlassian 2026-12抓取(品牌蓝#1868db,字#292a2e等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:brands.nickharty.com/atlassian 2026-12抓取(品牌蓝#1868db,字#292a2e/次#505258,选中#e9f2fe,字阶32-12标题653)
+  - 来源2:layer-dev-nu.vercel.app/styles/atlassian 2026-11-19记录(按钮32px高6px圆角,间距阶,图标16/24圆描边,hover150ms)
+  - 来源3:claude-design-skills.convoke.software/styles/atlassian-design-system 2026-12抓取(沉井#f7f8f9,边#dfe1e6,8px间距)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着ADS token:标题24px/653/1.17,正文14px/400/1.43,小字12px/400/1.33,列题12px/700大写字距0.5px;图标24px线宽分档1.8(有效1.5px比0.075≤0.09),≤22;文字密度:桌面首屏约480字(看板卡密集),手机约240字,标签≤20字工单题,说明行0,图标:文字比中,留白约50%桌面/55%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:看板列宽288px/工单卡内构按Jira惯例推定;生成中态推定;类型图标色按惯例(故事绿任务蓝缺陷红)推定
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Atlassian图标语言:16/24px描边线宽分档(≥24px档1.8,≤22px线宽1.6px,≤21px线宽1.4px),圆端,形状=九宫格/看板/勾选方块/优先级箭头;类型图标为彩色方块白字形;禁止对方logo冒充
+send_icon_path: M5.1 12h13M13 6l6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角方形6px;视觉高32px;空态中性浅灰底灰右箭头,有字态蓝#1868db底白右箭头,生成中态深蓝#1558bc底白方块(推定);右箭头15px线宽1.8;评论发送为文字蓝钮
+components:
+  card: 看板列:沉井灰井+大写列题计数,工单卡可拖
+  button: accent#1868db底#ffffff字圆角8px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: For you/Recent/Starred/Projects
+  mobile_navigation: 手机390顶栏+看板列横滑+底栏,工单卡保留键号
+  section_number: accent底accentInk字
+  phase_card: surface#f7f8f9面
+  pill: 选中soft#e9f2fe底
+  code_block: 深底浅字
+motion:
+  signature: 工单卡拖拽浮起,列间落位,旗帜通知左下滑入,按钮hover150ms
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要旧蓝#0052cc冒充现行#1868db
+- 不要彩虹列冒充(列沉井灰)
+- 不要对方logo与产品瓷砖冒充
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看沉井看板列+工单键号卡+品牌蓝Create认出Atlassian风格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:atlassian;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'atlassian intake 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian intake 输出证据 Atlassian Jira 看板
+    brief:
+      in:
+      - 'atlassian brief 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian brief 输出证据 Atlassian Jira 看板
+    reference:
+      in:
+      - 'atlassian reference 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian reference 输出证据 Atlassian Jira 看板
+    layout:
+      in:
+      - 'atlassian layout 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian layout 输出证据 Atlassian Jira 看板
+    components:
+      in:
+      - 'atlassian components 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian components 输出证据 Atlassian Jira 看板
+    typography:
+      in:
+      - 'atlassian typography 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian typography 输出证据 Atlassian Jira 看板
+    material:
+      in:
+      - 'atlassian material 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian material 输出证据 Atlassian Jira 看板
+    icons:
+      in:
+      - 'atlassian icons 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian icons 输出证据 Atlassian Jira 看板
+    motion:
+      in:
+      - 'atlassian motion 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian motion 输出证据 Atlassian Jira 看板
+    render:
+      in:
+      - 'atlassian render 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian render 输出证据 Atlassian Jira 看板
+    contrast_audit:
+      in:
+      - 'atlassian contrast_audit 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian contrast_audit 输出证据 Atlassian Jira 看板
+    signature_check:
+      in:
+      - 'atlassian signature_check 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian signature_check 输出证据 Atlassian Jira 看板
+    fix_loop:
+      in:
+      - 'atlassian fix_loop 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian fix_loop 输出证据 Atlassian Jira 看板
+    deliver:
+      in:
+      - 'atlassian deliver 输入: styles/atlassian.yaml 对应字段 Atlassian Jira 看板'
+      out:
+      - atlassian deliver 输出证据 Atlassian Jira 看板
+text_restraint:
+  profile: 协作档:Atlassian靠看板列/工单卡/状态胶囊传意,句首大写不写说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算桌面约480字/手机约240字)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约50%/手机约55%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白面表沉井表头,手机卡堆叠保留键号
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/atlassian/reference/sample-manifest.md
+  measured:
+    spacing_scale: 2px/4px/6px/8px/12px/16px/24px/32px;列距16px,卡内边距12px,卡距8px
+    type_scale: display24px/653/1.17;title20px/653/1.2;body14px/400/1.43;caption12px/400/1.33
+    radius_scale: sm 4px(标签);md 6px(按钮);lg 8px(工单卡);pill 999px状态胶囊
+    border_width: 1px solid #dfe1e6;输入边#8c8f97焦点2px蓝
+    shadow_levels: 卡0 1px 2px rgba(9,30,66,.13);拖拽0 8px 16px rgba(9,30,66,.2)
+    icon_scale: 24px图标;≥24px线宽1.8px,≤22px线宽1.6px,≤21px线宽1.4px;线宽/字形比0.075≤0.09;九宫格看板勾选形状
+    touch_target: 按钮高32px命中40px;工单卡命中≥72px高
+    reading_column: 内容列1280px;左导航240px;看板列288px
+  material_recipe: 'background:#ffffff面/#f7f8f9沉井列;border:1px solid #dfe1e6;border-radius:8px;主按钮background:#1868db;color:#ffffff;选中background:#e9f2fe'
+  motion_curve: 按钮hover150ms cubic-bezier(.2,0,0,1);卡拖拽浮起180ms;旗帜滑入300ms;reduced-motion:直显不浮起
+  neighbour_distinction:
+  - vs feishu:Atlassian看板沉井列+工单键号,飞书消息协作浅侧栏
+  - vs linear-dark:Atlassian浅色看板品牌蓝,Linear暗色列表紫灰
+  fidelity_checklist:
+  - 沉井灰#f7f8f9看板列大写列题计数
+  - 工单卡键号+类型方图标+优先级+头像
+  - 品牌蓝#1868db Create单主动作
+  - 标题653字重正文14px
+  - 按钮高32px圆角6px卡8px
+  - 状态胶囊浅底下拉
+  - 图标24px线宽1.8九宫格看板
+  - 手机列横滑272px

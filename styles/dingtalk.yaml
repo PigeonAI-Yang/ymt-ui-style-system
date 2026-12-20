@@ -1,0 +1,218 @@
+name: dingtalk
+label: 钉钉风格
+best_for:
+- 企业协作
+- 审批考勤
+- 工作通知
+keywords:
+- 钉钉
+- DING
+- 工作台
+- 蓝色气泡
+- 组织架构
+original_reference:
+- 2026-12-19查证当前版:桌面左窄导航(头像+消息/文档/日历/工作/通讯录图标+字)+会话列表(搜索+置顶+未读红数)+聊天区,工作台应用宫格(审批/考勤/日志),DING强提醒为签名功能
+- 签名:群类型色标(内部群蓝/部门群橙/合作群绿头像标),自己蓝气泡右/对方白气泡左,工作通知卡(审批/考勤)入会话流,已读人数回执
+- 样本取色:品牌蓝文本档#0f6fde(原蓝近#1677ff系,对比度加深注),底#ffffff列表#f5f7fa字#171a1d次级#5a6b7f,未读红#ff3b30,部门橙#fa8f25合作绿#26bf4c
+- 手机:底栏消息/协作/工作台/通讯录/我的,消息列表+工作台宫格,顶搜索
+signature_layout: 桌面1180:64px左图标导航+320px会话列表(搜索pill+会话行未读红胶囊)+聊天区(顶栏群名+蓝白气泡流+工作通知卡+底部输入工具行);平板768列表280px;手机390消息列表/会话两屏+五格底栏
+signature_components:
+- DING强提醒:输入区DING钮+消息卡橙标强提醒态
+- 群色标头像:内部蓝/部门橙/合作绿方圆头像区分组织类型
+- 工作通知卡入流:审批/考勤卡白底蓝钮,已读人数回执行
+- 左图标导航64px:消息文档日历工作通讯录图标+小字选中蓝
+tokens:
+  background: '#f5f7fa'
+  surface: '#ffffff'
+  border: '1px solid #e3e8ef'
+  text: '#171a1d'
+  muted: '#5a6b7f'
+  accent: '#0f6fde'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0f6fde'
+  - '#fa8f25'
+  - '#26bf4c'
+  radius: 8px
+  shadow: 0 2px 10px rgba(23,26,29,.08)
+  chrome: 白顶栏+自绘蓝圆闪电标非logo,不放对方logo
+  background_decoration: 浅灰蓝办公底,蓝单点,群色标点缀
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+Noto Sans SC(400/500/700)
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: 原版系统苹方/微软雅黑,案例Noto Sans SC真加载
+material: 办公蓝灰材质:底#f5f7fa+白卡+蓝#0f6fde动作/自己气泡+群色标橙绿点缀,细线分隔,无渐变
+design_tokens:
+  desktop: 字号 会话名15px/500预览13px灰,气泡15px/400/1.55,顶栏群名16px/600,导航小字11px;图标22px线宽分档:24网格线宽1.6圆端(线宽/字形比0.068≤0.09),≤22px档1.4,图标文字比22:11间距4px;间距4/8/12/16;左导航64px行高56px选中蓝字;会话列表320px行高68px hover#eef3fa选中#e3eefc;头像42px圆角10px;气泡圆角8px自己蓝底白字;输入区高96px工具行图标20px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题17px/600/1.3;边距16px;图标24px线宽分档1.5(线宽/字形比0.065≤0.09),图标文字比24:11间距4px;输入框高56px圆角26px;发送钮视觉34px命中44px箭头18px;底栏高56px五格;气泡圆角8px hover#eef3fa
+reference_source: 2026-12-19 查证:钉钉桌面V7.x导航实测源(2026-05-26验)+2026-11电脑版教程(会话/工作台/DING)+视觉语言解构(群色标/四级文字)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:skillmd.com/skills/tinqiao-oss/dingtalk 2026-05-26验V7.x(左导航消息文档日历工作通讯录)
+  - 来源2:0592flower.com/shcs/202611/274162.html 2026-11-23(会话未读红数/DING/工作台审批考勤)
+  - 来源3:tsight.io/articles/19390228 2026抓取(内部蓝部门橙合作绿群色标)
+  measurement: 桌面数值按V7结构源+同类办公IM量测推定:导航64px列表320px行68px气泡15px;手机按App五格推定390;取色蓝文本档#0f6fde/#f5f7fa/#5a6b7f/橙#fa8f25绿#26bf4c;图标线宽分档:22px图标线宽约1.6px,线宽/字形比例约0.068,≤22px档1.4,比例上限0.09;文字密度:桌面首屏可见字数约400字(会话预览+气泡+通知卡),手机首屏可见字数约190字,标签≤12字,说明行数1(通知卡摘要),图标:文字比中(导航图标+小字),留白占比约42%桌面/约46%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:官方色值未公开,蓝按品牌系加深至对比度档并注;像素值结构源+推定量测;生成中态推定;V8界面若改版需复核
+icon_system: 钉钉图标语言:24网格描边线宽分档(≥24px档1.6,≤22px档1.4,≤21px档1.2;线宽/字形比例上限0.09),圆角端点,选中填充蓝;特征形状=气泡消息+文档+日历+宫格工作+通讯录人形+闪电DING,禁止对方logo冒充
+send_icon_path: M20.2 4.2 4 10.6l6.1 2.3 2.3 6.1 2.9-4.7 4.6 2.5z
+send_control: 形状蓝色发送文字钮旁纸飞机;视觉直径34px;空态灰飞机#8a97a5无填充,有字态蓝飞机#0f6fde,生成中态蓝底白方块(推定);纸飞机填充线宽分档1.6px,箭头/按钮比例18:34;出现时机打字后发送钮由灰变蓝(推定)
+components:
+  card: 白通知卡圆角8px细边
+  button: 蓝方钮圆角6px白字
+  chart: 蓝/橙/绿条
+  checklist: 方框蓝勾
+  navigation: 左64px图标导航+会话列表
+  mobile_navigation: 五格底栏消息协作工作台通讯录我的
+  section_number: 蓝底白字圆
+  phase_card: 白面分档
+  pill: 未读红胶囊
+  code_block: '#171a1d底浅字'
+motion:
+  signature: DING卡橙标脉冲+气泡入场上移+未读胶囊弹跳
+  fade_in: 200ms
+  hover_lift: 6px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要绿气泡冒充(钉钉自己蓝气泡)
+- 不要放对方logo冒充
+- 不要无工作台/DING冒充(办公强提醒是签名)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看左图标导航+会话列表+DING+群色标+工作通知卡认出钉钉风格;与飞书区别在DING/群色标/蓝气泡,与企微区别在工作台宫格密度
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:dingtalk;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'dingtalk intake 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk intake 输出证据 DING 工作台 蓝色气泡
+    brief:
+      in:
+      - 'dingtalk brief 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk brief 输出证据 DING 工作台 蓝色气泡
+    reference:
+      in:
+      - 'dingtalk reference 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk reference 输出证据 DING 工作台 蓝色气泡
+    layout:
+      in:
+      - 'dingtalk layout 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk layout 输出证据 DING 工作台 蓝色气泡
+    components:
+      in:
+      - 'dingtalk components 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk components 输出证据 DING 工作台 蓝色气泡
+    typography:
+      in:
+      - 'dingtalk typography 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk typography 输出证据 DING 工作台 蓝色气泡
+    material:
+      in:
+      - 'dingtalk material 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk material 输出证据 DING 工作台 蓝色气泡
+    icons:
+      in:
+      - 'dingtalk icons 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk icons 输出证据 DING 工作台 蓝色气泡
+    motion:
+      in:
+      - 'dingtalk motion 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk motion 输出证据 DING 工作台 蓝色气泡
+    render:
+      in:
+      - 'dingtalk render 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk render 输出证据 DING 工作台 蓝色气泡
+    contrast_audit:
+      in:
+      - 'dingtalk contrast_audit 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk contrast_audit 输出证据 DING 工作台 蓝色气泡
+    signature_check:
+      in:
+      - 'dingtalk signature_check 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk signature_check 输出证据 DING 工作台 蓝色气泡
+    fix_loop:
+      in:
+      - 'dingtalk fix_loop 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk fix_loop 输出证据 DING 工作台 蓝色气泡
+    deliver:
+      in:
+      - 'dingtalk deliver 输入: styles/dingtalk.yaml 对应字段 DING 工作台 蓝色气泡 #0f6fde'
+      out:
+      - dingtalk deliver 输出证据 DING 工作台 蓝色气泡
+text_restraint:
+  profile: 办公通知档:钉钉靠会话预览+通知卡摘要传意,标签短,强提醒橙标
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 浅灰蓝细线表,手机卡片保持圆角8px与蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/dingtalk/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px;会话行68px,气泡距10px,导航行56px
+    type_scale: display群名16px/600/1.3;title会话名15px/500/1.4;body气泡15px/400/1.55;caption预览13px/400/1.4
+    radius_scale: sm 6px(按钮);md 8px(气泡卡);lg 12px(大卡);pill 999px未读胶囊搜索
+    border_width: '1px solid #e3e8ef(tokens);气泡无边'
+    shadow_levels: 0 2px 10px rgba(23,26,29,.08)卡;气泡无影
+    icon_scale: 22px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.2px推定档;线宽/字形比0.068≤0.09;纸飞机18px
+    touch_target: 发送钮视觉34px命中44px;会话行68px,导航格56px
+    reading_column: 气泡最大520px;列表320px;手机气泡300px
+  material_recipe: 'background:#f5f7fa底/#ffffff卡;border:1px solid #e3e8ef;蓝#0f6fde自己气泡动作,群标橙#fa8f25绿#26bf4c'
+  motion_curve: 气泡上移6px200ms cubic-bezier(.2,.7,.3,1);DING脉冲900ms;reduced-motion:气泡直显不脉冲
+  neighbour_distinction:
+  - vs feishu:钉钉DING群色标蓝气泡,飞书纸飞机云文档多维表
+  - vs workbuddy:钉钉组织会话工作台,WorkBuddy任务侧栏Working
+  fidelity_checklist:
+  - 左64px图标导航选中蓝
+  - 会话列表320px未读红胶囊
+  - 群色标蓝橙绿头像
+  - 自己蓝气泡右白气泡左圆角8px
+  - DING强提醒橙标卡
+  - 工作通知卡审批考勤入流
+  - 图标22px线宽1.6宫格日历
+  - 已读人数回执行

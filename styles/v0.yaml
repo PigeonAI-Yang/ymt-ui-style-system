@@ -1,0 +1,218 @@
+name: v0
+label: v0风格
+best_for:
+- 生成UI组件
+- Next.js应用
+- 设计稿转代码
+keywords:
+- v0
+- Preview Code
+- Deploy
+- shadcn
+- Git分支
+original_reference:
+- 2026-12-19查证当前版(learning.aiecos/agentscamp 2026-11-30):v0.app一句话生成React+Next.js+Tailwind+shadcn/ui,实时预览旁置,1-click Deploy到Vercel
+- 2026-02新v0签名:Git面板(每chat一分支开PR合并部署)+VS Code式编辑器+Sandbox预览(stack.liuhuo 2026-09-16核)
+- 取色:黑白极简shadcn语言,白底#ffffff面#fafafa墨#0a0a0a(推定色值,无官方源),无品牌色
+signature_layout: 桌面1180:左历史侧栏224px,主区白底居中大标题+提示输入框(模型选择Mini/Pro/Max+附件+黑圆发送),框下示例提示药丸;生成态左对话右Preview/Code切换+顶栏Deploy黑钮+Git分支;平板768侧栏收窄;手机390顶切换+预览单列+底部输入框
+signature_components:
+- Preview/Code切换:分段控件可点,Code态文件树+代码
+- Deploy黑按钮:点开部署面板得生产链接
+- Git面板:分支名+PR状态+合并钮
+- 模型选择:Mini/Pro/Max下拉同步标签
+tokens:
+  background: '#ffffff'
+  surface: '#fafafa'
+  border: '1px solid #e5e5e5'
+  text: '#0a0a0a'
+  muted: '#525252'
+  accent: '#0a0a0a'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0a0a0a'
+  - '#525252'
+  - '#0a0a0a'
+  radius: 12px
+  shadow: 0 2px 16px rgba(10,10,10,.06)
+  chrome: 细线顶栏+自绘三角几何标记(非Vercel logo),不放对方logo
+  background_decoration: 纯白+浅灰面,黑单点,无装饰
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono(Geist替代注明)
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 40px
+  body_size: 15.5px
+  rule: 字体真加载;Geist无公开加载以Inter替代并注明,代码等宽
+material: 黑白shadcn纸面:底#ffffff面#fafafa细线#e5e5e5,墨#0a0a0a即强调,小圆角12px,无渐变无彩色,靠Preview/Code与Deploy识别
+design_tokens:
+  desktop: 字号 推定档(无真截图量测,按shadcn密度定档)。标题40px/600/1.15,正文15.5px/400/1.65,侧栏导航14px/500,代码13px/1.65等宽;图标18px线宽分档:24网格线宽1.6方端(有效1.2px,线宽/字形比0.075≤0.09),≤22px档1.4,图标文字比18:14间距8px;间距4/8/12/16/24;侧栏宽224px,导航行高38px圆角8px选中#f0f0f0;输入框圆角16px细边高约108px宽720px,发送钮视觉34px命中44px箭头16px;分段切换高34px;阅读列880px hover#f5f5f5
+  mobile: 字号 推定档。正文15px/400/行高1.65;标题30px/600/1.2;边距16px;图标20px线宽分档1.45(有效1.21px比0.07≤0.09),图标文字比20:13间距6px;输入框高56px圆角16px;发送钮视觉34px命中44px箭头16px;顶栏高52px hover#f5f5f5 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:learning.aiecos.ai/en/ai-tools/17-v0,2026-12-19查证(生成栈/实时预览/Deploy/Git面板2026-02);来源2:agentscamp.com/tools/v0 2026-11-30更新,2026-12-19查证(模型Mini/Pro/Max/Design Mode/GitHub同步);来源3:stack.liuhuo.org/en/discover/v0 2026-09-16核,2026-12-19查证(v0.app域名/新v0四结构/编辑器)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:learning.aiecos.ai/en/ai-tools/17-v0,2026-12-19查证(生成栈/实时预览/Deploy/Git面板2026-02)
+  - 来源2:agentscamp.com/tools/v0 2026-11-30更新,2026-12-19查证(模型Mini/Pro/Max/Design Mode/GitHub同步)
+  - 来源3:stack.liuhuo.org/en/discover/v0 2026-09-16核,2026-12-19查证(v0.app域名/新v0四结构/编辑器)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 无像素量测:结构三源文字互证,数值推定档按shadcn密度;图标线宽分档24网格1.6/≤22px档1.4比0.075上限0.09;文字密度估算桌面首屏约140字(侧栏+标题+示例药丸),手机约90字,标签英文名词,说明行0-1,图标:文字比中高,留白约84%桌面/约76%手机(推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:像素数值与黑白取色推定;有字态黑圆白上箭头/生成中停止推定;手机编辑器形态推定
+icon_system: 线宽分档圆端点描边特征形状; v0图标语言:24网格方端描边线宽分档(≥24px档1.6,≤22px档1.4,发送上箭头16px档1.8;线宽/字形比例上限0.09),Lucide式几何;特征形状=眼睛Preview+代码括号Code+火箭Deploy+分叉Git;禁止三角logo冒充
+send_icon_path: M12.4 19V5m-6 6 6-6 6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径34px;空态浅灰圆#d4d4d4白上箭头(推定),有字态黑圆#0a0a0a白上箭头,生成中态黑圆白方块(推定);上箭头方端线宽分档1.8px,箭头/按钮比例16:34
+components:
+  card: 白卡细边圆角12px示例卡
+  button: 黑药丸白字Deploy
+  chart: 墨/灰条
+  checklist: 细线方框黑勾选
+  navigation: 桌面浅灰侧栏224px英文名词
+  mobile_navigation: 手机顶Preview/Code+底部输入框
+  section_number: 黑底白字方
+  phase_card: 浅灰分档面
+  pill: 示例提示药丸
+  code_block: 近黑底等宽浅字
+motion:
+  signature: 生成步骤行推进+预览淡入,分段切换滑动
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要彩色渐变冒充(原版黑白)
+- 不要放Vercel三角logo或冒充官网
+- 不要去掉Preview/Code切换与Deploy
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看黑白shadcn+Preview/Code切换+Deploy黑钮+Git分支认出v0风格;与Lovable区别在黑白开发者向,与Cursor区别在网页生成预览而非本地编辑器
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:v0;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'v0 intake 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 intake 输出证据 v0 Preview Code Deploy
+    brief:
+      in:
+      - 'v0 brief 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 brief 输出证据 v0 Preview Code Deploy
+    reference:
+      in:
+      - 'v0 reference 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 reference 输出证据 v0 Preview Code Deploy
+    layout:
+      in:
+      - 'v0 layout 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 layout 输出证据 v0 Preview Code Deploy
+    components:
+      in:
+      - 'v0 components 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 components 输出证据 v0 Preview Code Deploy
+    typography:
+      in:
+      - 'v0 typography 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 typography 输出证据 v0 Preview Code Deploy
+    material:
+      in:
+      - 'v0 material 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 material 输出证据 v0 Preview Code Deploy
+    icons:
+      in:
+      - 'v0 icons 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 icons 输出证据 v0 Preview Code Deploy
+    motion:
+      in:
+      - 'v0 motion 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 motion 输出证据 v0 Preview Code Deploy
+    render:
+      in:
+      - 'v0 render 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 render 输出证据 v0 Preview Code Deploy
+    contrast_audit:
+      in:
+      - 'v0 contrast_audit 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 contrast_audit 输出证据 v0 Preview Code Deploy
+    signature_check:
+      in:
+      - 'v0 signature_check 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 signature_check 输出证据 v0 Preview Code Deploy
+    fix_loop:
+      in:
+      - 'v0 fix_loop 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 fix_loop 输出证据 v0 Preview Code Deploy
+    deliver:
+      in:
+      - 'v0 deliver 输入: styles/v0.yaml 对应字段 v0 Preview Code Deploy'
+      out:
+      - v0 deliver 输出证据 v0 Preview Code Deploy
+text_restraint:
+  profile: 克制档:v0靠Preview/Code/Deploy/Git传意,导航英文名词
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约140字/手机约90字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词
+  explanation_limit: 说明段单段≤40字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:附件/发送纯图标,导航英文名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约84%/手机约76%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角12px与墨色标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 三源文字结构;像素推定档见evidence/v0/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens推定档);示例药丸距8px,输入内边距16px,段距24px
+    type_scale: display标题40px/600/1.15;title 20px/600/1.3;body 15.5px/400/1.65;caption 12.5px/400/1.5;代码13px等宽
+    radius_scale: sm 8px(导航行);md 12px(示例卡);lg 12px(tokens)/16px输入框;pill 999px示例药丸高36px
+    border_width: '1px solid #e5e5e5(tokens);代码面板边#e0e0e0'
+    shadow_levels: 0 2px 16px rgba(10,10,10,.06)(tokens)输入框;卡片影0 1px 4px rgba(10,10,10,.05)
+    icon_scale: 18px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.075≤0.09;上箭头发送16px线宽1.8
+    touch_target: 发送钮视觉34px命中44px;Deploy高38px命中44px;分段切换高34px命中44px
+    reading_column: 英雄列880px;输入框宽720px;预览区弹性
+  material_recipe: 'background:#ffffff底/#fafafa面;border:1px solid #e5e5e5;color:#0a0a0a墨即强调;Deploy钮background:#0a0a0a;color:#ffffff;border-radius:8px;代码font-family:JetBrains Mono'
+  motion_curve: 预览淡入220ms cubic-bezier(.22,.61,.36,1);分段滑块180ms;reduced-motion:预览直显
+  neighbour_distinction:
+  - vs cursor:v0网页黑白生成预览,Cursor本地编辑器暖灰
+  - vs stripe:v0黑白开发者生成,Stripe商务蓝数据
+  - vs notion:v0黑白代码预览,Notion文档层级米白
+  fidelity_checklist:
+  - Preview/Code分段切换可点
+  - Deploy黑按钮部署面板
+  - Git分支PR面板合并钮
+  - 左224px历史侧栏示例药丸
+  - 输入框16px圆角黑圆上箭头三态
+  - 标题40px/600正文15.5px/1.65列880px
+  - 图标18px线宽1.6/1.4眼睛代码括号
+  - 手机顶切换预览单列输入92px

@@ -1,7 +1,7 @@
 {
   "style": "macos",
   "url": "file:///home/hatch/workspace/ts-spaces/ymt-ui-feng-ge-xuan-ze-qi/index.html",
-  "ranAt": "2026-12-18T16:18:22.216Z",
+  "ranAt": "2026-12-18T19:29:10.332Z",
   "total": 52,
   "passed": 52,
   "failed": 0,
@@ -256,28 +256,28 @@
       "state": "motion",
       "name": "弹簧选中蓝底动画过程逐帧采样",
       "pass": true,
-      "detail": "samples=19 travel=264px intermediates=4 overshoot=10.45px monotonicToPeak=true finalDelta=0,0 active=内容流程 raw=spring-samples.json"
+      "detail": "samples=19 travel=264px intermediates=5 overshoot=10.77px monotonicToPeak=true finalDelta=0,0 active=内容流程 raw=spring-samples.json"
     },
     {
       "id": "motion-侧边栏选中蓝底弹簧滑动",
       "state": "motion",
       "name": "动画逐帧采样: 侧边栏选中蓝底弹簧滑动",
       "pass": true,
-      "detail": "duration=268ms intermediates=4 range=274.318 overshoot=10.318 slope=65.6 maxFrame=162ms attempts=1"
+      "detail": "duration=301ms intermediates=5 range=274.314 overshoot=10.314 slope=54.56 maxFrame=143ms attempts=1"
     },
     {
       "id": "motion-工具栏搜索聚焦",
       "state": "motion",
       "name": "动画逐帧采样: 工具栏搜索聚焦",
       "pass": true,
-      "detail": "duration=138ms intermediates=3 range=18.527 overshoot=0 slope=0.57 maxFrame=82ms attempts=1"
+      "detail": "duration=150ms intermediates=4 range=18.527 overshoot=0 slope=0.91 maxFrame=79ms attempts=1"
     },
     {
       "id": "motion-清单勾选进度条",
       "state": "motion",
       "name": "动画逐帧采样: 清单勾选进度条",
       "pass": true,
-      "detail": "duration=331ms intermediates=5 range=101.625 overshoot=0 slope=0.84 maxFrame=84ms attempts=1"
+      "detail": "duration=343ms intermediates=6 range=101.625 overshoot=0 slope=1.23 maxFrame=79ms attempts=1"
     },
     {
       "id": "motion-reduced",
@@ -291,7 +291,7 @@
       "state": "motion",
       "name": "性能门槛: 长帧/最长帧/有效帧率",
       "pass": true,
-      "detail": "maxFrame=162ms longFrames=1 minFps=21"
+      "detail": "maxFrame=143ms longFrames=1 minFps=23"
     },
     {
       "id": "matrix-系统蓝胶囊主按钮",
@@ -326,7 +326,7 @@
       "state": "motion",
       "name": "回归基线: 动画数值与截图哈希对比",
       "pass": true,
-      "detail": "baseline updated hash=4e87fc6ef501c5c8"
+      "detail": "no regression vs baseline hash=4e87fc6ef501c5c8"
     },
     {
       "id": "contrast-light-1180",

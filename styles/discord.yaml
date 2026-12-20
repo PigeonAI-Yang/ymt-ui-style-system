@@ -1,0 +1,218 @@
+name: discord
+label: Discord风格
+best_for:
+- 社区聊天
+- 游戏社群
+- 频道讨论
+keywords:
+- Discord
+- 服务器圆标轨
+- 频道列表
+- '#频道'
+- blurple
+original_reference:
+- 2026-12-19查证当前版:三栏深色——72px服务器轨(48px圆标hover变圆角方+左侧白pill指示)+240px频道栏(分类大写小字+#文字频道/语音频道)+消息区#313338+右侧成员栏,底部用户条(头像/状态点/麦克风耳机齿轮)
+- '签名:消息无气泡平铺,40px圆头像+彩色用户名+灰时间戳,同人连发合并,@提及blurple底,反应胶囊,输入框#383a40圆角8px占位Message #channel'
+- 样本取色:轨#1e1f22频道栏#2b2d31消息区#313338输入#383a40字#dbdee1次级#b5bac1 blurple#5865f2链接#00a8fc在线绿#23a55a
+- 手机:左滑服务器+频道抽屉,消息单列,底输入框+附件/礼物/GIF/表情,顶栏频道名
+signature_layout: 桌面1180:72px服务器轨+240px频道栏(服务器名顶栏+分类+#频道行+底部用户条)+消息区(频道顶栏48px+平铺消息流+输入框)+200px成员栏;平板768成员栏收起;手机390频道抽屉+消息单列+贴底输入
+signature_components:
+- 服务器轨:48px圆标hover圆角16px形变+左白pill长短指示未读/选中
+- 频道栏:#前缀频道行选中#404249底白字,分类12px大写灰字
+- 平铺消息:40px圆头像+彩名+灰时间,@提及blurple浅底,反应胶囊计数
+- '输入框#383a40圆角8px:加号圆+Message #channel+礼物/GIF/表情/发送'
+tokens:
+  background: '#313338'
+  surface: '#2b2d31'
+  border: '1px solid #1e1f22'
+  text: '#dbdee1'
+  muted: '#b5bac1'
+  accent: '#5865f2'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#5865f2'
+  - '#23a55a'
+  - '#f0b232'
+  radius: 8px
+  shadow: 0 8px 16px rgba(0,0,0,.24)
+  chrome: 三阶深灰栏,自绘圆服务器标非logo,不放Clyde
+  background_decoration: 三阶炭灰分层,blurple单点,无渐变
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter(400/500/700)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: gg sans为专有字体以Inter替代并注明
+material: 炭灰三阶材质:轨#1e1f22/频道#2b2d31/消息#313338明度递增分栏,blurple#5865f2只给选中/提及/主钮,圆头像圆服务器标
+design_tokens:
+  desktop: 字号 频道名16px/600/1.25,消息16px/400/1.375,频道行15px/500,分类12px/700大写字距0.02em,时间戳12px灰;图标20px线宽分档:24网格线宽1.7圆端(线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:15间距6px;间距4/8/16/24;服务器轨72px标48px;频道栏240px行高34px圆角4px hover rgba(78,80,88,.3)选中#404249;头像40px圆;输入框高44px圆角8px#383a40;成员栏200px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题17px/600/1.3;边距16px;图标22px线宽分档1.4(线宽/字形比0.065≤0.09),图标文字比22:15间距8px;输入框高56px圆角26px;发送钮视觉34px命中44px箭头18px;底栏高56px(抽屉导航);头像36px圆 hover rgba(78,80,88,.3)
+reference_source: 2026-12-19 查证:brands.nickharty Discord(三栏/blurple/2025 refresh注)+两份GitHub DESIGN.md交叉(#313338三阶/72+240栏)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:brands.nickharty.com/discord 2026-11更新(三栏/圆标形变/#313338)
+  - 来源2:github.com/h0neyp0t-466/design-systems/blob/HEAD/discord/DESIGN.md 2026抓取(三阶色/48px标)
+  - 来源3:github.com/khalidabdi1/design-ai/blob/HEAD/design-md/discord/DESIGN.md 2026抓取(提及底/状态色)
+  measurement: 桌面数值取三源交叉:轨72px标48px频道栏240px行34px消息16/1.375分类12大写;手机按App抽屉结构推定换算390;取色#1e1f22/#2b2d31/#313338/#dbdee1/#b5bac1/#5865f2;图标线宽分档:20px图标线宽约1.7px,线宽/字形比例约0.07,≤22px档1.4,比例上限0.09;文字密度:桌面首屏可见字数约430字(频道名+消息流+成员名,高密度),手机首屏可见字数约210字,标签≤16字,说明行数0,图标:文字比低(频道#加词,消息纯文),留白占比约38%桌面/约42%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:2025 visual refresh后精确灰阶两源标注approx;手机像素按桌面token换算;生成中态发送推定(原版无AI生成态);gg sans以Inter替代
+icon_system: Discord图标语言:24网格描边线宽分档(≥24px档1.7,≤22px档1.4,≤21px档1.2;线宽/字形比例上限0.09),圆角端点,状态点填充;特征形状=井号频道+喇叭语音+图钉+铃铛+表情脸,禁止Clyde logo冒充
+send_icon_path: M21 4 3.5 11.2l6.8 2.1L12.4 20l3-4.6 4.9 2.4z
+send_control: 形状无底圆纸飞机图标钮;视觉直径34px;空态灰飞机#b5bac1无填充,有字态blurple飞机#5865f2,生成中态blurple底白方块(推定);纸飞机斜置填充线宽分档1.6px,箭头/按钮比例18:34;出现时机打字后灰飞机变blurple并右滑入(推定)
+components:
+  card: '#2b2d31卡圆角8px'
+  button: blurple方钮圆角4px白字
+  chart: blurple/绿/黄条
+  checklist: 方框blurple勾
+  navigation: 服务器轨+频道栏双栏
+  mobile_navigation: 频道抽屉+贴底输入
+  section_number: blurple底白字圆
+  phase_card: '#383a40输入面'
+  pill: 反应胶囊#2b2d31边
+  code_block: '#1e1f22底浅字'
+motion:
+  signature: 服务器标圆变圆角方形变+左pill伸长+消息hover工具条浮现
+  fade_in: 150ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要气泡聊天冒充(Discord消息平铺无气泡)
+- 不要放Clyde logo冒充
+- 不要浅色单栏冒充(三阶深灰三栏是签名)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看服务器圆标轨+#频道栏+平铺消息+blurple认出Discord风格;与Slack区别在深灰三栏/圆标轨,与飞书区别在无气泡/游戏社区密度
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:discord;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'discord intake 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord intake 输出证据 服务器圆标轨 频道列表 #频道'
+    brief:
+      in:
+      - 'discord brief 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord brief 输出证据 服务器圆标轨 频道列表 #频道'
+    reference:
+      in:
+      - 'discord reference 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord reference 输出证据 服务器圆标轨 频道列表 #频道'
+    layout:
+      in:
+      - 'discord layout 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord layout 输出证据 服务器圆标轨 频道列表 #频道'
+    components:
+      in:
+      - 'discord components 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord components 输出证据 服务器圆标轨 频道列表 #频道'
+    typography:
+      in:
+      - 'discord typography 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord typography 输出证据 服务器圆标轨 频道列表 #频道'
+    material:
+      in:
+      - 'discord material 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord material 输出证据 服务器圆标轨 频道列表 #频道'
+    icons:
+      in:
+      - 'discord icons 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord icons 输出证据 服务器圆标轨 频道列表 #频道'
+    motion:
+      in:
+      - 'discord motion 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord motion 输出证据 服务器圆标轨 频道列表 #频道'
+    render:
+      in:
+      - 'discord render 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord render 输出证据 服务器圆标轨 频道列表 #频道'
+    contrast_audit:
+      in:
+      - 'discord contrast_audit 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord contrast_audit 输出证据 服务器圆标轨 频道列表 #频道'
+    signature_check:
+      in:
+      - 'discord signature_check 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord signature_check 输出证据 服务器圆标轨 频道列表 #频道'
+    fix_loop:
+      in:
+      - 'discord fix_loop 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord fix_loop 输出证据 服务器圆标轨 频道列表 #频道'
+    deliver:
+      in:
+      - 'discord deliver 输入: styles/discord.yaml 对应字段 服务器圆标轨 频道列表 #频道 #5865f2'
+      out:
+      - 'discord deliver 输出证据 服务器圆标轨 频道列表 #频道'
+text_restraint:
+  profile: 高密度社区档:Discord靠#频道名+平铺消息传意,分类大写小字,零说明行
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 深灰细线表,手机卡片保持圆角8px与blurple标签,输入框不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/discord/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/16px/24px;频道行高34px,消息组距16px,轨标距8px
+    type_scale: display服务器名16px/700/1.25;title频道顶栏16px/600/1.25;body消息16px/400/1.375;caption分类12px/700/1.33大写
+    radius_scale: sm 4px(频道行钮);md 8px(输入卡);lg 16px(服务器标hover);pill 999px反应胶囊
+    border_width: '1px solid #1e1f22(tokens);栏间靠明度无边'
+    shadow_levels: 0 8px 16px rgba(0,0,0,.24)浮层;消息无影
+    icon_scale: 20px图标;≥24px线宽1.7px,≤22px线宽1.4px,≤21px线宽1.2px推定档;线宽/字形比0.07≤0.09;纸飞机18px
+    touch_target: 发送钮视觉34px命中44px;服务器标48px,频道行34px命中40px
+    reading_column: 消息列约620px;轨72px频道240成员200px;手机单列
+  material_recipe: 'background:#1e1f22轨/#2b2d31频道/#313338消息;border:1px solid #1e1f22;blurple#5865f2只给选中提及主钮'
+  motion_curve: 服务器标形变150ms cubic-bezier(.2,.8,.3,1.2);pill伸长150ms;reduced-motion:标直切pill不伸
+  neighbour_distinction:
+  - vs feishu:Discord深灰三栏平铺无气泡,飞书浅色气泡办公
+  - vs linear-dark:Discord圆标轨频道消息,Linear细线任务列表
+  fidelity_checklist:
+  - 72px服务器轨48px圆标hover圆角16px
+  - 240px频道栏#行选中#404249
+  - 分类12px大写灰字
+  - 平铺消息40px圆头像彩名灰时间
+  - '@提及blurple浅底反应胶囊'
+  - '输入框#383a40圆角8px占位Message #'
+  - 图标20px线宽1.7井号喇叭
+  - 底部用户条状态点绿

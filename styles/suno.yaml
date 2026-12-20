@@ -1,0 +1,221 @@
+name: suno
+label: Suno风格
+best_for:
+- AI音乐创作台
+- 歌曲列表与播放器
+- 歌词风格编辑
+keywords:
+- Suno
+- Create歌曲
+- 波形
+- Simple Custom
+- 橙紫渐变
+original_reference:
+- 2026-12-19查证Suno当前版(v6,2026-11教程两源):左菜单Create,Create页顶Simple/Custom切换,Simple一句话描述,Custom分Lyrics/Styles/Title三框+Advanced滑杆Weirdness/Style Influence
+- 生成签名:一次出两首,右栏workspace歌曲列表按日分组,行内封面+歌名+风格标签+波形预览+时长,三点菜单Extend/Cover/Remaster/Song Editor
+- 播放签名:底部播放条封面+歌名+进度波形+播放/上下首,歌词段落标签[Verse][Chorus]结构化
+- 样本取色:近黑#0f0f0f,面#1c1c1c,白字,橙到紫渐变Create按钮与波形高亮(2026-03令牌源)
+signature_layout: 桌面1180对着样本:左208px近黑导航(Home/Create/Library/Search+credits),中栏Create表单(Simple/Custom页签+Lyrics/Styles框+滑杆+渐变Create大钮),右栏歌曲列表(封面+歌名+标签+波形行),底播放条通栏;平板768导航收图标栏列表下移;手机390顶页签+单列表单/列表+底播放条+底栏(推定)
+signature_components:
+- Simple/Custom切换:一句话描述与Lyrics/Styles/Title三框互换
+- 歌曲行:封面+歌名+风格标签+波形条+时长,点行播放波形走进度
+- 渐变Create钮:橙紫渐变大圆角,点击出两首新行入列表
+- 底部播放条:封面+歌名+进度+播放三角/暂停双杠切换
+tokens:
+  background: '#0f0f12'
+  surface: '#1c1c22'
+  border: '1px solid #2e2e38'
+  text: '#ffffff'
+  muted: '#b8b8c4'
+  accent: '#ff7a45'
+  accent_ink: '#201005'
+  chart_palette:
+  - '#ff7a45'
+  - '#a855f7'
+  - '#38bdf8'
+  radius: 14px
+  shadow: 0 10px 36px rgba(0,0,0,.5)
+  chrome: 近黑+橙紫渐变只给Create与波形,自绘波形标记,不放对方logo
+  background_decoration: 近黑#0f0f12,橙#ff7a45到紫#a855f7渐变只出现在Create钮/播放进度/波形高亮
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 24px
+  body_size: 14px
+  rule: 字体真加载;歌词段落标签[Verse]用等宽小字
+material: 夜店录音棚材质:近黑#0f0f12+#1c1c22面+细边#2e2e38,橙紫渐变是唯一彩色签名,只给Create/波形/进度
+design_tokens:
+  desktop: 字号 对着样本量测(2026-11教程截图描述+令牌源换算1180)。导航14px/500,表单标签13px/600,歌名15px/600,标签12px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≥24px档1.8,≤22px档1.4,图标文字比20:14间距10px;间距4/8/12/16/24;左栏208px导航行高38px圆角10px,表单框圆角12px,Create钮高48px圆角999,歌曲行高72px封面48px圆角8px,发送钮视觉36px命中44px箭头16px;阅读列1120px hover#23232c选中#2a2a35
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机推定量测(无商店图样本,窄屏推定)。 正文15px/400/行高1.65;大标题22px/600/1.35;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角14px;发送钮视觉36px命中44px箭头16px;底播放条高64px;底栏高56px hover#23232c
+reference_source: 2026-12-19 查证:2026-11 v6教程两源(rareconnections/ainovatools)+2026-12-09实机截图帖+2026-03令牌源(arcanea RESEARCH引Metalab)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://www.rareconnections.io/how-to-use-suno 2026-11(v6 Simple/Custom三框+滑杆+一次两首+Song Editor)
+  - 来源2:https://ainovatools.com/guides/how-to-make-a-song-with-suno 2026-11截图步(Create左栏+Simple/Advanced切换+右workspace列表+credits)
+  - 来源3:https://www.facebook.com/groups/2703779406444247/permalink/3750596181762559/ 2026-12-09实机截图描述(左Lyrics右歌曲列表绿色波形段落标+渐变Create钮)
+  - 来源4:https://github.com/frankxai/arcanea-records/blob/HEAD/apps/web/public/design-lab/RESEARCH.md 2026-03(底#0f0f0f面#1c1c1c橙紫渐变波形)
+  measurement: 桌面结构按2026-11两源:左栏Create入口,表单Simple/Custom切换,Custom三框+Advanced滑杆,右workspace列表按日分组;取色近黑#0f0f12面#1c1c22,渐变橙#ff7a45紫#a855f7;图标线宽分档:导航20px线宽约1.6,线宽/字形比例约0.07,≥24px档1.8,≤22px档1.4,≤21px档1.3,比例上限0.09;文字密度:桌面首屏可见字数约230字(导航+表单标签+歌词框内容+歌曲行歌名标签,1180x800口径,歌词是内容),手机首屏可见字数约130字(推定),标签≤14字典型,说明行数0(表单无功能解释),图标:文字比中(播放/三点纯图标,表单带标签),留白占比约76%桌面/约68%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机端无商店图样本,单列+底播放条为窄屏推定;播放钮三态与生成中波形动画无像素样本推定;渐变角度与停靠点按令牌源推定;封面图以色块数据卡替代推定
+icon_system: Suno图标语言:24网格描边线宽分档(≥24px档1.8,21-23px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给播放三角与暂停双杠;特征形状=播放三角+波形竖条+音符+闪光写词+三点菜单;禁止对方logo
+send_icon_path: M9 6.5v11l9-5.5z
+send_control: 形状圆形播放钮;视觉直径36px;空态深灰圆#2a2a35灰播放三角,有字态橙紫渐变圆白播放三角,生成中态渐变圆白方块;播放三角填充无描边线宽分档1.7px描边档,箭头/按钮比例16:36;出现时机填词后Create钮渐变点亮(推定)
+components:
+  card: 深面细边圆角14px歌曲行
+  button: 橙紫渐变胶囊Create
+  chart: 橙/紫/蓝波形条
+  checklist: 细线圆框橙勾选
+  navigation: 桌面左栏208px英文名词
+  mobile_navigation: 手机底栏+底播放条
+  section_number: 渐变底白字圆
+  phase_card: 深面分档
+  pill: Simple/Custom页签选中深灰
+  code_block: 纯黑底歌词等宽
+motion:
+  signature: 波形条随播放逐根点亮+Create后两首新行滑入,播放钮三角变双杠
+  fade_in: 220ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关波形律动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要全屏紫粉渐变底冒充(渐变只给钮与波形)
+- 不要放对方logo
+- 不要浅色播放器冒充(近黑是身份)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要上箭头发送冒充(原版Create渐变钮+播放三角)
+acceptance:
+- 遮住名字能认出原版:遮名看近黑+Simple/Custom表单+歌曲波形行+橙紫Create认出Suno风格;与Midjourney区别在波形列表,与Runway区别在表单三框
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,近黑渐变材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:suno;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'suno intake 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno intake 输出证据 Create歌曲 波形
+    brief:
+      in:
+      - 'suno brief 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno brief 输出证据 Create歌曲 波形
+    reference:
+      in:
+      - 'suno reference 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno reference 输出证据 Create歌曲 波形
+    layout:
+      in:
+      - 'suno layout 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno layout 输出证据 Create歌曲 波形
+    components:
+      in:
+      - 'suno components 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno components 输出证据 Create歌曲 波形
+    typography:
+      in:
+      - 'suno typography 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno typography 输出证据 Create歌曲 波形
+    material:
+      in:
+      - 'suno material 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno material 输出证据 Create歌曲 波形
+    icons:
+      in:
+      - 'suno icons 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno icons 输出证据 Create歌曲 波形
+    motion:
+      in:
+      - 'suno motion 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno motion 输出证据 Create歌曲 波形
+    render:
+      in:
+      - 'suno render 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno render 输出证据 Create歌曲 波形
+    contrast_audit:
+      in:
+      - 'suno contrast_audit 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno contrast_audit 输出证据 Create歌曲 波形
+    signature_check:
+      in:
+      - 'suno signature_check 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno signature_check 输出证据 Create歌曲 波形
+    fix_loop:
+      in:
+      - 'suno fix_loop 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno fix_loop 输出证据 Create歌曲 波形
+    deliver:
+      in:
+      - 'suno deliver 输入: styles/suno.yaml 对应字段 Create歌曲 波形'
+      out:
+      - suno deliver 输出证据 Create歌曲 波形
+text_restraint:
+  profile: 中克制档:Suno表单标签与歌名标签是内容,chrome不写说明,歌词框靠段落标签传意
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约230字/手机约130字推定,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:播放/暂停/三点/下载纯图标,导航图标+≤10字英文名词,风格只留标签词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算桌面约76%/手机约68%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 深面细线表,手机卡片保持圆角14px与橙标签,底播放条不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-11教程截图描述两源+令牌源);evidence/suno/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);歌曲行距8px,表单段距16px,波形条距2px
+    type_scale: display大标题24px/600/1.3;title 18px/600/1.35;body 14px/400/1.6;caption 12px/500/1.45;歌名15px/600/1.4
+    radius_scale: sm 8px(封面);md 12px(表单框);lg 14px(歌曲行/tokens);pill 999px Create高48px
+    border_width: '1px solid #2e2e38(tokens);波形条无边'
+    shadow_levels: 0 10px 36px rgba(0,0,0,.5)(tokens)播放条;行影0 1px 6px rgba(0,0,0,.35)
+    icon_scale: 20px图标;≥24px线宽1.8px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;播放三角16px填充
+    touch_target: 播放钮视觉36px命中44px;导航行高38px,Create高48px,歌曲行高72px
+    reading_column: 主区1120px;左栏208px;表单栏420px;手机单列+底播放条64px
+  material_recipe: '录音棚面:background:#0f0f12画布/#1c1c22面;border:1px solid #2e2e38;color:#ffffff;渐变linear-gradient(90deg,#ff7a45,#a855f7)只给Create与波形进度'
+  motion_curve: 波形逐根点亮90ms步进 cubic-bezier(.22,.61,.36,1);新行滑入280ms;播放进度线性;reduced-motion:波形静态进度直显
+  neighbour_distinction:
+  - vs vaporwave:Suno近黑创作台+波形行,Vaporwave粉紫复古海报
+  - vs grok:Suno表单三框+歌曲列表,Grok对话波形建议
+  - vs cyberpunk:Suno橙紫单渐变克制,Cyberpunk霓虹满屏
+  fidelity_checklist:
+  - Simple/Custom页签切换三框互换
+  - Lyrics/Styles/Title三框+Weirdness滑杆
+  - 橙紫渐变Create钮高48px圆角999
+  - 歌曲行封面48px+歌名+标签+波形+时长
+  - 底部播放条进度+播放三角双杠切换
+  - 近黑#0f0f12面#1c1c22细边
+  - 图标20px线宽1.6/1.4播放三角波形条
+  - 手机单列输入52px播放钮36px

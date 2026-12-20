@@ -1,0 +1,218 @@
+name: lovable
+label: Lovable风格
+best_for:
+- 一句话建站
+- 原型发布
+- 非技术创业
+keywords:
+- Lovable
+- Build
+- Publish
+- 左聊右预览
+- 渐变
+original_reference:
+- 2026-12-19查证当前版(bestsaas 2026-10-28抓取活页):奶油底+蓝粉渐变#5888fb/#fc3887/#fa79d7框住居中标题Build something Lovable+白输入框Ask Lovable to create...,主CTA就是输入框
+- 编辑器签名(foundermag/praveenjha 2026-12):左聊天面板右实时预览,Build模式改项目,预览工具栏选元素改字,右上Publish得lovable.app链接
+- 取色:tastekit实测暖炭#1f1f1e与橙粉渐变#fe7b02到#ff0105为构建器深色面;案例取奶油浅色面accent压深#b3126b保对比度,渐变只作英雄带
+signature_layout: 桌面1180:顶部细导航,奶油底渐变英雄带居中大标题+28px圆角大输入框(Build模式选择+加号+发送),下方项目卡网格;编辑器态左聊340px右预览+顶栏Publish;平板768英雄带收窄;手机390渐变头标题两行+输入框+单列项目卡
+signature_components:
+- 渐变英雄输入框:Ask Lovable to create占位+Build/Plan模式选择可点
+- 左聊右预览:对话改一处预览同步,预览工具栏选元素
+- Publish钮:右上黑药丸,点开发布面板得链接
+- 项目卡网格:缩略图+标题+更新时间可点
+tokens:
+  background: '#faf7f2'
+  surface: '#ffffff'
+  border: '1px solid #e8e0d5'
+  text: '#1c1917'
+  muted: '#57534e'
+  accent: '#b3126b'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#b3126b'
+  - '#57534e'
+  - '#1c1917'
+  radius: 20px
+  shadow: 0 8px 32px rgba(28,25,23,.10)
+  chrome: 细线顶导航+自绘心形几何标记(非logo),不放对方logo
+  background_decoration: 奶油底+蓝粉橙渐变英雄带,卡面纯白
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono(Camera Plain替代注明)
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 44px
+  body_size: 16px
+  rule: 字体真加载;Camera Plain无公开加载以Inter替代并注明
+material: 奶油纸+彩虹渐变带:底#faf7f2卡#ffffff细线#e8e0d5,蓝粉橙渐变只给英雄带/页脚洗色,墨色按钮,大圆角20px亲和
+design_tokens:
+  desktop: 字号 部分实测(tastekit:英雄48px/600,输入框圆角28px;bestsaas渐变色值)。标题44px/600/1.15,正文16px/400/1.65,导航14px/500,项目卡题15px/600;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:14间距8px;间距4/8/12/16/24/32;输入框圆角28px高约120px宽720px,发送钮视觉36px命中44px箭头17px;项目卡圆角20px;阅读列880px hover#f5efe6
+  mobile: 字号 推定档(bestsaas手机390标题两行)。正文15.5px/400/行高1.65;标题32px/600/1.2;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角24px;发送钮视觉36px命中44px箭头17px;顶栏高54px hover#f5efe6 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:bestsaaswebdesigns.com/site/lovable 2026-10-28抓取活页,2026-12-19查证(奶油底/渐变色值/英雄输入框/手机390);来源2:foundermag.co/tutorials/lovable-getting-started-build-publish/,2026-12-19查证(左聊右预览/Ask Lovable占位/Publish);来源3:tastekit.dev/gallery/apps/lovable 2026-07-06实测DOM,2026-12-19查证(暖炭#1f1f1e/橙粉渐变/输入框28px圆角/英雄48px)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:bestsaaswebdesigns.com/site/lovable 2026-10-28抓取活页,2026-12-19查证(奶油底/渐变色值/英雄输入框/手机390)
+  - 来源2:foundermag.co/tutorials/lovable-getting-started-build-publish/,2026-12-19查证(左聊右预览/Ask Lovable占位/Publish)
+  - 来源3:tastekit.dev/gallery/apps/lovable 2026-07-06实测DOM,2026-12-19查证(暖炭#1f1f1e/橙粉渐变/输入框28px圆角/英雄48px)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 部分实测:英雄48px与输入圆角28px(tastekit DOM实测),渐变色值bestsaas抓取;其余推定档;图标线宽分档24网格1.6/≤22px档1.4比0.07上限0.09;文字密度估算桌面首屏约130字(导航+标题+占位),手机约85字,标签英文名词,说明行1,图标:文字比中,留白约72%桌面/约64%手机(渐变带占面,推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:项目卡/编辑器像素尺寸推定;有字态黑圆白上箭头/生成中停止推定;手机编辑器分屏推定
+icon_system: Lovable图标语言:24网格圆润描边线宽分档(≥24px档1.6,≤22px档1.4,发送上箭头17px档1.8;线宽/字形比例上限0.09),圆角端点;特征形状=心形标记自绘+火箭Publish+眼睛预览+光标选元素;禁止对方心形logo冒充
+send_icon_path: M12.3 19V5m-6.5 6.5L12 5l6.5 6.5
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径36px;空态浅灰圆#ddd6cc白上箭头(推定),有字态黑圆#1c1917白上箭头,生成中态黑圆白方块(推定);上箭头圆端线宽分档1.8px,箭头/按钮比例17:36
+components:
+  card: 白卡细边圆角20px项目卡
+  button: 黑药丸白字Publish
+  chart: 粉/紫/蓝条
+  checklist: 细线圆框粉勾选
+  navigation: 桌面顶导航英文名词
+  mobile_navigation: 手机顶栏+渐变头
+  section_number: 粉底白字圆
+  phase_card: 奶油分档面
+  pill: Build模式药丸
+  code_block: 暖炭底浅字
+motion:
+  signature: 渐变带缓慢流动+预览刷新淡入,项目卡悬停上浮
+  fade_in: 260ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要整页渐变文字冒充(渐变只作带)
+- 不要放对方心形logo或冒充官网
+- 不要把编辑器做成纯对话(须左聊右预览)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看奶油底蓝粉渐变英雄带+大输入框+左聊右预览+Publish认出Lovable风格;与v0区别在彩色亲和与Publish,与豆包区别在建站预览而非问答
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:lovable;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'lovable intake 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable intake 输出证据 Lovable Build Publish
+    brief:
+      in:
+      - 'lovable brief 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable brief 输出证据 Lovable Build Publish
+    reference:
+      in:
+      - 'lovable reference 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable reference 输出证据 Lovable Build Publish
+    layout:
+      in:
+      - 'lovable layout 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable layout 输出证据 Lovable Build Publish
+    components:
+      in:
+      - 'lovable components 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable components 输出证据 Lovable Build Publish
+    typography:
+      in:
+      - 'lovable typography 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable typography 输出证据 Lovable Build Publish
+    material:
+      in:
+      - 'lovable material 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable material 输出证据 Lovable Build Publish
+    icons:
+      in:
+      - 'lovable icons 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable icons 输出证据 Lovable Build Publish
+    motion:
+      in:
+      - 'lovable motion 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable motion 输出证据 Lovable Build Publish
+    render:
+      in:
+      - 'lovable render 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable render 输出证据 Lovable Build Publish
+    contrast_audit:
+      in:
+      - 'lovable contrast_audit 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable contrast_audit 输出证据 Lovable Build Publish
+    signature_check:
+      in:
+      - 'lovable signature_check 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable signature_check 输出证据 Lovable Build Publish
+    fix_loop:
+      in:
+      - 'lovable fix_loop 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable fix_loop 输出证据 Lovable Build Publish
+    deliver:
+      in:
+      - 'lovable deliver 输入: styles/lovable.yaml 对应字段 Lovable Build Publish'
+      out:
+      - lovable deliver 输出证据 Lovable Build Publish
+text_restraint:
+  profile: 亲和档:Lovable靠渐变带/大输入框/预览传意,导航英文名词
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约130字/手机约85字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词
+  explanation_limit: 说明段单段≤40字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:加号/发送纯图标,导航英文名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约72%/手机约64%,渐变带占面)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 奶油细线表,手机卡片保持圆角20px与粉标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 活页抓取+DOM实测数值;其余推定档见evidence/lovable/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px/32px(design_tokens);项目卡距20px,输入内边距20px,段距28px
+    type_scale: display标题44px/600/1.15;title 22px/600/1.3;body 16px/400/1.65;caption 13px/400/1.5;卡题15px/600
+    radius_scale: sm 12px(导航钮);md 20px(项目卡);lg 20px(tokens)/28px输入框;pill 999pxPublish药丸高40px
+    border_width: '1px solid #e8e0d5(tokens);渐变带无边'
+    shadow_levels: 0 8px 32px rgba(28,25,23,.10)(tokens)英雄输入框;项目卡影0 2px 12px rgba(28,25,23,.06)
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;上箭头发送17px线宽1.8
+    touch_target: 发送钮视觉36px命中44px;Publish高40px命中44px;项目卡命中≥120px高
+    reading_column: 英雄列880px;输入框宽720px;左聊面板340px
+  material_recipe: 'background:#faf7f2奶油底;英雄带background:linear-gradient(100deg,#5888fb,#fc3887,#fa79d7);卡background:#ffffff;border:1px solid #e8e0d5;border-radius:20px;color:#b3126b只给强调文字'
+  motion_curve: 渐变带流动9000ms linear infinite;预览淡入260ms cubic-bezier(.22,.61,.36,1);reduced-motion:渐变静止预览直显
+  neighbour_distinction:
+  - vs stripe:Lovable奶油彩虹建站,Stripe商务蓝白数据
+  - vs chatgpt:Lovable渐变英雄+预览发布,GPT灰白纯对话
+  - vs xiaohongshu:Lovable项目卡建站,小红书红白笔记双列
+  fidelity_checklist:
+  - 蓝粉渐变英雄带居中大标题
+  - 28px圆角大输入框Build模式选择
+  - 左聊右预览编辑器选元素工具栏
+  - 右上Publish黑药丸发布面板
+  - 项目卡网格20px圆角
+  - 标题44px/600正文16px/1.65英雄列880px
+  - 图标20px线宽1.6/1.4火箭眼睛
+  - 手机渐变头标题两行输入104px

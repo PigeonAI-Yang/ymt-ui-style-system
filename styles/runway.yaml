@@ -1,0 +1,221 @@
+name: runway
+label: Runway风格
+best_for:
+- AI视频生成台
+- 影视分镜工作台
+- 素材与会话管理
+keywords:
+- Runway
+- Gen视频
+- Sessions会话
+- 时间线
+- 电影感近黑
+original_reference:
+- 2026-12-19查证Runway当前版(官方help Navigating Runway):Home顶部Agent提示框(@加参考/技能),Ideas分类卡+Recently generated,左导航New Chat/Home/Tool/App Studio/Workflows/Plugins/Projects/Assets
+- Sessions签名:生成内容在右栏按时间排,最新在底;Tool模式左生成面板(Video页签+模型下拉Gen-4.5+时长/比例)+右预览,Generate按钮计credits
+- Studio时间线:多轨视频/音频轨拖放,片段缩略图带,播放头竖线,导出;Assets仪表盘文件夹+⌘K搜索
+- 样本取色两源:Runway黑#0c0c0c,石墨面#1a1a1a,云白#f7f7f7,弱灰#7c7c7c,信号靛蓝#473ff4只给主CTA,字体abcNormal以Inter替代
+signature_layout: 桌面1180对着样本:左216px近黑导航(New Chat/Home/Tool/Projects/Assets+底部头像),主区Home顶部Agent大提示框+Ideas分类卡行+Recently generated视频卡网格;生成态左340px参数面板+右大预览+底部时间线轨;平板768导航收图标栏预览全宽;手机390顶栏+单列视频卡+底部提示胶囊+底栏(推定)
+signature_components:
+- Agent提示框:顶部大框@参考/技能,上箭头发送,下Ideas分类卡
+- Sessions生成流:右栏时间序视频卡,最新在底,卡上Use/Favorite/Download
+- 参数面板:模型下拉+时长5/10s+比例+Generate计credits按钮
+- Studio时间线:多轨片段带+播放头+刻度尺,可拖片段
+tokens:
+  background: '#0c0c0c'
+  surface: '#1a1a1a'
+  border: '1px solid #2e2e2e'
+  text: '#f7f7f7'
+  muted: '#b0b0b0'
+  accent: '#5a52f0'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#5a52f0'
+  - '#b8e62e'
+  - '#ff6b00'
+  radius: 16px
+  shadow: 0 12px 40px rgba(0,0,0,.5)
+  chrome: 电影黑+发丝线,自绘播放三角标记,不放对方logo
+  background_decoration: 近黑#0c0c0c+全幅视频画面供色,靛蓝只给主CTA,酸性绿/橙只作状态点
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 28px
+  body_size: 14px
+  rule: 字体真加载;原版abcNormal无公开加载以Inter替代并注明,大标题字距-0.04em
+material: 影院材质:近黑#0c0c0c+#1a1a1a石墨面+发丝边#2e2e2e,云白字,靛蓝#473ff4收紧#5a52f0只给Generate/主CTA,视频画面是唯一彩色
+design_tokens:
+  desktop: 字号 对着样本量测(官方help结构+令牌两源换算1180)。导航14px/500,提示框16px/400,卡标题14px/550,元信息12px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≥24px档1.8,≤22px档1.4,图标文字比20:14间距10px;间距4/8/12/16/24;左栏216px导航行高38px圆角10px,提示框圆角16px高约96px,视频卡圆角12px,Generate钮高40px圆角999,发送钮视觉34px命中44px箭头17px;阅读列1080px hover#222222选中#2a2a2a
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机推定量测(无官方手机样本,网页窄屏推定)。 正文15px/400/行高1.65;大标题24px/600/1.3;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角28px;发送钮视觉34px命中44px箭头17px;底栏高56px;视频卡单列16:9 hover#222222
+reference_source: 2026-12-19 查证:Runway官方help Navigating Runway(2026-12抓取)+2026-12-03 Gen-4 credits核查(biegao)+令牌两源(curated.design/getdesignmd)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://help.runwayml.com/hc/en-us/articles/24298206897043-Navigating-Runway 官方导航说明(Home Agent提示框/左导航/Sessions右栏时间序/Assets ⌘K)
+  - 来源2:https://biegao.ai/en/runway-gen-4-turbo-difference-credits-speed/ 2026-12-03核(Tool模式Video页签+模型下拉+Generate+Use菜单)
+  - 来源3:https://curated.design/styles/runway/ 令牌(黑#0c0c0c靛蓝#473ff4酸绿#b8e62e橙#ff6b00,abcNormal,输入圆角8按钮999卡16)
+  - 来源4:https://www.getdesignmd.org/design/runwayml 令牌互证(黑#000000面#1a1a1a边#27272a冷灰字)
+  measurement: 桌面结构按官方help:左导航可展开,Home提示框置顶,Ideas卡+Recently generated网格,Sessions右栏时间序最新在底;取色黑#0c0c0c面#1a1a1a云白#f7f7f7弱灰#7c7c7c收紧#b0b0b0保对比,靛蓝#473ff4收紧#5a52f0;图标线宽分档:导航20px线宽约1.6,线宽/字形比例约0.07,≥24px档1.8,≤22px档1.4,≤21px档1.3,比例上限0.09;文字密度:桌面首屏可见字数约160字(导航+提示占位+Ideas卡题+视频卡题,1180x800口径),手机首屏可见字数约90字(推定),标签≤14字典型英文名词,说明行数0-1(Ideas卡各1行),图标:文字比高(导航图标+1词,卡上纯图标),留白占比约84%桌面/约76%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机端无官方样本,单列卡+底提示胶囊为窄屏推定;发送钮上箭头三态无像素样本推定;时间线轨高与片段圆角按编辑器惯例推定;弱灰与靛蓝收紧保对比推定;abcNormal以Inter替代推定
+icon_system: Runway图标语言:24网格细描边线宽分档(≥24px档1.8,21-23px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给播放三角;特征形状=播放三角+胶片格+魔杖Tool+文件夹Assets+时间线轨+上箭头发送;禁止对方logo
+send_icon_path: M12 19V6M6.5 11.5 12 6l5.5 5.5
+send_control: 形状圆形;视觉直径34px;空态深灰圆#2e2e2e灰上箭头,有字态靛蓝圆#5a52f0白上箭头,生成中态靛蓝圆白方块;上箭头圆端线宽分档1.7px,箭头/按钮比例17:34;出现时机打字后灰圆变靛蓝(推定)
+components:
+  card: 石墨面细边圆角12px视频卡
+  button: 靛蓝胶囊白字Generate
+  chart: 靛蓝/酸绿/橙条
+  checklist: 细线圆框靛蓝勾选
+  navigation: 桌面左栏216px英文名词
+  mobile_navigation: 手机底栏+顶栏
+  section_number: 靛蓝底白字圆
+  phase_card: 石墨分档面
+  pill: 模型/时长药丸选中深灰
+  code_block: 纯黑底云白字
+motion:
+  signature: 视频卡悬停自动预览播放+生成进度条扫光,时间线播放头匀速推进
+  fade_in: 220ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关自动预览
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要紫粉渐变冒充(原版靛蓝单点)
+- 不要放对方logo
+- 不要浅色后台冒充(影院黑是身份)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要右箭头发送冒充(提示框上箭头推定)
+acceptance:
+- 遮住名字能认出原版:遮名看影院黑+Agent提示框+Sessions视频流+时间线轨认出Runway风格;与Midjourney区别在视频卡与参数面板,与Cursor区别在无代码文件树
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,影院黑材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:runway;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'runway intake 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway intake 输出证据 Gen视频 Sessions会话
+    brief:
+      in:
+      - 'runway brief 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway brief 输出证据 Gen视频 Sessions会话
+    reference:
+      in:
+      - 'runway reference 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway reference 输出证据 Gen视频 Sessions会话
+    layout:
+      in:
+      - 'runway layout 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway layout 输出证据 Gen视频 Sessions会话
+    components:
+      in:
+      - 'runway components 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway components 输出证据 Gen视频 Sessions会话
+    typography:
+      in:
+      - 'runway typography 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway typography 输出证据 Gen视频 Sessions会话
+    material:
+      in:
+      - 'runway material 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway material 输出证据 Gen视频 Sessions会话
+    icons:
+      in:
+      - 'runway icons 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway icons 输出证据 Gen视频 Sessions会话
+    motion:
+      in:
+      - 'runway motion 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway motion 输出证据 Gen视频 Sessions会话
+    render:
+      in:
+      - 'runway render 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway render 输出证据 Gen视频 Sessions会话
+    contrast_audit:
+      in:
+      - 'runway contrast_audit 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway contrast_audit 输出证据 Gen视频 Sessions会话
+    signature_check:
+      in:
+      - 'runway signature_check 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway signature_check 输出证据 Gen视频 Sessions会话
+    fix_loop:
+      in:
+      - 'runway fix_loop 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway fix_loop 输出证据 Gen视频 Sessions会话
+    deliver:
+      in:
+      - 'runway deliver 输入: styles/runway.yaml 对应字段 Gen视频 Sessions会话'
+      out:
+      - runway deliver 输出证据 Gen视频 Sessions会话
+text_restraint:
+  profile: 克制档:Runway靠视频卡与时间线传意,导航英文名词,参数只留数值与短标签
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约160字/手机约90字推定,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:播放/下载/收藏纯图标,导航图标+≤10字英文名词,参数面板只留数值
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算桌面约84%/手机约76%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 石墨细线表,手机卡片保持圆角12px与靛蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(官方help结构+令牌两源);evidence/runway/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);视频卡距12px,参数行距10px,段距24px
+    type_scale: display大标题28px/600/1.25;title 18px/600/1.35;body 14px/400/1.6;caption 12px/500/1.45;提示框16px/400/1.5
+    radius_scale: sm 8px(输入);md 12px(视频卡);lg 16px(提示框/tokens);pill 999px Generate高40px
+    border_width: '1px solid #2e2e2e(tokens);时间线轨边#3a3a3a'
+    shadow_levels: 0 12px 40px rgba(0,0,0,.5)(tokens)弹层;卡影0 2px 10px rgba(0,0,0,.35)
+    icon_scale: 20px图标;≥24px线宽1.8px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;上箭头发送17px线宽1.7
+    touch_target: 发送钮视觉34px命中44px;导航行高38px,Generate高40px
+    reading_column: 主区1080px;左栏216px;参数面板340px;手机单列16:9卡
+  material_recipe: '影院面:background:#0c0c0c画布/#1a1a1a石墨面;border:1px solid #2e2e2e;color:#f7f7f7;靛蓝#5a52f0只给Generate主CTA;酸绿橙只作状态点'
+  motion_curve: 视频卡悬停预览淡入200ms cubic-bezier(.22,.61,.36,1);生成扫光1400ms线性;播放头匀速;reduced-motion:不自动预览扫光停
+  neighbour_distinction:
+  - vs linear-dark:Runway影院黑视频流+时间线,Linear深灰工单列表
+  - vs grok:Runway参数面板+Sessions,Grok对话建议行
+  - vs cursor:Runway生成面板+预览,Cursor编辑器代码行
+  fidelity_checklist:
+  - Home顶部Agent提示框@参考/技能高96px圆角16px
+  - 左216px导航New Chat/Home/Tool/Projects/Assets
+  - Sessions右栏时间序视频卡最新在底
+  - 参数面板模型下拉+时长+Generate计credits
+  - Studio时间线多轨+播放头+刻度
+  - 影院黑#0c0c0c靛蓝单点CTA
+  - 图标20px线宽1.6/1.4播放三角胶片格
+  - 手机单列16:9卡输入56px圆角28px

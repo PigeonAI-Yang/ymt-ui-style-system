@@ -1,0 +1,217 @@
+name: shopify
+label: Shopify风格
+best_for:
+- 商家后台
+- 订单管理
+- 商品列表
+keywords:
+- Shopify
+- 订单
+- 商品
+- 商家后台
+- 深色顶栏
+original_reference:
+- 2026-12-19查证Shopify风格当前界面(见reference_evidence.sources):桌面1180:深色顶栏(店铺名+全局搜索+头像)+左导航(Orders/Products/Customers等商家词)+#f1f1f1画布上白卡订单表(订单号/日期/渠道/总计/付
+- 签名组件:#1042 已付款 待发货、#1041 已发货、#1040 待付款、今日销售额;导航:Home/Orders/Products/Customers/Content
+- 样本取色:bg#f1f1f1,surface#ffffff,ink#303030,muted#545454,accent#005bd3,line#e3e3e3
+signature_layout: 桌面1180:深色顶栏(店铺名+全局搜索+头像)+左导航(Orders/Products/Customers等商家词)+#f1f1f1画布上白卡订单表(订单号/日期/渠道/总计/付款与发货状态徽章),主按钮近黑#303030,蓝#005bd3只给链接;平板768导航收窄;手机390顶栏+订单卡堆叠+底栏
+signature_components:
+- 订单表:订单号链接蓝+Paid/Fulfilled语义徽章(绿/黄/红浅底深字)
+- 深色顶栏:全局搜索居中+店铺切换+头像,商家后台身份锚
+- 近黑主按钮+白卡12px圆角,#f1f1f1灰画布
+- 筛选药丸行(All/Unfulfilled/Unpaid)+搜索框,表格行hover浅灰
+tokens:
+  background: '#f1f1f1'
+  surface: '#ffffff'
+  border: '1px solid #e3e3e3'
+  text: '#303030'
+  muted: '#545454'
+  accent: '#005bd3'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#005bd3'
+  - '#545454'
+  - '#303030'
+  radius: 12px
+  shadow: 0 1px 0 rgba(0,0,0,.05)卡
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: #f1f1f1灰画布+白卡+深色顶栏#1a1a1a,近黑按钮,语义徽章浅底,无渐变无玻璃,表格密度优先
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter真加载(近Shopify Inter/系统栈),中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 13px
+  rule: 字体真加载,专有字体替代须注明
+material: 商家后台材质:#f1f1f1灰画布+白卡+深色顶栏#1a1a1a,近黑按钮,语义徽章浅底,无渐变无玻璃,表格密度优先
+design_tokens:
+  desktop: 字号 对着token源量测:页题20px/600/1.3,正文13px/400/1.5(密集13px为签名),表头12px/550,徽章12px/550;图标20px线宽分档:24网格1.6圆端(有效1.33px比0.07≤0.09),≤22px档1.4,图标文字比20:13间距8px;间距4/8/12/16/24;左导航232px,顶栏56px深色,卡圆角12px,表行高52px,按钮高36px圆角8px,徽章高24px药丸;内容列max 1100px hover#f7f7f7选中#ebebeb
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 手机样本推定:正文15px/400/1.5,大标题24px/600/1.3,边距16px;图标22px线宽1.4(有效1.28px比0.065≤0.09),图标文字比22:12间距6px;顶栏52px,订单卡圆角12px,底栏60px,徽章24px
+reference_source: 2026-12-19查证:brands.nickharty.com/shopify 2026-12抓取(admin画布#f1f1f1白卡12px密等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:brands.nickharty.com/shopify 2026-12抓取(admin画布#f1f1f1白卡12px密集13px深色顶栏左导航,主按钮近黑,徽章语义色)
+  - 来源2:claude-design-skills.convoke.software/styles/shopify-polaris 2026-12抓取(token:#f1f1f1/#fff/#303030/#616161/#005bd3/#e3e3e3,13px基字)
+  - 来源3:github.com/nativeappco/polaris-2-0-claude-design-system 2026-09新admin(白页浮卡药丸动作,深色导航#0a0a0a,图标20px约1.5px单线)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着token源量测:页题20px/600/1.3,正文13px/400/1.5(密集13px为签名),表头12px/550,徽章12px/550;图标20px线宽分档:24网格1.6圆端(有效1.33px比0.07≤0.09),≤2;文字密度:桌面首屏约420字(订单表密集,1180x800估算),手机约260字,标签≤16字商家名词,说明行0,图标:文字比中(导航图标+1词,表格纯文字+徽章),留白约55%桌面/60%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:无登录态真截图,导航宽232px/行高52px/顶栏56px按token与结构描述推定;发送钮三态为后台搜索语境推定;新admin白页版与经典灰画布版并存,本风格取经典灰画布+深顶栏以区别polaris组件面
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Shopify图标语言:20px单线描边线宽分档(≥24px档1.6,≤22px档1.4,≤21px档1.3),圆端,商家物件形状=购物袋/标签/包裹/条码/客户人像,导航图标+英文名词;禁止对方logo与购物袋标志冒充
+send_icon_path: M5.1 12h13M13 6l6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角方形;视觉36px;空态浅灰底灰右箭头,有字态近黑#303030底白右箭头,生成中态近黑底白方块;右箭头线宽1.7px;商家后台以搜索/筛选为主,发送为次级动作(推定)
+components:
+  card: 订单表:订单号链接蓝+Paid/Fulfilled语义徽章(绿/黄/红浅底深字)
+  button: accent#005bd3底#ffffff字圆角12px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: Home/Orders/Products/Customers
+  mobile_navigation: 手机390顶栏深色+单列订单卡+底部导航,状态徽章保留
+  section_number: accent底accentInk字
+  phase_card: surface#ffffff面
+  pill: 选中soft#f7f7f7底
+  code_block: 深底浅字
+motion:
+  signature: 订单行hover浅灰+徽章状态切换淡入,筛选药丸滑动,顶栏搜索展开
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要绿色大按钮冒充(现行主按钮近黑,绿只是品牌/成功徽章)
+- 不要营销站深色大标题冒充商家后台
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看深顶栏+左商家导航+灰画布白卡订单表+语义徽章认出Shopify风格;与Polaris区别在产品面订单语境而非组件陈列
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:shopify;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'shopify intake 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify intake 输出证据 Shopify 订单 商品
+    brief:
+      in:
+      - 'shopify brief 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify brief 输出证据 Shopify 订单 商品
+    reference:
+      in:
+      - 'shopify reference 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify reference 输出证据 Shopify 订单 商品
+    layout:
+      in:
+      - 'shopify layout 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify layout 输出证据 Shopify 订单 商品
+    components:
+      in:
+      - 'shopify components 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify components 输出证据 Shopify 订单 商品
+    typography:
+      in:
+      - 'shopify typography 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify typography 输出证据 Shopify 订单 商品
+    material:
+      in:
+      - 'shopify material 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify material 输出证据 Shopify 订单 商品
+    icons:
+      in:
+      - 'shopify icons 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify icons 输出证据 Shopify 订单 商品
+    motion:
+      in:
+      - 'shopify motion 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify motion 输出证据 Shopify 订单 商品
+    render:
+      in:
+      - 'shopify render 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify render 输出证据 Shopify 订单 商品
+    contrast_audit:
+      in:
+      - 'shopify contrast_audit 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify contrast_audit 输出证据 Shopify 订单 商品
+    signature_check:
+      in:
+      - 'shopify signature_check 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify signature_check 输出证据 Shopify 订单 商品
+    fix_loop:
+      in:
+      - 'shopify fix_loop 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify fix_loop 输出证据 Shopify 订单 商品
+    deliver:
+      in:
+      - 'shopify deliver 输入: styles/shopify.yaml 对应字段 Shopify 订单 商品'
+      out:
+      - shopify deliver 输出证据 Shopify 订单 商品
+text_restraint:
+  profile: 密集档:Shopify靠订单表/徽章/商家导航传意,13px密集是签名,不写营销说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算桌面约420字/手机约260字,预算为防再堆字棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约55%/手机约60%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白卡订单表,手机转订单卡保留徽章,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/shopify/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;卡内边距16px,表行高52px,导航行高36px
+    type_scale: display页题20px/600/1.3;title卡题16px/600/1.4;body13px/400/1.5;caption12px/500/1.45
+    radius_scale: sm 8px(按钮);md 12px(白卡);lg 16px(弹窗);pill 999px徽章高24px
+    border_width: 1px solid #e3e3e3卡边;表行分隔1px #ebebeb
+    shadow_levels: 0 1px 0 rgba(0,0,0,.05)卡;弹窗0 8px 28px rgba(0,0,0,.18)
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px;线宽/字形比0.07≤0.09;包裹标签商家形状
+    touch_target: 按钮高36px命中44px;导航行36px,表行52px
+    reading_column: 内容列1100px;左导航232px;顶栏56px深色
+  material_recipe: 'background:#f1f1f1画布/#ffffff白卡/#1a1a1a顶栏;border:1px solid #e3e3e3;border-radius:12px;主按钮background:#303030;color:#ffffff;链接color:#005bd3'
+  motion_curve: 筛选药丸滑动180ms cubic-bezier(.25,.1,.25,1);行hover120ms;徽章切换160ms;reduced-motion:直切无滑动
+  neighbour_distinction:
+  - vs stripe:Shopify灰画布白卡订单表+深顶栏,Stripe白底紫渐变数据图
+  - vs polaris:Shopify是商家产品面(订单/深顶栏),Polaris是组件系统面(IndexTable/Badge陈列)
+  fidelity_checklist:
+  - 深色顶栏56px+全局搜索+店铺名
+  - 左导航Orders/Products/Customers商家词232px
+  - '#f1f1f1画布白卡12px订单表行高52px'
+  - Paid/Fulfilled语义徽章浅底深字24px药丸
+  - 主按钮近黑#303030蓝#005bd3只给链接
+  - 正文13px密集表头12px/550
+  - 图标20px线宽1.6/1.4包裹标签形状
+  - 手机订单卡堆叠徽章不丢

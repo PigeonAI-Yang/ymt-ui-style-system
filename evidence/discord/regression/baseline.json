@@ -1,0 +1,18 @@
+{
+  "style": "discord",
+  "screenshotHash": "2ca2a208ceb4880a",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 117,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 53,
+      "intermediates": 5
+    }
+  ],
+  "updatedAt": "2026-12-19T09:42:07.748Z",
+  "reason": "initial baseline"
+}

@@ -1,0 +1,218 @@
+name: kimi
+label: Kimi风格
+best_for:
+- 长文档问答
+- 深度研究
+- 文件处理
+keywords:
+- Kimi
+- 长文本
+- 新建会话
+- 深度研究
+- 文件卡
+original_reference:
+- 2026-12-19查证当前版(kimi.com帮助中心+猎者2026-11核对):侧边一列新建会话/我的Kimi/项目/插件/定时任务/灵感库,首页功能入口排深度研究/文档/PPT/表格/设计
+- 输入框签名:左下角模型选择器(帮助中心明示lower-left corner)+加号菜单上传文件/Swarm,模型三档K3.1 Pro/K2.8 Preview/快速(猎者核对)
+- 长文本签名:文件上传后成附件卡,超长上下文会话;黑白极简无品牌色块,墨色即强调(推定取色,无官方色值源)
+signature_layout: 桌面1180:左240px近白侧栏(新建会话黑药丸+功能名词列+历史会话),主区白底居中大输入框(左下加号+模型选择器,右黑圆发送),框下功能入口排(深度研究/PPT/文档/表格/设计图标+名词),文件卡在输入框上方;平板768侧栏收窄;手机390顶栏+单列+底部输入框
+signature_components:
+- 模型选择器:输入框左下模型名可点开三档菜单(旗舰/均衡/快速)同步标签
+- 文件附件卡:文件名+页数/字数+移除钮,可点预览
+- 功能入口排:深度研究/PPT/文档/表格/设计可点切换模式高亮
+- 新建会话黑药丸+历史会话选中浅灰
+tokens:
+  background: '#ffffff'
+  surface: '#f5f5f4'
+  border: '1px solid #e7e5e4'
+  text: '#171717'
+  muted: '#525252'
+  accent: '#171717'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#171717'
+  - '#525252'
+  - '#171717'
+  radius: 16px
+  shadow: 0 2px 16px rgba(23,23,23,.06)
+  chrome: 细线顶栏+自绘月牙几何标记(非logo),不放对方logo
+  background_decoration: 纯白+浅灰面,黑单点,无渐变
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 28px
+  body_size: 16px
+  rule: 字体真加载;原版无衬线以Inter替代并注明
+material: 黑白纸面:主区#ffffff侧栏#f5f5f4细线#e7e5e4,墨#171717即强调(发送圆/新建药丸/选中),无品牌色块无渐变,靠文件卡与入口排识别
+design_tokens:
+  desktop: 字号 推定档(无可下载真截图量测,按帮助中心/猎者文字结构定档)。标题28px/600/1.35,正文16px/400/1.75,侧栏导航14px/500,入口排标签13px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:13间距6px;间距4/8/12/16/24;侧栏宽240px,导航行高40px圆角10px选中#eeeeec;输入框圆角20px细边高约108px,发送钮视觉34px命中44px箭头17px空态浅灰;模型选择器高32px;阅读列760px hover#f2f1ef
+  mobile: 字号 推定档。正文15.5px/400/行高1.65;标题24px/600/1.35;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角20px;发送钮视觉34px命中44px箭头17px;文件卡宽220px横滑;顶栏高52px hover#f2f1ef 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:www.kimi.com/en/help/new-user-guide/agentic-chat 官方帮助中心,2026-12-19查证(模型选择器在输入框左下/加号上传/Swarm);来源2:www.liezhe.com/kimi-wangyeban-shengcheng-ppt/ 2026-11核对,2026-12-19查证(侧边名词列/功能入口排/模型三档);来源3:www.imcseian.com/2026/10/the-kimi-interface-chat-sidebar-and.html 2026-08-31核验,2026-12-19查证(四区结构/侧栏历史置顶搜索)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:www.kimi.com/en/help/new-user-guide/agentic-chat 官方帮助中心,2026-12-19查证(模型选择器在输入框左下/加号上传/Swarm)
+  - 来源2:www.liezhe.com/kimi-wangyeban-shengcheng-ppt/ 2026-11核对,2026-12-19查证(侧边名词列/功能入口排/模型三档)
+  - 来源3:www.imcseian.com/2026/10/the-kimi-interface-chat-sidebar-and.html 2026-08-31核验,2026-12-19查证(四区结构/侧栏历史置顶搜索)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 无可下载真截图量测:结构三源文字互证,像素数值全为推定档;图标线宽分档24网格1.6/≤22px档1.4比0.07上限0.09;文字密度估算桌面首屏约150字(侧栏名词+入口排+占位),手机约90字,标签2-5字中文名词,说明行0,图标:文字比高(入口图标+名词),留白约86%桌面/约78%手机(推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:全部像素数值与黑白取色无官方色值源为推定;有字态黑圆白上箭头与生成中停止方块推定;手机空态与文件卡尺寸推定
+icon_system: Kimi图标语言:24网格细描边线宽分档(≥24px档1.6,≤22px档1.4,发送上箭头17px档1.8;线宽/字形比例上限0.09),圆角端点,墨色单色;特征形状=文件页+放大镜深度研究+幻灯片PPT+表格网格+上箭头发送;禁止月牙logo冒充
+send_icon_path: M12 18.5V5.5m-6 6 6-6 6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径34px;空态浅灰圆#dcdad7白上箭头(推定),有字态黑圆#171717白上箭头,生成中态黑圆白方块(推定);上箭头圆端线宽分档1.8px,箭头/按钮比例17:34
+components:
+  card: 浅灰细边圆角14px文件卡/入口卡
+  button: 黑药丸白字
+  chart: 墨/灰/石板条
+  checklist: 细线圆框黑勾选
+  navigation: 桌面近白侧栏240px中文名词
+  mobile_navigation: 手机顶栏+底部输入框
+  section_number: 黑底白字圆
+  phase_card: 浅灰分档面
+  pill: 模型选择器浅灰药丸
+  code_block: 近黑底浅字
+motion:
+  signature: 文件卡入场淡入上移+模型菜单展开,入口排高亮滑动
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要彩色渐变冒充(原版黑白极简)
+- 不要放月牙logo或冒充官网
+- 不要把模型选择器放顶栏(原版输入框左下)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看黑白极简+输入框左下模型选择器+文件卡+深度研究/PPT入口排认出Kimi风格;与DeepSeek区别在无双开关有文件卡,与豆包区别在无彩色功能排和语音通话
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:kimi;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'kimi intake 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi intake 输出证据 Kimi 长文本 新建会话
+    brief:
+      in:
+      - 'kimi brief 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi brief 输出证据 Kimi 长文本 新建会话
+    reference:
+      in:
+      - 'kimi reference 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi reference 输出证据 Kimi 长文本 新建会话
+    layout:
+      in:
+      - 'kimi layout 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi layout 输出证据 Kimi 长文本 新建会话
+    components:
+      in:
+      - 'kimi components 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi components 输出证据 Kimi 长文本 新建会话
+    typography:
+      in:
+      - 'kimi typography 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi typography 输出证据 Kimi 长文本 新建会话
+    material:
+      in:
+      - 'kimi material 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi material 输出证据 Kimi 长文本 新建会话
+    icons:
+      in:
+      - 'kimi icons 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi icons 输出证据 Kimi 长文本 新建会话
+    motion:
+      in:
+      - 'kimi motion 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi motion 输出证据 Kimi 长文本 新建会话
+    render:
+      in:
+      - 'kimi render 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi render 输出证据 Kimi 长文本 新建会话
+    contrast_audit:
+      in:
+      - 'kimi contrast_audit 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi contrast_audit 输出证据 Kimi 长文本 新建会话
+    signature_check:
+      in:
+      - 'kimi signature_check 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi signature_check 输出证据 Kimi 长文本 新建会话
+    fix_loop:
+      in:
+      - 'kimi fix_loop 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi fix_loop 输出证据 Kimi 长文本 新建会话
+    deliver:
+      in:
+      - 'kimi deliver 输入: styles/kimi.yaml 对应字段 Kimi 长文本 新建会话'
+      out:
+      - kimi deliver 输出证据 Kimi 长文本 新建会话
+text_restraint:
+  profile: 克制档:Kimi靠文件卡/入口排/模型选择传意,导航中文短名词
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约150字/手机约90字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:加号/发送纯图标,入口图标+≤5字名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约86%/手机约78%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角14px与墨色标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 三源文字结构(官方帮助中心优先);像素推定档见evidence/kimi/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens推定档);入口排距10px,文件卡距8px,段距18px
+    type_scale: display标题28px/600/1.35;title 20px/600/1.4;body 16px/400/1.75;caption 12.5px/400/1.5;入口标签13px/500
+    radius_scale: sm 10px(导航行);md 14px(文件卡);lg 16px(tokens)/20px输入框;pill 999px新建会话药丸高38px
+    border_width: '1px solid #e7e5e4(tokens);文件卡边#dedbd8'
+    shadow_levels: 0 2px 16px rgba(23,23,23,.06)(tokens)输入框;文件卡影0 1px 4px rgba(23,23,23,.05)
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;上箭头发送17px线宽1.8
+    touch_target: 发送钮视觉34px命中44px;入口排命中≥56px高;导航行高40px
+    reading_column: 阅读列760px;侧栏240px近白;手机文件卡横滑宽220px
+  material_recipe: 'background:#ffffff主区/#f5f5f4侧栏;border:1px solid #e7e5e4;color:#171717墨即强调;发送圆background:#171717;文件卡background:#faf9f8;border-radius:14px'
+  motion_curve: 文件卡淡入上移6px 220ms cubic-bezier(.22,.61,.36,1);模型菜单展开180ms;reduced-motion:卡直显菜单直开
+  neighbour_distinction:
+  - vs chatgpt:Kimi文件卡+入口排+左下模型选择,GPT无文件卡签名
+  - vs claude:Kimi黑白无衬线文件导向,Claude暖米衬线陶土
+  - vs perplexity:Kimi黑白长文本,Perplexity骨白青绿来源引用
+  fidelity_checklist:
+  - 模型选择器在输入框左下,三档菜单可切换
+  - 文件附件卡带页数/字数与移除钮
+  - 功能入口排深度研究/PPT/文档/表格/设计
+  - 左240px侧栏新建会话黑药丸+名词列
+  - 输入框20px圆角黑圆上箭头三态
+  - 标题28px/600正文16px/1.75阅读列760px
+  - 图标20px线宽1.6/1.4文件幻灯片
+  - 手机文件卡横滑220px输入88px

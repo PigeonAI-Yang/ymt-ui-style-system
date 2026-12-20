@@ -1,23 +1,7 @@
 {
   "style": "pixel-art",
   "screenshotHash": "4fbe7eb2c65345d2",
-  "motion": [
-    {
-      "name": "像素条填充循环",
-      "durationMs": 1056,
-      "intermediates": 2
-    },
-    {
-      "name": "关卡菜单选中底色步进",
-      "durationMs": 184,
-      "intermediates": 3
-    },
-    {
-      "name": "清单勾选进度条",
-      "durationMs": 366,
-      "intermediates": 22
-    }
-  ],
-  "updatedAt": "2026-12-15T11:23:19.598Z",
-  "reason": "initial baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

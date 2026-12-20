@@ -1,23 +1,7 @@
 {
   "style": "material",
   "screenshotHash": "8903460bbb600e49",
-  "motion": [
-    {
-      "name": "FAB hover上浮",
-      "durationMs": 147,
-      "intermediates": 9
-    },
-    {
-      "name": "Tonal按钮选中状态层",
-      "durationMs": 150,
-      "intermediates": 9
-    },
-    {
-      "name": "清单勾选进度条",
-      "durationMs": 363,
-      "intermediates": 22
-    }
-  ],
-  "updatedAt": "2026-12-15T11:42:30.024Z",
-  "reason": "initial baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

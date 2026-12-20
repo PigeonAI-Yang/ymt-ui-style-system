@@ -1,5 +1,12 @@
 # 更新日志
 
+## 1.5.0 - 2026-12-19
+
+- 一口气蒸馏50种新风格，35→85种：DeepSeek风格、Kimi风格、豆包风格、通义千问风格、Copilot风格、Windsurf风格、Trae风格、Lovable风格、v0风格、Hugging Face风格、Midjourney风格、Runway风格、Suno风格、微信风格、抖音风格、B站风格、知乎风格、微博风格、Instagram风格、X风格、YouTube风格、Spotify风格、Discord风格、Telegram风格、Reddit风格、Pinterest风格、钉钉风格、企业微信风格、Slack风格、Figma风格、Canva风格、GitHub风格、Vercel风格、Supabase风格、Airtable风格、Trello风格、淘宝风格、京东风格、拼多多风格、Amazon风格、Shopify风格、Netflix风格、iOS风格、Ant Design风格、Carbon风格、Atlassian风格、Polaris风格、Raycast风格、Arc风格、Obsidian风格。每种查当前真界面、多源互证、量数值/文字密度/图标线宽，缺口标推定。
+- 案例库60→110个，85种每种至少一个成品案例。
+- 选择器同步85种，50种新风格前端测试逐种跑。
+
+
 ## 1.4.0 - 2026-12-19
 
 - 案例库从 6 个扩到 60 个：原来的 6 个旗舰保留，新增 54 个，35 种风格每种至少有一个代表案例。场景覆盖工作台、官网、App、看板、报告、落地页、聊天、文档、电商、后台、编辑器、信息流、搜索、协作，打开就能照着改，全部 60 个在 `docs/cases/index.html` 按场景找。

@@ -1,0 +1,222 @@
+name: amazon
+label: Amazon风格
+best_for:
+- 电商商城
+- 商品搜索结果
+- 品类货架
+- 订单列表
+keywords:
+- Amazon
+- 深蓝顶栏
+- 黄色按钮
+- 星级评分
+- 商品卡
+original_reference:
+- 2026-12-19查证Amazon当前版:深蓝主栏#131921副栏#232f3e,白卡浮在灰底#eaeded,墨#0f1111,链接青#007185 hover锈橙#c45500
+- 三段搜索框高40px圆角4px:左品类下拉+中输入+右橙黄搜索钮#febd69;加购黄钮#ffd814边#fcd200,立即买橙钮#ffa41c,均黑字圆角8px药丸感
+- 商品卡:图+标题+橙星#ffa41c评分+评论数青链接+价格$大数字小角标+Prime/配送小字;折扣红徽章两段式
+- 字体Amazon Ember(近Arial/Plex)13-14px密排,圆角4-8px谦逊,微影0 1px 3px
+signature_layout: 桌面1180:深蓝主栏60px(标记位+配送地+三段搜索+账户/订单/购物车),副栏39px品类链接行,主区灰底#eaeded上白卡网格(品类四宫格卡/商品卡/横滑货架行);平板768商品三列;手机390深蓝顶栏搜索+品类横滑+双列商品卡+底栏4格
+signature_components:
+- 三段搜索:品类下拉可点切换+输入+橙黄钮
+- 商品卡星级评分可点,价格大数字+原价删除
+- 加购黄钮/立即买橙钮双钮层级
+- 横滑货架行左右箭头,折扣红徽章
+tokens:
+  background: '#eaeded'
+  surface: '#ffffff'
+  border: '1px solid #d5d9d9'
+  text: '#0f1111'
+  muted: '#565959'
+  accent: '#b34700'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#b34700'
+  - '#007185'
+  - '#565959'
+  radius: 8px
+  shadow: 0 1px 3px rgba(15,17,17,.08)
+  chrome: 深蓝双层顶栏:主栏搜索+副栏品类链接(自绘几何标记,不放对方logo)
+  background_decoration: 深蓝顶白卡材质:顶栏#131921/#232f3e,底#eaeded白卡圆角8px微影,黄#ffd814/橙#ffa41c钮黑字,青链接#007185,橙只给星级与搜索钮
+typography:
+  font: Arimo
+  display_font: Arimo
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Arimo(Arial度量兼容,近Ember)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 24px
+  body_size: 14px
+  rule: Amazon Ember专有以Arimo替代并注明;13-14px密排
+material: 深蓝顶白卡材质:顶栏#131921/#232f3e,底#eaeded白卡圆角8px微影,黄#ffd814/橙#ffa41c钮黑字,青链接#007185,橙只给星级与搜索钮
+design_tokens:
+  desktop: 字号 卡题16px/400/1.4,商品题14px/400/1.45,价格21px/500大数字,小字12px配送;图标24px线宽分档24网格1.6圆端(有效1.6px,线宽/字形比0.08≤0.09),≤22px档1.4,图标文字比24:12间距4px;间距4/8/12/16/20;主栏60px副栏39px,搜索框高40px圆角4px搜索钮宽45px#febd69;商品卡圆角8px内边距16px网格间距16px;黄钮高32px圆角999px边#fcd200;hover链接锈橙#c45500下划线;内容列1280px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题22px/700/1.35;边距16px;图标24px线宽分档1.4(有效1.4px比0.07≤0.09),图标文字比24:10间距2px;顶栏搜索高44px圆角8px;双列卡间距8px价格18px;底栏高56px4格;搜索钮视觉44px命中44px放大镜20px;hover/按下黄洗#fef8e8
+reference_source: 2026-12-19 查证:来源1:webdesignhot.com/design.md/amazon 2026-05-03更新(主栏#131921/副栏#232f3e/底#eaeded/;来源2:designmd.cc/benchmarks/amazon 2026-05-16活站量测(色板互证/Arial 
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:webdesignhot.com/design.md/amazon 2026-05-03更新(主栏#131921/副栏#232f3e/底#eaeded/黄钮#ffd814/橙钮#ffa41c/青链接#007185/三段搜索40px)
+  - 来源2:designmd.cc/benchmarks/amazon 2026-05-16活站量测(色板互证/Arial 13-14px/微影)
+  - 来源3:uiskillbook.com/design-md/amazon 2026-10更新(橙#ff9900/黄#ffd814/橙钮#ffa41c token互证)
+  - 来源4:ripplix.com/blog/amazon-ui-teardown 2026-12-18抓取(Buy Box双钮层级/搜索自动补全/折扣徽章)
+  measurement: 色值三源互证,像素档部分推定:主栏60px/副栏39px推定;取色主栏#131921副栏#232f3e底#eaeded黄#ffd814橙#ffa41c青#007185(来源1);图标线宽分档:24px档1.6,≤22px档1.4,≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约580字推定(商品题+评分配送,1180x800口径,极密),手机首屏约330字推定,标签≤10字,说明行数0,图标:文字比中低(星级图形+数字),留白占比约42%桌面/约38%手机推定
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:顶栏高度像素档;手机底栏格名推定;搜索三态(空占位/输入橙钮/补全下拉)推定;锈橙小字加深#b34700保对比,黄钮黑字保对比
+icon_system: 线宽分档圆端点描边特征形状; Amazon图标语言:24网格描边线宽分档(≥24px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆端,顶栏白描边;特征形状=购物车+定位针+汉堡菜单+星级填充橙;禁止对方logo笑脸箭头冒充
+send_icon_path: M11.5 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12zM16 16l5 5
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角4px方搜索钮;视觉45x40px命中44px;空态橙黄#febd69底深放大镜,有字态同钮加深#ffa41c,生成中态钮内深环旋转+补全下拉推定;放大镜20px线宽分档1.8,图标/按钮比例20:45;出现时机常驻顶栏搜索右段
+components:
+  card: 白卡圆角8px微影
+  button: 黄钮/橙钮黑字药丸
+  chart: 锈橙/青/灰条
+  checklist: 方框青勾选
+  navigation: 深蓝双层顶栏
+  mobile_navigation: 手机底栏4格
+  section_number: 深蓝底白字方
+  phase_card: 黄洗分档面
+  pill: 折扣红徽章
+  code_block: 深蓝底白字
+motion:
+  signature: 货架横滑+卡hover微影,功能优先少动效
+  fade_in: 180ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;货架滑动320ms,补全下拉淡入140ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要顶栏做浅色(深蓝双层是签名)
+- 不要黄钮白字(黄钮必须黑字)
+- 不要放对方logo笑脸或冒充官网
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标
+acceptance:
+- 遮住名字能认出原版:遮名看深蓝双层顶栏+三段搜索橙黄钮+白卡星级黄钮认出Amazon风格;与京东区别在深蓝顶栏与黄钮星级,与淘宝区别在灰底白卡货架而非橙搜索
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:amazon;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'amazon intake 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon intake 输出证据 Amazon 深蓝顶栏 黄色按钮
+    brief:
+      in:
+      - 'amazon brief 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon brief 输出证据 Amazon 深蓝顶栏 黄色按钮
+    reference:
+      in:
+      - 'amazon reference 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon reference 输出证据 Amazon 深蓝顶栏 黄色按钮
+    layout:
+      in:
+      - 'amazon layout 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon layout 输出证据 Amazon 深蓝顶栏 黄色按钮
+    components:
+      in:
+      - 'amazon components 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon components 输出证据 Amazon 深蓝顶栏 黄色按钮
+    typography:
+      in:
+      - 'amazon typography 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon typography 输出证据 Amazon 深蓝顶栏 黄色按钮
+    material:
+      in:
+      - 'amazon material 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon material 输出证据 Amazon 深蓝顶栏 黄色按钮
+    icons:
+      in:
+      - 'amazon icons 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon icons 输出证据 Amazon 深蓝顶栏 黄色按钮
+    motion:
+      in:
+      - 'amazon motion 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon motion 输出证据 Amazon 深蓝顶栏 黄色按钮
+    render:
+      in:
+      - 'amazon render 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon render 输出证据 Amazon 深蓝顶栏 黄色按钮
+    contrast_audit:
+      in:
+      - 'amazon contrast_audit 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon contrast_audit 输出证据 Amazon 深蓝顶栏 黄色按钮
+    signature_check:
+      in:
+      - 'amazon signature_check 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon signature_check 输出证据 Amazon 深蓝顶栏 黄色按钮
+    fix_loop:
+      in:
+      - 'amazon fix_loop 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon fix_loop 输出证据 Amazon 深蓝顶栏 黄色按钮
+    deliver:
+      in:
+      - 'amazon deliver 输入: styles/amazon.yaml 对应字段 Amazon 深蓝顶栏 黄色按钮 #b34700'
+      out:
+      - amazon deliver 输出证据 Amazon 深蓝顶栏 黄色按钮
+text_restraint:
+  profile: 极密档:Amazon商品信息即内容,chrome品类名词不解释
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 卡片描述≤20字/2行; 标签/按钮≤12字;商品题≤36字/2行;品类只用名词
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:星级图形代替口碑,购物车角标代替数量句
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约42%/手机约38%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白卡青链接表,手机卡片保持圆角8px与星级标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/amazon/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/12px/16px/20px;主栏60px副栏39px,卡网格间距16px
+    type_scale: display标题24px/700/1.35;title卡题16px/400/1.4;body商品题14px/400/1.45;caption配送12px/400/1.4
+    radius_scale: sm 4px(搜索框);md 8px(商品卡);lg 8px(货架卡);pill 999px黄钮
+    border_width: '1px solid #d5d9d9卡边;黄钮1px solid #fcd200'
+    shadow_levels: 卡0 1px 3px rgba(15,17,17,.08);hover0 4px 12px rgba(15,17,17,.12)
+    icon_scale: 24px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px;线宽/字形比0.08≤0.09;放大镜20px线宽1.8
+    touch_target: 顶栏项命中≥44px;底栏项命中56px;搜索钮命中44px
+    reading_column: 内容列1280px;手机双列卡各约183px
+  material_recipe: 'background:#eaeded底/#ffffff卡/#131921顶栏;border:1px solid #d5d9d9;border-radius:8px;box-shadow:0 1px 3px rgba(15,17,17,.08)'
+  motion_curve: 货架滑动320ms cubic-bezier(.25,.8,.35,1);下拉淡入140ms;reduced-motion:货架直跳下拉直显
+  neighbour_distinction:
+  - vs stripe:Amazon深蓝顶栏电商货架黄钮,Stripe商务支付紫白疏排
+  - vs xiaohongshu:Amazon商品卡星级价格,小红书笔记卡点赞无价格
+  fidelity_checklist:
+  - 深蓝主栏#131921+副栏#232f3e双层顶栏
+  - 三段搜索品类下拉+输入+橙黄钮#febd69
+  - 灰底#eaeded白卡圆角8px网格
+  - 商品卡橙星评分+评论数青链接
+  - 价格大数字+原价删除+配送小字
+  - 黄钮#ffd814加购橙钮#ffa41c立即买黑字
+  - 手机深蓝顶搜索+双列+底栏4格
+  - 图标24px描边线宽1.6/1.4分档

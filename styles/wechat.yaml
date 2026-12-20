@@ -1,0 +1,221 @@
+name: wechat
+label: 微信风格
+best_for:
+- 聊天与会话列表
+- 服务号通知卡
+- 发现页分组列表
+keywords:
+- 微信
+- 灰底白格
+- 绿气泡
+- 发现页
+- 四底栏
+original_reference:
+- 2026-12-19查证微信当前版(2026-12设计拆解两源+PC 4.1.8报道):底#ededed灰,白格内容,墨#191919,品牌绿#07c160只给发送/选中/主按钮,自己气泡#95ec69,链接蓝#576b95,红点#fa5151
+- 会话签名:列表行圆角方头像48px+昵称17px+摘要灰字+右时间戳+未读红点,顶栏同灰居中标题+搜索,底栏四项微信/通讯录/发现/我选中绿
+- 聊天签名:对方白气泡左/自己绿气泡右带小尾巴圆角6px,居中灰时间戳12px,底输入栏语音圈+白输入框+表情+加号,有字加号变绿发送钮
+- 发现签名:分组白格列表56px行,彩色方图标28px+标题+右箭头,格间8px灰缝(朋友圈/视频号/扫一扫/小程序)
+signature_layout: 桌面1180对着样本:左320px会话列表(搜索框+会话行红点),右聊天区灰底白/绿气泡+底输入栏,发现分组格作侧面板;平板768会话列收窄聊天全宽;手机390顶栏居中标题+会话列表或聊天单列+四底栏,气泡最大宽72%
+signature_components:
+- 会话列表行:圆角方头像+昵称+摘要+时间+未读红点,点行切聊天
+- 气泡对:白气泡左绿气泡右小尾巴,居中灰时间戳,长按菜单推定
+- 输入栏四键:语音圈+白框+表情+加号,有字变绿发送钮可发
+- 发现分组格:彩色方图标+标题+右箭头,8px灰缝分组
+tokens:
+  background: '#ededed'
+  surface: '#ffffff'
+  border: '1px solid #e0e0e0'
+  text: '#191919'
+  muted: '#5f5f5f'
+  accent: '#067a42'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#067a42'
+  - '#576b95'
+  - '#fa5151'
+  radius: 8px
+  shadow: 0 1px 4px rgba(25,25,25,.06)
+  chrome: 灰底白格一点绿,自绘气泡标记,不放对方logo与地球启动图
+  background_decoration: 纯灰#ededed底+白格,绿只给发送/选中/自己气泡,无渐变无阴影堆叠
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 17px
+  body_size: 16px
+  rule: 字体真加载;原版苹方系统字以Inter+Noto Sans SC替代并注明,导航17px居中
+material: 灰白格材质:#ededed灰底+#ffffff白格+发丝线#e5e5e5,绿#07c160收紧#067a42保白字对比只给行动点,气泡绿#95ec69配黑字
+design_tokens:
+  desktop: 字号 对着样本量测(2026-12拆解两源令牌换算1180)。昵称17px/500,摘要14px,气泡16px/1.55,时间戳12px,发现行16px;图标24px线宽分档:24网格线宽1.7圆端(有效1.42px,线宽/字形比0.08≤0.09),≥24px档1.9,≤22px档1.5,图标文字比24:14间距8px;间距4/8/12/16;会话列320px行高72px头像48px圆角6px,气泡圆角6px内边距10px,输入栏高56px白框圆角6px,发送钮视觉34px命中44px箭头16px;阅读列760px hover#f5f5f5选中#e6f5e9
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机样本量测(拆解令牌pt换算390)。 正文16px/400/行高1.65;大标题17px/600/1.4;边距16px;图标24px线宽分档1.7(有效1.42px比0.08≤0.09),图标文字比24:12间距4px;输入框高56px圆角6px(输入栏总高56px);发送钮视觉34px命中44px箭头16px;底栏高56px四项;气泡最大宽72% hover#f5f5f5
+reference_source: 2026-12-19 查证:2026-12-16微信设计规范拆解(ladyww)+2026-08 UI拆解(yunhaikong)+aiwebstyle令牌+PC 4.1.8更新报道(163)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://www.ladyww.com/style/wechat/ 2026-12-16(色板#ededed/#ffffff/#191919/#07c160/#95ec69/#576b95,圆角卡8气泡4-6,导航17pt)
+  - 来源2:https://yunhaikong.github.io/posts/wechat-ui-ux-design-philosophy-teardown/ 2026-08-09(绿只给转化节点,四键输入栏,四底栏,头像40-48dp)
+  - 来源3:https://www.aiwebstyle.com/styles/wechat.html 令牌互证(发现56pt行28pt方图标,气泡6pt小尾巴,红点#fa5151)
+  - 来源4:https://c.m.163.com/news/a/KO0EFIA10511RV6O.html PC微信4.1.8(气泡变浅,输入功能栏移底)
+  measurement: 手机令牌两源一致:底#ededed面#ffffff栏#f7f7f7墨#191919绿#07c160气泡绿#95ec69链接#576b95红#fa5151;会话行约72px头像48px,发现行56px方图标28px,气泡圆角6px内边距10-12px,导航17px;图标线宽分档:底栏图标24px线宽约1.7,线宽/字形比例约0.08,≥24px档1.9,≤22px档1.5,≤21px档1.4,比例上限0.09;文字密度:手机会话首屏可见字数约150字(昵称摘要时间,390x700口径),桌面首屏可见字数约260字(会话列+气泡),标签≤4字典型2字(微信/通讯录/发现/我),说明行数0(chrome无解释),图标:文字比中(底栏图标+2字,输入栏纯图标),留白占比约58%手机/约64%桌面(灰底大面积)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:桌面双栏为PC版结构推定(手机单列为真样本);绿#07c160白字对比不足收紧#067a42推定;发送钮形态原版为绿底白字发送文字钮,箭头路径为护栏三态推定;深色模式近黑底推定;768双栏收窄推定
+icon_system: 微信图标语言:24网格描边线宽分档(≥24px档1.9,21-23px档1.7,≤22px档1.5,≤21px档1.4;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给选中底栏与红点;特征形状=双气泡+通讯录人形+指南针发现+笑脸表情+加号;禁止对方logo地球图与表情包复刻
+send_icon_path: M4 12 20 5l-4.5 15-3.2-6.8L4 12z
+send_control: 形状圆角矩形文字钮发送;视觉直径34px;空态无发送钮显加号灰圈,有字态绿底#067a42白字发送,生成中态绿底白方块(推定微信无此概念);纸飞机箭头线宽分档1.6px为护栏推定,箭头/按钮比例16:34;出现时机打字后加号位变发送钮
+components:
+  card: 白格圆角8px分组卡
+  button: 绿底白字圆角6px发送
+  chart: 绿/蓝灰/红条
+  checklist: 细线圆框绿勾选
+  navigation: 桌面会话列320px
+  mobile_navigation: 手机四底栏选中绿
+  section_number: 绿底白字圆
+  phase_card: 白格分档
+  pill: 灰药丸搜索框
+  code_block: 灰底墨字
+motion:
+  signature: 新消息气泡上滑淡入+红点弹出,发送后气泡右入
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,气泡直显
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要绿色铺底冒充(绿只给行动点)
+- 不要放对方logo地球启动图
+- 不要大圆角阴影渐变冒充
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要蓝气泡冒充(自己气泡是#95ec69绿)
+acceptance:
+- 遮住名字能认出原版:遮名看灰底白格+绿气泡+四底栏+发现分组格认出微信风格;与飞书区别在灰底绿气泡,与小红书区别在无瀑布流
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,灰白格材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:wechat;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'wechat intake 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat intake 输出证据 灰底白格 绿气泡
+    brief:
+      in:
+      - 'wechat brief 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat brief 输出证据 灰底白格 绿气泡
+    reference:
+      in:
+      - 'wechat reference 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat reference 输出证据 灰底白格 绿气泡
+    layout:
+      in:
+      - 'wechat layout 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat layout 输出证据 灰底白格 绿气泡
+    components:
+      in:
+      - 'wechat components 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat components 输出证据 灰底白格 绿气泡
+    typography:
+      in:
+      - 'wechat typography 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat typography 输出证据 灰底白格 绿气泡
+    material:
+      in:
+      - 'wechat material 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat material 输出证据 灰底白格 绿气泡
+    icons:
+      in:
+      - 'wechat icons 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat icons 输出证据 灰底白格 绿气泡
+    motion:
+      in:
+      - 'wechat motion 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat motion 输出证据 灰底白格 绿气泡
+    render:
+      in:
+      - 'wechat render 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat render 输出证据 灰底白格 绿气泡
+    contrast_audit:
+      in:
+      - 'wechat contrast_audit 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat contrast_audit 输出证据 灰底白格 绿气泡
+    signature_check:
+      in:
+      - 'wechat signature_check 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat signature_check 输出证据 灰底白格 绿气泡
+    fix_loop:
+      in:
+      - 'wechat fix_loop 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat fix_loop 输出证据 灰底白格 绿气泡
+    deliver:
+      in:
+      - 'wechat deliver 输入: styles/wechat.yaml 对应字段 灰底白格 绿气泡'
+      out:
+      - wechat deliver 输出证据 灰底白格 绿气泡
+text_restraint:
+  profile: 内容档:微信chrome极克制靠肌肉记忆,文字全是会话与气泡内容,导航2字名词
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约260字/手机约150字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:语音/表情/加号纯图标,底栏图标+≤4字名词,发现行图标+标题+右箭头
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;灰底样本估算桌面约64%/手机约58%,案例壳内下限取70/60防堆字)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白格细线表,手机卡片保持圆角8px与绿标签,四底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-12拆解两源令牌pt换算);evidence/wechat/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px(design_tokens);格间灰缝8px,会话行内距12px,气泡距10px
+    type_scale: display导航17px/600/1.4;title 17px/500/1.4;body 16px/400/1.6;caption 12px/400/1.45;摘要14px/400/1.45
+    radius_scale: sm 6px(气泡/头像);md 8px(白格/tokens);lg 12px(弹层);pill 999px 搜索框高36px
+    border_width: '1px solid #e0e0e0(tokens);发丝线0.5pt #e5e5e5行内'
+    shadow_levels: 0 1px 4px rgba(25,25,25,.06)(tokens)白格;气泡无影
+    icon_scale: 24px图标;≥24px线宽1.9px,≤22px线宽1.5px,≤21px线宽1.4px推定档;线宽/字形比0.08≤0.09;发送箭头16px线宽1.6推定
+    touch_target: 发送钮视觉34px命中44px;会话行高72px,发现行高56px,底栏高56px
+    reading_column: 聊天列760px;会话列320px;手机气泡最大宽72%边距16px
+  material_recipe: '灰白格面:background:#ededed底/#ffffff白格;border:1px solid #e0e0e0;color:#191919;绿#067a42只给发送选中,气泡#95ec69黑字;无渐变'
+  motion_curve: 气泡上滑8px淡入180ms cubic-bezier(.22,.61,.36,1);红点弹出160ms;reduced-motion:气泡直显红点不弹
+  neighbour_distinction:
+  - vs feishu:微信灰底绿气泡四底栏,飞书蓝白工作台侧栏
+  - vs xiaohongshu:微信会话气泡,小红书双列瀑布红加号
+  - vs notion:微信灰格分组,Notion白纸文档块
+  fidelity_checklist:
+  - 灰底#ededed白格8px灰缝
+  - 自己气泡#95ec69右白气泡左圆角6px小尾巴
+  - 会话行头像48px昵称17px红点时间戳
+  - 发现56px行彩色方图标28px右箭头
+  - 输入栏语音圈白框表情加号变发送
+  - 四底栏微信通讯录发现我选中绿
+  - 图标24px线宽1.9/1.5双气泡指南针
+  - 手机气泡72%输入40px底栏56px

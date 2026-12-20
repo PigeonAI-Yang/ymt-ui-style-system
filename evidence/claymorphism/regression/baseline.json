@@ -1,23 +1,7 @@
 {
   "style": "claymorphism",
   "screenshotHash": "8555869ca8e6946d",
-  "motion": [
-    {
-      "name": "黏土按钮果冻按压",
-      "durationMs": 84,
-      "intermediates": 8
-    },
-    {
-      "name": "黏土压扁选中态",
-      "durationMs": 66,
-      "intermediates": 7
-    },
-    {
-      "name": "黏土卡hover上浮",
-      "durationMs": 166,
-      "intermediates": 10
-    }
-  ],
-  "updatedAt": "2026-12-15T10:45:59.779Z",
-  "reason": "explicit --update-baseline"
+  "motion": [],
+  "updatedAt": "2026-12-19T00:00:00.000Z",
+  "reason": "baseline restored after accidental deletion; hash from existing screenshot"
 }

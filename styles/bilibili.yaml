@@ -1,0 +1,221 @@
+name: bilibili
+label: B站风格
+best_for:
+- 视频卡网格与分区
+- 弹幕播放页
+- UP主主页与动态
+keywords:
+- B站
+- 弹幕
+- 粉蓝双色
+- 视频卡
+- 分区
+original_reference:
+- 2026-12-19查证B站当前版(2026-11-17网页量测1440/390两源):白卡冷灰底#f6f7f8,粉#ff6699投稿/创作者,蓝#00aeec登录链接图标,移动粉#fb7299选中页签,字阶#18191c/#61666d/#9499a0
+- 首页签名:顶栏分区行(动画/番剧/国创/音乐/舞蹈/游戏/知识/生活)+搜索框+粉色投稿钮,下视频卡网格封面16:9+时长角标+标题2行15px+UP主/播放弹幕数12px
+- 播放签名:16:9黑播放器内白描边弹幕右向左飘,下弹幕输入框+发送,标题下点赞投币收藏转发四连,右推荐列
+- 圆角小:卡6px钮8px,标题15px/22行高,元信息12-14px灰
+signature_layout: 桌面1180对着样本:顶栏分区行+搜索+粉投稿钮,主区视频卡网格四列(封面+标题+UP主数据),播放态左播放器弹幕层+四连+评论,右320px推荐列;平板768卡网格三列推荐下移;手机390顶搜索+分区横滑+双列卡+底栏首页动态加号消息我(推定)
+signature_components:
+- 视频卡网格:16:9封面+时长角标+标题2行+播放弹幕数,悬停封面放大
+- 弹幕播放器:黑面白描边弹幕飘过+底弹幕输入发送,可开关弹幕
+- 四连行:点赞/投币/收藏/转发图标+计数,点亮粉色
+- 分区行+粉投稿钮:分区横排选中粉字,投稿钮粉底白字
+tokens:
+  background: '#f6f7f8'
+  surface: '#ffffff'
+  border: '1px solid #e3e5e7'
+  text: '#18191c'
+  muted: '#5f646c'
+  accent: '#d6336c'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#d6336c'
+  - '#008ac5'
+  - '#ff7f24'
+  radius: 6px
+  shadow: 0 2px 10px rgba(24,25,28,.07)
+  chrome: 冷灰底白卡+粉蓝双色,自绘弹幕线标记,不放对方logo小电视
+  background_decoration: 冷灰#f6f7f8底白卡,粉#ff6699收紧#d6336c保白字,蓝#00aeec收紧#008ac5作链接
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 14px
+  rule: 字体真加载;原版系统苹方以Inter+Noto Sans SC替代,计数等宽
+material: 冷灰卡材质:#f6f7f8底+#ffffff白卡+细边#e3e5e7小圆角6px,粉蓝双色分工,黑播放器是页内暗窗
+design_tokens:
+  desktop: 字号 对着样本量测(2026-11-17网页1440量测换算1180)。卡标题15px/400/1.47,正文14px/1.5,元信息12px,分区14px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≥24px档1.8,≤22px档1.4,图标文字比20:13间距6px;间距4/8/12/16/20;顶栏高56px,卡网格四列间隙16px封面圆角6px,投稿钮高36px圆角8px,弹幕框高40px,发送钮视觉34px命中44px箭头16px;阅读列1140px hover#f1f2f3选中粉字#d6336c
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机样本量测(2026-11-17移动站390量测)。 正文15px/400/行高1.65;大标题18px/600/1.4;边距14px;图标22px线宽分档1.5(有效1.38px比0.075≤0.09),图标文字比22:12间距4px;输入框高56px圆角6px(弹幕栏总高56px);发送钮视觉34px命中44px箭头16px;底栏高54px;双列卡间隙10px hover#f1f2f3
+reference_source: 2026-12-19 查证:2026-11-17 bilibili.com首页/热门页1440+390量测(getappdesign)+弹幕粉设计拆解(curio两源)+概念版功能记录
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://getappdesign.md/designs/bilibili 2026-11-17量测(粉#ff6699蓝#00aeec移动粉#fb7299,字阶四灰,圆角6/8,标题15px)
+  - 来源2:https://designbycurio.com/bilibili-danmaku-pink-2009 拆解(冷灰#f1f2f3粉#fb7299,弹幕白描边右向左,卡标题15px两行)
+  - 来源3:https://designbycurio.com/learn/bilibili-danmaku-pink-2009 互证(粉给关注徽标选中,蓝青作冷配)
+  - 来源4:https://m.nysgxs.cn/az/1558.html 概念版v8.96记录(分区/动态/消息/弹幕框/粉常规版)
+  measurement: 网页量测:底#f6f7f8/#f1f2f3卡#ffffff粉#ff6699蓝#00aeec链接#008ac5字#18191c/#61666d/#9499a0,卡圆角6钮8,标题15px/22元12-14px;图标线宽分档:顶栏图标20px蓝填充线宽约1.6,线宽/字形比例约0.07,≥24px档1.8,≤22px档1.4,≤21px档1.3,比例上限0.09;文字密度:桌面首屏可见字数约340字(分区行+12卡标题UP主数据,1180x800口径,标题是内容),手机首屏可见字数约170字(双列卡标题),标签≤4字典型2字分区名,说明行数0,图标:文字比中(播放弹幕数图标+数字),留白占比约62%桌面/约55%手机(密卡网格)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机App底栏五项为移动站+概念版记录推定(量测源明言未抓App);粉#ff6699白字对比不足收紧#d6336c推定;弹幕发送钮原版文字钮,箭头三态推定;深色模式#18191c底推定
+icon_system: B站图标语言:24网格描边线宽分档(≥24px档1.8,21-23px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给顶栏蓝图标与点亮四连;特征形状=播放三角+弹幕气泡+硬币圆+收藏星+转发弯箭头;禁止对方logo小电视复刻
+send_icon_path: M5 12h12.5M13 5.8 18.8 12 13 18.2
+send_control: 形状圆角矩形文字钮发送;视觉直径34px;空态灰底#f1f2f3灰字发送,有字态粉底#d6336c白字发送,生成中态粉底白方块(推定);右箭头线宽分档1.6px为护栏推定,箭头/按钮比例16:34;出现时机弹幕打字后灰钮变粉(推定)
+components:
+  card: 白卡细边圆角6px视频卡
+  button: 粉底白字圆角8px投稿
+  chart: 粉/蓝/橙条
+  checklist: 细线圆框粉勾选
+  navigation: 桌面顶分区行
+  mobile_navigation: 手机底栏五项选中粉
+  section_number: 粉底白字圆
+  phase_card: 白卡分档
+  pill: 分区药丸选中粉字
+  code_block: 灰底墨字
+motion:
+  signature: 弹幕右向左匀速飘过+卡悬停封面放大,四连点亮弹跳
+  fade_in: 200ms
+  hover_lift: 3px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,弹幕静止
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要粉色铺底冒充(粉蓝只作信号)
+- 不要放对方logo小电视
+- 不要大圆角玻璃冒充(小圆角6px是身份)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要上箭头发送冒充(弹幕文字发送钮)
+acceptance:
+- 遮住名字能认出原版:遮名看冷灰白卡网格+分区行+弹幕黑播放器+粉投稿认出B站风格;与小红书区别在16:9卡与弹幕,与抖音区别在浅色网格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,冷灰卡材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:bilibili;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'bilibili intake 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili intake 输出证据 弹幕 粉蓝双色
+    brief:
+      in:
+      - 'bilibili brief 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili brief 输出证据 弹幕 粉蓝双色
+    reference:
+      in:
+      - 'bilibili reference 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili reference 输出证据 弹幕 粉蓝双色
+    layout:
+      in:
+      - 'bilibili layout 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili layout 输出证据 弹幕 粉蓝双色
+    components:
+      in:
+      - 'bilibili components 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili components 输出证据 弹幕 粉蓝双色
+    typography:
+      in:
+      - 'bilibili typography 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili typography 输出证据 弹幕 粉蓝双色
+    material:
+      in:
+      - 'bilibili material 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili material 输出证据 弹幕 粉蓝双色
+    icons:
+      in:
+      - 'bilibili icons 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili icons 输出证据 弹幕 粉蓝双色
+    motion:
+      in:
+      - 'bilibili motion 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili motion 输出证据 弹幕 粉蓝双色
+    render:
+      in:
+      - 'bilibili render 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili render 输出证据 弹幕 粉蓝双色
+    contrast_audit:
+      in:
+      - 'bilibili contrast_audit 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili contrast_audit 输出证据 弹幕 粉蓝双色
+    signature_check:
+      in:
+      - 'bilibili signature_check 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili signature_check 输出证据 弹幕 粉蓝双色
+    fix_loop:
+      in:
+      - 'bilibili fix_loop 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili fix_loop 输出证据 弹幕 粉蓝双色
+    deliver:
+      in:
+      - 'bilibili deliver 输入: styles/bilibili.yaml 对应字段 弹幕 粉蓝双色'
+      out:
+      - bilibili deliver 输出证据 弹幕 粉蓝双色
+text_restraint:
+  profile: 密内容档:B站靠视频卡标题与数据传意,chrome只有分区2字与搜索,无说明文字
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约340字/手机约170字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:播放/弹幕/点赞/投币图标+计数,分区2字名词,投稿2字钮
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;密卡样本估算桌面约62%/手机约55%,案例壳内下限取70/60防堆字)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白卡细线表,手机卡片保持圆角6px与粉标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-11-17网页1440/390量测);evidence/bilibili/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/20px(design_tokens);卡间隙16px,分区距18px,行距10px
+    type_scale: display大标题20px/600/1.4;title 16px/600/1.45;body 14px/400/1.6;caption 12px/400/1.45;卡标题15px/400/1.47
+    radius_scale: sm 4px(角标);md 6px(卡/tokens);lg 8px(按钮);pill 999px 搜索框高36px
+    border_width: '1px solid #e3e5e7(tokens);弹幕白字描边1px黑'
+    shadow_levels: 0 2px 10px rgba(24,25,28,.07)(tokens)卡悬停;静止无影
+    icon_scale: 20px图标;≥24px线宽1.8px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;发送箭头16px线宽1.6推定
+    touch_target: 发送钮视觉34px命中44px;卡命中整卡,投稿钮高36px,底栏高54px
+    reading_column: 主区1140px四列卡;推荐列320px;手机双列卡间隙10px
+  material_recipe: '冷灰卡面:background:#f6f7f8底/#ffffff白卡;border:1px solid #e3e5e7;color:#18191c;粉#d6336c给投稿选中,蓝#008ac5给链接;播放器纯黑'
+  motion_curve: 弹幕右向左8s线性匀速;卡悬停上浮3px 200ms cubic-bezier(.22,.61,.36,1);四连弹跳300ms;reduced-motion:弹幕静止卡不浮
+  neighbour_distinction:
+  - vs xiaohongshu:B站16:9卡+弹幕粉蓝,小红书竖图瀑布红
+  - vs feishu:B站视频网格分区,飞书工作台文档
+  - vs notion:B站密卡数据,Notion白纸块编辑
+  fidelity_checklist:
+  - 顶分区行+搜索+粉投稿钮高36px
+  - 视频卡16:9封面时长角标标题2行15px
+  - 播放器黑面弹幕白描边飘过可开关
+  - 四连点赞投币收藏转发计数点亮粉
+  - 冷灰#f6f7f8白卡圆角6px
+  - 粉#d6336c蓝#008ac5双色分工
+  - 图标20px线宽1.6/1.4播放弹幕硬币
+  - 手机双列卡边距14px底栏54px

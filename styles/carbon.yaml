@@ -1,0 +1,218 @@
+name: carbon
+label: Carbon风格
+best_for:
+- 企业数据产品
+- 工业后台
+- 数据表
+keywords:
+- Carbon
+- IBM
+- Plex
+- 方角
+- Blue 60
+original_reference:
+- 2026-12-19查证Carbon风格当前界面(见reference_evidence.sources):桌面1180:黑顶栏48px(产品名+搜索/通知/头像)+左导航256px白底,白画布#f4f4f4层卡,方角一切(0px圆角),Plex Sans轻字重标题300,蓝60#0f6
+- 签名组件:Name、Status、Region、CPU;导航:Overview/Resources/Access/Monitoring/Settings
+- 样本取色:bg#ffffff,surface#f4f4f4,ink#161616,muted#525252,accent#0f62fe,line#e0e0e0
+signature_layout: 桌面1180:黑顶栏48px(产品名+搜索/通知/头像)+左导航256px白底,白画布#f4f4f4层卡,方角一切(0px圆角),Plex Sans轻字重标题300,蓝60#0f62fe单交互色,数据表行高48px底边线,标签Tag药丸为例外;平板768导航收48px图标栏;手机390顶栏+方卡堆叠
+signature_components:
+- 方角按钮:蓝主钮文字左对齐+右下箭头图标,高48px
+- 数据表:表头灰底+行底边线+状态Tag药丸+批量操作栏变蓝
+- 层级灰阶:白→#f4f4f4→#e0e0e0,靠层不靠影
+- 输入框灰底+底边线,焦点2px蓝框,标签12px在上
+tokens:
+  background: '#ffffff'
+  surface: '#f4f4f4'
+  border: '1px solid #e0e0e0'
+  text: '#161616'
+  muted: '#525252'
+  accent: '#0f62fe'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0f62fe'
+  - '#525252'
+  - '#161616'
+  radius: 0px
+  shadow: 常态无影靠层
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: 白与灰10层+0px圆角+1px发线,Plex字,蓝60单点,无影无渐变,2x网格严整
+typography:
+  font: IBM Plex Sans
+  display_font: IBM Plex Sans
+  mono_font: IBM Plex Mono
+  loading: IBM Plex Sans+IBM Plex Mono真加载(Google Fonts),中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 32px
+  body_size: 14px
+  rule: 字体真加载,专有字体替代须注明
+material: 工业方角材质:白与灰10层+0px圆角+1px发线,Plex字,蓝60单点,无影无渐变,2x网格严整
+design_tokens:
+  desktop: 字号 对着token源:标题32px/300/1.25(轻字重签名),正文14px/400/1.43字距0.16px,标签12px/400/1.33字距0.32px;图标20px线宽分档1.4(有效1.17px比0.07≤0.09),≥24px档1.6,图标文字比20:14间距8px;间距4/8/12/16/24/32/48(2x网格);顶栏48px黑,左导航256px,按钮高48px方角,表行48px,输入高40px灰底;内容列16栅格 hover#e8e8e8选中#d0e2ff;圆角12px
+  mobile: 字号 手机:正文15px/400/1.43,标题24px/300/1.3,边距16px;图标20px线宽1.4(比0.07≤0.09),图标文字比20:14间距8px;顶栏48px,方卡堆叠,按钮高48px全宽 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19查证:claude-design-skills.convoke.software/styles/ibm-carbon-v11 等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:claude-design-skills.convoke.software/styles/ibm-carbon-v11 2026-12抓取(蓝60#0f62fe,灰10#f4f4f4,字#161616/次#525252,四主题,2px焦点)
+  - 来源2:designs.directory Carbon 2026-12抓取(0圆角,顶栏48px,侧栏256/48,间距阶,动效cubic-bezier(.2,0,.38,.9),图标16/20)
+  - 来源3:shadcn.io/design/ibm 2026-05-12更新(Plex轻标题300,字距0.16px,方角)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着token源:标题32px/300/1.25(轻字重签名),正文14px/400/1.43字距0.16px,标签12px/400/1.33字距0.32px;图标20px线宽分档1.4(有效1.17px比0.07≤0.09),≥24;文字密度:桌面首屏约460字(数据表),手机约280字,标签≤18字,说明行0-1,图标:文字比中,留白约52%桌面/58%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:批量操作栏变蓝按Carbon DataTable惯例推定;生成中态推定;手机底栏为案例适配推定(原版响应式收导航)
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; Carbon图标语言:16/20px描边线宽分档(≥24px档1.6,≤22px线宽1.4px,≤21px线宽1.3px),直角端点,形状=服务器/仪表/锁/箭头右下;图标16px配14px字;禁止IBM条纹logo冒充
+send_icon_path: M4 12h15M13 5l7 7-7 7
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状方角矩形;视觉高48px;空态灰底#e0e0e0深字右箭头,有字态蓝#0f62fe底白右箭头,生成中态深蓝#0043ce底白方块(推定);右箭头16px线宽1.6;按钮文字左图标右下为签名
+components:
+  card: 方角按钮:蓝主钮文字左对齐+右下箭头图标,高48px
+  button: accent#0f62fe底#ffffff字圆角0px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: Overview/Resources/Access/Monitoring
+  mobile_navigation: 手机390顶栏48px+方角卡堆叠+底栏,蓝60单点
+  section_number: accent底accentInk字
+  phase_card: surface#f4f4f4面
+  pill: 选中soft#edf5ff底
+  code_block: 深底浅字
+motion:
+  signature: 层面板滑入,表行展开,通知右上滑入,克制100-300ms
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要圆角卡冒充(0px签名)
+- 不要多色强调冒充(蓝60单点)
+- 不要IBM条纹logo
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看方角+灰层+Plex轻标题+蓝60+黑顶栏认出Carbon风格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:carbon;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'carbon intake 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon intake 输出证据 Carbon IBM Plex
+    brief:
+      in:
+      - 'carbon brief 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon brief 输出证据 Carbon IBM Plex
+    reference:
+      in:
+      - 'carbon reference 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon reference 输出证据 Carbon IBM Plex
+    layout:
+      in:
+      - 'carbon layout 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon layout 输出证据 Carbon IBM Plex
+    components:
+      in:
+      - 'carbon components 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon components 输出证据 Carbon IBM Plex
+    typography:
+      in:
+      - 'carbon typography 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon typography 输出证据 Carbon IBM Plex
+    material:
+      in:
+      - 'carbon material 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon material 输出证据 Carbon IBM Plex
+    icons:
+      in:
+      - 'carbon icons 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon icons 输出证据 Carbon IBM Plex
+    motion:
+      in:
+      - 'carbon motion 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon motion 输出证据 Carbon IBM Plex
+    render:
+      in:
+      - 'carbon render 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon render 输出证据 Carbon IBM Plex
+    contrast_audit:
+      in:
+      - 'carbon contrast_audit 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon contrast_audit 输出证据 Carbon IBM Plex
+    signature_check:
+      in:
+      - 'carbon signature_check 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon signature_check 输出证据 Carbon IBM Plex
+    fix_loop:
+      in:
+      - 'carbon fix_loop 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon fix_loop 输出证据 Carbon IBM Plex
+    deliver:
+      in:
+      - 'carbon deliver 输入: styles/carbon.yaml 对应字段 Carbon IBM Plex'
+      out:
+      - carbon deliver 输出证据 Carbon IBM Plex
+text_restraint:
+  profile: 工业档:Carbon靠灰层/方角/蓝60/数据表传意,标签句首大写不写说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算桌面约460字/手机约280字)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约52%/手机约58%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 方角数据表横滚保列宽,手机方卡堆叠保留Tag
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/carbon/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px/32px/48px(2x网格);卡内边距16px,表行48px
+    type_scale: display32px/300/1.25;title20px/400/1.4;body14px/400/1.43;caption12px/400/1.33
+    radius_scale: sm 0px(按钮);md 0px(卡);lg 0px(弹窗);pill 999px Tag标签
+    border_width: 1px solid #e0e0e0发线;输入底边1px #8d8d8d焦点2px #0f62fe
+    shadow_levels: 常态无影靠层;弹窗0 4px 12px rgba(0,0,0,.3)
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px;线宽/字形比0.07≤0.09;直角端服务器仪表形状
+    touch_target: 按钮高48px;导航行40px,表行48px
+    reading_column: 16列栅格;左导航256px;顶栏48px
+  material_recipe: 'background:#ffffff画布/#f4f4f4层;border:1px solid #e0e0e0;border-radius:0;主按钮background:#0f62fe;color:#ffffff;焦点outline:2px solid #0f62fe'
+  motion_curve: 面板滑入240ms cubic-bezier(.2,0,.38,.9);行展开160ms;通知滑入200ms;reduced-motion:直显
+  neighbour_distinction:
+  - vs swiss:Carbon方角灰层蓝60企业表,瑞士风红黑海报排版
+  - vs ant-design:Carbon 0圆角Plex轻标题,Ant 6px圆角破晓蓝中文后台
+  fidelity_checklist:
+  - 一切方角0px Tag药丸例外
+  - 黑顶栏48px左导航256px
+  - 蓝60#0f62fe单交互色
+  - Plex标题300轻字重正文14px字距0.16
+  - 层级灰白→#f4f4f4→#e0e0e0无影
+  - 按钮文字左箭头右下高48px
+  - 输入灰底底边线焦点2px蓝框
+  - 图标20px线宽1.4直角端
