@@ -1,0 +1,223 @@
+name: airtable
+label: Airtable风格
+best_for:
+- 多维表格
+- 项目数据库
+- 内容排期表
+- CRM列表
+keywords:
+- Airtable
+- 多维表格
+- 彩色标签
+- 视图切换
+- 字段类型
+original_reference:
+- 2026-12-19查证Airtable当前版:base内顶表标签页+左视图侧栏,主区grid网格(行=记录列=字段),视图类型grid/form/calendar/gallery/kanban/timeline/list/gantt
+- 字段类型20+:单选/多选彩色药丸标签(状态绿黄红),日期/附件/协作者/勾选/链接记录;工具条Hide fields/Filter/Group/Sort/Color/行高四档
+- chrome中性:白画布#ffffff深蓝墨#181d26,蓝#1b61c9/#166ee1只给CTA链接,边#e0e2e6,颜色属于用户数据不属于chrome
+- 记录展开卡:点行首展开图标出字段表单;分组行带计数与折叠
+signature_layout: 桌面1180:顶栏(base名+表标签页+Share蓝钮),左240px视图侧栏(视图列表+Create new),主区视图工具条(筛选/分组/排序/颜色)+网格(行号列+字段列头类型图标,单选彩色药丸,行高36px)+底加记录行;平板768视图侧栏收起;手机390顶栏+视图药丸横滑+记录卡单列(字段标签:值)+底栏4格
+signature_components:
+- 网格单选标签:彩色药丸可点换状态色
+- 视图切换:Grid/Kanban/Calendar三态真切换同一数据
+- 工具条筛选/排序点开小面板真生效
+- 记录展开:点行出右侧字段表单卡
+- 分组折叠行带计数
+tokens:
+  background: '#ffffff'
+  surface: '#f8fafc'
+  border: '1px solid #e0e2e6'
+  text: '#181d26'
+  muted: '#4d5566'
+  accent: '#1b61c9'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#1b61c9'
+  - '#0f7b6c'
+  - '#d9730d'
+  radius: 8px
+  shadow: 0 4px 16px rgba(24,29,38,.08)
+  chrome: 左视图侧栏+顶表标签页+视图工具条(筛选/排序/分组)(自绘几何标记,不放对方logo)
+  background_decoration: 白账本材质:白画布+1px边#e0e2e6网格线,面#f8fafc,蓝#1b61c9只给CTA/链接,彩色只出现在单选标签/分组色点等用户数据,蓝调微影
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter(Haas替代)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 24px
+  body_size: 14px
+  rule: Haas为专有字体以Inter替代并注明;网格13-14px
+material: 白账本材质:白画布+1px边#e0e2e6网格线,面#f8fafc,蓝#1b61c9只给CTA/链接,彩色只出现在单选标签/分组色点等用户数据,蓝调微影
+design_tokens:
+  desktop: 字号 标题24px/600/1.35,表标签14px/500,网格13px/400/1.45,列头13px/500,小字12px;图标16px线宽分档24网格1.5圆端(有效1.0px,线宽/字形比0.07≤0.09),≤22px档1.35,图标文字比16:13间距6px;间距4/8/12/16/24;视图侧栏240px行高32px选中#e8f0fe;网格行高36px列头36px行号列48px;标签药丸高22px圆角999px彩色底深字;按钮高32px圆角8px;hover#f8fafc选中#e8f0fe;网格横滚保列宽
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题22px/600/1.35;边距16px;图标20px线宽分档1.35(有效1.13px比0.065≤0.09),图标文字比20:13间距6px;记录卡圆角12px字段行高≥32px;加记录钮高48px圆角8px蓝底白加号20px命中48px;底栏高60px;hover/按下#f8fafc
+reference_source: 2026-12-19 查证:来源1:support.airtable.com/articles/5189551686-getting-started-with-airtable-views;来源2:ones.com/blog/navigating-the-airtable-project-management
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:support.airtable.com/articles/5189551686-getting-started-with-airtable-views 2026-09更新(视图类型/视图侧栏/个人-协作-锁定视图)
+  - 来源2:ones.com/blog/navigating-the-airtable-project-management-interface-a-visual-tour 2026-09-27(侧栏/网格/视图切换/字段类型/状态色)
+  - 来源3:oh-my-design.kr/design-systems/airtable 2026-05-08活DOM核(白画布/墨#181d26/蓝#1b61c9/边#e0e2e6/颜色属数据)
+  - 来源4:theuiindex.com/sources/airtable.com 2026-12-17抓取(链接蓝#166ee1对比4.82/触控≥44px量测)
+  measurement: 结构由官方支持文档+两源界面描述互证,像素档推定:视图侧栏240px/行高36px推定;取色墨#181d26蓝#1b61c9边#e0e2e6面#f8fafc(来源3);图标线宽分档:16px档24网格1.5有效1.0比0.07,≤22px档1.35,≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约460字推定(网格数据,1180x800口径,密),手机首屏约200字推定,标签≤12字,说明行数0,图标:文字比中(列头类型图标+字段名),留白占比约50%桌面/约48%手机推定
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:侧栏/行高/列宽像素档;手机记录卡布局推定;加记录三态(空描边/填写蓝/保存中转圈)推定;单选标签色板按状态语义推定深字保对比
+icon_system: 线宽分档圆端点描边特征形状; Airtable图标语言:24网格描边线宽分档(≥24px档1.5,≤22px档1.35,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆端,灰描边;特征形状=网格视图+看板列+日历+画廊卡+字段类型小图标(下拉箭头/勾选/附件回形针);禁止对方logo彩虹标记冒充
+send_icon_path: M12 4v16M4 12h16
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角8px矩形加记录钮;视觉高32px桌面/48px手机命中48px;空态白描边蓝加号,有字态蓝#1b61c9白加号,生成中态蓝钮内白环旋转推定;加号20px线宽分档1.8,图标/按钮比例20:48;出现时机常驻网格底部/手机底部
+components:
+  card: 白卡边#e0e2e6圆角8px
+  button: 蓝钮白字/白描边次钮
+  chart: 蓝/绿/橙条
+  checklist: 方框蓝勾选
+  navigation: 顶表标签+左视图侧栏240px
+  mobile_navigation: 手机底栏4格+视图药丸横滑
+  section_number: 蓝底白字圆
+  phase_card: 浅灰分档面
+  pill: 单选彩色药丸
+  code_block: 浅灰底墨字等宽
+motion:
+  signature: 视图切换内容重排淡入+标签色切换
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;Kanban卡拖拽浮起180ms,分组折叠220ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要chrome彩虹化(颜色只属用户数据)
+- 不要把网格做成普通报表(必须有字段类型与彩色标签)
+- 不要放对方logo或冒充官网
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标
+acceptance:
+- 遮住名字能认出原版:遮名看表标签页+视图侧栏+字段类型网格+彩色单选药丸+视图切换认出Airtable风格;与飞书区别在多维表字段类型与彩色标签,与Notion区别在数据库网格而非文档块
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:airtable;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'airtable intake 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable intake 输出证据 Airtable 多维表格 彩色标签
+    brief:
+      in:
+      - 'airtable brief 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable brief 输出证据 Airtable 多维表格 彩色标签
+    reference:
+      in:
+      - 'airtable reference 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable reference 输出证据 Airtable 多维表格 彩色标签
+    layout:
+      in:
+      - 'airtable layout 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable layout 输出证据 Airtable 多维表格 彩色标签
+    components:
+      in:
+      - 'airtable components 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable components 输出证据 Airtable 多维表格 彩色标签
+    typography:
+      in:
+      - 'airtable typography 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable typography 输出证据 Airtable 多维表格 彩色标签
+    material:
+      in:
+      - 'airtable material 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable material 输出证据 Airtable 多维表格 彩色标签
+    icons:
+      in:
+      - 'airtable icons 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable icons 输出证据 Airtable 多维表格 彩色标签
+    motion:
+      in:
+      - 'airtable motion 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable motion 输出证据 Airtable 多维表格 彩色标签
+    render:
+      in:
+      - 'airtable render 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable render 输出证据 Airtable 多维表格 彩色标签
+    contrast_audit:
+      in:
+      - 'airtable contrast_audit 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable contrast_audit 输出证据 Airtable 多维表格 彩色标签
+    signature_check:
+      in:
+      - 'airtable signature_check 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable signature_check 输出证据 Airtable 多维表格 彩色标签
+    fix_loop:
+      in:
+      - 'airtable fix_loop 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable fix_loop 输出证据 Airtable 多维表格 彩色标签
+    deliver:
+      in:
+      - 'airtable deliver 输入: styles/airtable.yaml 对应字段 Airtable 多维表格 彩色标签 #1b61c9'
+      out:
+      - airtable deliver 输出证据 Airtable 多维表格 彩色标签
+text_restraint:
+  profile: 密档:Airtable网格数据是内容,chrome工具名词不解释
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤32字/2行;导航只用名词
+  explanation_limit: 说明段单段≤40字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:列头类型图标,状态彩色标签代替状态句,计数代替说明
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约50%/手机约48%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白账本网格表,手机记录卡保持字段标签与彩色药丸,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/airtable/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;视图侧栏240px,网格行36px,列头36px
+    type_scale: display标题24px/600/1.35;title表标签14px/500/1.4;body网格13px/400/1.45;caption小字12px/400/1.4
+    radius_scale: sm 4px(单元格);md 8px(按钮/卡);lg 12px(记录卡);pill 999px单选标签
+    border_width: '1px solid #e0e2e6;选中格2px solid #1b61c9'
+    shadow_levels: 卡0 4px 16px rgba(24,29,38,.08);浮层蓝调影rgba(45,127,249,.18)
+    icon_scale: 16px图标;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.3px;线宽/字形比0.07≤0.09;加号20px线宽1.8
+    touch_target: 工具钮命中≥36px;手机加记录命中48px;标签命中≥32px高
+    reading_column: 网格横滚保列宽;视图侧栏240px;记录卡420px
+  material_recipe: 'background:#ffffff画布/#f8fafc面;border:1px solid #e0e2e6;box-shadow:0 4px 16px rgba(24,29,38,.08),彩色只在数据标签'
+  motion_curve: 视图重排淡入200ms cubic-bezier(.25,.8,.35,1);卡拖拽浮起180ms;reduced-motion:直切不浮起
+  neighbour_distinction:
+  - vs feishu:Airtable字段类型网格+彩色单选标签+多视图,飞书文档协作蓝白
+  - vs notion:Airtable数据库网格为中心,Notion文档块为中心
+  fidelity_checklist:
+  - 顶表标签页+左240px视图侧栏
+  - 网格行号列+字段列头类型图标行高36px
+  - 单选彩色药丸标签高22px深字
+  - 工具条筛选/分组/排序/颜色
+  - 视图切换Grid/Kanban/Calendar真切换
+  - 记录展开右侧字段表单卡
+  - 手机记录卡字段标签:值单列
+  - 图标16px描边线宽1.5/1.35分档

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Text-restraint guardrail for all 60 cases in docs/cases/.
+"""Text-restraint guardrail for all 110 cases in docs/cases/.
 
 Yang's 2026-12-17 criticism: the originals are extremely text-restrained
 — icons, interaction and habit carry the meaning, not paragraphs

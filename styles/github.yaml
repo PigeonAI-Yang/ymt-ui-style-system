@@ -1,0 +1,224 @@
+name: github
+label: GitHub风格
+best_for:
+- 代码仓库
+- 开源项目页
+- Issue/PR列表
+- 开发者文档
+keywords:
+- GitHub
+- Primer
+- 仓库
+- 贡献图
+- Issue状态色
+original_reference:
+- 2026-12-19查证GitHub当前版Primer:白画布#ffffff,墨#1f2328,灰盒#f6f8fa边#d1d9e0圆角6px,链接蓝#0969da,主按钮绿#1f883d只给单一主行动
+- 仓库页签名:owner/name蓝字路径+描述+语言点/Star/Fork,下划线标签页(Code/Issues/Pull requests/Actions)激活橙下划线#fd8c73,分支药丸+最新提交条+文件树+README内嵌卡
+- 状态色语义:Open绿#1f883d/Merged紫#8250df/Closed红#cf222e/Draft灰#59636e,图标+色双编码;贡献图绿阶#eff2f5/#aceebb/#4ac26b/#2da44e/#116329
+- 深色Primer:#0d1117底/#151b23面/边#3d444d/链接#4493f8/主钮#238636;Octicons 16/24px圆描边图标
+signature_layout: 桌面1180:深色顶栏#25292e(搜索框+导航),主区1280内居中:仓库头(owner/name+计数药丸行)+下划线标签页+分支/提交条+文件树盒(行高40px)+README卡,右侧About栏296px;平板768右栏下移;手机390顶栏+仓库头堆叠+标签横滑+文件树单列
+signature_components:
+- 下划线标签页可点切换,激活橙下划线+计数气泡
+- 文件树行hover浅灰,文件夹/文件Octicon区分,最新提交条
+- 状态徽章:Open绿/Merged紫/Closed红圆药丸带图标
+- 贡献图:53x7绿方块格hover出日期气泡
+- Star按钮计数药丸可点增减
+tokens:
+  background: '#ffffff'
+  surface: '#f6f8fa'
+  border: '1px solid #d1d9e0'
+  text: '#1f2328'
+  muted: '#59636e'
+  accent: '#0969da'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0969da'
+  - '#1f883d'
+  - '#8250df'
+  radius: 6px
+  shadow: 0 2px 8px rgba(0,0,0,.08)
+  chrome: 顶栏深色条+仓库下划线标签页(Code/Issues/PR/Actions)(自绘几何标记,不放对方logo)
+  background_decoration: 边框结构材质:白画布+1px边#d1d9e0盒子圆角6px,灰头#f6f8fa,几乎无阴影(浮层才有),蓝#0969da只给链接/选中,绿#1f883d只给单一主行动,状态色语义化
+typography:
+  font: Mona Sans
+  display_font: Mona Sans
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Mona Sans(GitHub开源字)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 32px
+  body_size: 14px
+  rule: 产品UI 14px系统感,Mona Sans真加载;代码等宽
+material: 边框结构材质:白画布+1px边#d1d9e0盒子圆角6px,灰头#f6f8fa,几乎无阴影(浮层才有),蓝#0969da只给链接/选中,绿#1f883d只给单一主行动,状态色语义化
+design_tokens:
+  desktop: 字号 仓库名20px/600/1.4,正文14px/400/1.5,小字12px/400/1.5,标题32px/600/1.5;图标16px Octicons线宽分档24网格1.5圆端(16px渲染有效1.0px,线宽/字形比0.07≤0.09),≤22px档1.35,图标文字比16:14间距8px;间距4/8/16/24;顶栏高62px深#25292e,标签页高48px激活下划线2px橙#fd8c73,文件行高40px,盒圆角6px边1px#d1d9e0;按钮高32px圆角6px绿主钮;hover#f6f8fa选中#ddf4ff;内容列1280px右栏296px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题24px/600/1.35;边距16px;图标20px线宽分档1.35(有效1.13px比0.065≤0.09),图标文字比20:14间距8px;顶栏高56px,标签页横滑高48px;评论框高56px圆角6px;发送(Comment)绿钮高40px命中44px;hover/按下#f6f8fa
+reference_source: 2026-12-19 查证:来源1:brands.nickharty.com/github 2026-11更新2026-12-18抓取(Primer活CSS token:fg#1f2328;来源2:layer-dev-nu.vercel.app/styles/github-primer 2026-11-19实
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:brands.nickharty.com/github 2026-11更新2026-12-18抓取(Primer活CSS token:fg#1f2328/bg#ffffff/muted#f6f8fa/边#d1d9e0/绿#1f883d/橙下划线#fd8c73/贡献图绿阶)
+  - 来源2:layer-dev-nu.vercel.app/styles/github-primer 2026-11-19实录primer.style(按钮32px高6px圆角/14px正文/Octicons 16-24px/间距阶4-128)
+  - 来源3:claude-design-skills.convoke.software/styles/github-primer 2026-12-18抓取(Primer token互证+对比度AA记录)
+  - 来源4:aiwebstyle.com/styles/github.html 2026-11更新(仓库头结构/标签页/文件树/README组合互证)
+  measurement: 数值由Primer活CSS token两源互证,像素档部分推定:顶栏62px/文件行40px/右栏296px推定;取色墨#1f2328灰盒#f6f8fa边#d1d9e0蓝#0969da绿#1f883d橙#fd8c73(来源1 token表);图标线宽分档:Octicons 16px字形线宽约1px,案例24网格1.5有效1.0比0.07,≤22px档1.35,≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约420字推定(文件树+README,1180x800口径,密),手机首屏约210字推定,标签≤16字英文名词+计数,说明行数0(chrome不解释),图标:文字比中(行首图标+文件名),留白占比约58%桌面/约52%手机推定
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:顶栏/行高/右栏像素档无截图量测;手机仓库页布局按桌面结构+标签横滑推定;评论发送三态(空灰/有字绿/提交中转圈)推定
+icon_system: 线宽分档圆端点描边特征形状; GitHub图标语言:Octicons式16/24网格圆描边线宽分档(≥24px档1.5,≤22px档1.35,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),小尺寸清晰优先;特征形状=文件夹/文件/分支/星/分叉/议题圆点/合并箭头;禁止对方logo(章鱼猫)与彩色图标
+send_icon_path: M5 12h13M13 6l6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角6px矩形绿钮(Comment);视觉高32px桌面/40px手机命中44px;空态灰钮#eaeef2灰字禁用,有字态绿#1f883d白字,生成中态绿钮内白环旋转推定;右箭头图标16px线宽分档1.5,箭头/按钮比例16:32;出现时机输入后灰变绿
+components:
+  card: 白盒边#d1d9e0圆角6px
+  button: 绿主钮/灰边次钮圆角6px
+  chart: 蓝/绿/紫条
+  checklist: 方框蓝勾选
+  navigation: 深顶栏+下划线标签页
+  mobile_navigation: 手机顶栏+标签横滑
+  section_number: 灰底墨字圆
+  phase_card: 灰头分档盒
+  pill: 计数/状态药丸
+  code_block: 灰底#f6f8fa墨字等宽
+motion:
+  signature: 标签下划线滑动+盒子内容淡入,几乎无装饰动效
+  fade_in: 160ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;下划线滑动200ms,状态徽章切换120ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要大圆角/大阴影(Primer是6px边框盒)
+- 不要蓝做装饰色(蓝只给链接选中)
+- 不要绿按钮满屏(绿只给单一主行动)
+- 不要放对方logo或冒充官网
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标
+acceptance:
+- 遮住名字能认出原版:遮名看深顶栏+owner/name蓝路径+橙下划线标签+文件树盒+README卡+状态色认出GitHub风格;与Cursor区别在白画布边框盒而非深色编辑器,与Linear区别在文件树/贡献图而非任务列表
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:github;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'github intake 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github intake 输出证据 GitHub Primer 仓库
+    brief:
+      in:
+      - 'github brief 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github brief 输出证据 GitHub Primer 仓库
+    reference:
+      in:
+      - 'github reference 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github reference 输出证据 GitHub Primer 仓库
+    layout:
+      in:
+      - 'github layout 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github layout 输出证据 GitHub Primer 仓库
+    components:
+      in:
+      - 'github components 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github components 输出证据 GitHub Primer 仓库
+    typography:
+      in:
+      - 'github typography 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github typography 输出证据 GitHub Primer 仓库
+    material:
+      in:
+      - 'github material 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github material 输出证据 GitHub Primer 仓库
+    icons:
+      in:
+      - 'github icons 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github icons 输出证据 GitHub Primer 仓库
+    motion:
+      in:
+      - 'github motion 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github motion 输出证据 GitHub Primer 仓库
+    render:
+      in:
+      - 'github render 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github render 输出证据 GitHub Primer 仓库
+    contrast_audit:
+      in:
+      - 'github contrast_audit 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github contrast_audit 输出证据 GitHub Primer 仓库
+    signature_check:
+      in:
+      - 'github signature_check 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github signature_check 输出证据 GitHub Primer 仓库
+    fix_loop:
+      in:
+      - 'github fix_loop 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github fix_loop 输出证据 GitHub Primer 仓库
+    deliver:
+      in:
+      - 'github deliver 输入: styles/github.yaml 对应字段 GitHub Primer 仓库 #0969da'
+      out:
+      - github deliver 输出证据 GitHub Primer 仓库
+text_restraint:
+  profile: 密档:GitHub信息密度高靠结构传意,chrome名词+计数,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤40字/2行;导航只用名词+计数
+  explanation_limit: 说明段单段≤48字,首屏>60字长说明块≤1块(README正文属内容);元解释0处
+  icon_over_text: 图标代替文字:文件行图标+文件名,状态图标+色+词,计数气泡代替句子
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约58%/手机约52%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: Primer边框表,手机卡片保持圆角6px与蓝标签,顶栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/github/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/16px/24px/32px;文件行40px,标签页48px,顶栏62px,盒内边距16px
+    type_scale: display标题32px/600/1.5;title仓库名20px/600/1.4;body正文14px/400/1.5;caption小字12px/400/1.5
+    radius_scale: sm 6px(盒/按钮);md 6px(卡);lg 12px(浮层);pill 999px计数/状态徽章
+    border_width: '1px solid #d1d9e0;激活下划线2px solid #fd8c73'
+    shadow_levels: 盒无影;浮层0 8px 24px rgba(31,35,40,.12)
+    icon_scale: 16px图标;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.3px;线宽/字形比0.07≤0.09;右箭头16px线宽1.5
+    touch_target: 按钮高32px桌面命中≥36px;手机标签命中48px高;评论钮命中44px
+    reading_column: 内容列1280px;右栏296px;README列约880px
+  material_recipe: 'background:#ffffff画布/#f6f8fa盒头;border:1px solid #d1d9e0;border-radius:6px;box-shadow:none(浮层才有影)'
+  motion_curve: 下划线滑动200ms cubic-bezier(.25,.8,.35,1);内容淡入160ms;reduced-motion:下划线直切内容直显
+  neighbour_distinction:
+  - vs cursor:GitHub白画布Primer边框盒+文件树,Cursor深色代码编辑器三栏
+  - vs linear-dark:GitHub仓库结构+状态色徽章,Linear暗色任务列表+命令面板
+  fidelity_checklist:
+  - 深顶栏#25292e+搜索框,主区白画布1280居中
+  - owner/name蓝路径+Star/Fork计数药丸
+  - 下划线标签页激活橙#fd8c73下划线2px
+  - 文件树盒边#d1d9e0圆角6px行高40px+提交条
+  - README卡在文件树下,右About栏296px
+  - 状态色Open绿/Merged紫/Closed红带图标
+  - 贡献图绿阶方块格
+  - 图标16px Octicons线宽1.5/1.35分档

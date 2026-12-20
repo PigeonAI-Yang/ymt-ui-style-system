@@ -178,3 +178,253 @@ styles:
     file: styles/xiaohongshu.yaml
     best_for: [图文社区, 笔记详情, 种草分享]
     keywords: [小红书, 双列瀑布流, 笔记详情, 红加号发布, 点赞收藏]
+  - name: deepseek
+    label: "DeepSeek风格"
+    file: styles/deepseek.yaml
+    best_for: ["推理问答", "长文解析", "代码推导"]
+    keywords: ["DeepSeek", "深度思考", "智能搜索", "推理折叠", "鲸鱼蓝"]
+  - name: kimi
+    label: "Kimi风格"
+    file: styles/kimi.yaml
+    best_for: ["长文档问答", "深度研究", "文件处理"]
+    keywords: ["Kimi", "长文本", "新建会话", "深度研究", "文件卡"]
+  - name: doubao
+    label: "豆包风格"
+    file: styles/doubao.yaml
+    best_for: ["日常问答", "语音通话", "AI创作"]
+    keywords: ["豆包", "对话工作切换", "AI创作", "语音通话", "功能按钮排"]
+  - name: qwen
+    label: "通义千问风格"
+    file: styles/qwen.yaml
+    best_for: ["带来源问答", "生活办事", "思考研究"]
+    keywords: ["通义千问", "千问", "思考研究", "参考资料", "生活帮手"]
+  - name: copilot
+    label: "Copilot风格"
+    file: styles/copilot.yaml
+    best_for: ["办公问答", "文件总结", "学习辅导"]
+    keywords: ["Copilot", "Auto", "Think Deeper", "Fluent", "Notebooks"]
+  - name: windsurf
+    label: "Windsurf风格"
+    file: styles/windsurf.yaml
+    best_for: ["多文件改代码", "终端命令审查", "代码问答"]
+    keywords: ["Windsurf", "Cascade", "Code Plan Ask", "diff", "终端"]
+  - name: trae
+    label: "Trae风格"
+    file: styles/trae.yaml
+    best_for: ["从零建项目", "中文编程问答", "代码补全"]
+    keywords: ["Trae", "Builder", "Chat", "中文IDE", "豆包模型"]
+  - name: lovable
+    label: "Lovable风格"
+    file: styles/lovable.yaml
+    best_for: ["一句话建站", "原型发布", "非技术创业"]
+    keywords: ["Lovable", "Build", "Publish", "左聊右预览", "渐变"]
+  - name: v0
+    label: "v0风格"
+    file: styles/v0.yaml
+    best_for: ["生成UI组件", "Next.js应用", "设计稿转代码"]
+    keywords: ["v0", "Preview Code", "Deploy", "shadcn", "Git分支"]
+  - name: huggingface
+    label: "Hugging Face风格"
+    file: styles/huggingface.yaml
+    best_for: ["模型榜单", "数据集目录", "Spaces演示"]
+    keywords: ["Hugging Face", "Models", "Datasets", "Spaces", "黄标"]
+  - name: midjourney
+    label: "Midjourney风格"
+    file: styles/midjourney.yaml
+    best_for: ["AI生图画廊", "提示词创作台", "图片资产整理"]
+    keywords: ["Midjourney", "Imagine提示条", "四宫格", "Explore画廊", "近黑画布"]
+  - name: runway
+    label: "Runway风格"
+    file: styles/runway.yaml
+    best_for: ["AI视频生成台", "影视分镜工作台", "素材与会话管理"]
+    keywords: ["Runway", "Gen视频", "Sessions会话", "时间线", "电影感近黑"]
+  - name: suno
+    label: "Suno风格"
+    file: styles/suno.yaml
+    best_for: ["AI音乐创作台", "歌曲列表与播放器", "歌词风格编辑"]
+    keywords: ["Suno", "Create歌曲", "波形", "Simple Custom", "橙紫渐变"]
+  - name: wechat
+    label: "微信风格"
+    file: styles/wechat.yaml
+    best_for: ["聊天与会话列表", "服务号通知卡", "发现页分组列表"]
+    keywords: ["微信", "灰底白格", "绿气泡", "发现页", "四底栏"]
+  - name: douyin
+    label: "抖音风格"
+    file: styles/douyin.yaml
+    best_for: ["全屏短视频流", "直播与评论面板", "创作者数据页"]
+    keywords: ["抖音", "全屏视频", "右侧互动栏", "红心", "青红错位"]
+  - name: bilibili
+    label: "B站风格"
+    file: styles/bilibili.yaml
+    best_for: ["视频卡网格与分区", "弹幕播放页", "UP主主页与动态"]
+    keywords: ["B站", "弹幕", "粉蓝双色", "视频卡", "分区"]
+  - name: zhihu
+    label: "知乎风格"
+    file: styles/zhihu.yaml
+    best_for: ["问答与长文阅读", "热榜与话题", "专栏文章页"]
+    keywords: ["知乎", "赞同", "问题标题", "知乎蓝", "热榜"]
+  - name: weibo
+    label: "微博风格"
+    file: styles/weibo.yaml
+    best_for: ["信息流与热搜榜", "超话社区页", "舆情热点看板"]
+    keywords: ["微博", "热搜", "转评赞", "微博橙", "九宫格"]
+  - name: instagram
+    label: "Instagram风格"
+    file: styles/instagram.yaml
+    best_for: ["图文信息流", "Stories与Reels", "个人主页网格"]
+    keywords: ["Instagram", "渐变故事环", "Reels", "无字底栏", "贴边媒体"]
+  - name: x
+    label: "X风格"
+    file: styles/x.yaml
+    best_for: ["实时时间线", "热点趋势栏", "短帖与回复串"]
+    keywords: ["X", "时间线", "For You", "纯黑", "转赞评"]
+  - name: youtube
+    label: "YouTube风格"
+    file: styles/youtube.yaml
+    best_for: ["视频库", "课程频道", "内容发现"]
+    keywords: ["YouTube", "16:9缩略图", "分类chips", "黑白红", "频道头像"]
+  - name: spotify
+    label: "Spotify风格"
+    file: styles/spotify.yaml
+    best_for: ["音乐播放器", "播客库", "媒体收藏"]
+    keywords: ["Spotify", "近黑面板", "绿播放钮", "方封面", "底部播放条"]
+  - name: discord
+    label: "Discord风格"
+    file: styles/discord.yaml
+    best_for: ["社区聊天", "游戏社群", "频道讨论"]
+    keywords: ["Discord", "服务器圆标轨", "频道列表", "#频道", "blurple"]
+  - name: telegram
+    label: "Telegram风格"
+    file: styles/telegram.yaml
+    best_for: ["即时通讯", "频道订阅", "轻量聊天"]
+    keywords: ["Telegram", "纸飞机", "浅绿气泡", "壁纸底", "双勾"]
+  - name: reddit
+    label: "Reddit风格"
+    file: styles/reddit.yaml
+    best_for: ["社区论坛", "帖子流", "讨论串"]
+    keywords: ["Reddit", "投票pill", "橙红", "社区帖", "评论串"]
+  - name: pinterest
+    label: "Pinterest风格"
+    file: styles/pinterest.yaml
+    best_for: ["灵感图墙", "收藏画板", "视觉发现"]
+    keywords: ["Pinterest", "瀑布流", "红Save", "大搜索pill", "Pin"]
+  - name: dingtalk
+    label: "钉钉风格"
+    file: styles/dingtalk.yaml
+    best_for: ["企业协作", "审批考勤", "工作通知"]
+    keywords: ["钉钉", "DING", "工作台", "蓝色气泡", "组织架构"]
+  - name: wecom
+    label: "企业微信风格"
+    file: styles/wecom.yaml
+    best_for: ["企业通讯", "客户联系", "办公消息"]
+    keywords: ["企业微信", "浅蓝气泡", "会话列表", "客户群", "蓝白"]
+  - name: slack
+    label: "Slack风格"
+    file: styles/slack.yaml
+    best_for: ["团队频道", "话题串", "工作沟通"]
+    keywords: ["Slack", "茄紫侧栏", "#频道", "话题串", "反应"]
+  - name: figma
+    label: "Figma风格"
+    file: styles/figma.yaml
+    best_for: ["设计编辑器", "画布工具", "组件库"]
+    keywords: ["Figma", "UI3", "画布", "图层面板", "蓝选框"]
+  - name: canva
+    label: "Canva风格"
+    file: styles/canva.yaml
+    best_for: ["海报设计", "模板编辑器", "社媒配图"]
+    keywords: ["Canva", "模板墙", "青紫渐变", "元素面板", "画布编辑"]
+  - name: github
+    label: "GitHub风格"
+    file: styles/github.yaml
+    best_for: ["代码仓库", "开源项目页", "Issue/PR列表"]
+    keywords: ["GitHub", "Primer", "仓库", "贡献图", "Issue状态色"]
+  - name: vercel
+    label: "Vercel风格"
+    file: styles/vercel.yaml
+    best_for: ["部署控制台", "开发者落地页", "项目列表"]
+    keywords: ["Vercel", "Geist", "黑白", "部署状态点", "发丝线"]
+  - name: supabase
+    label: "Supabase风格"
+    file: styles/supabase.yaml
+    best_for: ["数据库控制台", "表格编辑器", "SQL工作台"]
+    keywords: ["Supabase", "翡翠绿", "表编辑器", "SQL", "暗色控制台"]
+  - name: airtable
+    label: "Airtable风格"
+    file: styles/airtable.yaml
+    best_for: ["多维表格", "项目数据库", "内容排期表"]
+    keywords: ["Airtable", "多维表格", "彩色标签", "视图切换", "字段类型"]
+  - name: trello
+    label: "Trello风格"
+    file: styles/trello.yaml
+    best_for: ["看板", "任务流转", "项目阶段管理"]
+    keywords: ["Trello", "看板", "列表卡片", "彩色标签条", "拖拽"]
+  - name: taobao
+    label: "淘宝风格"
+    file: styles/taobao.yaml
+    best_for: ["电商首页", "商品信息流", "促销活动页"]
+    keywords: ["淘宝", "橙色", "搜索框", "双列商品流", "猜你喜欢"]
+  - name: jd
+    label: "京东风格"
+    file: styles/jd.yaml
+    best_for: ["电商首页", "秒杀活动", "3C商品列表"]
+    keywords: ["京东", "京东红", "秒杀倒计时", "楼层", "自营标签"]
+  - name: pinduoduo
+    label: "拼多多风格"
+    file: styles/pinduoduo.yaml
+    best_for: ["低价商品流", "补贴活动页", "拼单页面"]
+    keywords: ["拼多多", "百亿补贴", "拼单价", "红色", "双列流"]
+  - name: amazon
+    label: "Amazon风格"
+    file: styles/amazon.yaml
+    best_for: ["电商商城", "商品搜索结果", "品类货架"]
+    keywords: ["Amazon", "深蓝顶栏", "黄色按钮", "星级评分", "商品卡"]
+  - name: shopify
+    label: "Shopify风格"
+    file: styles/shopify.yaml
+    best_for: ["商家后台", "订单管理", "商品列表"]
+    keywords: ["Shopify", "订单", "商品", "商家后台", "深色顶栏"]
+  - name: netflix
+    label: "Netflix风格"
+    file: styles/netflix.yaml
+    best_for: ["影音首页", "内容货架", "排行榜"]
+    keywords: ["Netflix", "海报行", "Billboard", "Top10", "红黑"]
+  - name: ios
+    label: "iOS风格"
+    file: styles/ios.yaml
+    best_for: ["手机App", "设置列表", "原生感界面"]
+    keywords: ["iOS", "Liquid Glass", "悬浮底栏", "大标题", "分组列表"]
+  - name: ant-design
+    label: "Ant Design风格"
+    file: styles/ant-design.yaml
+    best_for: ["企业后台", "数据表格", "表单系统"]
+    keywords: ["Ant Design", "antd", "破晓蓝", "ProTable", "企业级"]
+  - name: carbon
+    label: "Carbon风格"
+    file: styles/carbon.yaml
+    best_for: ["企业数据产品", "工业后台", "数据表"]
+    keywords: ["Carbon", "IBM", "Plex", "方角", "Blue 60"]
+  - name: atlassian
+    label: "Atlassian风格"
+    file: styles/atlassian.yaml
+    best_for: ["项目看板", "工单系统", "协作工具"]
+    keywords: ["Atlassian", "Jira", "看板", "品牌蓝", "工单"]
+  - name: polaris
+    label: "Polaris风格"
+    file: styles/polaris.yaml
+    best_for: ["组件库陈列", "商家应用", "资源列表"]
+    keywords: ["Polaris", "IndexTable", "Badge", "Card", "设计系统"]
+  - name: raycast
+    label: "Raycast风格"
+    file: styles/raycast.yaml
+    best_for: ["启动器", "命令面板", "扩展商店"]
+    keywords: ["Raycast", "命令面板", "⌘K", "键帽", "珊瑚红"]
+  - name: arc
+    label: "Arc风格"
+    file: styles/arc.yaml
+    best_for: ["浏览器外壳", "工作空间", "标签管理"]
+    keywords: ["Arc", "Spaces", "垂直标签", "命令栏", "Boosts"]
+  - name: obsidian
+    label: "Obsidian风格"
+    file: styles/obsidian.yaml
+    best_for: ["知识库", "双链笔记", "图谱视图"]
+    keywords: ["Obsidian", "图谱", "双链", "Vault", "Markdown"]

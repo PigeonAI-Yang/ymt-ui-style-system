@@ -1,0 +1,222 @@
+name: supabase
+label: Supabase风格
+best_for:
+- 数据库控制台
+- 表格编辑器
+- SQL工作台
+- 后端管理
+keywords:
+- Supabase
+- 翡翠绿
+- 表编辑器
+- SQL
+- 暗色控制台
+original_reference:
+- 2026-12-19查证Supabase当前版:暗色优先控制台,近黑#171717/#131413底,面#181a19/#202020,墨#edefee,唯一翡翠绿#3ecf8e做CTA/链接/信号,深绿填充#006239
+- 项目内左图标栏:Table Editor/SQL Editor/Database/Auth/Storage/Edge Functions/Logs/Settings,顶栏绿色Connect钮
+- 表编辑器电子表格网格(列头+类型+行内编辑),SQL编辑器Monaco等宽+绿色Run钮;结构靠低透明白发丝边rgba(255,255,255,.07-.13)非阴影
+- 字体Manrope标题500+Inter正文/UI 14-16px,按钮圆角6-8px方正技术感不做药丸
+signature_layout: 桌面1180:左56px图标栏(工具图标纵排,选中绿点)+220px表列表侧栏,主区顶栏(项目名+绿色Connect钮)+表编辑器网格(列头字段名+类型小字,行高36px,行号列)或SQL面板(等宽代码+结果表);平板768表列表收起;手机390顶栏+表卡单列+底栏5格
+signature_components:
+- 表网格:单元格可点编辑,列头类型徽章(uuid/text/timestamp),行hover提亮
+- SQL面板:等宽代码高亮(关键字绿)+Run钮出结果行
+- 图标栏工具切换,选中绿指示条
+- Connect钮点开连接串面板(等宽+复制)
+tokens:
+  background: '#171717'
+  surface: '#202020'
+  border: '1px solid #2e2e2e'
+  text: '#edefee'
+  muted: '#a9aca9'
+  accent: '#3ecf8e'
+  accent_ink: '#052e1b'
+  chart_palette:
+  - '#3ecf8e'
+  - '#a9aca9'
+  - '#f4d35e'
+  radius: 6px
+  shadow: 0 2px 8px rgba(0,0,0,.08)
+  chrome: 左窄图标栏+工具侧栏(Table/SQL/Auth/Storage)(自绘几何标记,不放对方logo)
+  background_decoration: 炭黑发丝材质:底#171717面#202020,边1px#2e2e2e/低透明白发丝,无阴影无渐变,翡翠绿#3ecf8e只给CTA/链接/选中信号,深绿#006239填充钮白字
+typography:
+  font: Inter
+  display_font: Manrope
+  mono_font: Source Code Pro
+  loading: Google Fonts真加载Manrope+Inter+Source Code Pro
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 28px
+  body_size: 14px
+  rule: 标题Manrope500,UI Inter,代码Source Code Pro真加载
+material: 炭黑发丝材质:底#171717面#202020,边1px#2e2e2e/低透明白发丝,无阴影无渐变,翡翠绿#3ecf8e只给CTA/链接/选中信号,深绿#006239填充钮白字
+design_tokens:
+  desktop: 字号 标题28px/500/1.2,面板题16px/500,正文14px/400/1.5,表头12px/500,等宽13px;图标20px线宽分档24网格1.5圆端(有效1.25px,线宽/字形比0.07≤0.09),≤22px档1.35,图标文字比20:14间距8px;间距4/8/12/16/24;图标栏56px项高44px选中绿条2px,表列表220px行高32px;表行高36px列头40px;按钮高32px圆角6px;hover#232323选中#123528;主区自适应表网格横滚
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题24px/500/1.3;边距16px;图标22px线宽分档1.35(有效1.24px比0.065≤0.09),图标文字比22:12间距4px;SQL输入高64px圆角6px等宽14px;Run钮视觉40px命中44px绿圆角6px三角18px;底栏高60px;hover/按下#232323
+reference_source: 2026-12-19 查证:来源1:tastekit.dev/gallery/apps/supabase 2026-07-08活DOM量测(底#131413/面#181a19/墨#edef;来源2:925studios.co/blog/saas-dashboard-design-examples-2026 2
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:tastekit.dev/gallery/apps/supabase 2026-07-08活DOM量测(底#131413/面#181a19/墨#edefee/绿#3ecf8e/深绿钮#006239/Manrope+Inter)
+  - 来源2:925studios.co/blog/saas-dashboard-design-examples-2026 2026-07(暗色+单绿强调/表+SQL+Auth+Storage一面)
+  - 来源3:adminlte.io/blog/saas-dashboard-design-examples 2026-07(图标栏路标/页模板一致/绿黑身份)
+  - 来源4:sahinov.in Supabase dashboard指南 2026-12-18抓取(项目内侧栏全项/顶栏结构互证)
+  measurement: 取色与字阶由活DOM量测源,布局像素部分推定:图标栏56px/表行36px推定;取色底#171717面#202020墨#edefee绿#3ecf8e深绿#006239(来源1);图标线宽分档:20px档24网格1.5有效1.25比0.07,≤22px档1.35,≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约380字推定(表网格数据,1180x800口径),手机首屏约170字推定,标签≤14字英文名词,说明行数0,图标:文字比中高(图标栏纯图标),留白占比约62%桌面/约56%手机推定
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:图标栏/行高像素档;手机控制台布局推定;Run三态(空灰/有字绿/运行中转圈)推定;表网格列宽按内容推定
+icon_system: 线宽分档圆端点描边特征形状; Supabase图标语言:24网格描边线宽分档(≥24px档1.5,≤22px档1.35,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆端,灰描边选中转绿;特征形状=表格网格+终端>_+数据库圆柱+人形Auth+文件夹Storage+闪电函数;禁止对方logo闪电标记冒充
+send_icon_path: M7 5l12 7-12 7z
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角6px矩形Run钮;视觉高32px桌面/40px手机命中44px;空态深灰钮灰三角,有字态翡翠绿#3ecf8e深绿三角,生成中态绿钮内深绿环旋转推定;三角18px填充,图标/按钮比例18:40;出现时机输入SQL后灰变绿
+components:
+  card: 深面发丝边圆角6px
+  button: 绿钮深字/深绿钮白字
+  chart: 绿/灰/黄条
+  checklist: 方框绿勾选
+  navigation: 左图标栏56px+表列表220px
+  mobile_navigation: 手机底栏5格
+  section_number: 绿底深字方
+  phase_card: 深灰分档面
+  pill: 类型徽章药丸
+  code_block: 纯黑底等宽绿关键字
+motion:
+  signature: 工具切换淡入+行hover提亮,动效克制
+  fade_in: 160ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;结果行入场160ms,选中绿条滑动180ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要多色装饰(翡翠绿是唯一信号色)
+- 不要药丸大圆角(6-8px方正)
+- 不要阴影堆层(发丝边结构)
+- 不要放对方logo或冒充官网
+- 不要同一骨架换色冒充本风格
+acceptance:
+- 遮住名字能认出原版:遮名看炭黑底+翡翠绿单点+左图标栏+表网格/SQL面板认出Supabase风格;与Vercel区别在绿信号与数据库工具栏,与Cursor区别在表编辑器而非代码文件树
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:supabase;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'supabase intake 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase intake 输出证据 Supabase 翡翠绿 表编辑器
+    brief:
+      in:
+      - 'supabase brief 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase brief 输出证据 Supabase 翡翠绿 表编辑器
+    reference:
+      in:
+      - 'supabase reference 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase reference 输出证据 Supabase 翡翠绿 表编辑器
+    layout:
+      in:
+      - 'supabase layout 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase layout 输出证据 Supabase 翡翠绿 表编辑器
+    components:
+      in:
+      - 'supabase components 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase components 输出证据 Supabase 翡翠绿 表编辑器
+    typography:
+      in:
+      - 'supabase typography 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase typography 输出证据 Supabase 翡翠绿 表编辑器
+    material:
+      in:
+      - 'supabase material 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase material 输出证据 Supabase 翡翠绿 表编辑器
+    icons:
+      in:
+      - 'supabase icons 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase icons 输出证据 Supabase 翡翠绿 表编辑器
+    motion:
+      in:
+      - 'supabase motion 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase motion 输出证据 Supabase 翡翠绿 表编辑器
+    render:
+      in:
+      - 'supabase render 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase render 输出证据 Supabase 翡翠绿 表编辑器
+    contrast_audit:
+      in:
+      - 'supabase contrast_audit 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase contrast_audit 输出证据 Supabase 翡翠绿 表编辑器
+    signature_check:
+      in:
+      - 'supabase signature_check 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase signature_check 输出证据 Supabase 翡翠绿 表编辑器
+    fix_loop:
+      in:
+      - 'supabase fix_loop 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase fix_loop 输出证据 Supabase 翡翠绿 表编辑器
+    deliver:
+      in:
+      - 'supabase deliver 输入: styles/supabase.yaml 对应字段 Supabase 翡翠绿 表编辑器 #3ecf8e'
+      out:
+      - supabase deliver 输出证据 Supabase 翡翠绿 表编辑器
+text_restraint:
+  profile: 中密档:Supabase数据表是内容,chrome图标+名词不解释
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤28字/1行;导航图标+≤10字
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:图标栏纯图标+提示,状态绿点,类型徽章小字
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约62%/手机约56%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 炭黑发丝表,手机卡片保持圆角6px与绿标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/supabase/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;图标栏56px,表行36px,列头40px
+    type_scale: display标题28px/500/1.2;title面板16px/500/1.4;body正文14px/400/1.5;caption表头12px/500/1.4
+    radius_scale: sm 6px(按钮/输入);md 6px(卡);lg 12px(浮层);pill 999px类型徽章
+    border_width: '1px solid #2e2e2e;选中条2px solid #3ecf8e'
+    shadow_levels: 无投影;浮层0 12px 32px rgba(0,0,0,.45)
+    icon_scale: 20px图标;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.3px;线宽/字形比0.07≤0.09;Run三角18px填充
+    touch_target: 图标栏项命中44px;Run钮命中44px;表行命中36px桌面
+    reading_column: 主区自适应;表列表220px;SQL列约900px
+  material_recipe: 'background:#171717底/#202020面;border:1px solid #2e2e2e;border-radius:6px;box-shadow:none,绿#3ecf8e只作信号'
+  motion_curve: 工具淡入160ms cubic-bezier(.25,.8,.35,1);绿条滑动180ms;reduced-motion:直切直显
+  neighbour_distinction:
+  - vs linear-dark:Supabase炭黑+翡翠绿+表网格,Linear暗紫任务列表
+  - vs cursor:Supabase数据库表/SQL控制台,Cursor代码编辑器三栏
+  fidelity_checklist:
+  - 炭底#171717面#202020发丝边#2e2e2e圆角6px
+  - 翡翠绿#3ecf8e只给CTA/链接/选中
+  - 左56px图标栏工具纵排选中绿条
+  - 表网格列头类型小字+行号+行高36px
+  - SQL等宽面板+绿色Run三角钮
+  - 顶栏绿色Connect钮
+  - 手机表卡单列+底栏5格
+  - 图标20px描边线宽1.5/1.35分档

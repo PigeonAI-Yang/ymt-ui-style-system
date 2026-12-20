@@ -1,0 +1,72 @@
+{
+  "style": "vercel",
+  "ranAt": "2026-12-19T09:58:30.559Z",
+  "controls": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-vercel .gpt-send",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "filter"
+        ],
+        "active": [
+          "transform",
+          "filter"
+        ],
+        "focus-visible": [
+          "filter",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-vercel .gen-tab",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ],
+        "selected": [
+          "transform",
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-vercel .gen-card",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "hover": [
+          "transform"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-vercel .gpt-composer input",
+      "diffs": {
+        "default": [
+          "visible"
+        ],
+        "focus-visible": [
+          "outline"
+        ]
+      }
+    }
+  ]
+}

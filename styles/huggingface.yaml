@@ -1,0 +1,219 @@
+name: huggingface
+label: Hugging Face风格
+best_for:
+- 模型榜单
+- 数据集目录
+- Spaces演示
+keywords:
+- Hugging Face
+- Models
+- Datasets
+- Spaces
+- 黄标
+original_reference:
+- 2026-12-19查证当前版(ai.vi.ki 2026-11-06数据+bokunomichi 2026-12截图描述):顶右Models/Datasets/Spaces三主区,模型页标签/许可/下载计数/试用widget,Spaces周选与趋势筛选
+- 品牌色两源核:主黄#FFD21E次橙#FF9D00(brand-atoms引官方brand页),Source Sans正文;黄对白对比约1.6只作填充标,文字accent压深#8a5a00保≥4.5
+- 列表签名:左任务筛选(Tasks/框架/参数/许可),模型行org/name等宽名+任务标签+下载/点赞数(stylr拆解:顶栏56px,搜索居中,导航14px)
+signature_layout: 桌面1180:顶栏56px(自绘黄圆标记+居中搜索+Models/Datasets/Spaces/Docs导航),左筛选栏240px(Tasks/参数/许可勾选),主区模型行列表(org/name等宽+黄任务标签+下载点赞)+Spaces卡行;平板768筛选收窄;手机390顶导航横滑+搜索+筛选标签横滑+单列模型行
+signature_components:
+- 任务筛选侧栏:勾选可点过滤模型行计数同步
+- 模型行:org/name等宽+黄标签+下载/点赞,可点展开模型卡
+- Spaces卡:渐变头+标题+运行状态可点
+- 顶搜索框:输入过滤列表
+tokens:
+  background: '#ffffff'
+  surface: '#fafafa'
+  border: '1px solid #e5e7eb'
+  text: '#111827'
+  muted: '#4b5563'
+  accent: '#8a5a00'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#8a5a00'
+  - '#4b5563'
+  - '#111827'
+  radius: 8px
+  shadow: 0 1px 6px rgba(17,24,39,.06)
+  chrome: 顶栏56px细线+自绘黄色圆脸几何标记(非🤗logo),不放对方logo
+  background_decoration: 纯白+浅灰面,黄标点缀,Spaces卡渐变头
+typography:
+  font: Source Sans 3
+  display_font: Source Sans 3
+  mono_font: IBM Plex Mono
+  loading: Google Fonts真加载Source Sans 3+IBM Plex Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 32px
+  body_size: 15px
+  rule: 字体真加载;Source Sans为原版字体真加载,模型名IBM Plex Mono
+material: 白纸+拥抱黄标:底#ffffff面#fafafa细线#e5e7eb,黄#FFD21E只作标签填充/标记(深字),橙#FF9D00次强调,等宽模型名,密集目录感
+design_tokens:
+  desktop: 字号 部分实测(stylr拆解:顶栏56px导航14px;fudge:正文16px标签12px)。标题32px/700/1.2,正文15px/400/1.55,导航14px/600,模型名14.5px等宽600,标签12px/600;图标18px线宽分档:24网格线宽1.6圆端(有效1.2px,线宽/字形比0.075≤0.09),≤22px档1.4,图标文字比18:14间距6px;间距4/8/12/16/24;筛选栏宽240px,模型行高64px圆角8px选中#fff4cc;搜索框圆角8px高40px;阅读列920px hover#f9fafb
+  mobile: 字号 推定档。正文15px/400/行高1.65;标题26px/700/1.25;边距14px;图标20px线宽分档1.45(有效1.21px比0.07≤0.09),图标文字比20:13间距6px;搜索框高44px圆角8px;模型行高72px;顶栏高54px hover#f9fafb 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:ai.vi.ki/hugging-face 2026-11-06数据2026-12-18更新,2026-12-19查证(Hub三主区/模型卡/Spaces);来源2:www.bokunomichi.com/en/ai/huggingface-vodic/ 2026-12截图,2026-12-19查证(顶右三区/左Tasks筛选/模型卡标签许可);来源3:www.brand-atoms.com/brands/huggingface/ 引官方brand页,2026-12-19查证(#FFD21E/#FF9D00/Source Sans);来源4:stylr.dev/styles/hugging-face 拆解,2026-12-19查证(顶栏56px/搜索居中/导航14px)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:ai.vi.ki/hugging-face 2026-11-06数据2026-12-18更新,2026-12-19查证(Hub三主区/模型卡/Spaces)
+  - 来源2:www.bokunomichi.com/en/ai/huggingface-vodic/ 2026-12截图,2026-12-19查证(顶右三区/左Tasks筛选/模型卡标签许可)
+  - 来源3:www.brand-atoms.com/brands/huggingface/ 引官方brand页,2026-12-19查证(#FFD21E/#FF9D00/Source Sans)
+  - 来源4:stylr.dev/styles/hugging-face 拆解,2026-12-19查证(顶栏56px/搜索居中/导航14px)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 部分实测:顶栏56px导航14px(stylr),品牌色官方页两源核;其余推定档;图标线宽分档24网格1.6/≤22px档1.4比0.075上限0.09;文字密度估算桌面首屏约620字(筛选+模型行目录本就密),手机约300字,标签英文名词+等宽模型名,说明行0-1,图标:文字比低(目录文字为主),留白约42%桌面/约48%手机(推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:筛选栏/模型行像素推定;手机筛选形态推定;无对话发送钮,搜索提交右箭头为案例约定推定
+icon_system: HF图标语言:24网格描边线宽分档(≥24px档1.6,≤22px档1.4,搜索右箭头16px档1.7;线宽/字形比例上限0.09),圆角端点;特征形状=下载箭头+心形点赞+立方体模型+表格数据集+火箭Spaces;禁止🤗logo冒充
+send_icon_path: M5 12h14m-6-6 6 6-6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径34px;空态/有字态/生成中态三态;线宽分档1.4px,箭头/按钮比例18:34; 无对话发送钮(目录站);搜索提交为右箭头钮视觉36px命中44px,黄底#FFD21E深字箭头(案例约定推定),箭头16px线宽分档1.7px
+components:
+  card: 白卡细边圆角8px模型/Spaces卡
+  button: 黄填充深字或墨药丸
+  chart: 黄/橙/石板条
+  checklist: 细线方框黄底勾选
+  navigation: 桌面顶导航Models/Datasets/Spaces
+  mobile_navigation: 手机顶导航横滑+搜索
+  section_number: 黄底深字方
+  phase_card: 浅灰分档面
+  pill: 黄任务标签
+  code_block: 深灰底等宽浅字
+motion:
+  signature: 筛选后模型行淡入重排,Spaces卡悬停上浮
+  fade_in: 180ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要黄字白底冒充(黄只作填充深字)
+- 不要放🤗logo或冒充官网
+- 不要做成对话界面(原版目录站)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看顶导航三区+左任务筛选+等宽模型行黄标签下载点赞认出Hugging Face风格;与v0区别在目录黄标,与Perplexity区别在模型目录而非问答
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:huggingface;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'huggingface intake 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface intake 输出证据 Hugging Face Models Datasets
+    brief:
+      in:
+      - 'huggingface brief 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface brief 输出证据 Hugging Face Models Datasets
+    reference:
+      in:
+      - 'huggingface reference 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface reference 输出证据 Hugging Face Models Datasets
+    layout:
+      in:
+      - 'huggingface layout 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface layout 输出证据 Hugging Face Models Datasets
+    components:
+      in:
+      - 'huggingface components 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface components 输出证据 Hugging Face Models Datasets
+    typography:
+      in:
+      - 'huggingface typography 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface typography 输出证据 Hugging Face Models Datasets
+    material:
+      in:
+      - 'huggingface material 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface material 输出证据 Hugging Face Models Datasets
+    icons:
+      in:
+      - 'huggingface icons 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface icons 输出证据 Hugging Face Models Datasets
+    motion:
+      in:
+      - 'huggingface motion 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface motion 输出证据 Hugging Face Models Datasets
+    render:
+      in:
+      - 'huggingface render 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface render 输出证据 Hugging Face Models Datasets
+    contrast_audit:
+      in:
+      - 'huggingface contrast_audit 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface contrast_audit 输出证据 Hugging Face Models Datasets
+    signature_check:
+      in:
+      - 'huggingface signature_check 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface signature_check 输出证据 Hugging Face Models Datasets
+    fix_loop:
+      in:
+      - 'huggingface fix_loop 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface fix_loop 输出证据 Hugging Face Models Datasets
+    deliver:
+      in:
+      - 'huggingface deliver 输入: styles/huggingface.yaml 对应字段 Hugging Face Models Datasets'
+      out:
+      - huggingface deliver 输出证据 Hugging Face Models Datasets
+text_restraint:
+  profile: 目录档:HF靠筛选/模型行/标签传意,文字密但全是目录真实内容
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约620字/手机约300字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤32字/2行;导航只用名词
+  explanation_limit: 说明段单段≤44字,首屏>60字长说明块≤1块;元解释0处
+  icon_over_text: 图标代替文字:下载/点赞图标+数字,导航英文名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约42%/手机约48%,目录低留白)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角8px与黄标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 品牌色官方页+拆解数值;其余推定档见evidence/huggingface/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens);模型行距8px,筛选组距16px,段距20px
+    type_scale: display标题32px/700/1.2;title 20px/700/1.3;body 15px/400/1.55;caption 12.5px/400/1.45;模型名14.5px等宽600
+    radius_scale: sm 6px(标签);md 8px(模型行);lg 8px(tokens)/12pxSpaces卡;pill 999px筛选标签高30px
+    border_width: '1px solid #e5e7eb(tokens);黄标签无边填充#FFD21E'
+    shadow_levels: 0 1px 6px rgba(17,24,39,.06)(tokens)卡片;顶栏无影靠细线
+    icon_scale: 18px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.075≤0.09;右箭头搜索16px线宽1.7
+    touch_target: 搜索钮视觉36px命中44px;筛选勾选行高36px命中44px;模型行高64px
+    reading_column: 主列920px;筛选栏240px;手机模型行单列
+  material_recipe: 'background:#ffffff底/#fafafa面;border:1px solid #e5e7eb;黄标background:#FFD21E;color:#111827;文字强调color:#8a5a00;模型名font-family:IBM Plex Mono'
+  motion_curve: 筛选重排淡入180ms cubic-bezier(.22,.61,.36,1);卡悬停上浮2px 160ms;reduced-motion:直显无上浮
+  neighbour_distinction:
+  - vs notion:HF模型目录黄标筛选,Notion文档层级
+  - vs stripe:HF社区目录等宽名,Stripe商务数据蓝
+  - vs perplexity:HF目录站无问答,Perplexity来源问答
+  fidelity_checklist:
+  - 顶导航Models/Datasets/Spaces/Docs
+  - 左任务筛选勾选过滤模型行
+  - 模型行等宽org/name黄标签下载点赞
+  - Spaces卡渐变头运行状态
+  - 搜索框过滤列表右箭头提交
+  - 标题32px/700正文15px/1.55主列920px
+  - 图标18px线宽1.6/1.4下载心形
+  - 手机筛选标签横滑模型行72px

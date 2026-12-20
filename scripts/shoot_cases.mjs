@@ -33,7 +33,8 @@ app-liquid-glass magazine-retro-newspaper landing-bauhaus portfolio-swiss
 shop-memphis landing-y2k landing-vaporwave shop-claymorphism
 app-skeuomorphism dashboard-flat-design shop-art-deco shop-wabi-sabi
 landing-pixel-art landing-hand-drawn workbench-chatgpt report-claude
-landing-gemini dashboard-workbuddy report-perplexity`.split(/\s+/);
+landing-gemini dashboard-workbuddy report-perplexity
+chat-deepseek chat-kimi chat-doubao chat-qwen chat-copilot editor-windsurf editor-trae landing-lovable editor-v0 search-huggingface feed-midjourney editor-runway music-suno chat-wechat feed-douyin feed-bilibili docs-zhihu feed-weibo feed-instagram feed-x feed-youtube music-spotify collab-discord chat-telegram feed-reddit feed-pinterest workbench-dingtalk collab-wecom collab-slack editor-figma editor-canva workbench-github dashboard-vercel admin-supabase admin-airtable workbench-trello shop-taobao shop-jd shop-pinduoduo shop-amazon admin-shopify feed-netflix app-ios admin-ant-design admin-carbon workbench-atlassian admin-polaris workbench-raycast website-arc docs-obsidian`.split(/\s+/);
 
 const OVERVIEW_PICKS = ['workbench-linear', 'website-glass', 'app-muse',
   'dashboard-stripe', 'report-notion', 'landing-brutalist',
@@ -145,7 +146,7 @@ box-shadow:0 4px 20px rgba(0,0,0,.09)}
 img{width:100%;height:172px;object-fit:cover;object-position:top left;display:block}
 figcaption{padding:9px 14px;font-size:13.5px;color:#515154;font-weight:600}
 </style></head><body>
-<header><h1>60 个案例 · 35 种风格</h1>
+<header><h1>110 个案例 · 85 种风格</h1>
 <p>工作台、店铺、看板、对话、文档、落地页、手机 App——精选 12 个，全部 60 个见案例库。</p></header>
 <div class="grid">${cells}</div></body></html>`;
     const tmp = path.join(ROOT, 'docs/cases', '.overview-tmp.html');

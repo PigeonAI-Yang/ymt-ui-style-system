@@ -1,0 +1,222 @@
+name: canva
+label: Canva风格
+best_for:
+- 海报设计
+- 模板编辑器
+- 社媒配图
+- 演示文稿
+keywords:
+- Canva
+- 模板墙
+- 青紫渐变
+- 元素面板
+- 画布编辑
+original_reference:
+- 2026-12-19查证Canva当前版:编辑器左窄图标栏+宽侧面板(Templates/Elements/Text/Brand/Uploads/Tools/Projects/Apps),中央白页浮在灰工作区,选中出上下文工具条(字体/颜色/位置/透明度)
+- 品牌信号:青#00c4cc→紫#7d2ae8对角渐变(logo/创建钮/ hero),单紫#8b3dff做主按钮/选中描边/链接,hover#7630d7;界面白+雾灰#f3f4f7,圆角按钮8px卡12px
+- 手机:底栏5格Home/Templates/中央渐变create FAB/Projects/You;编辑器顶栏返回+撤销+Share/Done渐变钮,底工具轨点开上滑选择面板
+- 模板即内容:整屏彩色模板缩略图网格,chrome安静让模板带色;PRO皇冠小角标
+signature_layout: 桌面1180:左72px图标栏(图标+10px标签纵排)+320px模板/元素面板(搜索框+双列缩略图墙),主区雾灰#f3f4f7工作区中央白画布页(投影+紫选中框手柄),顶栏文件名+Share紫钮,画布上方上下文工具条;平板768面板收窄240px;手机390顶栏+全屏画布+底工具轨横滑+上滑面板,首页底栏5格中央渐变创建FAB
+signature_components:
+- 模板墙:双列彩色缩略图卡可点换画布内容,PRO皇冠角标,hover浮起
+- 元素面板:形状/贴纸/照片分类横滑+网格,点选落到画布中央
+- 画布选中态:紫描边+四角手柄+上下文工具条(颜色点/字号/位置)真切换
+- 创建钮:青紫渐变,点开尺寸选择菜单(帖子/演示/海报)
+tokens:
+  background: '#ffffff'
+  surface: '#f3f4f7'
+  border: '1px solid #e3e5ea'
+  text: '#0f1015'
+  muted: '#4d5a73'
+  accent: '#7d2ae8'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#7d2ae8'
+  - '#00a3ab'
+  - '#e84393'
+  radius: 12px
+  shadow: 画布0 8px 32px rgba(15,16,21,.14)
+  chrome: 左侧窄图标栏+宽面板(模板/元素/文字/上传)(自绘几何标记,不放对方logo)
+  background_decoration: 雾灰工作区+白画布页:主区#f3f4f7,画布纯白带柔影,面板白/雾灰,单紫#7d2ae8(对比度加深档,原#8b3dff)做选中/主钮,青紫渐变linear-gradient(135deg,#00c4cc,#6420ff 55%,#7d2ae8)只出现在创建钮与品牌位,不铺满界面
+typography:
+  font: Plus Jakarta Sans
+  display_font: Plus Jakarta Sans
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Plus Jakarta Sans(圆润几何,近Canva Sans)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 28px
+  body_size: 14px
+  rule: Canva Sans为专有字体以Plus Jakarta Sans替代并注明;编辑器UI小字14px让画布占空间
+material: 雾灰工作区+白画布页:主区#f3f4f7,画布纯白带柔影,面板白/雾灰,单紫#7d2ae8(对比度加深档,原#8b3dff)做选中/主钮,青紫渐变linear-gradient(135deg,#00c4cc,#6420ff 55%,#7d2ae8)只出现在创建钮与品牌位,不铺满界面
+design_tokens:
+  desktop: 字号 标题28px/700/1.25,面板标题16px/700,正文14px/400/1.5,标签10-12px;图标24px线宽分档24网格1.7圆端(有效1.7px,线宽/字形比0.085≤0.09),≤22px档1.5,图标文字比24:10间距4px纵排;间距4/8/12/16/24;图标栏72px,面板320px,缩略图双列间距8px圆角8px;画布选中描边2px紫#7d2ae8手柄10px白心;按钮高40px圆角8px,卡圆角12px;hover雾灰#f3f4f7选中丁香#f1ebff;阅读列画布自适应居中
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题24px/700/1.3;边距16px;图标24px线宽分档1.5(有效1.5px比0.075≤0.09),图标文字比24:10间距2px;底栏高60px中央创建FAB视觉52px命中56px渐变圆白加号24px;编辑器底工具轨高64px横滑,上滑面板圆角16px顶;输入框(搜索)高44px圆角999px;hover/按下丁香#f1ebff
+reference_source: 2026-12-19 查证:来源1:brands.nickharty.com/canva 2026-11更新,2026-12-18抓取(canva.dev同token+公开app:紫#8b;来源2:github.com/lintendo/axhub-make canva-mobile DESIGN.md 20
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:brands.nickharty.com/canva 2026-11更新,2026-12-18抓取(canva.dev同token+公开app:紫#8b3dff/渐变#00c4cc→#7d2ae8/编辑器布局/圆角8-12px/暗色面#1d1f26)
+  - 来源2:github.com/lintendo/axhub-make canva-mobile DESIGN.md 2026-12-17抓取(iOS:底栏5格+中央渐变FAB/编辑器底工具轨+上滑面板/12-16pt圆角)
+  - 来源3:designers-choice.net/how-to-use-canva 2026-11实测编辑器(侧面板Templates/Elements/Text/Brand/Uploads/Tools/Projects/Apps+上下文工具条+粉色对齐参考线)
+  - 来源4:goatgroup.app/guides/how-to-use-canva 2026-12-11(侧面板/工具条/菜单栏三段结构互证)
+  measurement: 无真截图像素量测,数值由两源token表+结构描述推出,像素档标推定:图标栏约72px/面板约320px推定,缩略图双列;取色紫#8b3dff渐变#00c4cc→#7d2ae8雾灰#f3f4f7墨#0f1015(来源1 token表);图标线宽分档:24px档1.7,≤22px档1.5,≤21px档1.4,线宽/字形比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约220字推定(面板分类+模板标题,1180x800口径),手机首屏约90字推定(问候+分类+底栏),标签≤8字名词,说明行数0(靠缩略图传意),图标:文字比高(图标栏图标+2字标签),留白占比约62%桌面/约58%手机推定(缩略图墙占面)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:图标栏72px/面板320px/缩略图间距等像素档无截图量测;画布选中手柄尺寸推定;桌面有字/生成中态不适用(编辑器无发送态,创建钮三态推定);Canva Sans以Plus Jakarta Sans替代
+icon_system: 线宽分档圆端点描边特征形状; Canva图标语言:24网格圆润描边线宽分档(≥24px档1.7,≤22px档1.5,≤21px档1.4;线宽/字形比例上限0.09,字形占网格19-20单位),圆端圆角,填充与描边混用(选中填充紫);特征形状=模板方格+元素星形+文字T+上传云+皇冠PRO标+加号创建;禁止对方logo与渐变滥用
+send_icon_path: M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z
+send_control: 形状圆形渐变钮(创建/完成);视觉直径52px手机FAB/40px桌面Share胶囊;空态青紫渐变白加号,有字态(选中元素)紫实心白对勾推定,生成中态渐变钮内白环旋转推定;加号线宽分档2px,图标/按钮比例24:52;出现时机常驻底栏中央/顶栏右
+components:
+  card: 白卡圆角12px细边,模板卡缩略图满幅
+  button: 紫胶囊白字或渐变创建钮
+  chart: 紫/青/粉条
+  checklist: 圆框紫勾选
+  navigation: 桌面左图标栏72px+面板320px
+  mobile_navigation: 手机底栏5格中央渐变FAB
+  section_number: 紫底白字圆
+  phase_card: 雾灰分档面
+  pill: 分类药丸选中丁香底紫字
+  code_block: 深紫灰底白字
+motion:
+  signature: 模板卡入场逐张淡入上移+画布选中框弹性吸附+面板上滑
+  fade_in: 240ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;面板上滑320ms,选中吸附180ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要渐变铺满背景/按钮群(渐变只给创建钮与品牌位)
+- 不要放对方logo或冒充官网
+- 不要灰工作区做成纯白(画布必须浮出来)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看左图标栏+模板墙+灰工作区白画布+青紫渐变创建钮认出Canva风格;与小红书区别在编辑器面板与画布而非双列笔记流,与飞书区别在模板缩略图墙而非文档侧栏
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:canva;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'canva intake 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva intake 输出证据 Canva 模板墙 青紫渐变
+    brief:
+      in:
+      - 'canva brief 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva brief 输出证据 Canva 模板墙 青紫渐变
+    reference:
+      in:
+      - 'canva reference 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva reference 输出证据 Canva 模板墙 青紫渐变
+    layout:
+      in:
+      - 'canva layout 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva layout 输出证据 Canva 模板墙 青紫渐变
+    components:
+      in:
+      - 'canva components 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva components 输出证据 Canva 模板墙 青紫渐变
+    typography:
+      in:
+      - 'canva typography 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva typography 输出证据 Canva 模板墙 青紫渐变
+    material:
+      in:
+      - 'canva material 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva material 输出证据 Canva 模板墙 青紫渐变
+    icons:
+      in:
+      - 'canva icons 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva icons 输出证据 Canva 模板墙 青紫渐变
+    motion:
+      in:
+      - 'canva motion 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva motion 输出证据 Canva 模板墙 青紫渐变
+    render:
+      in:
+      - 'canva render 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva render 输出证据 Canva 模板墙 青紫渐变
+    contrast_audit:
+      in:
+      - 'canva contrast_audit 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva contrast_audit 输出证据 Canva 模板墙 青紫渐变
+    signature_check:
+      in:
+      - 'canva signature_check 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva signature_check 输出证据 Canva 模板墙 青紫渐变
+    fix_loop:
+      in:
+      - 'canva fix_loop 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva fix_loop 输出证据 Canva 模板墙 青紫渐变
+    deliver:
+      in:
+      - 'canva deliver 输入: styles/canva.yaml 对应字段 Canva 模板墙 青紫渐变 #7d2ae8'
+      out:
+      - canva deliver 输出证据 Canva 模板墙 青紫渐变
+text_restraint:
+  profile: 活泼克制档:Canva靠模板缩略图传意,chrome只留名词标签,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤16字/1行;导航只用名词
+  explanation_limit: 说明段单段≤30字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:图标栏图标+≤4字,工具条纯图标+色点,模板只留标题
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算桌面约62%/手机约58%,缩略图不算文字)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 雾灰细线表,手机卡片保持圆角12px与紫标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/canva/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;图标栏72px,面板320px,缩略图间距8px,画布内边距24px
+    type_scale: display标题28px/700/1.25;title面板16px/700/1.4;body正文14px/400/1.5;caption标签12px/500/1.4
+    radius_scale: sm 8px(按钮/缩略图);md 12px(卡/面板);lg 16px(上滑面板);pill 999px搜索框/FAB
+    border_width: '1px solid #e3e5ea;画布选中2px solid #7d2ae8'
+    shadow_levels: 画布0 8px 32px rgba(15,16,21,.14);卡0 2px 8px rgba(15,16,21,.08);FAB0 6px 16px rgba(125,42,232,.35)
+    icon_scale: 24px图标;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.4px;线宽/字形比0.085≤0.09;创建加号24px线宽2px
+    touch_target: 创建FAB视觉52px命中56px;图标栏项命中64x56px;工具轨项命中≥52px高
+    reading_column: 画布居中自适应;面板320px;手机模板墙双列
+  material_recipe: 'background:#f3f4f7工作区/#ffffff画布;border:1px solid #e3e5ea;box-shadow:0 8px 32px rgba(15,16,21,.14);创建钮background:linear-gradient(135deg,#00c4cc,#7d2ae8)'
+  motion_curve: 模板卡淡入上移10px 240ms cubic-bezier(.22,.9,.32,1)间隔40ms;面板上滑320ms同曲线;reduced-motion:卡直显面板直开
+  neighbour_distinction:
+  - vs xiaohongshu:Canva左图标栏+模板面板+中央画布编辑,小红书双列笔记瀑布流无画布
+  - vs feishu:Canva彩色模板墙+渐变创建钮,飞书蓝白文档协作侧栏
+  fidelity_checklist:
+  - 左72px图标栏+320px面板,模板双列缩略图墙
+  - 中央白画布浮雾灰#f3f4f7工作区,紫选中描边+手柄
+  - 青#00c4cc→紫#7d2ae8渐变只在创建钮/品牌位
+  - 单紫主钮/链接,hover加深,选中丁香#f1ebff
+  - 上下文工具条随选中元素切换(颜色/字号/位置)
+  - PRO皇冠小角标在付费模板右上
+  - 手机底栏5格中央渐变FAB+编辑器底工具轨
+  - 图标24px圆润描边线宽1.7/1.5分档

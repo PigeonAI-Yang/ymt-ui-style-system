@@ -1,0 +1,218 @@
+name: spotify
+label: Spotify风格
+best_for:
+- 音乐播放器
+- 播客库
+- 媒体收藏
+keywords:
+- Spotify
+- 近黑面板
+- 绿播放钮
+- 方封面
+- 底部播放条
+original_reference:
+- 2026-12-19查证当前版:黑壳#000000上圆角#121212面板(左Your Library+主区),顶栏Home圆钮+搜索pill,主区chips(All/Music/Podcasts)+方封面卡网格/货架,底部全宽now-playing条(封面+曲名/进度居中/音量右)
+- 签名:绿#1ed760只给播放钮/激活/进度,绿圆钮48-56px黑三角hover浮现于卡右下,封面1:1方图,标题重字重紧字距,歌单头封面取色渐变入#121212
+- 样本取色:壳#000000面板#121212卡#181818 hover#1f1f1f字#ffffff次级#b3b3b3绿#1ed760绿上黑字,Encore圆角8px面板间距8px
+- 手机:单列货架+迷你播放条贴底栏上方+底栏Home/Search/Your Library,播放页大封面+绿进度
+signature_layout: 桌面1180:黑壳8px缝,左300px圆角面板(Your Library+歌单行),主区圆角面板(顶栏Home圆+搜索pill+chips+方封面网格+货架行),底部72px播放条全宽;平板768左栏收图标主区2-3列;手机390单列货架+迷你播放条+三格底栏
+signature_components:
+- 绿圆播放钮:48px绿底黑三角,卡hover右下浮现上移,歌单头常驻56px
+- 方封面卡:1:1图+粗标题+灰副题,hover#1f1f1f底
+- 底部now-playing条:左封面曲名,中播放控制+进度条绿填充,右队列音量
+- 歌单头取色渐变+超大重标题(桌面至96px案例收48px)
+tokens:
+  background: '#121212'
+  surface: '#181818'
+  border: '1px solid #2a2a2a'
+  text: '#ffffff'
+  muted: '#b3b3b3'
+  accent: '#1ed760'
+  accent_ink: '#000000'
+  chart_palette:
+  - '#1ed760'
+  - '#b3b3b3'
+  - '#ffffff'
+  radius: 8px
+  shadow: 0 8px 24px rgba(0,0,0,.5)
+  chrome: 黑壳#000000+8px圆角面板缝,自绘绿圆播放标非logo
+  background_decoration: 近黑面板+封面取色渐变头,绿单点
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter(400/600/800)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: Spotify Mix为专有字体以Inter 800紧字距替代并注明
+material: 黑剧场材质:黑壳#000000+近黑#121212圆角面板+卡#181818 hover#1f1f1f+绿#1ed760单点播放/进度,封面供色渐变,无边框靠明度分层
+design_tokens:
+  desktop: 字号 货架标题24px/700/1.2字距-0.02em,卡标题16px/700/1.5副题14px/400灰#b3b3b3,歌单头标题48px/800/1.05,曲行14px;图标24px线宽分档:24网格线宽1.8圆端(线宽/字形比0.075≤0.09),≤22px档1.5,图标文字比24:14间距12px;间距8/12/16/24;左面板300px圆角8px歌单行高64px hover#1f1f1f;卡圆角8px内边距16px;绿播放钮48px;搜索pill高48px#1f1f1f底;播放条高72px进度条4px绿填充
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题24px/800/1.2;边距16px;图标24px线宽分档1.5(线宽/字形比0.07≤0.09),图标文字比24:11间距4px;输入框高56px圆角26px(搜索pill);发送钮视觉36px命中44px箭头18px(播放钮);底栏高56px三格+迷你播放条56px;封面卡2列方图 hover#1f1f1f
+reference_source: '2026-12-19 查证:brands.nickharty Spotify(Encore token #121212/#1ed760/面板8px)+shadcn Spotify DESIGN+webdesignhot 2026-05-04'
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:brands.nickharty.com/spotify 2026-11更新(黑壳圆角面板/绿钮48-56/曲行56px)
+  - 来源2:shadcn.io/design/spotify 2026抓取(#121212/#181818/#1f1f1f三阶/pill圆)
+  - 来源3:webdesignhot.com/design.md/spotify 2026-05-04(240px侧栏/90px播放条/方图)
+  measurement: 桌面数值取Encore源:面板#121212圆角8px缝8px绿钮48-56px曲行56px标题阶梯96/24/16/14;手机按App三格底栏+迷你条推定换算390;取色#000000/#121212/#181818/#1f1f1f/#b3b3b3/#1ed760;图标线宽分档:24px图标线宽约1.8px,线宽/字形比例约0.075,≤22px档1.5,比例上限0.09;文字密度:桌面首屏可见字数约260字(货架标题+卡题副题+歌单行),手机首屏可见字数约130字,标签≤16字,说明行数0,图标:文字比中(播放纯图标,导航图标+词),留白占比约58%桌面/约52%手机(封面占面积)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机像素按桌面token+App结构换算;Spotify Mix以Inter替代;搜索发送钮以播放钮形态推定(原版无发送概念)
+icon_system: Spotify图标语言:24网格描边线宽分档(≥24px档1.8,≤22px档1.5,≤21px档1.3;线宽/字形比例上限0.09),圆角端点,播放三角填充;特征形状=房屋+放大镜+书架Library+播放/暂停+下一曲+心形,禁止对方logo与声波标冒充
+send_icon_path: M10 8.2v7.6L16.8 12z
+send_control: 形状圆形绿播放钮;视觉直径36px;空态灰圆#1f1f1f白播放三角,有字态绿圆#1ed760黑三角,生成中态绿圆黑暂停双杠(推定);播放三角填充线宽分档1.8px,箭头/按钮比例18:36;出现时机卡hover/选中后灰变绿(样本hover浮现)
+components:
+  card: '#181818方封面卡圆角8px'
+  button: 绿pill黑字或白pill
+  chart: 绿/灰/白条
+  checklist: 绿圆勾选
+  navigation: 左Your Library面板300px
+  mobile_navigation: 三格底栏+迷你播放条
+  section_number: 绿底黑字圆
+  phase_card: '#181818分档面'
+  pill: chips选中白底黑字
+  code_block: '#000000底绿字'
+motion:
+  signature: 绿播放钮hover浮现上移8px+均衡器绿柱跳动+进度条绿推进
+  fade_in: 200ms
+  hover_lift: 8px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要绿铺满界面(绿只给播放/激活/进度)
+- 不要放对方logo或声波标冒充
+- 不要白底冒充(播放器是黑壳近黑面板)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看黑壳圆角面板+方封面网格+绿圆播放钮+底部播放条认出Spotify风格;与YouTube区别在方封面/黑面板/绿钮,与Grok区别在媒体货架非对话
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:spotify;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'spotify intake 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify intake 输出证据 近黑面板 绿播放钮 方封面
+    brief:
+      in:
+      - 'spotify brief 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify brief 输出证据 近黑面板 绿播放钮 方封面
+    reference:
+      in:
+      - 'spotify reference 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify reference 输出证据 近黑面板 绿播放钮 方封面
+    layout:
+      in:
+      - 'spotify layout 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify layout 输出证据 近黑面板 绿播放钮 方封面
+    components:
+      in:
+      - 'spotify components 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify components 输出证据 近黑面板 绿播放钮 方封面
+    typography:
+      in:
+      - 'spotify typography 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify typography 输出证据 近黑面板 绿播放钮 方封面
+    material:
+      in:
+      - 'spotify material 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify material 输出证据 近黑面板 绿播放钮 方封面
+    icons:
+      in:
+      - 'spotify icons 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify icons 输出证据 近黑面板 绿播放钮 方封面
+    motion:
+      in:
+      - 'spotify motion 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify motion 输出证据 近黑面板 绿播放钮 方封面
+    render:
+      in:
+      - 'spotify render 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify render 输出证据 近黑面板 绿播放钮 方封面
+    contrast_audit:
+      in:
+      - 'spotify contrast_audit 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify contrast_audit 输出证据 近黑面板 绿播放钮 方封面
+    signature_check:
+      in:
+      - 'spotify signature_check 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify signature_check 输出证据 近黑面板 绿播放钮 方封面
+    fix_loop:
+      in:
+      - 'spotify fix_loop 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify fix_loop 输出证据 近黑面板 绿播放钮 方封面
+    deliver:
+      in:
+      - 'spotify deliver 输入: styles/spotify.yaml 对应字段 近黑面板 绿播放钮 方封面 #1ed760'
+      out:
+      - spotify deliver 输出证据 近黑面板 绿播放钮 方封面
+text_restraint:
+  profile: 封面主导档:Spotify靠方封面+粗标题传意,chrome近黑退后,副题一行灰字
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 近黑细线表,手机卡片保持圆角8px与绿标签,播放条不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/spotify/reference/sample-manifest.md
+  measured:
+    spacing_scale: 8px/12px/16px/24px;面板缝8px,卡距16px,曲行高56px
+    type_scale: display歌单头48px/800/1.05;title货架24px/700/1.2;body卡副题14px/400/1.5;caption元数据12px/400/1.4
+    radius_scale: sm 4px(封面小);md 8px(面板卡);lg 16px(大卡);pill 999px搜索与按钮
+    border_width: '1px solid #2a2a2a(tokens);面板无边靠8px黑缝'
+    shadow_levels: 0 8px 24px rgba(0,0,0,.5)播放钮;卡静止无影
+    icon_scale: 24px图标;≥24px线宽1.8px,≤22px线宽1.5px,≤21px线宽1.3px推定档;线宽/字形比0.075≤0.09;播放三角18px
+    touch_target: 播放钮视觉36px命中44px;卡命中≥160px,底栏格56px
+    reading_column: 主区货架5列卡约180px;左面板300px;手机2列方卡
+  material_recipe: background:#000000壳/#121212面板/#181818卡;border-radius:8px;绿#1ed760只给播放进度激活,封面取色渐变头
+  motion_curve: 绿钮浮现上移8px 200ms cubic-bezier(.3,.7,.3,1);均衡器柱600ms循环;reduced-motion:钮直显柱静止
+  neighbour_distinction:
+  - vs grok:Spotify方封面货架+绿播放钮+播放条,Grok黑白对话波形
+  - vs linear-dark:Spotify黑壳面板媒体网格,Linear细线工作台列表
+  fidelity_checklist:
+  - 黑壳8px缝圆角#121212面板
+  - 方封面1:1卡hover#1f1f1f
+  - 绿圆播放钮48px黑三角hover浮现
+  - 底部播放条72px进度绿填充
+  - 歌单头取色渐变+48/800标题
+  - chips选中白底黑字
+  - 图标24px线宽1.8房屋书架
+  - 手机迷你播放条+三格底栏

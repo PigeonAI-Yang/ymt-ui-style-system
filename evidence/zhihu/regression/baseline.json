@@ -1,0 +1,18 @@
+{
+  "style": "zhihu",
+  "screenshotHash": "a29e4e8779f6fb0a",
+  "motion": [
+    {
+      "name": "发送钮三态",
+      "durationMs": 111,
+      "intermediates": 7
+    },
+    {
+      "name": "发送按压缩放",
+      "durationMs": 55,
+      "intermediates": 5
+    }
+  ],
+  "updatedAt": "2026-12-19T09:32:23.992Z",
+  "reason": "initial baseline"
+}

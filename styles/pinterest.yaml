@@ -1,0 +1,218 @@
+name: pinterest
+label: Pinterest风格
+best_for:
+- 灵感图墙
+- 收藏画板
+- 视觉发现
+keywords:
+- Pinterest
+- 瀑布流
+- 红Save
+- 大搜索pill
+- Pin
+original_reference:
+- 2026-12-19查证当前版:白顶栏约80px(自绘红圆标+Home/Create黑pill选中+大搜索pill占满中部+铃铛/消息/头像),主区瀑布流等宽列236px沟16px,Pin图圆角16px无边无影,hover暗罩+右上红Save pill+右下分享/更多圆钮
+- 签名:红#e60023只给Save/通知,一屏一红动作;全pill按钮搜索chips;选中chip深灰#33332e白字;Pin下标题14/600+作者行
+- 样本取色:底#ffffff暖灰#f6f6f3/#e5e5e0字#111111次级#62625b红#e60023选中#33332e,Gestalt token活读;深色底#181816
+- 手机:双列瀑布沟8px,顶搜索pill,底栏Home/Search/Create/Inbox/Profile,长按Pin出快捷圆钮
+signature_layout: 桌面1180:80px白顶栏大搜索pill,主区4列瀑布(列宽约236px沟16px)Pin不等高圆角16pxhover红Save;平板768三列;手机390双列瀑布沟8px+五格底栏
+signature_components:
+- 瀑布流Pin墙:等宽不等高圆角16px图,无边无影,标题作者在图下
+- hover暗罩rgba(0,0,0,.35)+右上红Save pill+右下白圆分享钮
+- 大搜索pill占顶栏中部灰底#e5e5e0,Home黑pill选中
+- 选中chip深灰#33332e白字,其余暖灰pill
+tokens:
+  background: '#ffffff'
+  surface: '#f6f6f3'
+  border: '1px solid #e5e5e0'
+  text: '#111111'
+  muted: '#62625b'
+  accent: '#e60023'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#e60023'
+  - '#33332e'
+  - '#62625b'
+  radius: 16px
+  shadow: 0 4px 16px rgba(17,17,17,.14)
+  chrome: 80px白顶栏+自绘红圆P形标非logo,不放对方logo
+  background_decoration: 白墙暖灰,图片供色,红Save单点
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter(400/600/700)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: Pin Sans为专有字体以Inter 600替代并注明
+material: 图墙材质:白#ffffff墙+暖灰#f6f6f3/#e5e5e0控件+红#e60023 Save单点,Pin无边无影圆角16px,图片即界面
+design_tokens:
+  desktop: 字号 Pin标题14px/600/1.4作者12px灰,顶栏按钮16px/600,搜索16px;图标24px线宽分档:24网格线宽1.8圆端(线宽/字形比0.075≤0.09),≤22px档1.5,图标文字比24:16间距8px;间距8/12/16/24;顶栏80px搜索pill高48px#e5e5e0;列宽236px沟16px;Pin圆角16px;Save pill高40px红底白字16/600;chip高40px选中#33332e;hover暗罩0.35
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题20px/600/1.35;边距16px;图标24px线宽分档1.5(线宽/字形比0.07≤0.09),图标文字比24:11间距4px;输入框高56px圆角26px(搜索pill);发送钮视觉36px命中44px箭头18px(Save钮);底栏高56px五格;双列沟8px Pin圆角16px hover暗罩
+reference_source: 2026-12-19 查证:brands.nickharty Pinterest(Gestalt活CSS token/列236沟16/顶栏80)+withfudge pinterest.com抓取
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:brands.nickharty.com/pinterest 2026-11更新(Gestalt token活读/#e60023/暖灰)
+  - 来源2:withfudge.com/share/pinterest.com-design 2026抓取(左轨/圆角16/20/12阶)
+  - 来源3:skillmd.com/skills/voltagent/pinterest-design-analysis 2026抓取(16/32/pill三圆角)
+  measurement: 桌面数值取Gestalt源:列236px沟16px顶栏80px搜索48px chip40px Pin圆角16px;手机双列沟8px推定换算390;取色#ffffff/#f6f6f3/#e5e5e0/#62625b/#e60023/#33332e;图标线宽分档:24px图标线宽约1.8px,线宽/字形比例约0.075,≤22px档1.5,比例上限0.09;文字密度:桌面首屏可见字数约140字(Pin标题作者+顶栏,图主导),手机首屏可见字数约80字,标签≤14字,说明行数0,图标:文字比高(顶栏纯图标,Pin纯图),留白占比约30%桌面/约28%手机(图墙满铺)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机像素按桌面token换算;左导航轨为部分版本,案例以顶栏版为准并注明;发送钮以Save形态推定;Pin Sans以Inter替代
+icon_system: Pinterest图标语言:24网格描边线宽分档(≥24px档1.8,≤22px档1.5,≤21px档1.3;线宽/字形比例上限0.09),圆角端点,选中填充;特征形状=房屋+放大镜+加号Create+铃铛+分享上箭头,禁止对方P logo冒充
+send_icon_path: M6.5 17.5 17.5 6.5M10 6.5h7.5V14
+send_control: 形状红色Save pill钮;视觉直径36px;空态暖灰pill#e5e5e0深字Save,有字态红pill#e60023白字Saved,生成中态深红#8c0000白方块(推定);分享箭头线宽分档1.8px,箭头/按钮比例18:36;出现时机Pin hover时Save右上浮现(样本)
+components:
+  card: Pin图卡圆角16px无边
+  button: 红pill Save/暖灰pill次级
+  chart: 红/深灰/暖灰条
+  checklist: 暖灰圆框红勾
+  navigation: 顶栏Home/Create黑pill
+  mobile_navigation: 五格底栏
+  section_number: 红底白字圆
+  phase_card: '#f6f6f3暖灰面'
+  pill: chip选中#33332e
+  code_block: '#111111底白字'
+motion:
+  signature: Pin hover暗罩淡入+Save上浮+瀑布新Pin淡入
+  fade_in: 200ms
+  hover_lift: 4px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要红铺满界面(红只给Save一动作)
+- 不要放对方P logo冒充
+- 不要等高网格冒充(不等高瀑布是签名)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看不等高瀑布图墙+hover红Save+大搜索pill认出Pinterest风格;与小红书区别在纯图Pin/红Save/暖灰,与YouTube区别在竖图瀑布非16:9
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:pinterest;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'pinterest intake 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest intake 输出证据 瀑布流 红Save 大搜索pill
+    brief:
+      in:
+      - 'pinterest brief 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest brief 输出证据 瀑布流 红Save 大搜索pill
+    reference:
+      in:
+      - 'pinterest reference 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest reference 输出证据 瀑布流 红Save 大搜索pill
+    layout:
+      in:
+      - 'pinterest layout 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest layout 输出证据 瀑布流 红Save 大搜索pill
+    components:
+      in:
+      - 'pinterest components 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest components 输出证据 瀑布流 红Save 大搜索pill
+    typography:
+      in:
+      - 'pinterest typography 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest typography 输出证据 瀑布流 红Save 大搜索pill
+    material:
+      in:
+      - 'pinterest material 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest material 输出证据 瀑布流 红Save 大搜索pill
+    icons:
+      in:
+      - 'pinterest icons 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest icons 输出证据 瀑布流 红Save 大搜索pill
+    motion:
+      in:
+      - 'pinterest motion 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest motion 输出证据 瀑布流 红Save 大搜索pill
+    render:
+      in:
+      - 'pinterest render 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest render 输出证据 瀑布流 红Save 大搜索pill
+    contrast_audit:
+      in:
+      - 'pinterest contrast_audit 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest contrast_audit 输出证据 瀑布流 红Save 大搜索pill
+    signature_check:
+      in:
+      - 'pinterest signature_check 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest signature_check 输出证据 瀑布流 红Save 大搜索pill
+    fix_loop:
+      in:
+      - 'pinterest fix_loop 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest fix_loop 输出证据 瀑布流 红Save 大搜索pill
+    deliver:
+      in:
+      - 'pinterest deliver 输入: styles/pinterest.yaml 对应字段 瀑布流 红Save 大搜索pill #e60023'
+      out:
+      - pinterest deliver 输出证据 瀑布流 红Save 大搜索pill
+text_restraint:
+  profile: 图墙极简档:Pinterest靠图片传意,标题一行,chrome只有搜索与Save
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底暖灰细线表,手机卡片保持圆角16px与红标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/pinterest/reference/sample-manifest.md
+  measured:
+    spacing_scale: 8px/12px/16px/24px;列沟16px,Pin下距24px,顶栏80px
+    type_scale: display画板头28px/600/1.25;titlePin题14px/600/1.4;body正文16px/400/1.5;caption作者12px/400/1.4
+    radius_scale: sm 12px(小图);md 16px(Pin);lg 32px(大卡弹窗);pill 999px搜索Save chip
+    border_width: '1px solid #e5e5e0(tokens);Pin无边无影'
+    shadow_levels: 0 4px 16px rgba(17,17,17,.14)浮层;Pin静止无影
+    icon_scale: 24px图标;≥24px线宽1.8px,≤22px线宽1.5px,≤21px线宽1.3px推定档;线宽/字形比0.075≤0.09;分享箭头18px
+    touch_target: Save钮视觉36px命中44px;Pin命中≥170px,底栏格56px
+    reading_column: 瀑布列236px4列;顶栏搜索占中;手机双列
+  material_recipe: background:#ffffff墙/#e5e5e0控件;border-radius:16px Pin;红#e60023只给Save,hover暗罩rgba(0,0,0,.35)
+  motion_curve: 暗罩Save浮现200ms cubic-bezier(.2,.7,.3,1);新Pin淡入300ms;reduced-motion:Save直显不浮
+  neighbour_distinction:
+  - vs xiaohongshu:Pinterest纯图Pin红Save暖灰,小红书图文笔记红加号点赞
+  - vs material:Pinterest瀑布图墙无卡影,Material卡片阴影层级
+  fidelity_checklist:
+  - 不等高瀑布列236px沟16px
+  - Pin圆角16px无边无影
+  - hover暗罩+右上红Save pill
+  - 顶栏80px大搜索pill灰底
+  - Home黑pill选中chip深灰
+  - Pin下标题14/600作者灰
+  - 图标24px线宽1.8房屋铃铛
+  - 手机双列沟8px五格底栏

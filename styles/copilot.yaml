@@ -1,0 +1,218 @@
+name: copilot
+label: Copilot风格
+best_for:
+- 办公问答
+- 文件总结
+- 学习辅导
+keywords:
+- Copilot
+- Auto
+- Think Deeper
+- Fluent
+- Notebooks
+original_reference:
+- 2026-12-19查证当前版(ai-toolbox 2026-11-20实测):侧栏New chat/Search/Library/Notebooks/Shopping/Learn+Chats,顶栏Auto选择器(Auto/Quick Response/Think Deeper),Message Copilot输入框左加号加文件工具
+- 材质签名(uiskillbook拆解):Fluent亚克力毛玻璃输入框/建议托盘,白底#FFFFFF深色#202020,Fluent蓝#0078D4功能主色,珊瑚#FF6F61到金#FFB900 flourish渐变只给标记/流式微光;案例accent压深#0b63b8保对比度
+- 2026-05改版后更黑白文本导向(Engadget),消费版仍彩色;本风格取消费版亚克力+蓝
+signature_layout: 桌面1180:左252px浅灰侧栏(New chat/Search/Library/Notebooks/Learn+Chats列表+底部账号Upgrade),主区白底顶栏Auto模式选择器,居中问候+亚克力大输入框(Message Copilot,加号/麦克风/发送)+建议药丸行;平板768侧栏收图标栏;手机390顶栏Auto+单列答案卡+底部亚克力输入框
+signature_components:
+- Auto模式菜单:Auto/Quick Response/Think Deeper三档可点选同步顶栏标签
+- 亚克力输入框:毛玻璃模糊+细边,加号菜单加文件/工具
+- 建议药丸行:Summarize a file/Create an image等可点填入
+- 侧栏Library/Notebooks/Chats分组选中浅灰
+tokens:
+  background: '#ffffff'
+  surface: '#f3f3f3'
+  border: '1px solid #e0e0e0'
+  text: '#1b1b1b'
+  muted: '#4d4d4d'
+  accent: '#0b63b8'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0b63b8'
+  - '#4d4d4d'
+  - '#1b1b1b'
+  radius: 14px
+  shadow: 0 4px 20px rgba(27,27,27,.08)
+  chrome: 细线顶栏+自绘双形几何标记(非logo),不放对方logo
+  background_decoration: 白底+亚克力层+蓝单点,渐变仅微光
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono(Segoe UI替代注明)
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 28px
+  body_size: 16px
+  rule: 字体真加载;Segoe UI无公开加载以Inter替代并注明
+material: Fluent亚克力:白底#ffffff浅灰面#f3f3f3,输入框半透明白+backdrop blur,Fluent蓝#0b63b8功能主色,珊瑚金渐变只作流式微光细线,柔和分层
+design_tokens:
+  desktop: 字号 推定档(实测文字+拆解定档,uiskillbook正文16pt/1.5)。问候28px/600/1.35,正文16px/400/1.6,侧栏导航14px/500,建议药丸13.5px/500;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比20:14间距10px;间距4/8/12/16/24;侧栏宽252px,导航行高40px圆角10px选中#e8f2fc;输入框圆角24px亚克力高约96px,发送钮视觉34px命中44px箭头17px;Auto选择器高36px;阅读列760px hover#f0f0f0
+  mobile: 字号 推定档。正文15.5px/400/行高1.65;问候24px/600/1.35;边距16px;图标22px线宽分档1.4(有效1.28px比0.065≤0.09),图标文字比22:13间距6px;输入框高56px圆角30px亚克力;发送钮视觉34px命中44px箭头17px;顶栏高54px hover#f0f0f0 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:www.ai-toolbox.co/alternatives-to-chatgpt/how-to-use-microsoft-copilot-2026 2026-11-20实测,2026-12-19查证(侧栏名词/Auto三档/Message Copilot);来源2:www.uiskillbook.com/design-md/copilot 设计拆解,2026-12-19查证(亚克力/#0078D4/珊瑚金渐变/16pt正文);来源3:www.engadget.com/2183246/microsoft-debuts-a-more-buttoned-up-look-for-copilot/ 2026-05改版报道,2026-12-19查证(黑白文本导向与消费版区别)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:www.ai-toolbox.co/alternatives-to-chatgpt/how-to-use-microsoft-copilot-2026 2026-11-20实测,2026-12-19查证(侧栏名词/Auto三档/Message Copilot)
+  - 来源2:www.uiskillbook.com/design-md/copilot 设计拆解,2026-12-19查证(亚克力/#0078D4/珊瑚金渐变/16pt正文)
+  - 来源3:www.engadget.com/2183246/microsoft-debuts-a-more-buttoned-up-look-for-copilot/ 2026-05改版报道,2026-12-19查证(黑白文本导向与消费版区别)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 无像素量测:结构实测文字+拆解数值(正文16pt,色值两源)互证,其余推定档;图标线宽分档24网格1.6/≤22px档1.4比0.07上限0.09;文字密度估算桌面首屏约160字(侧栏英文名词+问候+建议药丸),手机约95字,标签1-3词英文,说明行0,图标:文字比高,留白约85%桌面/约77%手机(推定)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:侧栏/输入框像素尺寸推定;有字态蓝圆白上箭头/生成中停止推定;手机抽屉形态推定;Segoe以Inter替代
+icon_system: Copilot图标语言:Fluent描边24网格线宽分档(≥24px档1.6,≤22px档1.4,发送上箭头17px档1.8;线宽/字形比例上限0.09),圆角端点;特征形状=笔记本Notebooks+书架Library+放大镜Search+灯泡Learn;禁止彩带logo冒充
+send_icon_path: M12.5 19V5m-6.5 6.5L12 5l6.5 6.5
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径34px;空态浅灰圆#d8d8d8白上箭头(推定),有字态Fluent蓝圆#0b63b8白上箭头,生成中态深蓝圆白方块(推定);上箭头圆端线宽分档1.8px,箭头/按钮比例17:34
+components:
+  card: 亚克力细边圆角16px答案卡
+  button: 蓝药丸白字或浅灰建议药丸
+  chart: Fluent蓝/珊瑚/金条
+  checklist: 细线圆框蓝勾选
+  navigation: 桌面浅灰侧栏252px英文名词
+  mobile_navigation: 手机顶栏Auto+底部亚克力输入框
+  section_number: 蓝底白字圆
+  phase_card: 亚克力分档面
+  pill: Auto模式选择药丸
+  code_block: 深灰底浅字
+motion:
+  signature: 答案卡亚克力淡入+流式珊瑚金微光扫过,模式菜单展开
+  fade_in: 240ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要整页彩虹渐变冒充(渐变只作微光)
+- 不要放彩带logo或冒充官网
+- 不要把Auto菜单放输入框内(原版顶栏)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看亚克力输入框+顶栏Auto三档+Library/Notebooks侧栏+Fluent蓝认出Copilot风格;与GPT区别在亚克力与Notebooks,与Perplexity区别在蓝白办公而非骨白青绿
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:copilot;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'copilot intake 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot intake 输出证据 Copilot Auto Think Deeper
+    brief:
+      in:
+      - 'copilot brief 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot brief 输出证据 Copilot Auto Think Deeper
+    reference:
+      in:
+      - 'copilot reference 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot reference 输出证据 Copilot Auto Think Deeper
+    layout:
+      in:
+      - 'copilot layout 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot layout 输出证据 Copilot Auto Think Deeper
+    components:
+      in:
+      - 'copilot components 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot components 输出证据 Copilot Auto Think Deeper
+    typography:
+      in:
+      - 'copilot typography 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot typography 输出证据 Copilot Auto Think Deeper
+    material:
+      in:
+      - 'copilot material 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot material 输出证据 Copilot Auto Think Deeper
+    icons:
+      in:
+      - 'copilot icons 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot icons 输出证据 Copilot Auto Think Deeper
+    motion:
+      in:
+      - 'copilot motion 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot motion 输出证据 Copilot Auto Think Deeper
+    render:
+      in:
+      - 'copilot render 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot render 输出证据 Copilot Auto Think Deeper
+    contrast_audit:
+      in:
+      - 'copilot contrast_audit 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot contrast_audit 输出证据 Copilot Auto Think Deeper
+    signature_check:
+      in:
+      - 'copilot signature_check 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot signature_check 输出证据 Copilot Auto Think Deeper
+    fix_loop:
+      in:
+      - 'copilot fix_loop 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot fix_loop 输出证据 Copilot Auto Think Deeper
+    deliver:
+      in:
+      - 'copilot deliver 输入: styles/copilot.yaml 对应字段 Copilot Auto Think Deeper'
+      out:
+      - copilot deliver 输出证据 Copilot Auto Think Deeper
+text_restraint:
+  profile: 克制档:Copilot靠Auto菜单/亚克力/建议药丸传意,导航英文名词
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约160字/手机约95字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词
+  explanation_limit: 说明段单段≤40字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:加号/麦克风/发送纯图标,导航图标+英文名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约85%/手机约77%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角16px与蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 实测文字+设计拆解色值;像素推定档见evidence/copilot/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px(design_tokens推定档);建议药丸距8px,输入内边距16px,段距18px
+    type_scale: display问候28px/600/1.35;title 20px/600/1.4;body 16px/400/1.6;caption 12.5px/400/1.5;侧栏14px/500
+    radius_scale: sm 10px(导航行);md 16px(答案卡);lg 14px(tokens)/24px输入框;pill 999px建议药丸高38px
+    border_width: '1px solid #e0e0e0(tokens);亚克力框边rgba(0,0,0,.08)'
+    shadow_levels: 0 4px 20px rgba(27,27,27,.08)(tokens)亚克力输入框;答案卡影0 2px 10px rgba(27,27,27,.05)
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;上箭头发送17px线宽1.8
+    touch_target: 发送钮视觉34px命中44px;Auto选择器高36px命中44px;导航行高40px
+    reading_column: 阅读列760px;侧栏252px浅灰;手机亚克力输入60px圆角30px
+  material_recipe: 'background:#ffffff主区/#f3f3f3侧栏;输入框background:rgba(255,255,255,.72);backdrop-filter:blur(18px);border:1px solid #e0e0e0;color:#0b63b8功能主色;流式微光background:linear-gradient(90deg,#ff6f61,#ffb900)'
+  motion_curve: 答案卡淡入上移8px 240ms cubic-bezier(.22,.61,.36,1);微光扫过1200ms;reduced-motion:卡直显无微光
+  neighbour_distinction:
+  - vs fluent:Copilot亚克力对话+Auto模式,Fluent通用Windows控件无对话签名
+  - vs chatgpt:Copilot亚克力+Notebooks侧栏,GPT扁平灰白
+  - vs gemini:Copilot蓝白办公亚克力,Gemini星光渐变
+  fidelity_checklist:
+  - 顶栏Auto/Quick/Think Deeper三档菜单可切换
+  - 亚克力毛玻璃输入框加号菜单
+  - 建议药丸行可点填入
+  - 左252px侧栏Library/Notebooks/Chats
+  - 输入框24px圆角蓝圆上箭头三态
+  - 问候28px/600正文16px/1.6阅读列760px
+  - 图标20px线宽1.6/1.4笔记本书架
+  - 手机亚克力输入60px圆角30px

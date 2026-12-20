@@ -1,0 +1,221 @@
+name: weibo
+label: 微博风格
+best_for:
+- 信息流与热搜榜
+- 超话社区页
+- 舆情热点看板
+keywords:
+- 微博
+- 热搜
+- 转评赞
+- 微博橙
+- 九宫格
+original_reference:
+- 2026-12-19查证微博当前版(v16.12.2 2026-12-17+2026-09-22 weibo.com令牌量测):橙#ff8200唯一行动色,页底#f1f2f5白卡,正文16px单字号,元信息12px灰,作者15px
+- 信息流签名:顶栏关注/推荐页签+搜索,卡内头像昵称认证+时间来源,正文16px话题蓝#0078b6,九宫格图,底转评赞三等分图标计数
+- 发现签名:热搜榜排名1-3红橙其余橙,条目标题+热度+沸/爆/新标签,超话入口收纳发现页
+- 新版:首页关注+推荐混合流,评论楼中楼,发现整合热搜同城超话榜单
+signature_layout: 桌面1180对着样本:左200px导航(首页/发现/视频/超话),中640px信息流卡(转评赞三等分),右320px热搜榜卡;平板768左栏收图标热搜下移;手机390顶关注推荐页签+单列流卡+底栏首页发现加号消息我
+signature_components:
+- 微博卡:头像认证+正文话题蓝+九宫格+转评赞三等分可点
+- 热搜榜:排名色阶+标题+热度+沸爆标签,点条目高亮
+- 关注/推荐页签:选中黑字橙下划线可切换流
+- 发布框:头像+有什么新鲜事+图片话题表情行+橙发布钮
+tokens:
+  background: '#f1f2f5'
+  surface: '#ffffff'
+  border: '1px solid #e6e7eb'
+  text: '#1f2329'
+  muted: '#5f6672'
+  accent: '#b45309'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#ff8200'
+  - '#e6162d'
+  - '#0078b6'
+  radius: 12px
+  shadow: 0 1px 6px rgba(31,35,41,.06)
+  chrome: 灰底白卡+微博橙单点,自绘热搜榜标记,不放对方logo眼睛
+  background_decoration: 灰#f1f2f5底白卡,橙#ff8200收紧#b45309保白字只给发布/选中,红#e6162d只给热搜前三
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 18px
+  body_size: 16px
+  rule: 字体真加载;原版系统字以Inter+Noto Sans SC替代,正文单字号16px靠字重分层
+material: 广场纸材质:#f1f2f5灰底+#ffffff白卡圆角12px+细边,橙单点行动,密度高周转快
+design_tokens:
+  desktop: 字号 对着样本量测(2026-09-22令牌量测换算1180)。正文16px/400/1.6,作者15px/600,元信息12px,热搜标题14px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≥24px档1.8,≤22px档1.4,图标文字比20:13间距5px;间距4/8/12/16;左栏200px行高44px,中栏640px卡圆角12px内距16px,九宫格间隙4px图圆角8px,转评赞行高40px,发送钮视觉34px命中44px箭头16px;阅读列640px hover#f7f8fa选中橙下划线
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机推定量测(v16.12.2无像素样本,网页令牌推定)。 正文16px/400/行高1.65;大标题18px/600/1.4;边距16px;图标22px线宽分档1.5(有效1.38px比0.075≤0.09),图标文字比22:13间距5px;输入框高56px圆角999px;发送钮视觉34px命中44px箭头16px;底栏高54px中央加号橙;卡间灰缝8px hover#f7f8fa
+reference_source: 2026-12-19 查证:2026-09-22 weibo.com令牌量测(oh-my-design)+v16.12.2 2026-12-17版本记录+新版功能详解2026-11
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://oh-my-design.kr/design-systems/weibo 2026-09-22量测weibo.com(橙#ff8200底#f1f2f5正文16px元12px)
+  - 来源2:https://www.lywsjd.cn/app/10202.html v16.12.2 2026-12-17(热搜/超话/转评赞)
+  - 来源3:https://www.yyxww.com/yxjc/202611/173223.html 2026-11新版详解(关注推荐混合流/发现整合热搜超话/楼中楼)
+  - 来源4:https://www.designpieces.com/palette/sina-weibo-color-palette-hex-and-rgb/ 色板互证(红#e6162d橙#ff8200)
+  measurement: 令牌量测:橙#ff8200按下#ff5900底#f1f2f5卡#ffffff输入#f0f1f4,2000元素中921个16px,作者15px元12px;图标线宽分档:转评赞图标20px线宽约1.6,线宽/字形比例约0.07,≥24px档1.8,≤22px档1.4,≤21px档1.3,比例上限0.09;文字密度:桌面首屏可见字数约380字(2微博卡正文+热搜10条,1180x800口径),手机首屏可见字数约200字,标签≤4字典型,说明行数0,图标:文字比中(转评赞图标+计数),留白占比约54%桌面/约48%手机(高密度流)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机App像素无样本,底栏页签按v16结构推定;橙#ff8200白字对比不足收紧#b45309推定;评论发送橙文字钮箭头三态推定;深色模式推定
+icon_system: 微博图标语言:24网格描边线宽分档(≥24px档1.8,21-23px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给点赞红心与认证;特征形状=转发双箭头+评论气泡+红心+火焰热搜+加号发布;禁止对方logo眼睛复刻
+send_icon_path: M4 11.5 20 4.5 13.5 20l-2.6-6.4L4 11.5z
+send_control: 形状圆角矩形文字钮发布;视觉直径34px;空态浅橙底#fff3e6橙字发布,有字态橙底#b45309白字发布,生成中态橙底白方块(推定);纸飞机箭头线宽分档1.6px为护栏推定,箭头/按钮比例16:34;出现时机打字后浅橙变实橙(推定)
+components:
+  card: 白卡细边圆角12px微博卡
+  button: 橙底白字胶囊发布
+  chart: 橙/红/蓝条
+  checklist: 细线圆框橙勾选
+  navigation: 桌面左栏200px
+  mobile_navigation: 手机底栏中央橙加号
+  section_number: 橙底白字圆
+  phase_card: 白卡分档
+  pill: 页签选中橙下划线
+  code_block: 灰底墨字
+motion:
+  signature: 热搜条目入场逐条淡入+点赞红心弹跳,新微博卡下滑入
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,条目直显
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要橙色铺底冒充(橙只作信号)
+- 不要放对方logo眼睛
+- 不要大标题层级冒充(单字号16px是身份)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要赞同三角冒充(原版转评赞三等分)
+acceptance:
+- 遮住名字能认出原版:遮名看灰底白卡流+转评赞三等分+热搜榜+橙发布认出微博风格;与知乎区别在短文九宫格,与X区别在浅色橙热搜
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,广场纸材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:weibo;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'weibo intake 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo intake 输出证据 热搜 转评赞
+    brief:
+      in:
+      - 'weibo brief 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo brief 输出证据 热搜 转评赞
+    reference:
+      in:
+      - 'weibo reference 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo reference 输出证据 热搜 转评赞
+    layout:
+      in:
+      - 'weibo layout 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo layout 输出证据 热搜 转评赞
+    components:
+      in:
+      - 'weibo components 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo components 输出证据 热搜 转评赞
+    typography:
+      in:
+      - 'weibo typography 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo typography 输出证据 热搜 转评赞
+    material:
+      in:
+      - 'weibo material 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo material 输出证据 热搜 转评赞
+    icons:
+      in:
+      - 'weibo icons 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo icons 输出证据 热搜 转评赞
+    motion:
+      in:
+      - 'weibo motion 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo motion 输出证据 热搜 转评赞
+    render:
+      in:
+      - 'weibo render 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo render 输出证据 热搜 转评赞
+    contrast_audit:
+      in:
+      - 'weibo contrast_audit 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo contrast_audit 输出证据 热搜 转评赞
+    signature_check:
+      in:
+      - 'weibo signature_check 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo signature_check 输出证据 热搜 转评赞
+    fix_loop:
+      in:
+      - 'weibo fix_loop 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo fix_loop 输出证据 热搜 转评赞
+    deliver:
+      in:
+      - 'weibo deliver 输入: styles/weibo.yaml 对应字段 热搜 转评赞'
+      out:
+      - weibo deliver 输出证据 热搜 转评赞
+text_restraint:
+  profile: 高密内容档:微博正文与热搜标题就是内容,chrome只有页签与转评赞,无说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约380字/手机约200字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤80字/4行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:转发/评论/点赞图标+计数,底栏图标+≤4字,热搜排名数字
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;高密流样本约54%桌面,案例壳内下限取70%防堆字)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白卡细线表,手机卡片保持圆角12px与橙标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-09-22令牌量测);evidence/weibo/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px(design_tokens);卡距10px,九宫格间隙4px,转评赞三等分
+    type_scale: display大标题18px/600/1.4;title 16px/600/1.45;body 16px/400/1.6;caption 12px/400/1.45;作者15px/600/1.45
+    radius_scale: sm 8px(九宫格图);md 12px(卡/tokens);lg 16px(弹层);pill 999px 发布钮高36px
+    border_width: '1px solid #e6e7eb(tokens);转评赞上发丝线'
+    shadow_levels: 0 1px 6px rgba(31,35,41,.06)(tokens)卡;静止近无影
+    icon_scale: 20px图标;≥24px线宽1.8px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;发送箭头16px线宽1.6推定
+    touch_target: 发送钮视觉34px命中44px;转评赞行高40px,底栏高54px
+    reading_column: 中栏640px;左栏200px;右栏320px热搜;手机单列边距16px
+  material_recipe: '广场纸面:background:#f1f2f5底/#ffffff白卡;border:1px solid #e6e7eb;color:#1f2329;橙#b45309只给发布选中,话题蓝#0078b6,热搜红#e6162d前三'
+  motion_curve: 热搜逐条淡入间隔40ms 200ms cubic-bezier(.22,.61,.36,1);红心弹跳320ms;reduced-motion:条目直显心不跳
+  neighbour_distinction:
+  - vs xiaohongshu:微博短文九宫格热搜,小红书竖图瀑布
+  - vs notion:微博高密流卡,Notion文档块
+  - vs feishu:微博广场流橙,飞书工作台蓝
+  fidelity_checklist:
+  - 关注推荐页签橙下划线搜索框
+  - 微博卡头像认证正文16px话题蓝
+  - 九宫格图间隙4px圆角8px
+  - 转评赞三等分图标计数行高40px
+  - 热搜榜排名色阶沸爆标签
+  - 灰底#f1f2f5白卡圆角12px橙单点
+  - 图标20px线宽1.6/1.4转发气泡红心
+  - 手机单列边距16px底栏54px

@@ -1,0 +1,218 @@
+name: windsurf
+label: Windsurf风格
+best_for:
+- 多文件改代码
+- 终端命令审查
+- 代码问答
+keywords:
+- Windsurf
+- Cascade
+- Code Plan Ask
+- diff
+- 终端
+original_reference:
+- 2026-12-19查证当前版(buildwithaitoday):Windsurf 2026-06并入Devin Desktop,Cascade面板不变;Cmd+L打开,输入框下模式选择Code(全代理)/Plan(先写计划)/Ask(只读),旧称Write/Chat
+- 签名:多文件编辑+终端命令+diff逐项日志,命令执行前确认,模型下拉在输入框下(skills.lc Wave13 2026-01互证)
+- 取色推定:深色编辑器底+青绿波浪强调无官方色值源,accent#3fd9c0对深底对比度≥4.5
+signature_layout: 桌面1180:左活动栏+文件树212px,中编辑器(文件标签+行号代码),右Cascade面板340px(模式选择Code/Plan/Ask+行动日志diff+底部任务输入框模型下拉);平板768文件树收图标栏Cascade收窄;手机390顶标签+单列日志/diff+底部输入框
+signature_components:
+- 模式选择:Code/Plan/Ask三档可点切换,Plan态显示计划清单与Implement钮
+- 行动日志:读文件/改文件/跑命令逐行状态+diff计数可展开
+- 命令确认卡:Run/Reject两钮可点,终端输出折叠
+- 文件树+编辑器标签可点切换代码
+tokens:
+  background: '#14181a'
+  surface: '#1d2326'
+  border: '1px solid #2c3538'
+  text: '#e8ecec'
+  muted: '#a8b3b3'
+  accent: '#3fd9c0'
+  accent_ink: '#06231d'
+  chart_palette:
+  - '#3fd9c0'
+  - '#a8b3b3'
+  - '#1c2f2c'
+  radius: 8px
+  shadow: 0 2px 14px rgba(0,0,0,.35)
+  chrome: 编辑器窗:文件标签行+底状态栏,不放对方logo,自绘波浪线标记
+  background_decoration: 深灰面+细线,青绿单点,diff绿红只用于变更
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 22px
+  body_size: 14.5px
+  rule: 字体真加载;代码JetBrains Mono,界面Inter替代注明
+material: 深色编辑器材质:底#14181a面板#1d2326细线#2c3538,青绿#3fd9c0给Cascade激活/发送/成功,小圆角8px,代码行号栏与diff绿红底纹
+design_tokens:
+  desktop: 字号 推定档(无真截图量测,按VS Code系编辑器密度定档)。标题22px/600/1.35,正文14.5px/400/1.65,文件树13px,代码13px/1.65等宽;图标17px线宽分档:24网格线宽1.5圆端(有效1.06px,线宽/字形比0.07≤0.09),≤22px档1.4,图标文字比17:13间距7px;间距4/8/12/16;文件树宽212px,Cascade面板340px,日志行高36px圆角6px选中#1c2f2c;输入框圆角12px细边高约84px,发送钮视觉30px命中44px箭头15px;模式药丸高28px;阅读列820px hover#232b2e
+  mobile: 字号 推定档。正文15px/400/行高1.65;标题21px/600/1.35;边距14px;图标20px线宽分档1.45(有效1.21px比0.075≤0.09),图标文字比20:13间距6px;输入框高56px圆角12px;发送钮视觉32px命中44px箭头16px;底栏高56px hover#232b2e 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px
+reference_source: 2026-12-19 查证:来源1:buildwithaitoday.com/track/ai-coding/learn/getting-started-windsurf-cascade,2026-12-19查证(Code/Plan/Ask三模式/Cmd+L/2026-06改名Devin Desktop);来源2:skills.lc Windsurf Cascade技能页 Wave13 2026-01,2026-12-19查证(Write/Chat旧称/模型下拉/工具调用日志);来源3:www.bankyblueprints.com/ai/coding-agents/windsurf/,2026-12-19查证(行动日志逐项/diff/命令确认)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:buildwithaitoday.com/track/ai-coding/learn/getting-started-windsurf-cascade,2026-12-19查证(Code/Plan/Ask三模式/Cmd+L/2026-06改名Devin Desktop)
+  - 来源2:skills.lc Windsurf Cascade技能页 Wave13 2026-01,2026-12-19查证(Write/Chat旧称/模型下拉/工具调用日志)
+  - 来源3:www.bankyblueprints.com/ai/coding-agents/windsurf/,2026-12-19查证(行动日志逐项/diff/命令确认)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 无像素量测:结构三源文字互证,数值推定档按VS Code系密度;图标线宽分档24网格1.5/≤22px档1.4比0.07上限0.09;文字密度估算桌面首屏约520字(文件树+代码+日志,编辑器本就密),手机约260字,标签英文名词,说明行0,图标:文字比中,留白约38%桌面/约45%手机(推定,编辑器低留白)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:全部像素数值与青绿取色推定;发送钮形态/生成中停止推定;手机形态无样本推定(桌面IDE为主)
+icon_system: Windsurf图标语言:24网格细描边线宽分档(≥24px档1.5,≤22px档1.4,发送上箭头15px档1.7;线宽/字形比例上限0.09),方圆端点;特征形状=波浪Cascade+文件树+终端提示符+分叉diff;禁止对方logo冒充
+send_icon_path: M12.1 19V5m-6 6 6-6 6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉直径30px;空态深灰圆#2c3538浅上箭头(推定),有字态青绿圆#3fd9c0深上箭头,生成中态青绿圆深方块(推定);上箭头线宽分档1.7px,箭头/按钮比例15:30
+components:
+  card: 深灰细边圆角8px日志卡
+  button: 青绿药丸深字或深灰药丸
+  chart: 青绿/绿/红条
+  checklist: 细线方框青绿勾选
+  navigation: 桌面活动栏+文件树212px
+  mobile_navigation: 手机顶标签+底部输入框
+  section_number: 青绿底深字方
+  phase_card: 深灰分档面
+  pill: Code/Plan/Ask模式药丸
+  code_block: 近黑底等宽浅字
+motion:
+  signature: 日志行逐条入场+diff行高亮扫过,模式药丸滑动
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与流动
+readability:
+  min_body_size_mobile: 14.5px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要浅色暖灰冒充(与Cursor区别在深色青绿)
+- 不要放对方logo或冒充官网
+- 不要把Cascade做成居中对话(原版右侧面板)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮住名字能认出原版:遮名看深色编辑器+右侧Cascade面板+Code/Plan/Ask+命令确认卡认出Windsurf风格;与Cursor区别在右侧面板与青绿,与Trae区别在英文模式名与波浪青
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:windsurf;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'windsurf intake 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf intake 输出证据 Windsurf Cascade Code Plan Ask
+    brief:
+      in:
+      - 'windsurf brief 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf brief 输出证据 Windsurf Cascade Code Plan Ask
+    reference:
+      in:
+      - 'windsurf reference 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf reference 输出证据 Windsurf Cascade Code Plan Ask
+    layout:
+      in:
+      - 'windsurf layout 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf layout 输出证据 Windsurf Cascade Code Plan Ask
+    components:
+      in:
+      - 'windsurf components 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf components 输出证据 Windsurf Cascade Code Plan Ask
+    typography:
+      in:
+      - 'windsurf typography 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf typography 输出证据 Windsurf Cascade Code Plan Ask
+    material:
+      in:
+      - 'windsurf material 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf material 输出证据 Windsurf Cascade Code Plan Ask
+    icons:
+      in:
+      - 'windsurf icons 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf icons 输出证据 Windsurf Cascade Code Plan Ask
+    motion:
+      in:
+      - 'windsurf motion 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf motion 输出证据 Windsurf Cascade Code Plan Ask
+    render:
+      in:
+      - 'windsurf render 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf render 输出证据 Windsurf Cascade Code Plan Ask
+    contrast_audit:
+      in:
+      - 'windsurf contrast_audit 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf contrast_audit 输出证据 Windsurf Cascade Code Plan Ask
+    signature_check:
+      in:
+      - 'windsurf signature_check 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf signature_check 输出证据 Windsurf Cascade Code Plan Ask
+    fix_loop:
+      in:
+      - 'windsurf fix_loop 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf fix_loop 输出证据 Windsurf Cascade Code Plan Ask
+    deliver:
+      in:
+      - 'windsurf deliver 输入: styles/windsurf.yaml 对应字段 Windsurf Cascade Code Plan Ask'
+      out:
+      - windsurf deliver 输出证据 Windsurf Cascade Code Plan Ask
+text_restraint:
+  profile: 编辑器档:Windsurf靠文件树/代码/日志传意,文字密但全是真实内容无说明墙
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(估算桌面约520字/手机约260字,预算为棘轮)
+  label_limit: 标签/按钮≤12字;卡片描述≤28字/2行;导航只用名词
+  explanation_limit: 说明段单段≤40字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:活动栏纯图标,模式药丸图标+英文词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(推定桌面约38%/手机约45%,编辑器低留白)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 深灰细线表,手机卡片保持圆角8px与青绿标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: 三源文字结构;像素推定档见evidence/windsurf/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px(design_tokens推定档);日志行距6px,面板内边距12px,段距14px
+    type_scale: display标题22px/600/1.35;title 17px/600/1.4;body 14.5px/400/1.65;caption 12px/400/1.5;代码13px等宽
+    radius_scale: sm 6px(日志行);md 8px(卡片);lg 8px(tokens)/12px输入框;pill 999px模式药丸高28px
+    border_width: '1px solid #2c3538(tokens);diff增行底rgba(63,217,192,.12)'
+    shadow_levels: 0 2px 14px rgba(0,0,0,.35)(tokens)面板;卡片无影靠细线
+    icon_scale: 17px图标;≥24px线宽1.5px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;上箭头发送15px线宽1.7
+    touch_target: 发送钮视觉30px命中44px;模式药丸高28px命中44px;日志行高36px
+    reading_column: 编辑器列820px;Cascade面板340px;手机日志单列
+  material_recipe: 'background:#14181a底/#1d2326面板;border:1px solid #2c3538;color:#3fd9c0给Cascade激活与发送;diff增background:rgba(63,217,192,.12);代码font-family:JetBrains Mono'
+  motion_curve: 日志行淡入上移4px 180ms cubic-bezier(.22,.61,.36,1)间隔50ms;模式滑动160ms;reduced-motion:日志直显
+  neighbour_distinction:
+  - vs cursor:Windsurf深色青绿右侧Cascade,Cursor浅色暖灰Agents侧栏
+  - vs terminal:Windsurf图形编辑器面板,终端纯命令行绿字
+  - vs linear-dark:Windsurf编辑器diff日志,Linear任务列表紫调
+  fidelity_checklist:
+  - 右侧Cascade面板340px模式三档可切换
+  - 行动日志逐行状态与diff计数可展开
+  - 命令确认卡Run/Reject可点
+  - 左文件树+中编辑器行号代码
+  - 输入框12px圆角青绿圆上箭头三态
+  - 标题22px/600正文14.5px/1.65代码13px等宽
+  - 图标17px线宽1.5/1.4波浪终端
+  - 手机日志单列输入72px

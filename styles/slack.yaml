@@ -1,0 +1,218 @@
+name: slack
+label: Slack风格
+best_for:
+- 团队频道
+- 话题串
+- 工作沟通
+keywords:
+- Slack
+- 茄紫侧栏
+- '#频道'
+- 话题串
+- 反应
+original_reference:
+- 2026-12-19查证当前版:最左工作区轨+茄紫侧栏(Home/DMs/Activity/Later/More图标栏新版,或经典紫频道栏:Threads/All DMs/Drafts+Channels#列表+DMs),白消息区,顶搜索,底部富文本输入框带格式工具行
+- 签名:茄紫#4a154b侧栏白字,选中频道#1164a3蓝底或紫亮#611f69,消息平铺36px方圆角头像+粗名+时间,话题回复行蓝字x replies,反应胶囊,未读白粗体+提及红胶囊
+- 样本取色:茄紫#4a154b深#350d36亮#611f69,底#ffffff字#1d1c1d链接#1264a3绿CTA#007a5a,边#dddddd,四色仅logo区不用
+- 手机:底栏Home/DMs/Activity/Later,频道列表进消息,输入框贴底
+signature_layout: 桌面1180:64px工作区轨+260px茄紫侧栏(工作区名+快捷行+Channels#列表+DMs)+白消息区(频道顶栏+平铺消息+话题行+富文本输入框);平板768侧栏220px;手机390频道列表/消息两屏+四格底栏
+signature_components:
+- 茄紫侧栏#4a154b:白字频道行,未读粗白,选中蓝#1164a3圆角6px
+- 平铺消息:36px方圆角头像+粗名时间,hover#f8f8f8+工具条浮现
+- 话题行:小头像组+蓝字N replies+最后回复时间,点开右话题栏
+- 富文本输入框:格式工具行(B/I/链接/列表)+加号/表情/@/发送绿钮
+tokens:
+  background: '#ffffff'
+  surface: '#f8f8f8'
+  border: '1px solid #dddddd'
+  text: '#1d1c1d'
+  muted: '#616061'
+  accent: '#611f69'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#611f69'
+  - '#007a5a'
+  - '#1264a3'
+  radius: 8px
+  shadow: 0 4px 12px rgba(29,28,29,.14)
+  chrome: 茄紫侧栏+白顶搜索,自绘紫方井号标非logo
+  background_decoration: 白消息区茄紫侧栏,四色不用,绿发送点缀
+typography:
+  font: Lato
+  display_font: Lato
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Lato(400/700/900)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: 原版Slack Lato,Google Fonts Lato真加载
+material: 茄紫白材质:侧栏#4a154b深紫+白#ffffff消息区+近黑#1d1c1d字,圆角6-8px,反应胶囊细边,无渐变
+design_tokens:
+  desktop: 字号 消息15px/400/1.46,用户名15px/900,频道行15px/400未读700,顶栏频道18px/900,时间12px灰;图标20px线宽分档:24网格线宽1.6圆端(线宽/字形比0.068≤0.09),≤22px档1.4,图标文字比20:15间距8px;间距4/8/12/16;侧栏260px行高28px圆角6px hover rgba(255,255,255,.1)选中#1164a3;头像36px圆角8px;输入框圆角8px边#dddddd高约92px工具行;反应胶囊高24px边#dddddd
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题18px/900/1.3;边距16px;图标22px线宽分档1.4(线宽/字形比0.065≤0.09),图标文字比22:12间距4px;输入框高56px圆角12px;发送钮视觉34px命中44px箭头18px;底栏高56px四格;头像36px圆角8px hover#f8f8f8
+reference_source: 2026-12-19 查证:两份Slack DESIGN(茄紫#4a154b/Lato15/1.46)+Computerworld新版导航(Home/DMs/Activity/Later)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:github.com/h0neyp0t-466/design-systems/blob/HEAD/slack/DESIGN.md 2026抓取(茄紫三阶/侧栏结构)
+  - 来源2:oh-my-design.kr/design-systems/slack 2026抓取(Lato/绿#007a5a/圆角4-8)
+  - 来源3:computerworld.com/article/2503287/how-to-use-slacks-new-interface.html 新版左栏Home DMs Activity Later
+  measurement: 桌面数值取两源:侧栏260px推定行28px消息15/1.46头像36px;手机按App四格推定390;取色#4a154b/#611f69/#ffffff/#1d1c1d/#616061/#1264a3;图标线宽分档:20px图标线宽约1.6px,线宽/字形比例约0.068,≤22px档1.4,比例上限0.09;文字密度:桌面首屏可见字数约450字(频道名+消息流高密度),手机首屏可见字数约210字,标签≤16字,说明行数0,图标:文字比低(#加词纯文消息),留白占比约36%桌面/约40%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:新版图标栏与经典紫栏并存版本差异,案例以紫频道栏为准注新版;侧栏宽推定;生成中态推定
+icon_system: Slack图标语言:24网格描边线宽分档(≥24px档1.6,≤22px档1.4,≤21px档1.2;线宽/字形比例上限0.09),圆角端点,选中填充;特征形状=井号频道+话题气泡+书签Later+铃铛Activity+表情反应,禁止四色logo冒充
+send_icon_path: M21 3.2 10.2 14M21 3.2l-6.8 17.6-4-6.8-6.8-4z
+send_control: 形状绿色方圆角发送钮纸飞机;视觉直径34px;空态灰飞机#616061无底,有字态绿底#007a5a白飞机,生成中态茄紫底白方块(推定);纸飞机描边线宽分档1.6px,箭头/按钮比例18:34;出现时机打字后发送钮灰变绿(样本)
+components:
+  card: 白卡圆角8px细边
+  button: 茄紫钮/绿发送钮
+  chart: 紫/绿/蓝条
+  checklist: 方框紫勾
+  navigation: 茄紫侧栏260px#频道
+  mobile_navigation: 四格底栏Home DMs Activity Later
+  section_number: 茄紫底白字圆
+  phase_card: '#f8f8f8面'
+  pill: 反应胶囊细边
+  code_block: '#1d1c1d底浅字'
+motion:
+  signature: 消息hover工具条浮现+话题栏右滑+反应胶囊弹跳
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要四色铺界面(四色只在logo,案例不用)
+- 不要放对方logo冒充
+- 不要气泡冒充(Slack平铺消息+话题行)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看茄紫侧栏#频道+平铺消息+话题replies行+反应胶囊认出Slack风格;与Discord区别在茄紫白区方头像,与飞书区别在话题串/紫栏
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:slack;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'slack intake 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack intake 输出证据 茄紫侧栏 #频道 话题串'
+    brief:
+      in:
+      - 'slack brief 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack brief 输出证据 茄紫侧栏 #频道 话题串'
+    reference:
+      in:
+      - 'slack reference 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack reference 输出证据 茄紫侧栏 #频道 话题串'
+    layout:
+      in:
+      - 'slack layout 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack layout 输出证据 茄紫侧栏 #频道 话题串'
+    components:
+      in:
+      - 'slack components 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack components 输出证据 茄紫侧栏 #频道 话题串'
+    typography:
+      in:
+      - 'slack typography 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack typography 输出证据 茄紫侧栏 #频道 话题串'
+    material:
+      in:
+      - 'slack material 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack material 输出证据 茄紫侧栏 #频道 话题串'
+    icons:
+      in:
+      - 'slack icons 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack icons 输出证据 茄紫侧栏 #频道 话题串'
+    motion:
+      in:
+      - 'slack motion 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack motion 输出证据 茄紫侧栏 #频道 话题串'
+    render:
+      in:
+      - 'slack render 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack render 输出证据 茄紫侧栏 #频道 话题串'
+    contrast_audit:
+      in:
+      - 'slack contrast_audit 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack contrast_audit 输出证据 茄紫侧栏 #频道 话题串'
+    signature_check:
+      in:
+      - 'slack signature_check 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack signature_check 输出证据 茄紫侧栏 #频道 话题串'
+    fix_loop:
+      in:
+      - 'slack fix_loop 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack fix_loop 输出证据 茄紫侧栏 #频道 话题串'
+    deliver:
+      in:
+      - 'slack deliver 输入: styles/slack.yaml 对应字段 茄紫侧栏 #频道 话题串 #611f69'
+      out:
+      - 'slack deliver 输出证据 茄紫侧栏 #频道 话题串'
+text_restraint:
+  profile: 频道密档:Slack靠#频道名+消息流传意,话题行蓝字计数,零说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角8px与茄紫标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/slack/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px;频道行28px,消息组距16px,侧栏260px
+    type_scale: display频道顶栏18px/900/1.3;title用户名15px/900/1.4;body消息15px/400/1.46;caption时间12px/400/1.4
+    radius_scale: sm 6px(频道行);md 8px(输入头像);lg 12px(大卡);pill 999px反应胶囊
+    border_width: '1px solid #dddddd(tokens);侧栏无边茄紫底'
+    shadow_levels: 0 4px 12px rgba(29,28,29,.14)浮层;消息无影
+    icon_scale: 20px图标;≥24px线宽1.6px,≤22px线宽1.4px,≤21px线宽1.2px推定档;线宽/字形比0.068≤0.09;纸飞机18px
+    touch_target: 发送钮视觉34px命中44px;频道行28px命中36px,底栏56px
+    reading_column: 消息列约680px;侧栏260px;手机单列
+  material_recipe: 'background:#4a154b侧栏/#ffffff消息区;border:1px solid #dddddd;选中#1164a3,绿#007a5a发送'
+  motion_curve: 话题栏右滑180ms cubic-bezier(.2,.7,.3,1);反应弹跳160ms;reduced-motion:话题直显不弹
+  neighbour_distinction:
+  - vs feishu:Slack茄紫栏话题串平铺,飞书浅色气泡文档
+  - vs linear-dark:Slack紫栏频道消息,Linear暗细线任务
+  fidelity_checklist:
+  - 茄紫#4a154b侧栏白字#频道
+  - 选中频道#1164a3圆角6px
+  - 平铺消息36px方头像粗名
+  - 话题行蓝字N replies
+  - 反应胶囊细边计数
+  - 富文本输入格式工具行绿发送
+  - 图标20px线宽1.6井号话题
+  - 未读粗白提及红胶囊

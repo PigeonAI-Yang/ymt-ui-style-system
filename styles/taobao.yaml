@@ -1,0 +1,222 @@
+name: taobao
+label: 淘宝风格
+best_for:
+- 电商首页
+- 商品信息流
+- 促销活动页
+- 店铺列表
+keywords:
+- 淘宝
+- 橙色
+- 搜索框
+- 双列商品流
+- 猜你喜欢
+original_reference:
+- 2026-12-19查证淘宝当前版:唯一橙#ff5000(--tbpc-primary/secondary/price三token同值)做搜索描边/价格/主行动,其余灰阶墨#1f1f1f次字#7a7a7a面#f5f5f5橙洗#fff1eb
+- 手机首页:顶扫一扫+大搜索框(文字/语音/拍照)+消息/直播,频道图标行(聚划算/淘抢购/每日好价/淘宝直播/天猫超市),品类横滑条,猜你喜欢双列商品流
+- 底栏5格:首页/逛逛/消息/购物车/我的;商品卡图+标题+橙价+销量+标签(百亿补贴/官方立减等)
+- 桌面:白密排版,2px橙搜索框+热词,圆48px分类图标橙洗底;无深色主题
+signature_layout: 桌面1180:顶栏小字链接行+大搜索区(2px橙描边圆角搜索框+橙搜索钮+热词行+购物车),品类导航行,主区频道卡+双/多列商品网格(白卡圆角12px图上题下橙价销量);平板768商品三列;手机390顶搜索胶囊+频道图标行横滑+品类条+双列商品流+底栏5格
+signature_components:
+- 搜索框:热词轮换占位,点开热搜榜面板
+- 频道图标行横滑,点选切换商品流
+- 商品卡:橙价大数字+销量+标签药丸,hover浮起
+- 底栏购物车角标数字,品类条选中橙字下划线
+tokens:
+  background: '#f5f5f5'
+  surface: '#ffffff'
+  border: '1px solid #ebebeb'
+  text: '#1f1f1f'
+  muted: '#666666'
+  accent: '#c2410c'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#c2410c'
+  - '#b88449'
+  - '#666666'
+  radius: 12px
+  shadow: 无影靠#f5f5f5分底
+  chrome: 顶搜索框+频道图标行,手机底栏5格(首页/逛逛/消息/购物车/我的)(自绘几何标记,不放对方logo)
+  background_decoration: 白密橙点材质:面#f5f5f5白卡圆角12px,唯一橙#ff5000(小字对比加深档#c2410c)给搜索/价格/行动,橙洗#fff1eb给频道/标签底,灰阶文字,几乎无影靠底色分卡
+typography:
+  font: Noto Sans SC
+  display_font: Noto Sans SC
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Noto Sans SC+JetBrains Mono(价格数字)
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 24px
+  body_size: 14px
+  rule: 中文系统感,Noto Sans SC真加载;价格数字加粗放大
+material: 白密橙点材质:面#f5f5f5白卡圆角12px,唯一橙#ff5000(小字对比加深档#c2410c)给搜索/价格/行动,橙洗#fff1eb给频道/标签底,灰阶文字,几乎无影靠底色分卡
+design_tokens:
+  desktop: 字号 标题24px/700/1.35,商品题14px/400/1.45两行截断,价格20px/700橙,小字12px销量;图标24px线宽分档24网格1.7圆端(有效1.7px,线宽/字形比0.085≤0.09),≤22px档1.5,图标文字比24:12间距4px纵排;间距4/8/12/16;搜索框高44px圆角999px边2px橙,搜索钮宽88px橙底白字;商品卡圆角12px图比1:1,网格间距12px;频道图标48px圆橙洗底;hover卡影0 4px 16px选中橙字;内容列1180px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题22px/700/1.35;边距16px;图标24px线宽分档1.5(有效1.5px比0.075≤0.09),图标文字比24:10间距2px;搜索胶囊高40px圆角999px;双列卡间距8px圆角12px价格18px/700;底栏高56px5格;搜索钮视觉40px命中44px放大镜20px;hover/按下橙洗#fff1eb
+reference_source: 2026-12-19 查证:来源1:oh-my-design.kr/design-systems/taobao 2026-09-22活DOM量测(--tbpc token:橙#ff5000;来源2:getappdesign.md/designs/taobao 2026-11-17浏览器量测1440宽(2px橙
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:oh-my-design.kr/design-systems/taobao 2026-09-22活DOM量测(--tbpc token:橙#ff5000/墨#1f1f1f/次字#7a7a7a/面#f5f5f5/橙洗#fff1eb)
+  - 来源2:getappdesign.md/designs/taobao 2026-11-17浏览器量测1440宽(2px橙搜索框/圆48px分类图标橙洗/无深色)
+  - 来源3:me900.com/536723.html 2026-07-16(手机底栏5格/顶扫一扫搜索消息直播/频道图标行互证)
+  - 来源4:jcoal.com 手机淘宝猜你喜欢指南 2026-11-27(首页搜索栏+频道banner+双列猜你喜欢流互证)
+  measurement: 桌面token活DOM量测两源互证,手机像素档推定:搜索胶囊40px/双列间距8px推定;取色橙#ff5000墨#1f1f1f面#f5f5f5橙洗#fff1eb(来源1);图标线宽分档:24px档1.7,≤22px档1.5,≤21px档1.4,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约650字推定(商品题+热词,1180x800口径,极密),手机首屏约380字推定,标签≤6字,说明行数0(价格销量即信息),图标:文字比中(频道图标+2-4字),留白占比约38%桌面/约34%手机推定
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机搜索/卡片像素档;商品卡标签体系按频道名推定;搜索三态(空热词占位/输入橙钮/搜索中骨架)推定;橙小字加深#c2410c保对比,大价格数字可用原橙#ff5000
+icon_system: 线宽分档圆端点描边特征形状; 淘宝图标语言:24网格圆润描边/填充混用线宽分档(≥24px档1.7,≤22px档1.5,≤21px档1.4;线宽/字形比例上限0.09,字形占网格19-20单位),频道图标彩色填充圆底;特征形状=扫一扫框+相机+购物车+消息气泡+直播播放;禁止对方logo与橙滥用铺底
+send_icon_path: M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.5 15.5L21 21
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状胶囊搜索钮;视觉高40px命中44px;空态橙洗底橙放大镜+热词占位,有字态橙#ff5000底白放大镜(小字加深#c2410c),生成中态搜索钮内白环旋转+商品骨架推定;放大镜20px线宽分档1.8,图标/按钮比例20:40;出现时机输入后搜索钮变实橙
+components:
+  card: 白卡圆角12px
+  button: 橙钮白字胶囊
+  chart: 橙/金/灰条
+  checklist: 圆框橙勾选
+  navigation: 顶搜索+频道行
+  mobile_navigation: 手机底栏5格
+  section_number: 橙底白字圆
+  phase_card: 橙洗分档面
+  pill: 标签药丸橙洗底
+  code_block: 深灰底白字
+motion:
+  signature: 商品卡入场淡入+热词轮换上滚,促销氛围快
+  fade_in: 200ms
+  hover_lift: 2px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;热词轮换3000ms上滚300ms,卡hover浮起200ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要橙铺满背景(橙只给搜索/价格/行动)
+- 不要商品卡做成大留白编辑风(必须密排双列)
+- 不要放对方logo或冒充官网
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标
+acceptance:
+- 遮住名字能认出原版:遮名看橙搜索框+热词+频道图标行+双列商品卡橙价销量+底栏5格认出淘宝风格;与京东区别在橙而非红+逛逛内容格,与拼多多区别在频道图标行与搜索权重
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:taobao;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'taobao intake 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao intake 输出证据 淘宝 橙色 搜索框
+    brief:
+      in:
+      - 'taobao brief 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao brief 输出证据 淘宝 橙色 搜索框
+    reference:
+      in:
+      - 'taobao reference 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao reference 输出证据 淘宝 橙色 搜索框
+    layout:
+      in:
+      - 'taobao layout 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao layout 输出证据 淘宝 橙色 搜索框
+    components:
+      in:
+      - 'taobao components 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao components 输出证据 淘宝 橙色 搜索框
+    typography:
+      in:
+      - 'taobao typography 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao typography 输出证据 淘宝 橙色 搜索框
+    material:
+      in:
+      - 'taobao material 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao material 输出证据 淘宝 橙色 搜索框
+    icons:
+      in:
+      - 'taobao icons 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao icons 输出证据 淘宝 橙色 搜索框
+    motion:
+      in:
+      - 'taobao motion 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao motion 输出证据 淘宝 橙色 搜索框
+    render:
+      in:
+      - 'taobao render 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao render 输出证据 淘宝 橙色 搜索框
+    contrast_audit:
+      in:
+      - 'taobao contrast_audit 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao contrast_audit 输出证据 淘宝 橙色 搜索框
+    signature_check:
+      in:
+      - 'taobao signature_check 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao signature_check 输出证据 淘宝 橙色 搜索框
+    fix_loop:
+      in:
+      - 'taobao fix_loop 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao fix_loop 输出证据 淘宝 橙色 搜索框
+    deliver:
+      in:
+      - 'taobao deliver 输入: styles/taobao.yaml 对应字段 淘宝 橙色 搜索框 #c2410c'
+      out:
+      - taobao deliver 输出证据 淘宝 橙色 搜索框
+text_restraint:
+  profile: 极密档:淘宝商品信息即内容,chrome频道名词不解释,密是原版性格
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 卡片描述≤20字/2行; 标签/按钮≤12字;商品题≤30字/2行;频道只用名词
+  explanation_limit: 说明段单段≤30字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:频道图标+≤4字,销量数字代替口碑句,角标代替活动说明
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约38%/手机约34%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白卡橙标签表,手机卡片保持圆角12px与橙价,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/taobao/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/12px/16px;商品网格间距12px桌面8px手机,频道图标48px
+    type_scale: display标题24px/700/1.35;title频道14px/500/1.4;body商品题14px/400/1.45;caption销量12px/400/1.4
+    radius_scale: sm 6px(标签);md 12px(商品卡);lg 16px(频道卡);pill 999px搜索胶囊
+    border_width: '2px solid #ff5000搜索框;1px solid #ebebeb卡边'
+    shadow_levels: 卡无影靠#f5f5f5分底;hover0 4px 16px rgba(31,31,31,.10)
+    icon_scale: 24px图标;≥24px线宽1.7px,≤22px线宽1.5px,≤21px线宽1.4px;线宽/字形比0.085≤0.09;放大镜20px线宽1.8
+    touch_target: 频道项命中≥56px;底栏项命中56px高;搜索钮命中44px
+    reading_column: 内容列1180px;手机双列卡各约183px
+  material_recipe: 'background:#f5f5f5底/#ffffff卡;border:1px solid #ebebeb;border-radius:12px;橙#ff5000只给搜索价格行动'
+  motion_curve: 卡淡入200ms cubic-bezier(.25,.8,.35,1);热词上滚300ms;reduced-motion:热词不轮换卡直显
+  neighbour_distinction:
+  - vs xiaohongshu:淘宝商品双列橙价销量+搜索频道,小红书笔记双列点赞无价格
+  - vs feishu:淘宝电商信息流密排,飞书文档协作疏排
+  fidelity_checklist:
+  - 2px橙描边胶囊搜索框+热词行+橙搜索钮
+  - 唯一橙#ff5000给搜索/价格/行动,余灰阶
+  - 频道图标行48px圆橙洗底横滑
+  - 双列商品卡圆角12px图1:1题两行橙价销量
+  - 标签药丸橙洗底深橙字
+  - 底栏5格首页/逛逛/消息/购物车/我的
+  - 手机顶搜索+品类条+双列流
+  - 图标24px圆润线宽1.7/1.5分档

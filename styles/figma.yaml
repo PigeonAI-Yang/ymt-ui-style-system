@@ -1,0 +1,218 @@
+name: figma
+label: Figma风格
+best_for:
+- 设计编辑器
+- 画布工具
+- 组件库
+keywords:
+- Figma
+- UI3
+- 画布
+- 图层面板
+- 蓝选框
+original_reference:
+- 2026-12-19查证当前版UI3(2025-04-30起唯一版):五区——最左导航条+左栏(Pages/Layers/Assets)+中画布(灰底白Frame)+右栏(Design/Prototype属性分区)+画布底部悬浮工具条(Move/Frame/形状/Pen/Text/Hand/Comment)
+- 签名:选中蓝#0d99ff选框+白方手柄,多人彩色光标带名牌,图层树缩进+眼睛锁hover,属性面板11-12px小字数值输入组(X/Y/W/H/Fill/Stroke),评论针
+- 样本取色:画布#f5f5f5浅/深面板#2c2c2c,字#1e1e1e次级#757575边#e5e5e5,选蓝#0d99ff(文本档#0077cc),品牌五色仅光标/头像
+- 手机:文件列表卡+只读画布预览+评论针,底栏Recents/Search/Notifications/Profile(推定)
+signature_layout: 桌面1180:48px导航条+240px左栏(Pages+Layers树)+画布#f5f5f5(白Frame+蓝选框手柄+彩光标)+240px右属性栏(Design分区数值组)+底部悬浮工具条居中;平板768左右栏收窄;手机390文件卡列表+画布预览+四格底栏
+signature_components:
+- 蓝选框#0d99ff 1px+四角白方手柄+尺寸蓝标,Frame名蓝小字
+- 底部悬浮工具条:深灰圆角条图标组+选中蓝底,模式切换
+- 图层树:Frame/组件菱形/文本T图标缩进,选中浅蓝底,眼睛锁hover
+- 右属性分区:Position/Auto layout/Fill/Stroke数值小输入组11px
+tokens:
+  background: '#f5f5f5'
+  surface: '#ffffff'
+  border: '1px solid #e5e5e5'
+  text: '#1e1e1e'
+  muted: '#5f5f5f'
+  accent: '#0077cc'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0077cc'
+  - '#14ae5c'
+  - '#a259ff'
+  radius: 6px
+  shadow: 0 4px 16px rgba(30,30,30,.16)
+  chrome: 白面板灰画布+自绘蓝方选框标非logo,不放五色logo
+  background_decoration: 灰画布白Frame,蓝选框单点,彩光标点缀
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter(400/500/600)+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: 原版Inter/figmaSans,案例Inter真加载小字号
+material: 编辑器灰白材质:画布#f5f5f5+白面板+发丝边#e5e5e5+蓝#0d99ff选中单点,6px小圆角,11-12px密字
+design_tokens:
+  desktop: 字号 面板11px/400/1.45,分区题11px/600,图层名12px,文件题13px/600,数值11px等宽感;图标16px线宽分档:24网格线宽1.4圆端(线宽/字形比0.06≤0.09),≤22px档1.2,图标文字比16:12间距8px;间距4/8/12/16;左栏240px图层行高28px hover#f5f5f5选中#e5f4ff;右栏240px输入高28px圆角6px#f5f5f5底;工具条高48px深灰#2c2c2c圆角12px图标24px;选框1px蓝手柄8px白方
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题20px/600/1.3;边距16px;图标22px线宽分档1.3(线宽/字形比0.06≤0.09),图标文字比22:12间距4px;输入框高56px圆角12px(评论框);发送钮视觉34px命中44px箭头18px(评论针);底栏高56px四格;文件卡圆角6px hover#f5f5f5
+reference_source: 2026-12-19 查证:Figma官方UI3博客2024-06-28+UI3布局研究2026-08-31(五区/底工具条)+brands Figma(#0d99ff/画布#f5f5f5)
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:figma.com/blog/behind-our-redesign-ui3 2024-06-28官方(底工具条/可调面板/200图标)
+  - 来源2:github.com/refpath/nuif/blob/HEAD/research/items/figma-ui3-editor-layout.md 2026-08-31(UI3五区/2025-04-30唯一版)
+  - 来源3:brands.nickharty.com/figma 2026-11更新(#0d99ff选蓝/灰画布/11-12px面板)
+  measurement: 桌面数值取UI3源:五区左240右240推定面板11-12px工具条底部悬浮;手机按App四格推定390;取色#f5f5f5/#ffffff/#1e1e1e/#757575加深#5f5f5f/#0d99ff文本#0077cc;图标线宽分档:16px图标线宽约1.4px,线宽/字形比例约0.06,≤22px档1.2,比例上限0.09;文字密度:桌面首屏可见字数约300字(图层名+属性标签数值,小字密),手机首屏可见字数约120字,标签≤14字,说明行数0,图标:文字比高(工具纯图标,面板图标+数值),留白占比约55%桌面/约50%手机(画布空)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:面板精确宽度官方未公布240px推定;手机像素推定;评论发送钮以评论针形态推定;深色面板#2c2c2c为深色版注
+icon_system: Figma图标语言:24网格描边线宽分档(≥24px档1.4,≤22px档1.2,≤21px档1.1;线宽/字形比例上限0.09),方圆端点混合,选中蓝底白图标;特征形状=光标Move+Frame井字+钢笔+文本T+手Hand+评论气泡,禁止五色logo冒充
+send_icon_path: M6.2 3.4 19 12.2l-7.4 1.4L8.2 20.6z
+send_control: 形状评论针水滴钮;视觉直径34px;空态白针灰边#757575,有字态蓝针#0d99ff白字,生成中态深灰底白方块(推定);光标箭头填充线宽分档1.4px,箭头/按钮比例18:34;出现时机点画布落针后评论框出现(样本)
+components:
+  card: 白Frame卡圆角6px蓝选框
+  button: 蓝钮圆角6px白字/灰钮
+  chart: 蓝/绿/紫条
+  checklist: 方框蓝勾
+  navigation: 左导航条+图层栏240px
+  mobile_navigation: 四格底栏Recents Search通知我
+  section_number: 蓝底白字方
+  phase_card: 白面板分区
+  pill: 模式pill选中蓝底
+  code_block: '#2c2c2c底浅字'
+motion:
+  signature: 选框手柄出现+光标名牌跟随+工具条选中蓝底滑动
+  fade_in: 160ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要五色铺chrome(五色只给光标头像,蓝只给选中)
+- 不要放五色logo冒充
+- 不要顶工具条冒充(UI3底悬浮工具条是签名)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看灰画布白Frame蓝选框+图层树+右属性数值+底工具条认出Figma风格;与Cursor区别在画布图层属性非代码diff,与Linear区别在编辑器五区
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:figma;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'figma intake 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma intake 输出证据 UI3 画布 图层面板
+    brief:
+      in:
+      - 'figma brief 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma brief 输出证据 UI3 画布 图层面板
+    reference:
+      in:
+      - 'figma reference 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma reference 输出证据 UI3 画布 图层面板
+    layout:
+      in:
+      - 'figma layout 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma layout 输出证据 UI3 画布 图层面板
+    components:
+      in:
+      - 'figma components 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma components 输出证据 UI3 画布 图层面板
+    typography:
+      in:
+      - 'figma typography 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma typography 输出证据 UI3 画布 图层面板
+    material:
+      in:
+      - 'figma material 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma material 输出证据 UI3 画布 图层面板
+    icons:
+      in:
+      - 'figma icons 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma icons 输出证据 UI3 画布 图层面板
+    motion:
+      in:
+      - 'figma motion 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma motion 输出证据 UI3 画布 图层面板
+    render:
+      in:
+      - 'figma render 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma render 输出证据 UI3 画布 图层面板
+    contrast_audit:
+      in:
+      - 'figma contrast_audit 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma contrast_audit 输出证据 UI3 画布 图层面板
+    signature_check:
+      in:
+      - 'figma signature_check 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma signature_check 输出证据 UI3 画布 图层面板
+    fix_loop:
+      in:
+      - 'figma fix_loop 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma fix_loop 输出证据 UI3 画布 图层面板
+    deliver:
+      in:
+      - 'figma deliver 输入: styles/figma.yaml 对应字段 UI3 画布 图层面板 #0077cc'
+      out:
+      - figma deliver 输出证据 UI3 画布 图层面板
+text_restraint:
+  profile: 工具密字档:Figma靠图层名+数值标签传意,11px小字,零说明行
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白面板细线表,手机卡片保持圆角6px与蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/figma/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px;图层行28px,属性分区距16px,输入高28px
+    type_scale: display文件题13px/600/1.4;title分区题11px/600/1.45;body面板11px/400/1.45;caption数值11px/400/1.4
+    radius_scale: sm 4px(输入);md 6px(按钮卡);lg 12px(工具条);pill 999px模式切换
+    border_width: '1px solid #e5e5e5(tokens);选框1px solid #0d99ff'
+    shadow_levels: 0 4px 16px rgba(30,30,30,.16)工具条;面板无影
+    icon_scale: 16px图标;≥24px线宽1.4px,≤22px线宽1.2px,≤21px线宽1.1px推定档;线宽/字形比0.06≤0.09;光标箭头18px
+    touch_target: 评论针视觉34px命中44px;工具钮40px,图层行28px命中36px
+    reading_column: 画布Frame约520px;左右栏240px;手机文件卡单列
+  material_recipe: 'background:#f5f5f5画布/#ffffff面板;border:1px solid #e5e5e5;蓝#0d99ff只给选框手柄选中'
+  motion_curve: 选框出现160ms cubic-bezier(.2,.7,.3,1);工具选中滑动160ms;reduced-motion:选框直显不滑
+  neighbour_distinction:
+  - vs cursor:Figma画布图层属性底工具条,Cursor代码diff Agent栏
+  - vs linear-dark:Figma灰画布编辑器五区,Linear暗任务列表
+  fidelity_checklist:
+  - 灰画布#f5f5f5白Frame
+  - 蓝选框1px白方手柄尺寸标
+  - 底部悬浮深灰工具条48px
+  - 左图层树缩进选中#e5f4ff
+  - 右属性分区数值输入组11px
+  - 多人彩色光标带名牌同屏协作
+  - 图标16px线宽1.4钢笔文本
+  - 评论针蓝白水滴形带未读点

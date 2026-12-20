@@ -1,0 +1,222 @@
+name: vercel
+label: Vercel风格
+best_for:
+- 部署控制台
+- 开发者落地页
+- 项目列表
+- 状态监控
+keywords:
+- Vercel
+- Geist
+- 黑白
+- 部署状态点
+- 发丝线
+original_reference:
+- 2026-12-19查证Vercel当前版Geist:黑白中性灰,浅底#ffffff/#fafafa深底#0a0a0a,墨#171717/#ededed,发丝边以box-shadow 0 0 0 1px呈现,圆角6px
+- 颜色只给状态:蓝#0070f7链接焦点,绿#28a948 Ready,黄#ffb200 Building,红Error;部署行状态点+域名+分支+时间
+- Geist Sans标题负字距约-6%(48-72px),Geist Mono写代码/路径/域名/hash;按钮高32-40px圆角6px黑实心白字/白描边
+- 营销面虚线网格+十字准星角标;控制台项目卡+侧栏导航+分析卡,暗色优先
+signature_layout: 桌面1180:顶栏56px发丝线底边(三角标记自绘+团队切换+搜索),左240px项目侧栏,主区项目头+部署列表(行:状态点/域名等宽/分支/提交/耗时)+分析卡网格;平板768侧栏收图标栏;手机390顶栏+项目卡单列+部署行堆叠+底栏4格
+signature_components:
+- 部署行:状态点颜色语义(绿Ready/黄Building脉冲/红Error)可点展开日志
+- 项目卡:域名等宽+最新部署状态+框架标记
+- 命令输入:等宽占位vercel deploy,回车出新部署行
+- 标签页发丝线下划线滑动,虚线网格背景区
+tokens:
+  background: '#0a0a0a'
+  surface: '#171717'
+  border: '1px solid #2e2e2e'
+  text: '#ededed'
+  muted: '#a8a8a8'
+  accent: '#ffffff'
+  accent_ink: '#0a0a0a'
+  chart_palette:
+  - '#ededed'
+  - '#28a948'
+  - '#0070f7'
+  radius: 6px
+  shadow: 0 2px 8px rgba(0,0,0,.08)
+  chrome: 顶栏细线导航+项目侧栏(Overview/Deployments/Analytics)(自绘几何标记,不放对方logo)
+  background_decoration: 黑白发丝材质:深底#0a0a0a面#171717,边1px#2e2e2e(以box-shadow发丝呈现),无渐变无彩色装饰,状态点是唯一颜色,虚线网格+十字角标只在营销区
+typography:
+  font: Geist
+  display_font: Geist
+  mono_font: Geist Mono
+  loading: Google Fonts真加载Geist+Geist Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 48px
+  body_size: 14px
+  rule: Geist为开源字体真加载;标题负字距,等宽只给精确文本
+material: 黑白发丝材质:深底#0a0a0a面#171717,边1px#2e2e2e(以box-shadow发丝呈现),无渐变无彩色装饰,状态点是唯一颜色,虚线网格+十字角标只在营销区
+design_tokens:
+  desktop: 字号 大标题48px/600/1.05字距-0.04em,标题24px/600/1.2,正文14px/400/1.5,等宽13px/400/1.5;图标20px线宽分档24网格1.5方端(有效1.25px,线宽/字形比0.07≤0.09),≤22px档1.35,图标文字比20:14间距8px;间距4/8/16/24/32;侧栏240px行高36px圆角6px选中#1f1f1f;部署行高56px发丝分隔;按钮高36px圆角6px白实心;hover#1a1a1a选中#1f1f1f;内容列1200px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题28px/600/1.15字距-0.03em;边距16px;图标22px线宽分档1.35(有效1.24px比0.065≤0.09),图标文字比22:13间距6px;命令输入高52px圆角6px等宽14px;发送钮视觉36px命中44px白方圆角6px黑斜箭头18px;底栏高60px;hover/按下#1f1f1f
+reference_source: 2026-12-19 查证:来源1:brands.nickharty.com/vercel 2026-11更新2026-12-18抓取(Geist活token:深底#0a0a0a/墨#ed;来源2:design-dna-seven.vercel.app/read/vercel.com 2026-09-27实测
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md  # 无可下载真截图,来源为token量测/界面描述两源互证,缺口见inferred
+  sources:
+  - 来源1:brands.nickharty.com/vercel 2026-11更新2026-12-18抓取(Geist活token:深底#0a0a0a/墨#ededed/蓝#0070f7/状态色/发丝边box-shadow)
+  - 来源2:design-dna-seven.vercel.app/read/vercel.com 2026-09-27实测(字阶48-72/24-32/16/14/等宽13,按钮32-40px圆角6px,边#eaeaea浅色)
+  - 来源3:withfudge.com/share/vercel.com-design 2026-08抓取12页(控制台暗色优先/项目卡/侧栏/状态点药丸)
+  - 来源4:blakecrosley.com/guides/design/vercel 2026-12-18抓取(暗色优先/状态无处不在/部署UX)
+  measurement: 数值由Geist token两源互证,像素档部分推定:侧栏240px/部署行56px推定;取色深底#0a0a0a面#171717墨#ededed灰#a1a1a1蓝#0070f7绿#28a948黄#ffb200(来源1);图标线宽分档:20px档24网格1.5有效1.25比0.07,≤22px档1.35,≤21px档1.3,比例上限0.09由numericChecks icon-stroke-ratio断言;文字密度:桌面首屏可见字数约300字推定(部署行等宽域名,1180x800口径),手机首屏约150字推定,标签≤14字英文名词,说明行数0,图标:文字比低(状态点+文字为主),留白占比约70%桌面/约64%手机推定
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:侧栏/行高像素档;手机控制台布局按桌面结构推定;命令发送三态(空描边/有字白实心/部署中状态点脉冲)推定;三角标记自绘几何非logo
+icon_system: 线宽分档圆端点描边特征形状; Vercel图标语言:24网格极简描边线宽分档(≥24px档1.5,≤22px档1.35,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),方端直角,单色白/灰;特征形状=三角几何+状态圆点+斜箭头↗+分支+终端提示符;禁止彩色图标与对方logo冒充
+send_icon_path: M6 18L18 6M9 6h9v9
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆角6px方钮;视觉36px命中44px;空态描边钮灰斜箭头,有字态白实心黑斜箭头,生成中态白钮内黑环旋转+状态点黄脉冲推定;斜箭头18px线宽分档1.6,箭头/按钮比例18:36;出现时机输入命令后描边变白实心
+components:
+  card: 深面发丝边圆角6px
+  button: 白实心黑字/描边次钮
+  chart: 白/绿/蓝条
+  checklist: 方框白勾选
+  navigation: 顶栏+左项目侧栏240px
+  mobile_navigation: 手机底栏4格
+  section_number: 白底黑字方
+  phase_card: 深灰分档面
+  pill: 状态药丸点+词
+  code_block: 纯黑底等宽灰字
+motion:
+  signature: 状态点脉冲+行入场淡入,动效极简快速
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion;Building点脉冲1200ms,标签下划线滑动180ms
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要品牌彩色/渐变装饰(黑白+状态色)
+- 不要大圆角/软阴影(6px发丝线)
+- 不要等宽字体写正文(等宽只给精确文本)
+- 不要放对方logo或冒充官网
+- 不要同一骨架换色冒充本风格
+acceptance:
+- 遮住名字能认出原版:遮名看纯黑底+发丝线+白实心钮+状态点部署行+等宽域名认出Vercel风格;与Linear区别在部署状态语义与Geist负字距,与Cursor区别在控制台列表而非代码编辑器
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质按material实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:vercel;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'vercel intake 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel intake 输出证据 Vercel Geist 黑白
+    brief:
+      in:
+      - 'vercel brief 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel brief 输出证据 Vercel Geist 黑白
+    reference:
+      in:
+      - 'vercel reference 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel reference 输出证据 Vercel Geist 黑白
+    layout:
+      in:
+      - 'vercel layout 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel layout 输出证据 Vercel Geist 黑白
+    components:
+      in:
+      - 'vercel components 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel components 输出证据 Vercel Geist 黑白
+    typography:
+      in:
+      - 'vercel typography 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel typography 输出证据 Vercel Geist 黑白
+    material:
+      in:
+      - 'vercel material 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel material 输出证据 Vercel Geist 黑白
+    icons:
+      in:
+      - 'vercel icons 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel icons 输出证据 Vercel Geist 黑白
+    motion:
+      in:
+      - 'vercel motion 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel motion 输出证据 Vercel Geist 黑白
+    render:
+      in:
+      - 'vercel render 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel render 输出证据 Vercel Geist 黑白
+    contrast_audit:
+      in:
+      - 'vercel contrast_audit 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel contrast_audit 输出证据 Vercel Geist 黑白
+    signature_check:
+      in:
+      - 'vercel signature_check 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel signature_check 输出证据 Vercel Geist 黑白
+    fix_loop:
+      in:
+      - 'vercel fix_loop 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel fix_loop 输出证据 Vercel Geist 黑白
+    deliver:
+      in:
+      - 'vercel deliver 输入: styles/vercel.yaml 对应字段 Vercel Geist 黑白 #ffffff'
+      out:
+      - vercel deliver 输出证据 Vercel Geist 黑白
+text_restraint:
+  profile: 克制档:Vercel靠状态点与等宽文本传意,不写功能说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;预算由样本文字密度量测推出,为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤28字/1行;导航只用名词
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释0处
+  icon_over_text: 图标代替文字:状态点代替状态句,斜箭头代替打开,等宽域名即内容
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算桌面约70%/手机约64%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 黑底发丝表,手机卡片保持圆角6px与状态点标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+
+# 还原度数值层(2026-12-19):量测阶梯/材质配方/动效曲线/邻居区别/逐项清单,checker=scripts/check_fidelity.py
+fidelity:
+  source_basis: design_tokens量测与推定档;evidence/vercel/reference/sample-manifest.md(两源互证,推定已标注)
+  measured:
+    spacing_scale: 4px/8px/16px/24px/32px;侧栏240px,部署行56px,卡内边距20px
+    type_scale: display大标题48px/600/1.05;title标题24px/600/1.2;body正文14px/400/1.5;caption等宽13px/400/1.5
+    radius_scale: sm 6px(按钮/输入);md 6px(卡);lg 12px(浮层);pill 999px状态药丸
+    border_width: '1px solid #2e2e2e;发丝box-shadow 0 0 0 1px rgba(255,255,255,.08)'
+    shadow_levels: 无投影;浮层0 16px 40px rgba(0,0,0,.5)
+    icon_scale: 20px图标;≥24px线宽1.5px,≤22px线宽1.35px,≤21px线宽1.3px;线宽/字形比0.07≤0.09;斜箭头18px线宽1.6
+    touch_target: 按钮高36px命中44px;部署行命中56px;底栏项命中≥52px
+    reading_column: 内容列1200px;侧栏240px;文本列65ch
+  material_recipe: 'background:#0a0a0a底/#171717面;border:1px solid #2e2e2e;border-radius:6px;box-shadow:0 0 0 1px rgba(255,255,255,.06)'
+  motion_curve: 行淡入180ms cubic-bezier(.25,.8,.35,1);Building点脉冲1200ms;reduced-motion:点不脉冲行直显
+  neighbour_distinction:
+  - vs linear-dark:Vercel部署行状态点+等宽域名+白实心钮,Linear任务列表+紫色强调
+  - vs cursor:Vercel控制台黑白发丝线,Cursor编辑器三栏+代码区
+  fidelity_checklist:
+  - 深底#0a0a0a面#171717发丝边#2e2e2e圆角6px
+  - 部署行状态点绿/黄/红+等宽域名+分支耗时
+  - Geist标题负字距,等宽只给域名/hash/命令
+  - 白实心主钮黑字,次钮描边,无彩色装饰
+  - 左240px项目侧栏选中#1f1f1f
+  - 虚线网格+十字角标只在营销区
+  - 手机项目卡单列+底栏4格
+  - 图标20px极简描边线宽1.5/1.35分档

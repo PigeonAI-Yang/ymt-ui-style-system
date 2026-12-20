@@ -1,0 +1,221 @@
+name: zhihu
+label: 知乎风格
+best_for:
+- 问答与长文阅读
+- 热榜与话题
+- 专栏文章页
+keywords:
+- 知乎
+- 赞同
+- 问题标题
+- 知乎蓝
+- 热榜
+original_reference:
+- 2026-12-19查证知乎当前版(2026-09-22 zhihu.com令牌量测+2026-11-17探索页量测):知乎蓝#1772f6,冷灰底#f4f6f9白卡,墨#191b1f,正文15px,按钮近方角3-4px,关注钮蓝字8%蓝底
+- 首页签名:顶栏导航(首页/会员/发现/等你来答)+搜索框+蓝提问钮,中栏回答卡(问题标题15px600+答主头像昵称+正文摘录+赞同药丸),右栏热榜/推荐
+- 回答签名:问题大标题+话题标签+写回答蓝钮,回答正文16px长文,底赞同/反对药丸+评论收藏分享,赞同数蓝字
+- App v11.20(2025-10更新:首页导航精简,直答/AI搜索,播客广场)
+signature_layout: 桌面1180对着样本:顶栏白底导航+搜索+蓝提问钮,中栏700px回答卡流(标题+答主+摘录+赞同药丸),右300px热榜卡;平板768右栏下移中栏全宽;手机390顶搜索+关注/推荐/热榜页签+单列回答卡+底栏首页发现加号消息我(推定)
+signature_components:
+- 回答卡:问题标题+答主行+正文摘录三行+赞同药丸计数可点
+- 赞同/反对药丸:蓝字浅蓝底三角+数字,选中实蓝白字
+- 热榜卡:排名数字+标题+热度,前三橙红
+- 顶栏提问钮:蓝底白字近方角+搜索灰框
+tokens:
+  background: '#f4f6f9'
+  surface: '#ffffff'
+  border: '1px solid #e6e8eb'
+  text: '#191b1f'
+  muted: '#5b6472'
+  accent: '#0f63d8'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0f63d8'
+  - '#ce994f'
+  - '#11a668'
+  radius: 4px
+  shadow: 0 1px 6px rgba(25,27,31,.06)
+  chrome: 冷灰底白卡+知乎蓝单点,自绘问号标记,不放对方logo
+  background_decoration: 冷灰#f4f6f9底白卡,蓝#1772f6收紧#0f63d8保白字,无渐变
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 22px
+  body_size: 15px
+  rule: 字体真加载;原版系统苹方以Inter+Noto Sans SC替代,问题标题600
+material: 阅读纸材质:冷灰#f4f6f9底+#ffffff白卡+细边#e6e8eb近方角4px,知乎蓝单点给赞同/提问/链接
+design_tokens:
+  desktop: 字号 对着样本量测(2026-09-22令牌+2026-11-17探索页量测换算1180)。问题标题18px/600/1.45,正文15px/1.7,答主14px,元信息13px;图标20px线宽分档:24网格线宽1.6圆端(有效1.33px,线宽/字形比0.07≤0.09),≥24px档1.8,≤22px档1.4,图标文字比20:14间距6px;间距4/8/12/16/20;顶栏高52px,中栏700px卡圆角4px内距16px,赞同药丸高32px圆角4px,提问钮高36px,发送钮视觉34px命中44px箭头16px;阅读列700px hover#f8f8fa选中浅蓝底
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机推定量测(App v11.20无像素样本,网页390量测推定)。 正文15px/400/行高1.65;大标题20px/600/1.45;边距16px;图标22px线宽分档1.5(有效1.38px比0.075≤0.09),图标文字比22:13间距5px;输入框高56px圆角4px;发送钮视觉34px命中44px箭头16px;底栏高54px;卡间灰缝8px hover#f8f8fa
+reference_source: 2026-12-19 查证:2026-09-22 zhihu.com令牌量测(oh-my-design/uiskillbook)+2026-11-17探索页量测(getappdesign)+App Store v11.20
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://oh-my-design.kr/design-systems/zhihu 2026-09-22量测zhihu.com(蓝#1772f6底#f4f6f9墨#191b1f正文15px)
+  - 来源2:https://getappdesign.md/designs/zhihu 2026-11-17探索页量测(蓝8%关注钮,方角3-4px,标题15px600)
+  - 来源3:https://www.uiskillbook.com/design-md/zhihu 令牌互证(VIP金#ce994f,Map语义色对)
+  - 来源4:https://apps.apple.com/kz/app/%E7%9F%A5%E4%B9%8E/id432274380 App Store v11.20.0(2026-12)
+  measurement: 令牌量测:蓝#1772f6 alt#18afff底#f4f6f9卡#ffffff墨#191b1f弱#9196a1收紧#5b6472,正文15px专栏16px,卡圆角4钮3,关注钮蓝字8%蓝底;图标线宽分档:顶栏图标20px线宽约1.6,线宽/字形比例约0.07,≥24px档1.8,≤22px档1.4,≤21px档1.3,比例上限0.09;文字密度:桌面首屏可见字数约420字(3回答卡标题摘录,1180x800口径,正文是内容),手机首屏可见字数约240字,标签≤6字典型,说明行数0(chrome无解释),图标:文字比低(长文为主图标只在互动行),留白占比约52%桌面/约46%手机
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机App像素无样本,页签底栏按v11.20结构推定;蓝#1772f6白字对比临界收紧#0f63d8推定;评论发送钮蓝文字钮箭头三态推定;深色模式Map_dark推定
+icon_system: 知乎图标语言:24网格描边线宽分档(≥24px档1.8,21-23px档1.6,≤22px档1.4,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给赞同三角选中;特征形状=赞同上三角+反对下三角+评论气泡+收藏星+分享弯箭头;禁止对方logo知字复刻
+send_icon_path: M5.5 12h12M13 6.8l5.2 5.2-5.2 5.2
+send_control: 形状圆角矩形文字钮发布;视觉直径34px;空态灰底#f4f6f9灰字发布,有字态蓝底#0f63d8白字发布,生成中态蓝底白方块(推定);右箭头线宽分档1.6px为护栏推定,箭头/按钮比例16:34;出现时机评论打字后灰钮变蓝(推定)
+components:
+  card: 白卡细边圆角4px回答卡
+  button: 蓝底白字近方角提问
+  chart: 蓝/金/绿条
+  checklist: 细线方框蓝勾选
+  navigation: 桌面顶栏导航
+  mobile_navigation: 手机底栏五项选中蓝
+  section_number: 蓝底白字方
+  phase_card: 白卡分档
+  pill: 赞同药丸浅蓝底
+  code_block: 灰底墨字
+motion:
+  signature: 赞同药丸填充翻转+计数滚动,卡入场淡入
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,计数直显
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要蓝色铺底冒充(蓝只作信号)
+- 不要放对方logo知字
+- 不要大圆角卡片冒充(近方角4px是身份)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要红心点赞冒充(原版赞同三角药丸)
+acceptance:
+- 遮住名字能认出原版:遮名看冷灰白卡+问题标题+赞同三角药丸+热榜认出知乎风格;与微博区别在长文赞同,与Notion区别在问答卡流
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,阅读纸材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:zhihu;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'zhihu intake 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu intake 输出证据 赞同 问题标题
+    brief:
+      in:
+      - 'zhihu brief 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu brief 输出证据 赞同 问题标题
+    reference:
+      in:
+      - 'zhihu reference 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu reference 输出证据 赞同 问题标题
+    layout:
+      in:
+      - 'zhihu layout 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu layout 输出证据 赞同 问题标题
+    components:
+      in:
+      - 'zhihu components 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu components 输出证据 赞同 问题标题
+    typography:
+      in:
+      - 'zhihu typography 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu typography 输出证据 赞同 问题标题
+    material:
+      in:
+      - 'zhihu material 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu material 输出证据 赞同 问题标题
+    icons:
+      in:
+      - 'zhihu icons 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu icons 输出证据 赞同 问题标题
+    motion:
+      in:
+      - 'zhihu motion 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu motion 输出证据 赞同 问题标题
+    render:
+      in:
+      - 'zhihu render 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu render 输出证据 赞同 问题标题
+    contrast_audit:
+      in:
+      - 'zhihu contrast_audit 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu contrast_audit 输出证据 赞同 问题标题
+    signature_check:
+      in:
+      - 'zhihu signature_check 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu signature_check 输出证据 赞同 问题标题
+    fix_loop:
+      in:
+      - 'zhihu fix_loop 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu fix_loop 输出证据 赞同 问题标题
+    deliver:
+      in:
+      - 'zhihu deliver 输入: styles/zhihu.yaml 对应字段 赞同 问题标题'
+      out:
+      - zhihu deliver 输出证据 赞同 问题标题
+text_restraint:
+  profile: 长文内容档:知乎文字就是产品,chrome克制,预算按回答摘录放宽但禁说明块
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约420字/手机约240字推定取上限,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤60字/3行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:评论/收藏/分享图标+计数,赞同三角+数字,导航2-4字名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;长文卡按行盒估算样本约52%桌面,案例壳内留白下限取70%防堆字)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白卡细线表,手机卡片保持圆角4px与蓝标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-09-22令牌+2026-11-17探索页量测);evidence/zhihu/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/20px(design_tokens);卡距10px,卡内距16px,互动行距14px
+    type_scale: display问题22px/600/1.45;title 18px/600/1.45;body 15px/400/1.7;caption 13px/400/1.45;答主14px/500/1.45
+    radius_scale: sm 3px(按钮);md 4px(卡/tokens);lg 8px(弹层);pill 999px 搜索框高36px
+    border_width: '1px solid #e6e8eb(tokens);赞同药丸无边浅蓝底'
+    shadow_levels: 0 1px 6px rgba(25,27,31,.06)(tokens)卡;顶栏影0 1px 3px rgba(25,27,31,.08)
+    icon_scale: 20px图标;≥24px线宽1.8px,≤22px线宽1.4px,≤21px线宽1.3px推定档;线宽/字形比0.07≤0.09;发送箭头16px线宽1.6推定
+    touch_target: 发送钮视觉34px命中44px;赞同药丸高32px命中44px,提问钮高36px
+    reading_column: 中栏700px;右栏300px热榜;手机单列边距16px
+  material_recipe: '阅读纸面:background:#f4f6f9底/#ffffff白卡;border:1px solid #e6e8eb;color:#191b1f;蓝#0f63d8只给赞同提问链接,浅蓝底rgba(23,114,246,.08)'
+  motion_curve: 赞同填充翻转200ms cubic-bezier(.22,.61,.36,1)计数滚动400ms;卡淡入220ms;reduced-motion:填充直切计数直显
+  neighbour_distinction:
+  - vs notion:知乎问答卡赞同药丸,Notion文档块编辑
+  - vs feishu:知乎冷灰长文流,飞书蓝白工作台
+  - vs perplexity:知乎蓝赞同热榜,Perplexity青绿来源引用
+  fidelity_checklist:
+  - 顶栏导航搜索蓝提问钮近方角
+  - 回答卡问题标题18px600答主行摘录
+  - 赞同反对三角药丸浅蓝底计数
+  - 右栏热榜排名热度前三橙红
+  - 冷灰#f4f6f9白卡圆角4px
+  - 知乎蓝#0f63d8单点信号
+  - 图标20px线宽1.6/1.4三角气泡星
+  - 手机单列边距16px底栏54px

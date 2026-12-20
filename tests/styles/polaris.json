@@ -1,0 +1,266 @@
+{
+  "style": "polaris",
+  "cardSelector": ".card[data-id=\"polaris\"]",
+  "fpClass": "p-polaris",
+  "fonts": [
+    "Inter",
+    "Inter",
+    "Noto Sans SC"
+  ],
+  "signature": [
+    {
+      "name": "标志区",
+      "selector": ".sig-polaris .gen-top",
+      "state": "components",
+      "min": 1
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-polaris .gen-tab",
+      "state": "layout",
+      "min": 3
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-polaris .gen-card",
+      "state": "components",
+      "min": 3
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-polaris .gpt-composer input",
+      "state": "components",
+      "min": 1
+    },
+    {
+      "name": "发送钮",
+      "selector": ".sig-polaris .gpt-send",
+      "state": "components",
+      "min": 1
+    }
+  ],
+  "material": {
+    "selector": ".sig-polaris",
+    "property": "backgroundColor",
+    "contains": "rgb"
+  },
+  "motionCheck": {
+    "selector": ".sig-polaris .gen-card",
+    "property": "transitionDuration",
+    "contains": "0.18s"
+  },
+  "reducedMotionSelector": ".sig-polaris .gen-card",
+  "mobile": {
+    "body": ".sig-polaris .gpt-msg-assistant p",
+    "composer": ".sig-polaris .gpt-composer",
+    "greeting": ".sig-polaris .gen-top b"
+  },
+  "neighbours": "手机390组件单列陈列,IndexTable转资源卡,Badge保留",
+  "sigTest": {
+    "name": "输入发送生成气泡",
+    "steps": [
+      {
+        "fill": [
+          ".sig-polaris .gpt-composer input",
+          "下周排期怎么排"
+        ]
+      },
+      {
+        "click": ".sig-polaris .gpt-send"
+      }
+    ],
+    "expect": {
+      "selector": ".gpt-sent",
+      "textIncludes": "下周排期怎么排"
+    }
+  },
+  "numericChecks": [
+    {
+      "name": "卡片圆角",
+      "selector": ".sig-polaris .gen-card",
+      "property": "borderRadius",
+      "contains": "12px",
+      "state": "layout"
+    },
+    {
+      "name": "手机发送钮直径",
+      "kind": "send-diameter",
+      "selector": ".sig-polaris .gpt-send .send-face",
+      "property": "width",
+      "range": [
+        28,
+        40
+      ],
+      "state": "components",
+      "width": 390
+    },
+    {
+      "name": "手机输入框高度",
+      "kind": "composer-height",
+      "selector": ".sig-polaris .gpt-composer",
+      "property": "height",
+      "range": [
+        48,
+        72
+      ],
+      "state": "layout",
+      "width": 390
+    },
+    {
+      "name": "手机正文字号",
+      "kind": "mobile-body-font",
+      "selector": ".sig-polaris .gpt-msg-assistant p",
+      "property": "fontSize",
+      "range": [
+        15,
+        16
+      ],
+      "state": "typography",
+      "width": 390
+    },
+    {
+      "name": "发送箭头存在",
+      "kind": "arrow-icon",
+      "selector": ".sig-polaris .gpt-send",
+      "property": "arrow",
+      "state": "icons",
+      "width": 390
+    },
+    {
+      "name": "发送三态",
+      "kind": "send-states",
+      "input": ".sig-polaris .gpt-composer input",
+      "selector": ".sig-polaris .gpt-send",
+      "property": "states",
+      "state": "components",
+      "width": 390
+    },
+    {
+      "name": "图标线宽比例",
+      "kind": "icon-stroke-ratio",
+      "selector": ".sig-polaris .gpt-send .ico-svg",
+      "property": "strokeRatio",
+      "maxRatio": 0.12,
+      "maxEffective": 2.2,
+      "state": "icons",
+      "width": 1180
+    },
+    {
+      "name": "发送图标与其它品牌不同形",
+      "kind": "icon-distinct",
+      "selector": ".sig-polaris .gpt-send",
+      "property": "iconHash",
+      "hash": "74afb799891437a6",
+      "notHashes": [
+        "6c9b7e4be661ec45",
+        "2a83fc98716356eb",
+        "45e969d1f18b4f89",
+        "82aaa3ee3e28dd11",
+        "6c9b7e4be661ec45",
+        "45e969d1f18b4f89",
+        "6c9b7e4be661ec45",
+        "6c9b7e4be661ec45",
+        "45e969d1f18b4f89",
+        "459b4865909af076"
+      ],
+      "state": "icons",
+      "width": 390
+    }
+  ],
+  "motionChecks": [
+    {
+      "name": "发送钮三态",
+      "target": ".sig-polaris .gpt-send .send-face",
+      "property": "backgroundColor",
+      "trigger": {
+        "type": "type",
+        "selector": ".sig-polaris .gpt-composer input",
+        "text": "你好"
+      },
+      "width": 390,
+      "expect": {
+        "durationMs": [
+          20,
+          600
+        ],
+        "minIntermediates": 1,
+        "overshoot": [
+          0,
+          2
+        ]
+      },
+      "source": "推定:样本无动画录屏,按.15s transition量测区间"
+    },
+    {
+      "name": "发送按压缩放",
+      "target": ".sig-polaris .gpt-send",
+      "property": "scale",
+      "trigger": {
+        "type": "press",
+        "selector": ".sig-polaris .gpt-send"
+      },
+      "width": 1180,
+      "expect": {
+        "durationMs": [
+          20,
+          500
+        ],
+        "minIntermediates": 1,
+        "overshoot": [
+          0,
+          0.05
+        ]
+      },
+      "source": "推定:按.12s scale(.92)量测区间"
+    }
+  ],
+  "interactionMatrix": [
+    {
+      "name": "发送钮",
+      "selector": ".sig-polaris .gpt-send",
+      "states": [
+        "default",
+        "hover",
+        "active",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "导航页签",
+      "selector": ".sig-polaris .gen-tab",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible",
+        "selected"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "数据卡",
+      "selector": ".sig-polaris .gen-card",
+      "states": [
+        "default",
+        "hover",
+        "focus-visible"
+      ],
+      "width": 1180
+    },
+    {
+      "name": "输入框",
+      "selector": ".sig-polaris .gpt-composer input",
+      "states": [
+        "default",
+        "focus-visible"
+      ],
+      "width": 1180
+    }
+  ],
+  "perfBudget": {
+    "maxLongFrames": 3,
+    "maxLongFrameMs": 200,
+    "minFps": 12,
+    "reason": "无头Chromium实测后定,真机走站立豁免"
+  }
+}

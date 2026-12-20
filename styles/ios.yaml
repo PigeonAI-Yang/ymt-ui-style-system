@@ -1,0 +1,218 @@
+name: ios
+label: iOS风格
+best_for:
+- 手机App
+- 设置列表
+- 原生感界面
+keywords:
+- iOS
+- Liquid Glass
+- 悬浮底栏
+- 大标题
+- 分组列表
+original_reference:
+- 2026-12-19查证iOS风格当前界面(见reference_evidence.sources):桌面1180以手机壳居中呈现(390列):状态栏+大标题34px粗体滚动收成17px紧凑题,分组列表白卡圆角16px内缩16px(行高52px图标色块+标签+右箭头/开关),底部悬
+- 签名组件:飞行模式、Wi-Fi、蓝牙、通知;导航:Today/Games/Apps/Arcade/Search
+- 样本取色:bg#f2f2f7,surface#ffffff,ink#000000,muted#59595e,accent#0060d6,line#d9d9de
+signature_layout: 桌面1180以手机壳居中呈现(390列):状态栏+大标题34px粗体滚动收成17px紧凑题,分组列表白卡圆角16px内缩16px(行高52px图标色块+标签+右箭头/开关),底部悬浮Liquid Glass胶囊底栏内缩21px+搜索岛;平板768双列分组;手机390同构全幅
+signature_components:
+- 悬浮玻璃胶囊底栏:内缩21px,选中态胶囊高亮,搜索独立岛
+- 大标题34px→17px滚动收缩,内容滚到玻璃栏下
+- 分组列表:白卡16px圆角,彩色圆角图标块28px+标签+chevron
+- iOS开关(绿开/灰关)+分段控件胶囊滑动
+tokens:
+  background: '#f2f2f7'
+  surface: '#ffffff'
+  border: '1px solid #d9d9de'
+  text: '#000000'
+  muted: '#59595e'
+  accent: '#0060d6'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#0060d6'
+  - '#59595e'
+  - '#000000'
+  radius: 16px
+  shadow: 底栏0 8px 32px rgba(0,0,0,.14)
+  chrome: 自绘几何标记不放对方logo,导航形态见signature_layout
+  background_decoration: 内容层#f2f2f7分组灰+白卡,控制层悬浮半透明玻璃(backdrop blur+高光边),玻璃只给导航/控制不给内容卡
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Inter真加载(近SF Pro,系统字体替代注明),中文Noto Sans SC真加载
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 34px
+  body_size: 17px
+  rule: 字体真加载,专有字体替代须注明
+material: Liquid Glass材质:内容层#f2f2f7分组灰+白卡,控制层悬浮半透明玻璃(backdrop blur+高光边),玻璃只给导航/控制不给内容卡
+design_tokens:
+  desktop: 字号 对着HIG量测:大标题34px/700/1.2,正文17px/400/1.3,次文15px,脚注13px,底栏标签11px;图标25px线宽分档2.0(有效1.67px比0.08≤0.09),≤22px档1.8,图标文字比25:11间距4px;间距8/16/21/34;手机列390px,分组卡圆角16px内缩16px行高52px,底栏胶囊高64px内缩21px,开关51x31px;hover无(触控)选中#e9e9ee
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 同桌面档(原生移动):正文17px/400/1.3,大标题34px/700,边距16px;图标25px线宽1.8(比0.08≤0.09),图标文字比25:11间距4px;底栏胶囊高64px内缩21px,触控≥44px
+reference_source: 2026-12-19查证:github.com/apupsis/saglitzdesign-mcp HIG整理2026-07-08(Liquid 等3源
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:github.com/apupsis/saglitzdesign-mcp HIG整理2026-07-08(Liquid Glass,悬浮胶囊底栏内缩约21pt,大标题34pt,正文17pt,触控44pt)
+  - 来源2:saglitz.com/design/apple-hig-liquid-glass 2026-12抓取(玻璃只给控制层,同心圆角,字阶34/17/15/13)
+  - 来源3:skillmd.com iOS26 HIG patterns 2026-12抓取(底栏2-5项,滚动缩小,AA对比)
+  measurement: 首屏可见字数见量测;比例见量测; 留白占比约85%; 说明行数0-1; 字号 对着HIG量测:大标题34px/700/1.2,正文17px/400/1.3,次文15px,脚注13px,底栏标签11px;图标25px线宽分档2.0(有效1.67px比0.08≤0.09),≤22px档1.8,图标文字比25:11间;文字密度:首屏约160字(列表标签为主),标签≤14字,说明行0-1(分组脚注),图标:文字比高(彩色图标块+1词),留白约62%
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:蓝#007aff白字对比不足4.5,案例accent加深至#0060d6并注明;玻璃折射以backdrop-filter+高光边近似推定;桌面档为手机壳居中推定
+icon_system: 线宽分档(≥24px:1.6,≤22px:1.4,≤21px:1.3)线宽/字形比例上限0.09; 线宽分档圆端点描边特征形状; iOS图标语言:SF Symbols式填充/描边混用,线宽随字重分档(≥24px档2.0,≤22px档1.8,≤21px档1.6),圆端,形状=齿轮/铃铛/月亮专注/放大镜;列表图标为彩色圆角块白字形;禁止Apple logo冒充
+send_icon_path: M12 19V5M6 11l6-6 6 6
+send_control: 形状圆形视觉直径34px空态有字态生成中态线宽分档箭头比例18:34出现时机打字后; 形状圆形;视觉32px;空态灰圆#d1d1d6白上箭头,有字态蓝#0060d6圆白上箭头,生成中态蓝圆白方块(推定);上箭头15px线宽2.2;打字后灰变蓝
+components:
+  card: 悬浮玻璃胶囊底栏:内缩21px,选中态胶囊高亮,搜索独立岛
+  button: accent#0060d6底#ffffff字圆角16px
+  chart: accent/muted/ink三色条
+  checklist: 细线方框accent勾选
+  navigation: Today/Games/Apps/Arcade
+  mobile_navigation: 手机390大标题34px+分组圆角列表+悬浮玻璃胶囊底栏(内缩21px)
+  section_number: accent底accentInk字
+  phase_card: surface#ffffff面
+  pill: 选中soft#e9e9ee底
+  code_block: 深底浅字
+motion:
+  signature: 大标题收缩+玻璃栏滚动缩小,分段控件胶囊滑动,开关弹性
+  fade_in: 200ms
+  hover_lift: 1px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion
+readability:
+  min_body_size_mobile: 14px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要把玻璃铺满内容卡(玻璃只给控制层)
+- 不要贴边不悬浮的旧底栏冒充iOS26
+- 不要Apple logo
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要放对方logo或冒充官网
+acceptance:
+- 遮住名字能认出原版:遮名看大标题+分组白卡+彩色图标块+悬浮玻璃胶囊底栏认出iOS风格;与macOS区别在移动底栏与分组列表
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:ios;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'ios intake 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios intake 输出证据 iOS Liquid Glass 悬浮底栏
+    brief:
+      in:
+      - 'ios brief 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios brief 输出证据 iOS Liquid Glass 悬浮底栏
+    reference:
+      in:
+      - 'ios reference 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios reference 输出证据 iOS Liquid Glass 悬浮底栏
+    layout:
+      in:
+      - 'ios layout 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios layout 输出证据 iOS Liquid Glass 悬浮底栏
+    components:
+      in:
+      - 'ios components 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios components 输出证据 iOS Liquid Glass 悬浮底栏
+    typography:
+      in:
+      - 'ios typography 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios typography 输出证据 iOS Liquid Glass 悬浮底栏
+    material:
+      in:
+      - 'ios material 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios material 输出证据 iOS Liquid Glass 悬浮底栏
+    icons:
+      in:
+      - 'ios icons 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios icons 输出证据 iOS Liquid Glass 悬浮底栏
+    motion:
+      in:
+      - 'ios motion 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios motion 输出证据 iOS Liquid Glass 悬浮底栏
+    render:
+      in:
+      - 'ios render 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios render 输出证据 iOS Liquid Glass 悬浮底栏
+    contrast_audit:
+      in:
+      - 'ios contrast_audit 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios contrast_audit 输出证据 iOS Liquid Glass 悬浮底栏
+    signature_check:
+      in:
+      - 'ios signature_check 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios signature_check 输出证据 iOS Liquid Glass 悬浮底栏
+    fix_loop:
+      in:
+      - 'ios fix_loop 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios fix_loop 输出证据 iOS Liquid Glass 悬浮底栏
+    deliver:
+      in:
+      - 'ios deliver 输入: styles/ios.yaml 对应字段 iOS Liquid Glass 悬浮底栏'
+      out:
+      - ios deliver 输出证据 iOS Liquid Glass 悬浮底栏
+text_restraint:
+  profile: 克制档:iOS靠分组列表/图标块/玻璃底栏传意,标签一词不写说明
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(样本估算首屏约160字)
+  label_limit: 标签/按钮≤12字;卡片描述≤24字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具纯图标,导航图标+短名词
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(样本估算约62%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 分组列表式表,手机卡片堆叠,悬浮底栏不遮挡(内容底部留白)
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens量测与token源;evidence/ios/reference/sample-manifest.md
+  measured:
+    spacing_scale: 8px/16px/21px/34px;分组距32px,行内边距16px
+    type_scale: display大标题34px/700/1.2;title17px/600/1.3;body17px/400/1.3;caption13px/400/1.38
+    radius_scale: sm 10px(图标块);md 16px(分组卡);lg 28px(底栏胶囊);pill 999px开关分段
+    border_width: 1px solid #d9d9de行分隔内缩16px;玻璃边rgba(255,255,255,.5)
+    shadow_levels: 底栏0 8px 32px rgba(0,0,0,.14);分组卡无影靠底色差
+    icon_scale: 25px图标;≥24px线宽2.0px,≤22px线宽1.8px,≤21px线宽1.6px;线宽/字形比0.08≤0.09;SF式填充描边混用
+    touch_target: 触控≥44px;行高52px,底栏项64px高
+    reading_column: 手机列390px;分组内缩16px;正文列358px
+  material_recipe: 'background:#f2f2f7分组灰/#ffffff白卡;border-radius:16px;底栏background:rgba(250,250,252,.72);backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.5)'
+  motion_curve: 大标题收缩260ms cubic-bezier(.32,.72,0,1);分段胶囊滑动300ms;开关200ms;reduced-motion:直切不缩放
+  neighbour_distinction:
+  - vs macos:iOS悬浮胶囊底栏+大标题+分组列表,macOS窗口红绿灯+侧栏
+  - vs liquid-glass:iOS是系统原生分组列表语境,Liquid Glass是材质本身的展示面
+  fidelity_checklist:
+  - 悬浮玻璃胶囊底栏内缩21px高64px
+  - 大标题34px/700滚动收缩17px
+  - 分组白卡16px圆角行高52px
+  - 彩色图标块28px+chevron/开关51x31
+  - 正文17px次文15px脚注13px
+  - 玻璃只在控制层内容卡不玻璃
+  - 图标25px线宽2.0/1.8
+  - 触控≥44px底栏标签11px

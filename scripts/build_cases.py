@@ -51,7 +51,8 @@ app-liquid-glass magazine-retro-newspaper landing-bauhaus portfolio-swiss
 shop-memphis landing-y2k landing-vaporwave shop-claymorphism
 app-skeuomorphism dashboard-flat-design shop-art-deco shop-wabi-sabi
 landing-pixel-art landing-hand-drawn workbench-chatgpt report-claude
-landing-gemini dashboard-workbuddy report-perplexity""".split()
+landing-gemini dashboard-workbuddy report-perplexity
+chat-deepseek chat-kimi chat-doubao chat-qwen chat-copilot editor-windsurf editor-trae landing-lovable editor-v0 search-huggingface feed-midjourney editor-runway music-suno chat-wechat feed-douyin feed-bilibili docs-zhihu feed-weibo feed-instagram feed-x feed-youtube music-spotify collab-discord chat-telegram feed-reddit feed-pinterest workbench-dingtalk collab-wecom collab-slack editor-figma editor-canva workbench-github dashboard-vercel admin-supabase admin-airtable workbench-trello shop-taobao shop-jd shop-pinduoduo shop-amazon admin-shopify feed-netflix app-ios admin-ant-design admin-carbon workbench-atlassian admin-polaris workbench-raycast website-arc docs-obsidian""".split()
 
 SCENE_LABEL = {
     "report": "报告", "admin": "后台", "app": "手机 App", "monitor": "监控",
@@ -1749,7 +1750,7 @@ data-style="{style}" data-search="{slug} {esc(label)} {esc(desc)} {SCENE_LABEL.g
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>案例库 · 60 个案例 · ymt-ui-style-system</title>
+<title>案例库 · 110 个案例 · ymt-ui-style-system</title>
 <style>
 *{{box-sizing:border-box}}
 body{{margin:0;font-family:-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;background:#f5f5f7;color:#1d1d1f;line-height:1.6}}
@@ -1790,9 +1791,9 @@ nav.bottom svg{{width:22px;height:22px}}}}
 </style>
 </head>
 <body>
-<header><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>案例库</b><span>ymt-ui-style-system · 60 个案例</span></header>
+<header><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><b>案例库</b><span>ymt-ui-style-system · 110 个案例</span></header>
 <main>
-<h1>60 个案例，35 种风格</h1>
+<h1>110 个案例，85 种风格</h1>
 <p class="sub">工作台、店铺、看板、对话、文档、落地页、手机 App——每个都是能打开用的成品，示例数据。</p>
 <div class="tools">
 <label class="search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg>
@@ -1800,7 +1801,7 @@ nav.bottom svg{{width:22px;height:22px}}}}
 <select id="styleSel" aria-label="按风格筛选"><option value="all">全部风格</option>{style_opts}</select>
 </div>
 <div class="chips" id="sceneChips">{scene_chips}</div>
-<p class="count" id="count">60 个案例</p>
+<p class="count" id="count">110 个案例</p>
 <div class="grid" id="grid">
 {cards}</div>
 <div class="empty" id="empty">没有符合的案例，换个词试试。</div>
@@ -1860,7 +1861,7 @@ def main():
     if not args.no_index:
         (CASES_DIR / "index.html").write_text(build_index(),
                                               encoding="utf-8")
-        print("index.html: 60 cases")
+        print("index.html: 110 cases")
     print(f"generated {len(targets)} cases; families={families}; "
           f"bytes min={min(sizes)} max={max(sizes)}")
     return 0

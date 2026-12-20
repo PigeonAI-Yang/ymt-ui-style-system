@@ -1,0 +1,220 @@
+name: instagram
+label: Instagram风格
+best_for:
+- 图文信息流
+- Stories与Reels
+- 个人主页网格
+keywords:
+- Instagram
+- 渐变故事环
+- Reels
+- 无字底栏
+- 贴边媒体
+original_reference:
+- 2026-12-19查证Instagram当前版(2026-11设计拆解两源):黑白单色chrome,渐变#833ab4到#fd1d1d到#fcaf45只给故事环/创建/品牌时刻,行动蓝#0095f6,发丝线#dbdbdb
+- 首页签名:顶字标+心/纸飞机图标,故事环横排渐变环圆头像,帖子贴边媒体零圆角,下心/评论/纸飞机/收藏行+点赞数+文案
+- Reels签名:全屏9:16右栏心评论分享,左下作者文案音频;主页3列网格2025起4:5竖图间隙1-4px无文案
+- 底栏五图标无文字标签:房子/放大镜/Reels/心/圆头像,选中填充黑,图标24px描边2px
+signature_layout: 桌面1180对着样本:左220px导航图标+英文名词,中470px帖子列(故事环行+贴边媒体卡),右320px推荐关注列;平板768导航收图标栏帖子居中;手机390顶字标行+故事环横滑+单列贴边帖+无字五底栏
+signature_components:
+- 故事环行:渐变环圆头像横滑,已看灰环,点开全屏进度段
+- 帖子卡:头像行+贴边媒体+心评论纸飞机收藏+点赞文案
+- 无字底栏:五图标描边选中填充,无文字标签
+- 主页网格:3列4:5图间隙2px无文案,点图开帖
+tokens:
+  background: '#ffffff'
+  surface: '#ffffff'
+  border: '1px solid #dbdbdb'
+  text: '#0c1014'
+  muted: '#5c5c5c'
+  accent: '#0070c9'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#d62976'
+  - '#fa7e1e'
+  - '#962fbf'
+  radius: 8px
+  shadow: 0 1px 8px rgba(12,16,20,.08)
+  chrome: 纯白黑字+渐变环单点,自绘相机框标记,不放对方logo字标
+  background_decoration: 纯白#ffffff媒体供色,渐变只给故事环,蓝#0095f6收紧#0070c9保白字
+typography:
+  font: Inter
+  display_font: Inter
+  mono_font: JetBrains Mono
+  loading: Google Fonts真加载Inter+JetBrains Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 14px
+  rule: 字体真加载;原版SF/Instagram Sans以Inter替代并注明,不复刻手写字标
+material: 画框材质:纯白#ffffff+发丝线#dbdbdb+黑字,媒体贴边零圆角,渐变环是唯一彩色签名
+design_tokens:
+  desktop: 字号 对着样本量测(2026-11拆解令牌换算1180)。用户名14px/600,文案14px/1.5,元信息12px,导航16px;图标24px线宽分档:24网格线宽1.9圆端(有效1.58px,线宽/字形比0.085≤0.09),≥24px档2.0,≤22px档1.5,图标文字比24:14间距12px;间距4/8/12/16;左栏220px行高48px圆角8px,帖子列470px媒体零圆角,故事环64px环宽3px,发送钮视觉34px命中44px箭头18px;阅读列470px hover#fafafa选中填充黑
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 对着手机样本量测(拆解令牌换算390)。 正文15px/400/行高1.65(原版文案14px,案例手机下限15px);大标题20px/600/1.35;边距16px;图标24px线宽分档1.9(有效1.58px比0.085≤0.09),图标文字比24:12间距4px;输入框高56px圆角999px;发送钮视觉34px命中44px箭头18px;底栏高54px无字五图标;媒体贴边零圆角 hover#fafafa
+reference_source: 2026-12-19 查证:2026-11 Instagram设计拆解两源(aiwebstyle/brands)+Android界面指南2026-09
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:https://www.aiwebstyle.com/styles/instagram.html 2026-11(单色chrome,渐变三处,无字底栏,贴边媒体)
+  - 来源2:https://brands.nickharty.com/instagram 2026-11令牌(蓝#0095f6线#dbdbdb灰阶,图标24px描边2px,故事环2-3px,网格4:5)
+  - 来源3:https://techetips.com/how-does-ig-on-android-look/ 2026-09(故事托盘/Reels右栏/五图标底栏)
+  measurement: 令牌两源:白#ffffff黑#0c1014线#dbdbdb次钮#efefef蓝#0095f6,渐变停靠#feda75/#fa7e1e/#d62976/#962fbf/#4f5bd5,图标24px描边2px收紧分档,故事环2-3px白间隙;图标线宽分档:24px线宽1.9,线宽/字形比例约0.085,≥24px档2.0,≤22px档1.5,≤21px档1.4,比例上限0.09;文字密度:手机首屏可见字数约60字(故事名+用户名点赞文案,390x700口径,图是内容),桌面首屏可见字数约150字,标签0(底栏无字),说明行数0,图标:文字比极高,留白占比约84%手机/约80%桌面
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:桌面三栏为网页版结构推定;蓝#0095f6白字对比不足收紧#0070c9推定;DM发送纸飞机三态推定;字标以纯文字Instagram风格替代不复刻手写体推定
+icon_system: Instagram图标语言:24网格描边线宽分档(≥24px档2.0,21-23px档1.9,≤22px档1.5,≤21px档1.4;线宽/字形比例上限0.09,字形占网格20单位),圆角端点,描边为主选中填充黑红心填充红;特征形状=房子+放大镜+Reels播放框+心+纸飞机+收藏书签;禁止对方logo字标复刻
+send_icon_path: M21 3.5 10.8 13.7M21 3.5 14.2 20.5l-3.4-6.8L4 10.3 21 3.5z
+send_control: 形状无底圆纸飞机图标钮;视觉直径34px;空态灰纸飞机#8e8e8e,有字态蓝纸飞机#0070c9,生成中态蓝底白方块(推定);纸飞机描边线宽分档1.7px,箭头/按钮比例18:34;出现时机DM打字后灰变蓝(推定)
+components:
+  card: 白底发丝线贴边媒体卡
+  button: 蓝底白字圆角8px关注
+  chart: 粉/橙/紫条
+  checklist: 细线圆框黑勾选
+  navigation: 桌面左栏220px图标名词
+  mobile_navigation: 手机无字五底栏
+  section_number: 黑底白字圆
+  phase_card: 白面分档
+  pill: 灰药丸次钮#efefef
+  code_block: 灰底墨字
+motion:
+  signature: 双击红心爆开+故事进度段推进,Reels整屏吸附
+  fade_in: 200ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关心爆
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: false
+donts:
+- 不要渐变按钮满屏冒充(渐变只给故事环)
+- 不要放对方logo手写字标
+- 不要卡片圆角阴影冒充(媒体贴边零圆角)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+- 不要底栏加文字标签冒充(原版无字)
+acceptance:
+- 遮住名字能认出原版:遮名看故事渐变环+贴边媒体+无字底栏认出Instagram风格;与小红书区别在单列贴边,与抖音区别在浅色帖子流
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,画框材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:instagram;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'instagram intake 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram intake 输出证据 渐变故事环 Reels
+    brief:
+      in:
+      - 'instagram brief 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram brief 输出证据 渐变故事环 Reels
+    reference:
+      in:
+      - 'instagram reference 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram reference 输出证据 渐变故事环 Reels
+    layout:
+      in:
+      - 'instagram layout 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram layout 输出证据 渐变故事环 Reels
+    components:
+      in:
+      - 'instagram components 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram components 输出证据 渐变故事环 Reels
+    typography:
+      in:
+      - 'instagram typography 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram typography 输出证据 渐变故事环 Reels
+    material:
+      in:
+      - 'instagram material 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram material 输出证据 渐变故事环 Reels
+    icons:
+      in:
+      - 'instagram icons 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram icons 输出证据 渐变故事环 Reels
+    motion:
+      in:
+      - 'instagram motion 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram motion 输出证据 渐变故事环 Reels
+    render:
+      in:
+      - 'instagram render 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram render 输出证据 渐变故事环 Reels
+    contrast_audit:
+      in:
+      - 'instagram contrast_audit 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram contrast_audit 输出证据 渐变故事环 Reels
+    signature_check:
+      in:
+      - 'instagram signature_check 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram signature_check 输出证据 渐变故事环 Reels
+    fix_loop:
+      in:
+      - 'instagram fix_loop 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram fix_loop 输出证据 渐变故事环 Reels
+    deliver:
+      in:
+      - 'instagram deliver 输入: styles/instagram.yaml 对应字段 渐变故事环 Reels'
+      out:
+      - instagram deliver 输出证据 渐变故事环 Reels
+text_restraint:
+  profile: 极克制档:Instagram靠媒体与图标传意,底栏无字,文案是内容chrome近乎隐形
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测桌面约150字/手机约60字,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤40字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:底栏五图标无字,心评论纸飞机收藏纯图标,故事只留用户名
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算桌面约80%/手机约84%)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底发丝线表,手机卡片保持圆角8px与黑标签,无字底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测(2026-11拆解令牌两源);evidence/instagram/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px(design_tokens);故事环距14px,帖内距12px,网格间隙2px
+    type_scale: display大标题20px/600/1.35;title 16px/600/1.4;body 14px/400/1.6;caption 12px/400/1.45;用户名14px/600/1.4
+    radius_scale: sm 0px(媒体贴边);md 8px(按钮/tokens);lg 12px(弹层);pill 999px 评论输入高44px
+    border_width: '1px solid #dbdbdb(tokens);故事环3px渐变白间隙2px'
+    shadow_levels: 0 1px 8px rgba(12,16,20,.08)(tokens)弹层;帖子无影
+    icon_scale: 24px图标;≥24px线宽2.0px,≤22px线宽1.5px,≤21px线宽1.4px推定档;线宽/字形比0.085≤0.09;纸飞机18px线宽1.7
+    touch_target: 发送钮视觉34px命中44px;底栏高54px,故事环64px命中
+    reading_column: 帖子列470px;左栏220px;右栏320px;手机贴边单列
+  material_recipe: '画框面:background:#ffffff;border:1px solid #dbdbdb;color:#0c1014;渐变linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf)只给故事环,蓝#0070c9给关注'
+  motion_curve: 双击红心爆开420ms cubic-bezier(.22,.61,.36,1);故事进度段5s线性;Reels吸附320ms;reduced-motion:心直显进度手动
+  neighbour_distinction:
+  - vs xiaohongshu:Instagram单列贴边渐变环,小红书双列瀑布红加号
+  - vs glass:Instagram纯白画框,Glass毛玻璃透光
+  - vs notion:Instagram媒体流图标,Notion文档块
+  fidelity_checklist:
+  - 故事环行渐变环64px已看灰环
+  - 帖子贴边媒体零圆角心评论纸飞机收藏
+  - 无字五底栏描边选中填充
+  - 主页3列4:5网格间隙2px
+  - 纯白#ffffff发丝线#dbdbdb黑字
+  - 渐变只给故事环蓝#0070c9关注
+  - 图标24px线宽2.0/1.5房子放大镜心
+  - 手机贴边单列边距16px底栏54px

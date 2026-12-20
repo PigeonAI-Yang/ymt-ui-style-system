@@ -1,0 +1,219 @@
+name: youtube
+label: YouTube风格
+best_for:
+- 视频库
+- 课程频道
+- 内容发现
+keywords:
+- YouTube
+- 16:9缩略图
+- 分类chips
+- 黑白红
+- 频道头像
+original_reference:
+- 2026-12-19查证当前版:桌面左guide(Home/Shorts/Subscriptions/You)+顶栏搜索pill+Create/通知/头像,主区分类chips行(All/Podcasts/News/Music等,2026-12-18桌面截图源)+16:9缩略图网格;2026-10起部分账号chips被Custom Feeds顶栏替代(测试中,案例保留chips并注明)
+- 签名:缩略图圆角12px右下黑时长标+圆频道头像+两行标题+灰元数据(观看/时间),选中chip黑底白字,Subscribe黑pill非红,红只给播放标/LIVE/进度/通知点
+- 样本取色:浅色底#ffffff墨#0f0f0f元数据#606060 chip#f2f2f2;深色底#0f0f0f chip#272727字#f1f1f1元数据#aaaaaa;品牌红#ff0033(对比度文本档加深#c30027),链接蓝#065fd4
+- 手机:顶栏+横滑chips/自定义feed栏+单列大缩略图+底栏Home/Shorts/Create/Subscriptions/You五格,Shorts竖屏货架横滑
+signature_layout: 桌面1180:56px顶栏(汉堡+自绘播放标文字标/居中640px搜索pill+灰圆麦克风/Create pill/铃铛/头像),左240px guide导航,主区32px高chips行+3列16:9缩略图网格(圆头像+两行标题+灰元数据);平板768 guide收72px图标栏网格2列;手机390顶栏+横滑chips+单列缩略图+五格底栏
+signature_components:
+- 16:9缩略图卡:圆角12px+右下黑时长标+圆频道头像+两行截断标题+灰观看元数据
+- 分类chips行可点切换,选中黑底白字(深色反白),其余#f2f2f2灰底
+- 搜索pill:左圆角输入+右灰搜索钮拼接+旁置40px灰圆麦克风
+- Subscribe黑pill与Like/Share灰pill组,红仅LIVE标/进度条/通知点
+tokens:
+  background: '#ffffff'
+  surface: '#f2f2f2'
+  border: '1px solid #e5e5e5'
+  text: '#0f0f0f'
+  muted: '#606060'
+  accent: '#c30027'
+  accent_ink: '#ffffff'
+  chart_palette:
+  - '#c30027'
+  - '#065fd4'
+  - '#606060'
+  radius: 12px
+  shadow: 0 4px 16px rgba(15,15,15,.12)
+  chrome: 56px白顶栏+自绘红圆角播放三角标(非logo)+文字标,不放对方logo
+  background_decoration: 白画布无装饰,缩略图供色,红单点
+typography:
+  font: Roboto
+  display_font: Roboto
+  mono_font: Roboto Mono
+  loading: Google Fonts真加载Roboto(400/500/700)+Roboto Mono
+  chinese: Noto Sans SC(Google Fonts真加载)
+  title_size: 20px
+  body_size: 15px
+  rule: UI全Roboto;YouTube Sans为专有字体以Roboto 500替代并注明
+material: 无色铬材质:白#ffffff画布+近黑#0f0f0f墨+灰#f2f2f2 chips/pill+红#c30027文本档单点(原品牌#ff0033仅图形/LIVE),缩略图是唯一色彩来源,无渐变无卡影
+design_tokens:
+  desktop: 字号 顶栏56px搜索pill高40px宽640px;视频标题16px/500/1.4两行截断,元数据14px/400/1.4灰#606060,chip14px/500,guide14px/400;图标24px线宽分档:24网格线宽1.8圆端(线宽/字形比0.075≤0.09),≤22px档1.5,图标文字比24:14间距24px;间距8/12/16/24;guide宽240px行高40px圆角10px hover#f2f2f2选中同色加粗;chip高32px圆角8px内边距12px选中#0f0f0f白字;缩略图16:9圆角12px时长标黑底白字12px圆角4px;头像36px圆;网格列距16px行距40px
+  mobile: 手机档:正文15px,大标题26px,行高1.65,边距16px,输入框高56px,发送钮视觉34px命中44px,箭头18px; 字号 正文15px/400/行高1.65;大标题20px/500/1.35(播放页标题);边距16px;图标24px线宽分档1.5(线宽/字形比0.07≤0.09),图标文字比24:11间距4px;输入框高56px圆角26px(评论框);发送钮视觉34px命中44px箭头18px;底栏高56px五格;缩略图全宽16:9圆角0贴边或12px内缩,chip高32px横滑 hover#f2f2f2
+reference_source: 2026-12-19 查证:brands.nickharty YouTube设计系统(2026-11-16读youtube.com活CSS token)+shadcn YouTube DESIGN+2026-12-18桌面截图帖+Digital Trends 2026-10 Custom Feeds报道
+reference_evidence:
+  sample_manifest: reference/sample-manifest.md
+  samples:
+  - reference/sample-manifest.md
+  - reference/comparison-checklist.md
+  sources:
+  - 来源1:brands.nickharty.com/youtube 2026-11-16读活页CSS(#0f0f0f/#f2f2f2/chip32px/搜索640x40)
+  - 来源2:shadcn.io/design/youtube 2026抓取(#065fd4链接蓝/圆角阶梯10/18/100)
+  - 来源3:threads.com/@oncescuradu/post/DhGa1vIJSAp 2026-12-18桌面截图(guide嵌套菜单+chips+网格)
+  - 来源4:digitaltrends.com/home-theater/youtube-home-custom-feeds-subscriptions-redesign 2026-10-22(Custom Feeds替代chips测试)
+  measurement: 桌面数值取brands源活CSS量测:顶栏56px搜索640x40 chip32px圆角8px标题16/500元数据14灰;手机按App五格底栏+单列推定比例换算390;取色白/#0f0f0f/#606060/#f2f2f2深色#0f0f0f/#272727/#f1f1f1/#aaaaaa红#ff0033文本加深#c30027;图标线宽分档:24px图标线宽约1.8px,线宽/字形比例约0.075,≤22px档1.5,比例上限0.09;文字密度:桌面首屏可见字数约320字(9卡标题+元数据+guide+chips,1180x800估算),手机首屏可见字数约150字(2卡+chips+底栏),标签≤14字,说明行数0(chrome无功能解释),图标:文字比中(guide图标+1词,顶栏纯图标),留白占比约62%桌面/约55%手机(缩略图占面积大)
+  comparison: reference/comparison-checklist.md
+  inferred: 推定:手机像素值按桌面token+App结构换算;Custom Feeds为部分账号测试,案例以chips为基准并注明;评论发送钮形态推定(原版评论为文字按钮);YouTube Sans以Roboto替代推定
+icon_system: YouTube图标语言:24网格描边为主线宽分档(≥24px档1.8,≤22px档1.5,≤21px档1.3;线宽/字形比例上限0.09),圆角端点,选中态填充;特征形状=房屋Home+闪电Shorts+叠层Subscriptions+播放三角+铃铛+放大镜,禁止对方logo冒充
+send_icon_path: M9 6.8v10.4L17.5 12z
+send_control: 形状圆角方形播放钮;视觉直径34px;空态灰底#f2f2f2深灰播放三角,有字态黑底#0f0f0f白三角,生成中态红底#c30027白方块(推定,原版评论无此态);播放三角填充线宽分档1.8px,箭头/按钮比例18:34;出现时机评论打字后灰变黑(推定)
+components:
+  card: 无边缩略图卡圆角12px
+  button: 黑pill Subscribe/灰pill次级
+  chart: 红/蓝/灰条
+  checklist: 灰圆框黑勾
+  navigation: 左guide240px图标+词
+  mobile_navigation: 五格底栏Home/Shorts/Create/Subs/You
+  section_number: 黑底白字圆
+  phase_card: '#f2f2f2灰面'
+  pill: chip32px选中黑底
+  code_block: '#0f0f0f底白字'
+motion:
+  signature: 缩略图hover静帧预览淡入+chip选中黑底滑动+进度条红线推进
+  fade_in: 180ms
+  hover_lift: 0px
+  bar_expand: true
+  count_up: true
+  rule: 尊重prefers-reduced-motion,关脉冲与弹跳
+readability:
+  min_body_size_mobile: 15px
+  min_contrast: 4.5
+  dark_mode: true
+donts:
+- 不要把红铺满按钮(Subscribe是黑pill,红只给LIVE/进度/通知)
+- 不要放对方logo或冒充官网
+- 不要方缩略图冒充(16:9+时长标是签名)
+- 不要同一骨架换色冒充本风格
+- 不要文字/emoji凑图标,不要只写字体名不加载
+acceptance:
+- 遮名看16:9缩略图网格+时长标+圆头像+chips行+搜索pill认出YouTube风格;与小红书区别在横图16:9单列/三列非双列瀑布,与Perplexity区别在无来源卡纯视频网格
+- 桌面1180/平板768/手机390逐个打开看过
+- 至少一个标志性组件真实可交互
+- 字体真加载,图标SVG,材质实现
+- 对比度脚本审计清零≥4.5:1
+- 导航不遮挡无截断溢出,手机自动档,触控≥44px
+- 完整内容不简化,预览同token
+execution:
+  state_machine: ../execution-state-machine.yaml
+  instance_rule: 一次只运行一个风格实例:youtube;按intake→deliver顺序,失败fix_loop
+  states:
+    intake:
+      in:
+      - 'youtube intake 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube intake 输出证据 16:9缩略图 分类chips 黑白红
+    brief:
+      in:
+      - 'youtube brief 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube brief 输出证据 16:9缩略图 分类chips 黑白红
+    reference:
+      in:
+      - 'youtube reference 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube reference 输出证据 16:9缩略图 分类chips 黑白红
+    layout:
+      in:
+      - 'youtube layout 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube layout 输出证据 16:9缩略图 分类chips 黑白红
+    components:
+      in:
+      - 'youtube components 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube components 输出证据 16:9缩略图 分类chips 黑白红
+    typography:
+      in:
+      - 'youtube typography 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube typography 输出证据 16:9缩略图 分类chips 黑白红
+    material:
+      in:
+      - 'youtube material 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube material 输出证据 16:9缩略图 分类chips 黑白红
+    icons:
+      in:
+      - 'youtube icons 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube icons 输出证据 16:9缩略图 分类chips 黑白红
+    motion:
+      in:
+      - 'youtube motion 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube motion 输出证据 16:9缩略图 分类chips 黑白红
+    render:
+      in:
+      - 'youtube render 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube render 输出证据 16:9缩略图 分类chips 黑白红
+    contrast_audit:
+      in:
+      - 'youtube contrast_audit 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube contrast_audit 输出证据 16:9缩略图 分类chips 黑白红
+    signature_check:
+      in:
+      - 'youtube signature_check 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube signature_check 输出证据 16:9缩略图 分类chips 黑白红
+    fix_loop:
+      in:
+      - 'youtube fix_loop 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube fix_loop 输出证据 16:9缩略图 分类chips 黑白红
+    deliver:
+      in:
+      - 'youtube deliver 输入: styles/youtube.yaml 对应字段 16:9缩略图 分类chips 黑白红 #c30027'
+      out:
+      - youtube deliver 输出证据 16:9缩略图 分类chips 黑白红
+text_restraint:
+  profile: 内容密档:YouTube靠缩略图+两行标题传意,chrome零说明,元数据一行灰字
+  first_screen_budget: 桌面1180≤370字,手机390≤205字(首屏桌面800px/手机700px高内可见字含内容;样本量测见reference_evidence.measurement,预算为防再堆字的棘轮不是填满目标)
+  label_limit: 标签/按钮≤12字;卡片描述≤20字/2行;导航只用名词不用句子
+  explanation_limit: 说明段单段≤36字,首屏>60字长说明块≤0块;元解释(点击查看/使用说明/本页面展示/在这里你可以)0处
+  icon_over_text: 图标代替文字:工具/发送纯图标,导航图标+短名词,内容靠签名组件传意
+  whitespace_floor: 留白下限:桌面留白≥70%,手机留白≥60%(1-文字行盒面积/首屏面积;样本估算见measurement)
+  guardrail: tests text-restraint-1180/390按本预算量首屏可见字数/长说明块数/超长标签/元解释/留白,超限失败;checker强制本字段关键词
+table_rules:
+  column_floors: 标题列≥180px,普通文本列≥96px,短字段列≥72px,数字/日期列不换行;列数再多也不许把列压到下限以下
+  overflow: 总宽不够时容器横滚保列宽,横滚区外的宽度不算可用宽;禁止靠压列凑满容器;横滚必须明显(常显滚动条+左右滑动提示,后面的列不能悄悄藏着),每列最大列宽320px超了省略号,点/悬停/聚焦单元格气泡显示完整内容
+  tablet: 平板768侧栏收成图标栏(≤76px)让出表格宽度;多列表格横滚保列宽或隐藏次要列,不许14列硬挤进768
+  phone: 手机390表格转带字段标签的卡片堆叠,每行一张卡片,标签取表头;只藏thead不藏第一行数据;移动端侧边栏自动变成顶部栏+底部栏(侧栏隐藏,顶部栏保留本风格导航形态,底部栏≤5个标签粘底,内容底部留白不被遮挡)
+  form: 白底细线表,手机卡片保持圆角12px与黑标签,底栏不遮挡
+  guardrail: tests table-layout-1180/768/390+table-icons-cross-tier强制:竖字单排(每行≤2字且≥3行)判失败,文本列<72px失败,数据行高>96px失败,输入框/按钮被遮挡失败,表格图标跨档消失失败;三档截图目检结论写deliver.visual_inspection留痕
+fidelity:
+  source_basis: design_tokens样本量测与来源交叉;evidence/youtube/reference/sample-manifest.md
+  measured:
+    spacing_scale: 4px/8px/12px/16px/24px;网格列距16px行距40px,chip距12px,guide行高40px
+    type_scale: display播放页标题20px/700/1.35;title卡标题16px/500/1.4;body元数据14px/400/1.4;caption时长标12px/500/1.3
+    radius_scale: sm 8px(chip);md 12px(缩略图);lg 18px(Subscribe pill);pill 999px搜索pill高40px
+    border_width: '1px solid #e5e5e5(tokens);chip无边灰底#f2f2f2'
+    shadow_levels: 0 4px 16px rgba(15,15,15,.12)菜单;卡片无影0px
+    icon_scale: 24px图标;≥24px线宽1.8px,≤22px线宽1.5px,≤21px线宽1.3px推定档;线宽/字形比0.075≤0.09;播放三角18px
+    touch_target: 发送钮视觉34px命中44px;chip高32px命中40px,guide行高40px
+    reading_column: 主区网格3列卡宽约360px;guide240px;手机单列缩略图358px
+  material_recipe: 'background:#ffffff画布/#f2f2f2 chips;border:1px solid #e5e5e5;红#c30027只给LIVE进度通知,Subscribe黑#0f0f0f pill'
+  motion_curve: chip黑底滑动180ms cubic-bezier(.2,.6,.2,1);缩略图预览淡入240ms;reduced-motion:预览直显chip不滑
+  neighbour_distinction:
+  - vs xiaohongshu:YouTube横16:9三列+时长标+chips,小红书竖图双列瀑布+红加号
+  - vs perplexity:YouTube视频网格无来源引用,Perplexity骨白来源卡青绿
+  fidelity_checklist:
+  - 16:9缩略图圆角12px右下黑时长标
+  - 圆频道头像36px+两行标题16/500+灰元数据
+  - chips高32px选中黑底白字横滑
+  - 搜索pill640x40拼接灰搜索钮+灰圆麦克风
+  - 左guide240px行高40px hover#f2f2f2
+  - Subscribe黑pill红仅LIVE/进度
+  - 图标24px线宽1.8房屋闪电叠层
+  - 手机五格底栏单列大图
