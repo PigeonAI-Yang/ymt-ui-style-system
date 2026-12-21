@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>落地页 · 手绘涂鸦风 | ymt-ui-style-system</title>
-<!-- case landing-hand-drawn: scene=landing style=hand-drawn family=poster
+<!-- case landing-hand-drawn: scene=landing style=hand-drawn archetype=notebook-sticky-notes regions=['hero', 'note-list', 'gallery-grid', 'form-panel'] forbidden=['data-table', 'chart-panel', 'kpi-row', 'top-nav', 'bottom-tabs']
 tokens from styles/hand-drawn.yaml; typography: Comic Sans MS / 中文手写:ZCOOL KuaiLe或Ma Shan Zheng(Google Fonts真加载),正文可读优先 (system stack, no external fonts so the case stays self-contained)
 motion: 笔触描边动画,贴纸微旋转hover
 signature components: 抖动边框:SVG滤镜feTurbulence位移或手绘路径；胶带条:半透明色带压卡角；手写勾选:SVG笔触勾,涂鸦箭头/圈注
 icon system: 手绘笔触SVG图标:抖动描边,非几何精确图标。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
 donts: 不要用严肃商务蓝；不要用完美直线网格；不要用机器感字体做标题；不要同一骨架换色冒充本风格
 contrast adjustments (>=4.5 vs bg #fffdf5 and surface #ffffff): accent-text #ff6b35 -> #b74d26; text #222222 15.62/15.91, muted #666666 5.64/5.74 -->
-<style>:root{--bg:#fffdf5;--surface:#ffffff;--surface-solid:#ffffff;--line:#222222;--text:#222222;--muted:#666666;--accent:#ff6b35;--accent-ink:#111111;--accent-text:#b74d26;--radius:16px;--shadow:3px 3px 0 rgba(0,0,0,0.15);--font:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--dur:250ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
+<style>:root{--bg:#fffdf5;--surface:#ffffff;--surface-solid:#ffffff;--line:#222222;--text:#222222;--muted:#666666;--on-bg:#222222;--accent:#ff6b35;--muted-on-bg:#666666;--accent-on-bg:#b74d26;--bg-overlay:rgba(0,0,0,0);--accent-ink:#111111;--accent-text:#b74d26;--radius:16px;--shadow:3px 3px 0 rgba(0,0,0,0.15);--font:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--dur:250ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
 font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1{font-size:30px;line-height:1.25;margin:0;letter-spacing:-.01em}
 h2{font-size:17px;margin:0}h3{font-size:15.5px;margin:0;line-height:1.45}
-p{margin:0}.muted{color:var(--muted)}.sub{color:var(--muted);margin-top:6px}
+p{margin:0}.muted{color:var(--muted-on-bg,var(--muted))}.sub{color:var(--muted-on-bg,var(--muted));margin-top:6px}
+.card .muted,.panel .muted,.stat .muted,.sidebar .muted,.bubble .muted,.composer .muted,.bottombar .muted,.playerbar .muted,.permissionbar .muted,.canvas .muted,.geoblock .muted,.notecard .muted,.search .muted,.card .sub,.panel .sub{color:var(--muted)}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent-text);outline-offset:2px;border-radius:6px}
 .ic{width:21px;height:21px;flex:none}.ic.sm{width:17px;height:17px}
@@ -45,20 +47,21 @@ border:1px solid var(--line);color:var(--text);font-size:13px;white-space:nowrap
 button.chip{min-height:44px}
 .chip.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 .chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.sample{font-size:12px;color:var(--muted);border:1px solid var(--line);
+.sample{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);
 border-radius:999px;padding:2px 9px;white-space:nowrap}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);
 border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;
 flex:1 1 180px;max-width:420px;color:var(--muted)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .search input{border:none;background:transparent;color:var(--text);
 font:inherit;width:100%;min-width:0;outline:none;min-height:42px}
 .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
 padding:14px 0 18px}
 .topactions{display:flex;align-items:center;gap:8px;margin-left:auto}
 .headblock{margin:6px 0 20px}
-.card,.panel{background:var(--surface);border:1px solid var(--line);
+.card,.panel{color:var(--text);background:var(--surface);border:1px solid var(--line);
 border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;
 transition:transform var(--dur) var(--ease)}
 .card:hover{transform:translateY(calc(var(--lift) * -1))}
@@ -67,7 +70,7 @@ transition:transform var(--dur) var(--ease)}
 gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
 margin:0 0 20px}
-.stat{background:var(--surface);border:1px solid var(--line);
+.stat{color:var(--text);background:var(--surface);border:1px solid var(--line);
 border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;
 display:flex;flex-direction:column;gap:2px;min-width:0}
 .sl{color:var(--muted);font-size:13px}
@@ -91,7 +94,7 @@ stroke-linecap:round;stroke-linejoin:round}
 .area{fill:var(--accent);opacity:.16}
 .bar{fill:var(--accent)}
 .dot{fill:var(--surface-solid);stroke:var(--accent-text);stroke-width:2.5}
-.axis{fill:var(--muted);font-size:13px;text-anchor:middle}
+.axis{fill:var(--text);font-size:16px;text-anchor:middle}
 .donut{width:118px;height:118px;flex:none;transform:rotate(-90deg)}
 .donut-bg{fill:none;stroke:var(--line);stroke-width:13}
 .donut-fg{fill:none;stroke:var(--accent-text);stroke-width:13;
@@ -152,17 +155,17 @@ scroll-behavior:auto!important}}
 
 .layout-sidebar,.layout-chat,.layout-doc{display:grid;
 grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.sidebar{border-right:1px solid var(--line);background:var(--surface);
+.sidebar{color:var(--text);border-right:1px solid var(--line);background:var(--surface);
 padding:20px 14px;display:flex;flex-direction:column;gap:14px;
 position:sticky;top:0;height:100vh;overflow-y:auto}
 .sidebar .search{flex:none;width:100%;max-width:none}
 .sidebrand{display:flex;align-items:center;gap:9px;padding:4px 8px}
 .sidebrand .iconbtn{margin-left:auto}
 .sidenav{display:grid;gap:3px}
-.navitem{display:flex;align-items:center;gap:11px;min-height:48px;
+.navitem{color:var(--text);display:flex;align-items:center;gap:11px;min-height:48px;
 padding:8px 12px;border-radius:calc(var(--radius) - 2px);text-align:left;
 font-weight:550;width:100%}
-.navitem:hover{background:var(--bg)}
+.navitem:hover{background:rgba(127,127,127,.16)}
 .navitem.on{background:var(--accent);color:var(--accent-ink)}
 .sidefoot{margin-top:auto;display:flex;align-items:center;gap:10px;
 padding:10px 8px;border-top:1px solid var(--line)}
@@ -182,28 +185,28 @@ color:var(--accent-ink)}
 .sessions{display:grid;gap:3px}
 .session{display:flex;align-items:center;gap:11px;min-height:56px;
 padding:8px 10px;border-radius:14px;text-align:left;width:100%}
-.session:hover{background:var(--bg)}
-.session.on{background:var(--bg);outline:1px solid var(--line)}
+.session:hover{background:rgba(127,127,127,.14)}
+.session.on{background:rgba(127,127,127,.18);outline:1px solid var(--line)}
 .smeta{display:flex;flex-direction:column;line-height:1.35;min-width:0;flex:1}
 .smeta strong,.smeta .muted{white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis}
-.stream{display:grid;gap:18px;padding:8px 0 22px}
+.stream{display:grid;gap:12px;padding:8px 0 22px}
 .msg{display:flex;gap:11px;align-items:flex-start}
 .msg.mine{flex-direction:row-reverse}
-.bubble{max-width:min(640px,86%);padding:13px 17px;border-radius:20px;
+.bubble{color:var(--text);max-width:min(640px,86%);padding:13px 17px;border-radius:20px;
 background:var(--surface);border:1px solid var(--line)}
 .bubble p{line-height:1.7}
 .bubble time{display:block;color:var(--muted);font-size:12px;margin-top:5px}
 .msg.mine .bubble{border-bottom-right-radius:6px}
 .msg:not(.mine) .bubble{border-bottom-left-radius:6px}
-.composer{display:flex;align-items:center;gap:6px;background:var(--surface);
+.composer{color:var(--text);display:flex;align-items:center;gap:6px;background:var(--surface);
 border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 6px;
 box-shadow:var(--shadow);margin:0 0 22px;position:sticky;bottom:18px;z-index:5}
 .composer textarea{flex:1;min-width:0;border:none;background:transparent;
 color:var(--text);font:inherit;resize:none;outline:none;padding:10px 6px;
 max-height:110px}
 .sendbtn{width:44px;height:44px;flex:none;border-radius:50%;
-background:var(--line);color:var(--muted);display:grid;place-items:center;
+background:var(--surface);border:1px solid var(--line);color:var(--muted);display:grid;place-items:center;
 transition:all var(--dur) var(--ease)}
 .sendbtn.ready{background:var(--accent);color:var(--accent-ink)}
 .sendbtn.generating{background:var(--text);color:var(--surface-solid)}
@@ -218,8 +221,12 @@ background:currentColor;border-radius:3px}
 .posternav,.shopbar,.feedhead,.termbar{display:flex;align-items:center;
 gap:16px;flex-wrap:wrap;padding:16px 30px;max-width:1180px;margin:0 auto;
 width:100%}
-.topnav{display:flex;gap:2px;flex-wrap:wrap}
-.topnav .navitem{width:auto;min-height:44px}
+.topnav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.topbar-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.region-top-nav .sidebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.region-top-nav .sidefoot{display:none}
+.topnav .navitem{width:auto;min-height:44px;color:var(--on-bg,var(--text))}
+.topnav .navitem.on,.sidebar .navitem.on{color:var(--accent-ink)}
 .hero{padding:34px 0 8px}
 .bigtitle{font-size:clamp(44px,8vw,88px);line-height:1.08;font-weight:850;
 letter-spacing:-.03em;margin:10px 0 22px;overflow-wrap:anywhere}
@@ -230,8 +237,8 @@ letter-spacing:-.03em;margin:10px 0 22px;overflow-wrap:anywhere}
 .cover{position:relative;border-radius:calc(var(--radius) - 2px);
 min-height:150px;display:flex;align-items:flex-end;padding:14px;
 margin:-6px -6px 4px}
-.covernum{font-size:26px;font-weight:850;color:#fff;
-text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.covernum{font-size:26px;font-weight:850;color:#fff;background:rgba(0,0,0,.48);
+border-radius:10px;padding:2px 12px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .product{display:flex;flex-direction:column;gap:7px}
 .product .muted{font-size:13.5px}
 .buyrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -283,8 +290,8 @@ user-select:none}
 .codeline.del{background:rgba(229,72,77,.13)}
 .feeds{display:flex;gap:26px}
 .feeds button{min-height:48px;font-size:17px;font-weight:600;
-color:var(--muted);border-bottom:3px solid transparent;padding:8px 2px}
-.feeds button.on{color:var(--text);border-bottom-color:#ff2442}
+color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;padding:8px 2px}
+.feeds button.on{color:var(--on-bg,var(--text));border-bottom-color:#ff2442}
 .waterfall{columns:2;column-gap:16px;margin:0 0 22px}
 .notecard{break-inside:avoid;margin:0 0 16px;padding:12px}
 .notecard .cover{margin:0 0 10px;min-height:0}
@@ -307,7 +314,7 @@ font-size:13.5px;line-height:1.9}
 color:var(--text);font:inherit;outline:none;min-height:44px}
 .masthead{text-align:center;padding:30px 20px 4px;max-width:1180px;
 margin:0 auto;width:100%}
-.dateline{color:var(--muted);font-size:13.5px;letter-spacing:.08em}
+.dateline{color:var(--muted-on-bg,var(--muted));font-size:13.5px;letter-spacing:.08em}
 .papername{font-size:clamp(40px,7vw,72px);font-weight:900;margin:8px 0 4px}
 .paperbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
 justify-content:space-between;padding:10px 0;text-align:left}
@@ -371,7 +378,7 @@ td.num{text-align:right}
 .phone{border:none;border-radius:0;min-height:100vh}
 .phonemain{padding-bottom:104px}
 .bottombar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;
-z-index:20;background:var(--surface);border:1px solid var(--line);
+z-index:20;background:var(--surface-solid,var(--surface));border:1px solid var(--line);
 border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.18);
 backdrop-filter:blur(18px) saturate(1.6);padding:5px}
 .layout-mobile .bottombar{left:50%;right:auto;transform:translateX(-50%);
@@ -388,39 +395,171 @@ color:var(--muted);border-radius:18px;padding:5px 2px}
 .hero{padding-top:18px}}
 @media print{.bottombar,.toast,.composer{display:none!important}
 body{background:#fff}}
-.card,.panel{border:2px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:3px 3px 0 rgba(0,0,0,.14)}.btn{border:2px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;color:#fff}.note{background:#fff3a6;border:2px solid #222;padding:14px 16px;transform:rotate(-1.6deg);box-shadow:3px 4px 0 rgba(0,0,0,.14);color:#222}.note:before{content:'';display:block;width:74px;height:20px;background:rgba(255,209,102,.75);margin:-24px auto 6px;transform:rotate(2deg)}</style>
+
+.layout-grammar.has-side{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.layout-grammar.has-side.sides-2{grid-template-columns:64px 248px minmax(0,1fr)}
+.layout-grammar.has-side.sides-3{grid-template-columns:64px 228px minmax(0,1fr) 208px}
+.layout-grammar.has-side.sides-3 .grammar-main{grid-column:3;grid-row:1}
+.layout-grammar.has-side.sides-3 .region-outline-rail{grid-column:4;grid-row:1}
+.layout-grammar.has-side.sides-2 .sidebar:first-child{padding:20px 8px;align-items:center}
+.layout-grammar.has-side.sides-2 .sidebar:first-child .sidebrand strong,.layout-grammar.has-side.sides-2 .sidebar:first-child .sidefoot,.layout-grammar.has-side.sides-3 .sidebar:first-child .sidebrand strong,.layout-grammar.has-side.sides-3 .sidebar:first-child .sidefoot{display:none}
+.layout-grammar .main{padding:22px 26px 110px;max-width:1180px;margin:0 auto;width:100%}
+.layout-grammar.has-side .main{margin:0;max-width:none}
+.grammar-main{display:flex;flex-direction:column;min-height:calc(100vh - 44px)}
+.region{margin:0 0 20px}
+.region-chat-plain,.region-chat-bubbles{padding-bottom:88px}
+.region-composer{margin-top:auto;padding-top:24px;padding-bottom:14px;background:var(--bg);border-radius:var(--radius)}
+.region-composer .composer{margin-bottom:0}
+.has-bottomtabs .region-composer{bottom:92px}
+.coverart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.itemcard .cover{height:132px;min-height:132px;width:calc(100% + 12px)}
+.notecard .cover{position:relative}
+.cover{overflow:hidden}
+.igcover{overflow:hidden;position:relative;aspect-ratio:1}.igcover .coverart{aspect-ratio:1}
+.recentgrid{margin-top:26px}.recentgrid h2{margin-bottom:12px}
+.recentcard{display:grid;gap:6px;text-align:left;min-height:104px;align-content:start}
+.agenda{margin-top:16px}
+.grammar-main{min-height:calc(100vh - 44px)}
+.region-composer{width:100%}
+.postlist .post:last-child{border-bottom:none}
+.itemcard h3{margin-top:2px}
+.waterfall .cover{border-radius:calc(var(--radius) - 4px)}
+.rowthumb{position:relative;width:64px;height:44px;border-radius:8px;overflow:hidden;flex:none}.region-chat-plain .stream{max-width:680px;margin:0 auto}
+.region-chat-bubbles .stream{max-width:760px;margin:0 auto}
+[data-style="slack"] .stream,[data-style="discord"] .stream{max-width:980px}
+.layout-grammar.has-threadcol{grid-template-columns:320px minmax(0,1fr)}
+.layout-grammar.has-threadcol.sides-2{grid-template-columns:64px 300px minmax(0,1fr)}
+.layout-grammar.has-threadcol.sides-3{grid-template-columns:64px 248px 300px minmax(0,1fr)}
+.threadcol{border-right:1px solid var(--line);padding:18px 14px;min-height:100vh}
+.threadpanel{box-shadow:none}
+.threadrow.on{background:rgba(127,127,127,.16);
+box-shadow:inset 3px 0 0 var(--accent)}
+.has-chatplain .region-composer{max-width:680px;margin-left:auto;
+margin-right:auto}
+.modes{display:inline-flex;gap:4px;background:var(--surface);
+border:1px solid var(--line);border-radius:999px;padding:4px}
+.modes button{min-height:40px;padding:6px 18px;border-radius:999px;
+font-weight:600}
+.modes button.on{background:var(--accent);color:var(--accent-ink)}
+.cover{min-height:104px}
+.itemcard .cover{margin:0 0 12px;align-self:stretch;width:100%}
+.threadmeta{display:grid;justify-items:end;gap:4px}
+.unread{min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+background:#c92a30;color:#fff;font-size:12px;font-weight:700;
+display:inline-grid;place-items:center}
+.avatar.sq{border-radius:9px}
+.chathead{display:flex;align-items:center;gap:10px;padding:12px 4px;
+border-bottom:1px solid var(--line);margin-bottom:16px}
+.chathead .sample{margin-left:auto}
+.region-chat-bubbles .msg.mine .bubble{background:var(--accent);
+color:var(--accent-ink);border-color:transparent}
+.region-chat-bubbles .msg.mine .bubble time{color:inherit}
+.bubblewrap{display:grid;gap:3px;max-width:min(640px,86%)}
+.bubblewrap .bubble{max-width:none}
+.msgname{font-size:12.5px;color:var(--muted-on-bg,var(--muted));padding-left:4px}
+.msg.flat{align-items:flex-start}
+.flatbody{min-width:0}
+.flathead{display:flex;gap:8px;align-items:baseline}
+.flathead time{color:var(--muted-on-bg,var(--muted));font-size:12px}
+.crumbs{display:flex;gap:8px;align-items:center;color:var(--muted-on-bg,var(--muted));padding:6px 0}
+.tabhead{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabhead button{min-height:48px;font-weight:600;color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent}
+.tabhead button.on{color:var(--on-bg,var(--text));border-bottom-color:var(--accent)}
+.wintool{display:flex;gap:8px;align-items:center;padding:8px 0}
+.wintool .sample{margin-left:auto}
+.igpost{max-width:520px;margin:0 auto 28px}.igpost header{display:flex;gap:10px;align-items:center;padding:10px 0}.igcover{aspect-ratio:1;border-radius:var(--radius)}
+.post{display:flex;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.postacts{display:flex;gap:18px;margin-top:8px;color:var(--muted-on-bg,var(--muted))}
+.videostage.vertical{max-width:430px;margin:0 auto}
+.videostage.vertical .videocover{aspect-ratio:9/14;position:relative;background:linear-gradient(160deg,#1a1a2e,#533483 60%,#e94560)}
+.videorail{position:absolute;right:12px;bottom:90px;display:grid;gap:16px;color:#fff}
+.videorail button{display:grid;justify-items:center;gap:3px;color:#fff;font-size:12px;min-height:44px;background:rgba(0,0,0,.45);border-radius:12px;padding:6px 8px}
+.videocap{position:absolute;left:14px;right:76px;bottom:16px;color:#fff;text-align:left;background:rgba(0,0,0,.45);border-radius:12px;padding:8px 12px}
+.designframe{display:grid;gap:14px;padding:28px}
+.df-title{font-size:28px;font-weight:800}
+.df-bar{height:12px;border-radius:6px;background:var(--line);width:72%}
+.df-bar.short{width:46%}
+.df-row{display:flex;gap:12px}.df-box{flex:1;height:84px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.df-box.alt{background:var(--accent);opacity:.55}
+.hero.compact .bigtitle{font-size:32px}
+.moderow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.detailfield{display:flex;justify-content:space-between;gap:16px;
+padding:9px 0;border-bottom:1px solid var(--line)}
+.detailactions{display:flex;gap:10px;margin-top:16px}
+.geogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.geoblock{min-height:56px;align-items:center;border-radius:var(--radius);padding:16px;background:var(--surface);border:1px solid var(--line);
+display:flex;gap:8px;color:var(--text)}
+.has-bottomtabs .region-player-bar .playerbar{position:static;margin:0}
+.msg.plain{justify-content:flex-start}.msg.mine.plain{flex-direction:row;justify-content:flex-end}
+.plainreply{max-width:88%;line-height:1.75;padding:6px 2px}
+.modelbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+.modelbar .sample{margin-left:auto}
+.rowlist{display:grid;gap:2px;width:100%}
+.rowitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+min-height:56px;padding:9px 10px;border-radius:12px}
+.rowitem:hover{background:rgba(127,127,127,.14)}
+.rowitem .smeta{flex:1;min-width:0;display:grid}
+.card .rowval,.panel .rowval{color:var(--muted)}
+.rowval{color:var(--muted-on-bg,var(--muted));font-variant-numeric:tabular-nums;white-space:nowrap}
+.taskstate{font-size:12px;font-weight:700;border:1px solid var(--line);
+border-radius:999px;padding:3px 10px;white-space:nowrap}
+.permissionbar{display:flex;align-items:center;gap:10px;background:var(--surface);
+border:1px solid var(--line);border-radius:999px;padding:8px 16px;flex-wrap:wrap}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.kcol{display:grid;gap:12px}.kcard{padding:16px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calcell{min-height:52px;border:1px solid var(--line);border-radius:10px;position:relative}
+.calcell.on{background:var(--accent);color:var(--accent-ink)}
+.calcell i{position:absolute;left:50%;bottom:7px;width:6px;height:6px;border-radius:50%;
+background:var(--accent-text);transform:translateX(-50%)}
+.timeline{display:grid;gap:16px}
+.tlitem{display:flex;gap:14px}.tldot{width:12px;height:12px;border-radius:50%;
+background:var(--accent);margin-top:7px;flex:none}
+.videostage{display:grid;gap:12px}
+.videocover{aspect-ratio:16/7;border-radius:var(--radius);display:grid;place-items:center;
+background:linear-gradient(140deg,var(--accent),var(--surface-solid))}
+.storyrail{display:flex;gap:18px;overflow-x:auto;padding:6px 2px}
+.story{display:grid;justify-items:center;gap:6px;min-width:64px;min-height:44px}
+.story .avatar{width:54px;height:54px;border:3px solid var(--accent)}
+.region-player-bar{position:sticky;bottom:14px;z-index:6}
+body:has(.region-player-bar) .sidebar{height:calc(100vh - 98px)}.playerbar{position:static;display:flex;align-items:center;gap:14px;
+background:var(--surface-solid,var(--surface));border:1px solid var(--line);border-radius:999px;
+padding:10px 18px;margin:0 16px 16px;box-shadow:var(--shadow);z-index:5}
+.playerbar .smeta{display:grid;flex:0 1 190px;min-width:130px}
+.playerbar .track{flex:1;min-width:70px}
+.canvas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;
+background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px}
+.canvasframe{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.docblock{display:flex;gap:12px;padding:12px 8px;border-bottom:1px solid var(--line)}
+.blockhandle{color:var(--muted-on-bg,var(--muted))}
+.field{display:grid;gap:6px;margin:0 0 14px}
+.field input{min-height:48px;border:1px solid var(--line);border-radius:10px;
+background:var(--surface);color:var(--text);padding:0 14px;font:inherit}
+.profilehead{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.avatar.big{width:72px;height:72px;font-size:26px}
+.profilestats{display:flex;gap:34px;flex-wrap:wrap}
+.profilestats div{display:grid}.profilestats span{color:var(--muted-on-bg,var(--muted));font-size:13px}
+.tabletoolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.serverrail,.iconrail{display:grid;gap:10px;justify-items:center}
+.serverrail .avatar{width:48px;height:48px;cursor:pointer}
+.samplefoot{margin-top:26px}.region-app-topbar .brand{max-width:calc(100% - 168px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.region-bottom-tabs .bottombar{display:flex;position:sticky;bottom:10px;margin:0 12px 12px}
+@media(max-width:820px){
+.layout-grammar.has-side,.layout-grammar.has-side.sides-2,
+.layout-grammar.has-side.sides-3,.layout-grammar.has-threadcol,
+.layout-grammar.has-threadcol.sides-2,
+.layout-grammar.has-threadcol.sides-3{grid-template-columns:minmax(0,1fr)}
+.layout-grammar.has-threadcol .threadcol{display:none}
+.layout-grammar.has-side .sidebar{position:static;height:auto;border-right:none;
+border-bottom:1px solid var(--line)}
+.layout-grammar .main{padding:16px 16px 110px}
+.kanban,.canvas{grid-template-columns:minmax(0,1fr)}
+.region-bottom-tabs .bottombar{position:fixed;left:10px;right:10px;bottom:10px;margin:0}
+}
+.card,.panel{border:2px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:3px 3px 0 rgba(0,0,0,.14)}.btn{border:2px solid #222;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;color:var(--accent-ink)}.note{background:#fff3a6;border:2px solid #222;padding:14px 16px;transform:rotate(-1.6deg);box-shadow:3px 4px 0 rgba(0,0,0,.14);color:#222}.note:before{content:'';display:block;width:74px;height:20px;background:rgba(255,209,102,.75);margin:-24px auto 6px;transform:rotate(2deg)}</style>
 </head>
-<body>
-<div class="layout-poster">
-<header class="posternav"><div class="brand"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.8 6.2L20 11l-6.2 1.8L12 19l-1.8-6.2L4 11l6.2-1.8z"/></svg><strong>独立音乐节</strong></div>
-<nav class="topnav" aria-label="主导航"><button class="navitem on" data-toast="已切到阵容"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>阵容</span></button><button class="navitem" data-toast="已切到日程"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>日程</span></button><button class="navitem" data-toast="已切到场地"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span>场地</span></button><button class="navitem" data-toast="已切到市集"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg><span>市集</span></button><button class="navitem" data-toast="已切到咨询"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>咨询</span></button></nav><label class="search"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" data-search placeholder="搜索" aria-label="搜索"></label>
-<button class="btn" data-toast="报名已提交">报名</button></header>
-<main class="main postermain">
-<section class="hero"><p class="sub">草地舞台 · 两天 · 示例数据</p>
-<h1 class="bigtitle">独立音乐节</h1><aside class="sig note">周五前把照片整理好，别忘了！</aside>
-<div class="herocta"><button class="btn big" data-toast="报名已提交">立即报名<svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-<button class="btn ghost big" data-toast="日程已加入日历"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg>加入日历</button></div>
-<section class="stats" aria-label="关键数字"><div class="stat"><span class="sl">日期</span><strong class="sv">4月18–19日</strong><span class="sd">周六日</span></div><div class="stat"><span class="sl">乐队</span><strong class="sv">14 支</strong><span class="sd">双舞台</span></div><div class="stat"><span class="sl">早鸟票</span><strong class="sv">¥380</strong><span class="sd">剩 212 张</span></div><div class="stat"><span class="sl">市集</span><strong class="sv">40 摊</strong><span class="sd">手作美食</span></div></section></section>
-<section class="grid3"><article class="card itemcard" data-filter-item><span class="chip">山外山乐队</span><h3>周六 14:00</h3><p class="price">主舞台</p><button class="btn" data-toast="已加入周六 14:00">加入</button></article><article class="card itemcard" data-filter-item><span class="chip">纸飞机合唱团</span><h3>周六 16:30</h3><p class="price">草地舞台</p><button class="btn" data-toast="已加入周六 16:30">加入</button></article><article class="card itemcard" data-filter-item><span class="chip">夜航船</span><h3>周六 19:30</h3><p class="price">主舞台</p><button class="btn" data-toast="已加入周六 19:30">加入</button></article></section>
-<div class="grid2"><section class="panel chartpanel">
-<div class="phead"><h2>售票趋势</h2>
-<div class="tabs" role="tablist">
-<button class="tab on" data-tab="line" role="tab">折线</button>
-<button class="tab" data-tab="bar" role="tab">柱状</button></div></div>
-<div class="chartwrap">
-<div class="tabpane on" data-pane="line"><svg class="chart" viewBox="0 0 560 180" role="img" aria-label="趋势图"><line x1="18" y1="18" x2="542" y2="18" class="gridline"/><line x1="18" y1="66" x2="542" y2="66" class="gridline"/><line x1="18" y1="114" x2="542" y2="114" class="gridline"/><line x1="18" y1="162" x2="542" y2="162" class="gridline"/><polygon points="18,162 18,131 105,112 193,94 280,77 367,81 455,57 542,37 542,162" class="area"/><polyline points="18,131 105,112 193,94 280,77 367,81 455,57 542,37" class="line"/><circle cx="18" cy="131" r="4" class="dot"/><circle cx="105" cy="112" r="4" class="dot"/><circle cx="193" cy="94" r="4" class="dot"/><circle cx="280" cy="77" r="4" class="dot"/><circle cx="367" cy="81" r="4" class="dot"/><circle cx="455" cy="57" r="4" class="dot"/><circle cx="542" cy="37" r="4" class="dot"/><text x="18" y="178" class="axis">一</text><text x="105" y="178" class="axis">二</text><text x="193" y="178" class="axis">三</text><text x="280" y="178" class="axis">四</text><text x="367" y="178" class="axis">五</text><text x="455" y="178" class="axis">六</text><text x="542" y="178" class="axis">日</text></svg></div>
-<div class="tabpane" data-pane="bar"><svg class="chart" viewBox="0 0 560 180" role="img" aria-label="趋势图"><line x1="18" y1="18" x2="542" y2="18" class="gridline"/><line x1="18" y1="66" x2="542" y2="66" class="gridline"/><line x1="18" y1="114" x2="542" y2="114" class="gridline"/><line x1="18" y1="162" x2="542" y2="162" class="gridline"/><rect x="-3" y="131" width="41" height="31" rx="4" class="bar"/><rect x="85" y="112" width="41" height="50" rx="4" class="bar"/><rect x="172" y="94" width="41" height="68" rx="4" class="bar"/><rect x="259" y="77" width="41" height="85" rx="4" class="bar"/><rect x="347" y="81" width="41" height="81" rx="4" class="bar"/><rect x="434" y="57" width="41" height="105" rx="4" class="bar"/><rect x="521" y="37" width="41" height="125" rx="4" class="bar"/><text x="18" y="178" class="axis">一</text><text x="105" y="178" class="axis">二</text><text x="193" y="178" class="axis">三</text><text x="280" y="178" class="axis">四</text><text x="367" y="178" class="axis">五</text><text x="455" y="178" class="axis">六</text><text x="542" y="178" class="axis">日</text></svg></div>
-<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="达成率 85%"><circle cx="70" cy="70" r="52" class="donut-bg"/><circle cx="70" cy="70" r="52" class="donut-fg" stroke-dasharray="278 327"/><text x="70" y="68" class="donut-num">85%</text><text x="70" y="90" class="donut-lab">达成率</text></svg></div></section><section class="panel checkpanel">
-<div class="phead"><h2>待办</h2><span class="count" data-count>1 / 5</span></div>
-<ul class="checks"><li><label class="check"><input type="checkbox" checked><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">确认音响档期</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">排市集摊位图</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">订接驳巴士</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">备雨天预案</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">发乐队行程单</span></label></li></ul>
-<div class="progress"><i data-progress style="width:20%"></i></div>
-</section></div>
-<section class="panel"><div class="phead"><h2>安排</h2></div>
-<div class="tablewrap" tabindex="0"><table>
-<thead><tr><th>项目</th><th>说明</th><th class="num">数值</th></tr></thead>
-<tbody><tr data-filter-item><td data-label="项目"><span class="tname">周六 14:00</span></td><td data-label="说明"><span class="chip">山外山乐队</span></td><td data-label="数值" class="num">主舞台</td></tr><tr data-filter-item><td data-label="项目"><span class="tname">周六 16:30</span></td><td data-label="说明"><span class="chip">纸飞机合唱团</span></td><td data-label="数值" class="num">草地舞台</td></tr><tr data-filter-item><td data-label="项目"><span class="tname">周六 19:30</span></td><td data-label="说明"><span class="chip">夜航船</span></td><td data-label="数值" class="num">主舞台</td></tr><tr data-filter-item><td data-label="项目"><span class="tname">周日 15:00</span></td><td data-label="说明"><span class="chip">青柠檬三重奏</span></td><td data-label="数值" class="num">草地舞台</td></tr><tr data-filter-item><td data-label="项目"><span class="tname">周日 18:00</span></td><td data-label="说明"><span class="chip">雾岛</span></td><td data-label="数值" class="num">主舞台</td></tr><tr data-filter-item><td data-label="项目"><span class="tname">周日 20:30</span></td><td data-label="说明"><span class="chip">全场大合唱</span></td><td data-label="数值" class="num">主舞台</td></tr></tbody></table></div>
-<p class="scrollhint">左右滑动看全表</p></section>
-</main></div><nav class="bottombar" aria-label="底部导航"><button class="bitem on" data-toast="已切到阵容"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg><span>阵容</span></button><button class="bitem" data-toast="已切到日程"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M8 3v4M16 3v4"/></svg><span>日程</span></button><button class="bitem" data-toast="已切到场地"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.4-6.5-10.5a6.5 6.5 0 0 1 13 0C18.5 15.6 12 21 12 21z"/><circle cx="12" cy="10.5" r="2.3"/></svg><span>场地</span></button><button class="bitem" data-toast="已切到市集"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.5 9.7l5.9-.8z"/></svg><span>市集</span></button><button class="bitem" data-toast="已切到咨询"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>咨询</span></button></nav>
+<body data-style="hand-drawn" data-scene="landing">
+<div class="layout-grammar"><main class="main grammar-main"><div data-region="hero" class="region region-hero"><section class="hero"><p class="sub">草地舞台 · 两天 · 示例数据</p><h1 class="bigtitle">独立音乐节</h1><aside class="sig note">周五前把照片整理好，别忘了！</aside><div class="herocta"><button class="btn big" data-toast="已开始">开始<svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></section></div><div data-region="note-list" class="region region-note-list"><section class="panel"><div class="rowlist"><button class="rowitem" data-filter-item data-toast="已打开周六 14:00"><span class="rowthumb"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(353 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(83 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(33 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(83 45% 42%)" opacity=".8"/></svg></span><span class="smeta"><strong>周六 14:00</strong><span class="muted">山外山乐队</span></span><span class="rowval">主舞台</span><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="rowitem" data-filter-item data-toast="已打开周六 16:30"><span class="rowthumb"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(192 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(282 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(232 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(282 45% 42%)" opacity=".8"/></svg></span><span class="smeta"><strong>周六 16:30</strong><span class="muted">纸飞机合唱团</span></span><span class="rowval">草地舞台</span><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="rowitem" data-filter-item data-toast="已打开周六 19:30"><span class="rowthumb"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(27 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(117 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(67 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(117 45% 42%)" opacity=".8"/></svg></span><span class="smeta"><strong>周六 19:30</strong><span class="muted">夜航船</span></span><span class="rowval">主舞台</span><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="rowitem" data-filter-item data-toast="已打开周日 15:00"><span class="rowthumb"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(326 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(56 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(6 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(56 45% 42%)" opacity=".8"/></svg></span><span class="smeta"><strong>周日 15:00</strong><span class="muted">青柠檬三重奏</span></span><span class="rowval">草地舞台</span><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="rowitem" data-filter-item data-toast="已打开周日 18:00"><span class="rowthumb"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(246 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(336 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(286 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(336 45% 42%)" opacity=".8"/></svg></span><span class="smeta"><strong>周日 18:00</strong><span class="muted">雾岛</span></span><span class="rowval">主舞台</span><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><button class="rowitem" data-filter-item data-toast="已打开周日 20:30"><span class="rowthumb"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(48 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(138 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(88 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(138 45% 42%)" opacity=".8"/></svg></span><span class="smeta"><strong>周日 20:30</strong><span class="muted">全场大合唱</span></span><span class="rowval">主舞台</span><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div></section></div><div data-region="gallery-grid" class="region region-gallery-grid"><section class="grid3"><article class="card itemcard" data-filter-item><div class="cover"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(263 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(353 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(303 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(353 45% 42%)" opacity=".8"/></svg></div><h3>双向链接</h3><p class="muted">自动关联笔记</p><div class="buyrow"><strong class="price">免费</strong><button class="btn ghost" data-toast="已打开双向链接">打开</button></div></article><article class="card itemcard" data-filter-item><div class="cover"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(311 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(41 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(351 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(41 45% 42%)" opacity=".8"/></svg></div><h3>离线编辑</h3><p class="muted">无网照常写</p><div class="buyrow"><strong class="price">免费</strong><button class="btn ghost" data-toast="已打开离线编辑">打开</button></div></article><article class="card itemcard" data-filter-item><div class="cover"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(339 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(69 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(19 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(69 45% 42%)" opacity=".8"/></svg></div><h3>端到端加密同步</h3><p class="muted">多设备</p><div class="buyrow"><strong class="price">专业版</strong><button class="btn ghost" data-toast="已打开端到端加密同步">打开</button></div></article><article class="card itemcard" data-filter-item><div class="cover"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(74 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(164 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(114 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(164 45% 42%)" opacity=".8"/></svg></div><h3>版本历史</h3><p class="muted">保留 90 天</p><div class="buyrow"><strong class="price">专业版</strong><button class="btn ghost" data-toast="已打开版本历史">打开</button></div></article><article class="card itemcard" data-filter-item><div class="cover"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(156 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(246 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(196 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(246 45% 42%)" opacity=".8"/></svg></div><h3>导出 Markdown</h3><p class="muted">无锁定</p><div class="buyrow"><strong class="price">免费</strong><button class="btn ghost" data-toast="已打开导出 Markdown">打开</button></div></article><article class="card itemcard" data-filter-item><div class="cover"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(318 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(48 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(358 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(48 45% 42%)" opacity=".8"/></svg></div><h3>全文搜索</h3><p class="muted">毫秒级</p><div class="buyrow"><strong class="price">免费</strong><button class="btn ghost" data-toast="已打开全文搜索">打开</button></div></article></section></div><div data-region="form-panel" class="region region-form-panel"><section class="panel formpanel"><h2>报名</h2><label class="field"><span>姓名</span><input type="text" placeholder="填写姓名" aria-label="姓名"></label><label class="field"><span>手机号</span><input type="text" placeholder="填写手机号" aria-label="手机号"></label><label class="field"><span>人数</span><input type="text" placeholder="填写人数" aria-label="人数"></label><button class="btn wide" data-toast="已提交">提交</button></section></div></main></div>
 <script>
 const toastEl=document.createElement('div');toastEl.className='toast';
 toastEl.setAttribute('role','status');document.body.appendChild(toastEl);
