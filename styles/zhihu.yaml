@@ -219,3 +219,12 @@ fidelity:
   - 知乎蓝#0f63d8单点信号
   - 图标20px线宽1.6/1.4三角气泡星
   - 手机单列边距16px底栏54px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "qa-answer-feed"
+  regions: [top-nav, search-bar, chip-row, answer-card, queue-list]
+  flow: "顶栏导航与搜索加蓝色提问钮先分流提问与找答案，话题条收窄领域，中栏回答卡以问题标题、答主行、摘录和赞同药丸展开，右栏热榜以排名热度给出当下议题"
+  signature_blocks: ["answer-card", "queue-list", "search-bar"]
+  forbidden_blocks: [chat-bubbles, kpi-row, hero, chart-panel]
+  alt_regions: [top-nav, doc-body, comment-list, profile-stats]
