@@ -220,7 +220,7 @@ fidelity:
 # 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
 layout_grammar:
   archetype: "work-im-inbox"
-  regions: [icon-rail, search-bar, inbox-list, chat-bubbles, composer]
+  regions: [icon-rail, search-bar, chat-bubbles, composer]
   flow: "左图标导航切模块，会话列表找群，蓝白气泡里处理工作通知卡与DING"
   signature_blocks: ["DING强提醒", "群类型色标头像", "审批考勤通知卡入流"]
   forbidden_blocks: [hero, kpi-row, data-table, save-button]

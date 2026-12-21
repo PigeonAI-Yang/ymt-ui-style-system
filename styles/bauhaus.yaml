@@ -202,4 +202,4 @@ layout_grammar:
   flow: "不对称标题与原色几何咬合，按色块导航看展品与年表"
   signature_blocks: ["红圆蓝方黄三角成组", "原色块导航", "斜线分隔构成"]
   forbidden_blocks: [search-bar, bottom-tabs, chat-bubbles, save-button]
-  alt_regions: [masthead, geometric-blocks, chart-panel, poster-type]
+  alt_regions: [masthead, geometric-blocks, gallery-grid, form-panel]

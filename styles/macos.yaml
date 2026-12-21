@@ -194,3 +194,12 @@ fidelity:
   - 正文15px,SF/PingFang栈,标题28px不放大字报
   - 玻璃面背后必有柔和色晕,纯白底上不用backdrop blur
   - 手机两排毛玻璃胶囊在正文流内,不悬浮遮字
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "macos-window-sidebar"
+  regions: [window-toolbar, window-sidebar, doc-body, checklist]
+  flow: "窗口标题栏红黄绿圆点加文档名与工具栏搜索，224px 半透明毛玻璃侧边栏分组列表蓝底白字选中，内容列文件列表点开后正文预览，桌面窗口而非网页顶栏"
+  signature_blocks: ["window-toolbar", "window-sidebar"]
+  forbidden_blocks: [bottom-tabs, hero, chat-bubbles, kpi-row]
+  alt_regions: [window-toolbar, album-grid, detail-panel, checklist]

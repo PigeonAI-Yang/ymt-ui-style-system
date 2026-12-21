@@ -201,4 +201,4 @@ layout_grammar:
   flow: "窗口标题栏带最小化/最大化/关闭，左 NavigationView 蓝选中条切模块，顶部命令栏放图标加文字动作，亚克力内容面里排日程与任务清单"
   signature_blocks: ["window-sidebar", "command-bar"]
   forbidden_blocks: [hero, chat-bubbles, kpi-row, bottom-tabs]
-  alt_regions: [window-toolbar, icon-rail, settings-list, detail-panel]
+  alt_regions: [window-toolbar, icon-rail, calendar, checklist]

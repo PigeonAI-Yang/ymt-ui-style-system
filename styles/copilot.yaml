@@ -220,7 +220,7 @@ fidelity:
 # 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
 layout_grammar:
   archetype: "acrylic-assistant-home"
-  regions: [library-sidebar, model-bar, hero, prompt-box, suggestion-chips]
+  regions: [thread-sidebar, model-bar, prompt-box, suggestion-chips]
   flow: "侧栏进Library或历史，顶栏选Auto档位，点建议药丸或直接提问"
   signature_blocks: ["Auto三档模式菜单", "亚克力毛玻璃输入框", "建议药丸行"]
   forbidden_blocks: [kpi-row, save-button, data-table, bottom-tabs]

@@ -232,7 +232,7 @@ fidelity:
 # 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
 layout_grammar:
   archetype: "collab-im-doc-bitable"
-  regions: [icon-rail, thread-list, tab-header, chat-bubbles, data-table, composer]
+  regions: [icon-rail, thread-list, tab-header, chat-bubbles, calendar, composer]
   flow: "最左应用轨切换消息/日历/云文档，会话列选群后主区用页签在全左气泡、文档卡与多维表格彩签表间切换，底部工具栏输入框纸飞机发送"
   signature_blocks: ["thread-list", "chat-bubbles", "data-table"]
   forbidden_blocks: [kpi-row, hero, save-button]
