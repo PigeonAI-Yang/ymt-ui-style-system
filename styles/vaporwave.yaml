@@ -195,3 +195,12 @@ fidelity:
   - 面板rgba(43,16,85,.6)粉边辉光
   - 正文15px白字深垫,标题36px
   - 手机场景保留文字区深垫保对比
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "sunset-poster-scene"
+  regions: [poster-type, geometric-blocks, album-grid, player-bar]
+  flow: "深紫落日与透视网格地面先铺满场景，故障海报字压在太阳上，几何面板与作品网格浮于场景之上，底部播放条把页面收束成一张音乐海报"
+  signature_blocks: ["hero", "poster-type", "geometric-blocks"]
+  forbidden_blocks: [data-table, kpi-row, checklist, save-button, top-nav]
+  alt_regions: [poster-type, album-grid, playlist, player-bar]

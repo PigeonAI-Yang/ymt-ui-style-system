@@ -216,3 +216,12 @@ fidelity:
   - 标题22px/600正文14.5px/1.65代码13px等宽
   - 图标17px线宽1.5/1.4波浪终端
   - 手机日志单列输入72px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "cascade-agent-ide"
+  regions: [icon-rail, file-tree, code-editor, mode-switch, diff-panel, composer]
+  flow: "活动栏与文件树定位多文件，编辑器居中看代码，右侧Cascade先选Code、Plan或Ask模式，行动日志逐项展开diff供审查，底部任务输入框下选模型"
+  signature_blocks: ["mode-switch", "diff-panel", "code-editor"]
+  forbidden_blocks: [hero, kpi-row, bottom-tabs, chat-bubbles]
+  alt_regions: [icon-rail, file-tree, code-editor, terminal-stream, composer]

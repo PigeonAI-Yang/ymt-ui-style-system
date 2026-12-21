@@ -216,3 +216,12 @@ fidelity:
   - 左导航社区行hover#edeff1
   - 图标20px线宽1.7评论分享
   - 评论串左竖线缩进
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "community-post-feed"
+  regions: [top-nav, channel-sidebar, chip-row, feed-list, comment-list]
+  flow: "白顶栏居中搜索pill，左导航列社区，排序chips下是帖子流卡，右栏趋势社区卡"
+  signature_blocks: ["投票pill上箭头+计数+下箭头一体，上投橙下投紫", "帖卡r/社区行+大标题+媒体圆角+动作pill行", "全pill几何，橙只给动作"]
+  forbidden_blocks: [hero, kpi-row, data-table, checklist, chart-panel]
+  alt_regions: [top-nav, channel-sidebar, detail-panel, comment-list, composer]

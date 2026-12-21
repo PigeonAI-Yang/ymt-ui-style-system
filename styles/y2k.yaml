@@ -194,3 +194,12 @@ fidelity:
   - 卡半径24px粉影0 4px 16px
   - display 36px,正文15px深紫字#222244
   - 手机贴纸收敛不遮正文
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "chrome-sticker-collage"
+  regions: [poster-type, geometric-blocks, profile-header, gallery-grid, bottom-tabs]
+  flow: "铬色泡泡海报字先抢封面注意力，星芒贴纸与透明几何块散布拼贴，个人头图区承接身份，果冻质感作品网格排在下方，底栏保留千禧社交产品的入口"
+  signature_blocks: ["poster-type", "geometric-blocks", "gallery-grid"]
+  forbidden_blocks: [data-table, kpi-row, checklist, save-button]
+  alt_regions: [poster-type, geometric-blocks, feed-waterfall, bottom-tabs]

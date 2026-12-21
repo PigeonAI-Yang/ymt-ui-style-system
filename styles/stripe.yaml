@@ -194,3 +194,12 @@ fidelity:
   - 正文15px,标题28px,灰字#697386分层
   - 渐变不进卡面,只在英雄带与图表
   - 手机指标逐张堆叠,图表全宽不挤压
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "payments-marketing-dashboard"
+  regions: [top-nav, hero, kpi-row, chart-panel, data-table]
+  flow: "顶部导航紫下划线，斜切渐变网格英雄带引入，向下大数字指标、带坐标轴的真实图表与金额数据表"
+  signature_blocks: ["clip-path斜切多色渐变网格作英雄背景", "折线/面积图SVG带坐标轴与hover数值", "金额等宽右对齐，状态标签绿/灰"]
+  forbidden_blocks: [sidebar, bottom-tabs, composer, chat-bubbles, checklist]
+  alt_regions: [top-nav, pricing-table, form-panel, detail-panel]

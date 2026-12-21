@@ -215,3 +215,12 @@ fidelity:
   - 正文13px密集表头12px/550
   - 图标20px线宽1.6/1.4包裹标签形状
   - 手机订单卡堆叠徽章不丢
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "merchant-order-admin"
+  regions: [store-header, window-sidebar, kpi-row, table-toolbar, order-list]
+  flow: "深色顶栏店铺名加全局搜索，左商家导航，灰画布白卡上先今日销售指标，再筛选药丸与订单表"
+  signature_blocks: ["订单号蓝链接+Paid/Fulfilled语义徽章", "深色顶栏全局搜索居中作商家后台身份锚", "近黑主按钮，蓝只给链接，绿只是成功徽章"]
+  forbidden_blocks: [hero, composer, chat-bubbles, bottom-tabs]
+  alt_regions: [store-header, window-sidebar, table-toolbar, product-list, detail-panel]

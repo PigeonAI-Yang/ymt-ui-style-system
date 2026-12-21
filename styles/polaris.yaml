@@ -216,3 +216,12 @@ fidelity:
   - 链接蓝#0048e3主按钮近黑
   - 图标20px线宽1.5单线
   - 手机资源卡Badge保留
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "design-system-component-specimen"
+  regions: [library-sidebar, app-topbar, table-toolbar, data-table, form-panel]
+  flow: "左组件目录导航选组件，主区Page标题下陈列IndexTable标本与表单标本行，是组件系统陈列面而非商家后台"
+  signature_blocks: ["IndexTable复选框+批量操作栏+Badge语义tone", "Banner语义横幅与近黑触感按钮按下下沉", "Card软环影浮卡，AnnotatedSection左题右卡"]
+  forbidden_blocks: [hero, kpi-row, chart-panel, composer, chat-bubbles, bottom-tabs]
+  alt_regions: [library-sidebar, tab-header, settings-list, detail-panel]

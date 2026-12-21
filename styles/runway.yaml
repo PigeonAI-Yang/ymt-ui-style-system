@@ -219,3 +219,12 @@ fidelity:
   - 影院黑#0c0c0c靛蓝单点CTA
   - 图标20px线宽1.6/1.4播放三角胶片格
   - 手机单列16:9卡输入56px圆角28px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "ai-video-generation-studio"
+  regions: [workspace-rail, prompt-box, chip-row, gallery-grid, video-stage, timeline]
+  flow: "近黑左导航进Home，顶部Agent提示框发起生成，Ideas分类与最近生成视频卡网格在中，预览舞台下接多轨时间线"
+  signature_blocks: ["Agent提示框@加参考/技能，上箭头发送", "Sessions生成流按时间排、最新在底", "Studio多轨片段带+播放头，Generate计credits"]
+  forbidden_blocks: [hero, kpi-row, save-button, data-table, checklist, chart-panel, chat-bubbles]
+  alt_regions: [workspace-rail, form-panel, video-stage, queue-list, timeline]

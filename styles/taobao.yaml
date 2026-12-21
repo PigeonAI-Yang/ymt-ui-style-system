@@ -220,3 +220,12 @@ fidelity:
   - 底栏5格首页/逛逛/消息/购物车/我的
   - 手机顶搜索+品类条+双列流
   - 图标24px圆润线宽1.7/1.5分档
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "ecommerce-marketplace"
+  regions: [search-header, category-rail, chip-row, product-grid, bottom-tabs]
+  flow: "顶部大搜索框先承接购物意图，频道图标行与品类横滑条收窄范围，下方双列商品网格密排比价，底栏五格在首页、逛逛、消息、购物车、我的之间切换"
+  signature_blocks: ["search-header", "product-grid", "bottom-tabs"]
+  forbidden_blocks: [kpi-row, chart-panel, data-table, hero, chat-bubbles]
+  alt_regions: [search-header, category-rail, product-list, bottom-tabs]

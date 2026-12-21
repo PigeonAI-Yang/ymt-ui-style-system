@@ -194,3 +194,12 @@ fidelity:
   - 指标弱化为行内数字非磁贴
   - 阴影none圆角≤6px无鲜艳色
   - 手机同单列不塞仪表盘
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "slow-reading-editorial"
+  regions: [masthead, doc-body, note-list, detail-panel]
+  flow: "刊头与大幅留白的头图先放慢节奏，窄栏正文单列慢读、章节间距拉大，文末只留克制的注记列表，指标弱化为行内数字"
+  signature_blocks: ["hero", "doc-body"]
+  forbidden_blocks: [kpi-row, chart-panel, data-table, bottom-tabs, search-bar]
+  alt_regions: [masthead, doc-blocks, gallery-grid]

@@ -194,3 +194,12 @@ fidelity:
   - 浮雕图标压印符号金属皮革底
   - 半径8px,无大圆角霓虹玻璃
   - 手机纹理保留但正文在纸面
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "physical-object-scene"
+  regions: [window-toolbar, tab-header, gallery-grid, form-panel, detail-panel]
+  flow: "木桌皮面场景上金属工具栏与实物分隔页签，纸面正文承接阅读，表单与详情如黄铜皮革面板"
+  signature_blocks: ["皮质/木纹/金属真实纹理，SVG噪点非纯渐变", "虚线缝线沿面板边缘", "金属按钮多层渐变+内高光+按下深度"]
+  forbidden_blocks: [hero, kpi-row, chart-panel, data-table, chat-bubbles]
+  alt_regions: [profile-header, calendar, checklist, detail-panel]

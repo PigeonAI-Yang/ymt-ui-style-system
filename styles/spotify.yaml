@@ -216,3 +216,12 @@ fidelity:
   - chips选中白底黑字
   - 图标24px线宽1.8房屋书架
   - 手机迷你播放条+三格底栏
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "music-library-player"
+  regions: [library-sidebar, search-header, chip-row, album-grid, playlist, player-bar]
+  flow: "黑壳内左Your Library歌单行，主区搜索与All/Music/Podcasts chips下是方封面货架与歌单，底部全宽now-playing条常驻"
+  signature_blocks: ["绿圆播放钮卡hover右下浮现，绿只给播放/激活/进度", "1:1方封面卡+粗标题灰副题", "底部播放条左封面曲名、中控制进度、右队列音量"]
+  forbidden_blocks: [kpi-row, save-button, data-table, checklist, composer, chat-bubbles, hero]
+  alt_regions: [library-sidebar, profile-header, playlist, player-bar]

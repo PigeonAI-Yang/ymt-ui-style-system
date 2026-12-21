@@ -216,3 +216,12 @@ fidelity:
   - Pin下标题14/600作者灰
   - 图标24px线宽1.8房屋铃铛
   - 手机双列沟8px五格底栏
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "pin-waterfall-discovery"
+  regions: [top-nav, search-bar, chip-row, feed-waterfall, detail-panel]
+  flow: "白顶栏大搜索pill占满中部，话题chips筛选后进入等宽不等高瀑布Pin墙，点Pin开详情"
+  signature_blocks: ["不等高瀑布流，Pin图圆角16px无边无影", "hover暗罩+右上红Save pill，一屏一红动作", "选中chip深灰白字，其余暖灰pill"]
+  forbidden_blocks: [kpi-row, data-table, checklist, composer, chat-bubbles, sidebar]
+  alt_regions: [top-nav, profile-header, profile-stats, gallery-grid, bottom-tabs]

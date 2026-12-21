@@ -219,3 +219,12 @@ fidelity:
   - 底栏4格首页/分类/聊天/个人中心
   - 手机双列瀑布流间距8px
   - 图标24px圆润线宽1.7/1.5分档
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "group-buy-waterfall-commerce"
+  regions: [search-header, chip-row, feed-waterfall, bottom-tabs]
+  flow: "顶长条搜索加红搜索钮，频道横滑条以百亿补贴打头，主区双列瀑布商品卡密流，底栏四格收尾"
+  signature_blocks: ["拼单价红大字打头+单买价灰字双价", "百亿补贴红角标+补贴价+假一赔十标", "已拼件数与限时秒杀倒计时制造紧迫"]
+  forbidden_blocks: [hero, kpi-row, save-button, data-table, composer, chat-bubbles, sidebar]
+  alt_regions: [search-header, category-rail, product-list, bottom-tabs]

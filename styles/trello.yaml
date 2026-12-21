@@ -220,3 +220,12 @@ fidelity:
   - 拖卡浮起缩放加影占位空隙
   - 手机单列表全宽滑切列
   - 图标16px描边线宽1.5/1.35分档
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "kanban-board"
+  regions: [app-topbar, kanban, detail-panel, checklist]
+  flow: "整屏看板底上顶栏放看板名与成员，阶段列表横排横滚、白卡在列内堆叠拖拽，点开卡片进详情面板看标签徽章与清单进度"
+  signature_blocks: ["kanban", "detail-panel", "checklist"]
+  forbidden_blocks: [data-table, kpi-row, bottom-tabs, hero, composer]
+  alt_regions: [app-topbar, kanban, comment-list]

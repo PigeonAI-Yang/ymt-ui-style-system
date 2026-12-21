@@ -216,3 +216,12 @@ fidelity:
   - 日期分隔胶囊居中
   - 输入打字麦克风变蓝纸飞机
   - 图标24px线宽1.7回形针表情
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "channel-messenger"
+  regions: [thread-sidebar, app-topbar, chat-bubbles, composer, detail-panel]
+  flow: "左侧白底会话列表选频道或联系人，右侧壁纸聊天区顶部显示对方状态，气泡流按日期胶囊分隔，底部输入胶囊随打字把麦克风换成发送纸飞机"
+  signature_blocks: ["thread-list", "chat-bubbles", "composer"]
+  forbidden_blocks: [kpi-row, bottom-tabs, hero, data-table, chart-panel, save-button]
+  alt_regions: [search-bar, thread-list, chat-bubbles, composer]

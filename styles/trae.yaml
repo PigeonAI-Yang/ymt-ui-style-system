@@ -216,3 +216,12 @@ fidelity:
   - 中文界面标签,代码区行号加文件标签页
   - 活动栏图标18px线宽1.55/1.35锤子气泡清单
   - 手机顶部双标签,清单单列,输入区贴底
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "builder-ide"
+  regions: [icon-rail, file-tree, code-editor, chat-plain, composer]
+  flow: "活动栏与文件树在左、代码编辑居中，右侧AI面板顶部切换Chat与Builder，Builder先出功能清单待确认再自动建项目，底部输入框带模型与#上下文"
+  signature_blocks: ["checklist", "code-editor", "composer"]
+  forbidden_blocks: [kpi-row, hero, bottom-tabs, chart-panel]
+  alt_regions: [icon-rail, file-tree, code-editor, chat-plain, composer]

@@ -216,3 +216,12 @@ fidelity:
   - 富文本输入格式工具行绿发送
   - 图标20px线宽1.6井号话题
   - 未读粗白提及红胶囊
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "workspace-channel-messaging"
+  regions: [workspace-rail, channel-sidebar, chat-plain, composer]
+  flow: "最左工作区轨切工作区，茄紫频道栏选频道，顶搜索下白消息区平铺消息，底部富文本输入框带格式工具行"
+  signature_blocks: ["茄紫侧栏白字频道行，未读粗白，选中蓝底", "平铺消息方圆角头像+粗名时间，绝不用气泡", "话题行小头像组+蓝字N replies，提及红胶囊"]
+  forbidden_blocks: [chat-bubbles, kpi-row, save-button, hero, data-table, checklist, chart-panel]
+  alt_regions: [workspace-rail, channel-sidebar, chat-plain, thread-list, composer]

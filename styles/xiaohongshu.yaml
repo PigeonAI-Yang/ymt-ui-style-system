@@ -232,3 +232,12 @@ fidelity:
   - 频道行推荐直播穿搭旅行可点
   - 发布面板上滑图片行标题话题药丸
   - 手机双列保持不塌单列,边距14px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "note-waterfall-discovery"
+  regions: [tab-header, chip-row, feed-waterfall, detail-panel, bottom-tabs]
+  flow: "关注、发现、附近页签与频道行先分内容域，双列瀑布流以封面图占大头供快速种草，点卡进笔记详情看大图与评论，底栏红加号随时发布"
+  signature_blocks: ["feed-waterfall", "detail-panel", "bottom-tabs"]
+  forbidden_blocks: [kpi-row, data-table, chart-panel, hero]
+  alt_regions: [app-topbar, gallery-grid, comment-list, composer, bottom-tabs]
