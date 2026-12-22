@@ -52,6 +52,7 @@ REQUIRED_FIELDS = [
     "signature_layout", "signature_components", "tokens", "typography",
     "material", "icon_system", "components", "motion", "readability",
     "donts", "acceptance", "execution", "table_rules", "text_restraint",
+    "layout_grammar",
 ]
 STATES = ["intake", "brief", "reference", "layout", "components",
           "typography", "material", "icons", "motion", "render",
@@ -198,6 +199,15 @@ def main():
     print(proc.stdout.strip())
     if proc.returncode != 0:
         fail(f"fidelity guardrail failed\n{proc.stdout}")
+
+    # 5f. Layout grammar (2026-12-21 Yang): per-style region skeleton,
+    # forbidden generic blocks, pairwise skeleton similarity, self-test.
+    proc = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "check_layout_grammar.py"),
+         "--self-test"], capture_output=True, text=True)
+    print(proc.stdout.strip())
+    if proc.returncode != 0:
+        fail(f"layout-grammar guardrail failed\n{proc.stdout}")
 
     # 6. GitHub maintenance consistency: count / gallery / version.
     n = len(names)

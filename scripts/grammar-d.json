@@ -1,0 +1,541 @@
+{
+ "taobao": {
+  "archetype": "ecommerce-marketplace",
+  "regions": [
+   "search-header",
+   "category-rail",
+   "chip-row",
+   "product-grid",
+   "bottom-tabs"
+  ],
+  "flow": "顶部大搜索框先承接购物意图，频道图标行与品类横滑条收窄范围，下方双列商品网格密排比价，底栏五格在首页、逛逛、消息、购物车、我的之间切换",
+  "signature": [
+   "search-header",
+   "product-grid",
+   "bottom-tabs"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "chart-panel",
+   "data-table",
+   "hero",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "search-header",
+   "category-rail",
+   "product-list",
+   "bottom-tabs"
+  ]
+ },
+ "telegram": {
+  "archetype": "channel-messenger",
+  "regions": [
+   "thread-sidebar",
+   "app-topbar",
+   "chat-bubbles",
+   "composer",
+   "detail-panel"
+  ],
+  "flow": "左侧白底会话列表选频道或联系人，右侧壁纸聊天区顶部显示对方状态，气泡流按日期胶囊分隔，底部输入胶囊随打字把麦克风换成发送纸飞机",
+  "signature": [
+   "thread-list",
+   "chat-bubbles",
+   "composer"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "bottom-tabs",
+   "hero",
+   "data-table",
+   "chart-panel",
+   "save-button"
+  ],
+  "alt_regions": [
+   "search-bar",
+   "thread-list",
+   "chat-bubbles",
+   "composer"
+  ]
+ },
+ "terminal": {
+  "archetype": "command-stream",
+  "regions": [
+   "window-toolbar",
+   "terminal-stream",
+   "timeline",
+   "checklist"
+  ],
+  "flow": "终端窗标题栏与路径先定位，全部内容以命令回显和输出流逐段展开，ASCII条与[x]清单混在输出里，底部命令输入回车跳转章节",
+  "signature": [
+   "terminal-stream",
+   "command-bar"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "chart-panel",
+   "save-button",
+   "bottom-tabs",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "window-toolbar",
+   "terminal-stream",
+   "checklist"
+  ]
+ },
+ "trae": {
+  "archetype": "builder-ide",
+  "regions": [
+   "icon-rail",
+   "file-tree",
+   "code-editor",
+   "chat-plain",
+   "composer"
+  ],
+  "flow": "活动栏与文件树在左、代码编辑居中，右侧AI面板顶部切换Chat与Builder，Builder先出功能清单待确认再自动建项目，底部输入框带模型与#上下文",
+  "signature": [
+   "checklist",
+   "code-editor",
+   "composer"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "hero",
+   "bottom-tabs",
+   "chart-panel"
+  ],
+  "alt_regions": [
+   "icon-rail",
+   "file-tree",
+   "code-editor",
+   "chat-plain",
+   "composer"
+  ]
+ },
+ "trello": {
+  "archetype": "kanban-board",
+  "regions": [
+   "app-topbar",
+   "kanban",
+   "detail-panel",
+   "checklist"
+  ],
+  "flow": "整屏看板底上顶栏放看板名与成员，阶段列表横排横滚、白卡在列内堆叠拖拽，点开卡片进详情面板看标签徽章与清单进度",
+  "signature": [
+   "kanban",
+   "detail-panel",
+   "checklist"
+  ],
+  "forbidden": [
+   "data-table",
+   "kpi-row",
+   "bottom-tabs",
+   "hero",
+   "composer"
+  ],
+  "alt_regions": [
+   "app-topbar",
+   "kanban",
+   "comment-list"
+  ]
+ },
+ "v0": {
+  "archetype": "prompt-to-preview",
+  "regions": [
+   "thread-sidebar",
+   "prompt-box",
+   "suggestion-chips",
+   "canvas",
+   "deploy-list"
+  ],
+  "flow": "左侧历史侧栏回看旧生成，主区居中提示框一句话描述界面、框下示例药丸降低起步成本，生成后切Preview与Code预览画布，最后从部署列表拿生产链接",
+  "signature": [
+   "prompt-box",
+   "suggestion-chips",
+   "canvas"
+  ],
+  "forbidden": [
+   "chat-bubbles",
+   "kpi-row",
+   "bottom-tabs",
+   "data-table"
+  ],
+  "alt_regions": [
+   "thread-sidebar",
+   "chat-plain",
+   "file-tree",
+   "code-editor",
+   "deploy-list"
+  ]
+ },
+ "vaporwave": {
+  "archetype": "sunset-poster-scene",
+  "regions": [
+   "poster-type",
+   "geometric-blocks",
+   "album-grid",
+   "player-bar"
+  ],
+  "flow": "深紫落日与透视网格地面先铺满场景，故障海报字压在太阳上，几何面板与作品网格浮于场景之上，底部播放条把页面收束成一张音乐海报",
+  "signature": [
+   "hero",
+   "poster-type",
+   "geometric-blocks"
+  ],
+  "forbidden": [
+   "data-table",
+   "kpi-row",
+   "checklist",
+   "save-button",
+   "top-nav"
+  ],
+  "alt_regions": [
+   "poster-type",
+   "album-grid",
+   "playlist",
+   "player-bar"
+  ]
+ },
+ "vercel": {
+  "archetype": "deployment-console",
+  "regions": [
+   "app-topbar",
+   "tab-header",
+   "deploy-list",
+   "detail-panel"
+  ],
+  "flow": "顶栏切团队与搜索，左栏选项目，页签在部署与分析间切换，部署行以状态点、域名、分支、耗时逐行列出，分析图只作状态旁证",
+  "signature": [
+   "deploy-list",
+   "chart-panel",
+   "library-sidebar"
+  ],
+  "forbidden": [
+   "hero",
+   "chat-bubbles",
+   "bottom-tabs",
+   "composer"
+  ],
+  "alt_regions": [
+   "app-topbar",
+   "repo-list",
+   "deploy-list",
+   "terminal-stream"
+  ]
+ },
+ "wabi-sabi": {
+  "archetype": "slow-reading-editorial",
+  "regions": [
+   "masthead",
+   "doc-body",
+   "note-list",
+   "detail-panel"
+  ],
+  "flow": "刊头与大幅留白的头图先放慢节奏，窄栏正文单列慢读、章节间距拉大，文末只留克制的注记列表，指标弱化为行内数字",
+  "signature": [
+   "hero",
+   "doc-body"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "chart-panel",
+   "data-table",
+   "bottom-tabs",
+   "search-bar"
+  ],
+  "alt_regions": [
+   "masthead",
+   "doc-blocks",
+   "gallery-grid"
+  ]
+ },
+ "wechat": {
+  "archetype": "social-messenger",
+  "regions": [
+   "thread-list",
+   "chat-bubbles",
+   "composer",
+   "bottom-tabs"
+  ],
+  "flow": "会话列表以方头像、摘要与未读红点排优先级，点进灰底聊天区白绿气泡对谈，输入栏有字时加号变绿色发送钮，底栏四格在微信、通讯录、发现、我之间切换",
+  "signature": [
+   "thread-list",
+   "chat-bubbles",
+   "composer",
+   "bottom-tabs"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "hero",
+   "chart-panel",
+   "data-table"
+  ],
+  "alt_regions": [
+   "search-bar",
+   "settings-list",
+   "bottom-tabs"
+  ]
+ },
+ "wecom": {
+  "archetype": "enterprise-messenger",
+  "regions": [
+   "icon-rail",
+   "thread-list",
+   "chat-bubbles",
+   "detail-panel",
+   "composer"
+  ],
+  "flow": "最左图标导航分消息、通讯录、工作台、文档，中间会话列表带外部联系人橙标，右侧聊天区置顶栏压在浅蓝与白气泡之上，底部输入工具行处理办公附件",
+  "signature": [
+   "icon-rail",
+   "thread-list",
+   "chat-bubbles"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "hero",
+   "chart-panel",
+   "save-button"
+  ],
+  "alt_regions": [
+   "icon-rail",
+   "settings-list",
+   "detail-panel"
+  ]
+ },
+ "weibo": {
+  "archetype": "hot-search-feed",
+  "regions": [
+   "top-nav",
+   "tab-header",
+   "composer",
+   "feed-list",
+   "queue-list"
+  ],
+  "flow": "顶栏与关注推荐页签定信息源，发布框承接新鲜事，单字号信息流卡以九宫格图和转评赞三等分展开，右侧热搜榜以排名与沸爆标签制造热点入口",
+  "signature": [
+   "tab-header",
+   "feed-list",
+   "queue-list"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "chart-panel",
+   "checklist"
+  ],
+  "alt_regions": [
+   "tab-header",
+   "feed-list",
+   "comment-list",
+   "bottom-tabs"
+  ]
+ },
+ "windsurf": {
+  "archetype": "cascade-agent-ide",
+  "regions": [
+   "icon-rail",
+   "file-tree",
+   "code-editor",
+   "mode-switch",
+   "diff-panel",
+   "composer"
+  ],
+  "flow": "活动栏与文件树定位多文件，编辑器居中看代码，右侧Cascade先选Code、Plan或Ask模式，行动日志逐项展开diff供审查，底部任务输入框下选模型",
+  "signature": [
+   "mode-switch",
+   "diff-panel",
+   "code-editor"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "bottom-tabs",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "icon-rail",
+   "file-tree",
+   "code-editor",
+   "terminal-stream",
+   "composer"
+  ]
+ },
+ "workbuddy": {
+  "archetype": "ai-task-workbench",
+  "regions": [
+   "workspace-rail",
+   "mode-switch",
+   "task-queue",
+   "file-list",
+   "permission-bar",
+   "composer"
+  ],
+  "flow": "左侧工作区栏管任务与技能入口，主区先切Working或Coding模式，任务队列与引用文件列明要做的事，权限条在输入框下先说清工作区与授权范围，最后大圆角输入框下达任务",
+  "signature": [
+   "workspace-rail",
+   "mode-switch",
+   "permission-bar",
+   "composer"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "chart-panel",
+   "bottom-tabs",
+   "save-button"
+  ],
+  "alt_regions": [
+   "workspace-rail",
+   "task-queue",
+   "permission-bar",
+   "composer"
+  ]
+ },
+ "x": {
+  "archetype": "realtime-timeline",
+  "regions": [
+   "icon-rail",
+   "tab-header",
+   "composer",
+   "timeline",
+   "search-bar",
+   "queue-list"
+  ],
+  "flow": "左导航图标加名词与发帖药丸，中栏For You与Following页签下接发帖框和发丝线分隔的时间线，右栏搜索灰药丸与趋势榜把热点摆在流的旁边",
+  "signature": [
+   "tab-header",
+   "timeline",
+   "queue-list"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "hero",
+   "data-table",
+   "checklist"
+  ],
+  "alt_regions": [
+   "profile-header",
+   "profile-stats",
+   "timeline",
+   "bottom-tabs"
+  ]
+ },
+ "xiaohongshu": {
+  "archetype": "note-waterfall-discovery",
+  "regions": [
+   "tab-header",
+   "chip-row",
+   "feed-waterfall",
+   "detail-panel",
+   "bottom-tabs"
+  ],
+  "flow": "关注、发现、附近页签与频道行先分内容域，双列瀑布流以封面图占大头供快速种草，点卡进笔记详情看大图与评论，底栏红加号随时发布",
+  "signature": [
+   "feed-waterfall",
+   "detail-panel",
+   "bottom-tabs"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "chart-panel",
+   "hero"
+  ],
+  "alt_regions": [
+   "app-topbar",
+   "gallery-grid",
+   "comment-list",
+   "composer",
+   "bottom-tabs"
+  ]
+ },
+ "y2k": {
+  "archetype": "chrome-sticker-collage",
+  "regions": [
+   "poster-type",
+   "geometric-blocks",
+   "profile-header",
+   "gallery-grid",
+   "bottom-tabs"
+  ],
+  "flow": "铬色泡泡海报字先抢封面注意力，星芒贴纸与透明几何块散布拼贴，个人头图区承接身份，果冻质感作品网格排在下方，底栏保留千禧社交产品的入口",
+  "signature": [
+   "poster-type",
+   "geometric-blocks",
+   "gallery-grid"
+  ],
+  "forbidden": [
+   "data-table",
+   "kpi-row",
+   "checklist",
+   "save-button"
+  ],
+  "alt_regions": [
+   "poster-type",
+   "geometric-blocks",
+   "feed-waterfall",
+   "bottom-tabs"
+  ]
+ },
+ "youtube": {
+  "archetype": "video-library",
+  "regions": [
+   "search-header",
+   "icon-rail",
+   "chip-row",
+   "gallery-grid",
+   "bottom-tabs"
+  ],
+  "flow": "顶栏搜索pill居中承接找视频意图，左侧guide分Home、Shorts、Subscriptions，分类chips横滑筛选，下方16:9缩略图网格以时长标和频道头像供挑选，手机底栏五格收口",
+  "signature": [
+   "search-header",
+   "chip-row",
+   "gallery-grid"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "checklist",
+   "composer",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "search-header",
+   "video-stage",
+   "comment-list",
+   "playlist"
+  ]
+ },
+ "zhihu": {
+  "archetype": "qa-answer-feed",
+  "regions": [
+   "top-nav",
+   "search-bar",
+   "chip-row",
+   "answer-card",
+   "queue-list"
+  ],
+  "flow": "顶栏导航与搜索加蓝色提问钮先分流提问与找答案，话题条收窄领域，中栏回答卡以问题标题、答主行、摘录和赞同药丸展开，右栏热榜以排名热度给出当下议题",
+  "signature": [
+   "answer-card",
+   "queue-list",
+   "search-bar"
+  ],
+  "forbidden": [
+   "chat-bubbles",
+   "kpi-row",
+   "hero",
+   "chart-panel"
+  ],
+  "alt_regions": [
+   "top-nav",
+   "doc-body",
+   "comment-list",
+   "profile-stats"
+  ]
+ }
+}

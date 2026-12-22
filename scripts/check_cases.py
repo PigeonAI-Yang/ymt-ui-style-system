@@ -113,17 +113,16 @@ def main():
                            "text-overflow:ellipsis"):
                 if marker not in html:
                     fail(f"app-muse: top identity bubble missing {marker}")
-        if slug in NEW_CASES:
-            for marker, why in (
-                    ("bottombar", "mobile bottom bar"),
-                    ("示例数据", "sample-data label"),
-                    ("data-search", "search filter"),
-                    ('type="checkbox"', "checklist"),
-                    ("data-toast", "button toast feedback"),
-                    ("prefers-reduced-motion", "reduced-motion respect"),
-                    ("data-label", "table phone cards")):
-                if marker not in html:
-                    fail(f"{slug}: missing {why} ({marker})")
+        # 2026-12-21: 不再强制每案都有底栏/搜索/清单/表格——那正是
+        # 通用骨架的来源。只要求示例标签、真交互、动效克制与语法区域；
+        # 骨架/禁用块由 check_layout_grammar.py 拦。
+        for marker, why in (
+                ("示例数据", "sample-data label"),
+                ("data-region=", "layout grammar regions"),
+                ("data-toast", "button toast feedback"),
+                ("prefers-reduced-motion", "reduced-motion respect")):
+            if marker not in html:
+                fail(f"{slug}: missing {why} ({marker})")
     print(f"cases: {len(CASES)} complete products checked "
           f"({len(FLAGSHIPS)} flagships + {len(NEW_CASES)} generated)")
     if fails:

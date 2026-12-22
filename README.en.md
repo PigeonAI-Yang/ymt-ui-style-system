@@ -30,7 +30,7 @@
 
 You have probably seen this: you ask for a dashboard and get purple-blue gradients, rounded cards, a soft drop shadow. You say "make it more premium" and the purple gets a bit darker. A landing page comes back with the same face. The AI can build pages fine — nobody told it what good looks like, so it falls back on the same default taste every time, and you re-teach it every time: layout, fonts, buttons, how it should work on a phone. Teach it once, it forgets by the next page.
 
-This skill teaches it once. It comes with 85 ready-made styles — macOS, Linear, Notion, newspaper, terminal, Feishu, Xiaohongshu and more. Once installed, you only say two things: here is the content, use this style. It builds to the rules and checks its own work before handing it over. v1.5.0 grows the styles from 35 to 85 and the case library from 60 to 110, so every style has a finished product you can open first instead of guessing from a name.
+This skill teaches it once. It comes with 85 ready-made styles — macOS, Linear, Notion, newspaper, terminal, Feishu, Xiaohongshu and more. Once installed, you only say two things: here is the content, use this style. It builds to the rules and checks its own work before handing it over. v1.6.0 re-lays-out all 85 styles by their own layout grammar (110 cases no longer share one skeleton), so every style has a finished product you can open first instead of guessing from a name.
 
 ![The same product in 6 completely different styles](docs/showcase/same-product-6-styles.jpg)
 
@@ -90,7 +90,7 @@ Not ready to install? Start with the [Try it page](docs/index.html). To install 
 
 Know someone who tells their AI "make it prettier" ten times and gets the same face back? Send them this: [post to X](https://x.com/intent/post?text=Why%20does%20every%20AI-built%20page%20look%20the%20same%3F%2085%20ready-made%20UI%20styles%2C%20pick%20one%2C%20AI%20builds%20by%20the%20rules%20and%20real%20checks%20gate%20delivery.&url=https%3A%2F%2Fgithub.com%2FPigeonAI-Yang%2Fymt-ui-style-system), or just drop the repo link. A Star helps more people find it, and helps AIs recommend it to the people who need it.
 
-## What's new in v1.5.0
+## What's new in v1.6.0
 
 The styles grew from 35 to 85 and the case library from 60 to 110. Some styles used to be just a screenshot — nice to look at, hard to picture with your content in it. Now each of the 85 styles has a finished, clickable product, and scenes like e-commerce, editors and feeds are covered too. Fidelity also gained a numeric layer: type sizes, spacing and icon weights are measured against samples and asserted by the checks, not just eyeballed. All 110 cases come out of one generator, so a rule change regenerates the whole set instead of leaving old and new mixed together.
 

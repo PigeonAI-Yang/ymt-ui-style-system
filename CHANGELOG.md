@@ -1,5 +1,12 @@
 # 更新日志
 
+## 1.6.0 - 2026-12-21
+
+- 85 种风格全按排版语法重排：每种补 `layout_grammar`（区域序列/主流程/标志组件/禁用通用块），110 个案例按各风格自己的产品逻辑组装，不再套 10 个家族模板。ChatGPT 回到对话流（无 KPI 四卡、无保存按钮），WorkBuddy 回到任务队列+Working 模式+权限条，微信/Spotify/淘宝等各按原版信息架构。
+- 新护栏 `scripts/check_layout_grammar.py` 进 CI：骨架序列不许相同、两两相似度上限、禁用块拦截，并带故意破坏自测（往 ChatGPT 塞 KPI 卡+保存按钮、复制骨架都必须被拦）。
+- 旧护栏不再强制每个案例都有底栏/搜索/清单/表格——那正是通用骨架的来源。
+- 案例重复渲染修复：同一份内容不许被两个区域各渲染一遍（DeepSeek 对话不再时间线+气泡流双份、微信消息列表与聊天页改左右分栏、ChatGPT 选中会话与对话内容对齐、详情面板不再内嵌整份清单、标志组件每案只出现一次）；护栏新增重复文本/叠屏检查并带故意破坏自测，110 个案例重新生成重拍。
+
 ## 1.5.0 - 2026-12-19
 
 - 一口气蒸馏50种新风格，35→85种：DeepSeek风格、Kimi风格、豆包风格、通义千问风格、Copilot风格、Windsurf风格、Trae风格、Lovable风格、v0风格、Hugging Face风格、Midjourney风格、Runway风格、Suno风格、微信风格、抖音风格、B站风格、知乎风格、微博风格、Instagram风格、X风格、YouTube风格、Spotify风格、Discord风格、Telegram风格、Reddit风格、Pinterest风格、钉钉风格、企业微信风格、Slack风格、Figma风格、Canva风格、GitHub风格、Vercel风格、Supabase风格、Airtable风格、Trello风格、淘宝风格、京东风格、拼多多风格、Amazon风格、Shopify风格、Netflix风格、iOS风格、Ant Design风格、Carbon风格、Atlassian风格、Polaris风格、Raycast风格、Arc风格、Obsidian风格。每种查当前真界面、多源互证、量数值/文字密度/图标线宽，缺口标推定。

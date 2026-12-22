@@ -1,0 +1,608 @@
+{
+ "airtable": {
+  "archetype": "database-grid",
+  "regions": [
+   "tab-header",
+   "library-sidebar",
+   "table-toolbar",
+   "data-table",
+   "detail-panel"
+  ],
+  "flow": "切表与视图后在网格里筛选分组，点行展开记录改字段",
+  "signature": [
+   "彩色药丸单选字段",
+   "视图切换同一数据",
+   "分组折叠计数行"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "hero",
+   "composer",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "tab-header",
+   "table-toolbar",
+   "kanban",
+   "detail-panel"
+  ]
+ },
+ "amazon": {
+  "archetype": "storefront-shelves",
+  "regions": [
+   "store-header",
+   "chip-row",
+   "hero",
+   "product-grid"
+  ],
+  "flow": "三段搜索或品类进入，横滑货架与商品卡比价后加购",
+  "signature": [
+   "三段搜索框",
+   "星级加价格大数字商品卡",
+   "黄加购橙立即买双钮"
+  ],
+  "forbidden": [
+   "sidebar",
+   "kpi-row",
+   "composer",
+   "data-table"
+  ],
+  "alt_regions": [
+   "store-header",
+   "breadcrumb-bar",
+   "gallery-grid",
+   "detail-panel",
+   "comment-list"
+  ]
+ },
+ "ant-design": {
+  "archetype": "admin-protable",
+  "regions": [
+   "window-sidebar",
+   "breadcrumb-bar",
+   "form-panel",
+   "table-toolbar",
+   "data-table"
+  ],
+  "flow": "侧栏进列表页，查询表单筛选后在ProTable里处理行操作与分页",
+  "signature": [
+   "查询表单加ProTable",
+   "状态圆点Badge",
+   "侧栏选中浅蓝底"
+  ],
+  "forbidden": [
+   "hero",
+   "chat-bubbles",
+   "bottom-tabs",
+   "composer"
+  ],
+  "alt_regions": [
+   "window-sidebar",
+   "breadcrumb-bar",
+   "kpi-row",
+   "chart-panel",
+   "data-table"
+  ]
+ },
+ "arc": {
+  "archetype": "browser-space-sidebar",
+  "regions": [
+   "window-sidebar",
+   "command-bar",
+   "gallery-grid",
+   "doc-body"
+  ],
+  "flow": "在垂直侧栏的Favorites/Pinned/Today里切标签，右侧悬浮网页卡阅读",
+  "signature": [
+   "垂直侧栏即标签条",
+   "Spaces色点切整窗主题",
+   "悬浮圆角网页卡"
+  ],
+  "forbidden": [
+   "top-nav",
+   "kpi-row",
+   "data-table",
+   "hero"
+  ],
+  "alt_regions": [
+   "window-sidebar",
+   "tab-header",
+   "gallery-grid",
+   "doc-body"
+  ]
+ },
+ "art-deco": {
+  "archetype": "deco-symmetric-poster",
+  "regions": [
+   "masthead",
+   "geometric-blocks",
+   "gallery-grid",
+   "timeline"
+  ],
+  "flow": "沿中轴对称读标题与扇形纹样，再看展品或节目陈列",
+  "signature": [
+   "扇形日出纹样",
+   "金线菱形序号",
+   "阶梯细线边框"
+  ],
+  "forbidden": [
+   "search-bar",
+   "bottom-tabs",
+   "kpi-row",
+   "chat-bubbles",
+   "sidebar"
+  ],
+  "alt_regions": [
+   "masthead",
+   "geometric-blocks",
+   "timeline",
+   "form-panel"
+  ]
+ },
+ "atlassian": {
+  "archetype": "issue-kanban",
+  "regions": [
+   "app-topbar",
+   "library-sidebar",
+   "tab-header",
+   "kanban",
+   "detail-panel"
+  ],
+  "flow": "顶栏搜索或Create，左导航进项目，在看板列间拖工单并打开详情",
+  "signature": [
+   "沉井灰看板列",
+   "工单键号加类型图标",
+   "状态胶囊下拉"
+  ],
+  "forbidden": [
+   "hero",
+   "chat-bubbles",
+   "bottom-tabs"
+  ],
+  "alt_regions": [
+   "app-topbar",
+   "library-sidebar",
+   "breadcrumb-bar",
+   "issue-list",
+   "comment-list"
+  ]
+ },
+ "bauhaus": {
+  "archetype": "constructivist-composition",
+  "regions": [
+   "poster-type",
+   "geometric-blocks",
+   "category-rail",
+   "gallery-grid",
+   "timeline"
+  ],
+  "flow": "不对称标题与原色几何咬合，按色块导航看展品与年表",
+  "signature": [
+   "红圆蓝方黄三角成组",
+   "原色块导航",
+   "斜线分隔构成"
+  ],
+  "forbidden": [
+   "search-bar",
+   "bottom-tabs",
+   "chat-bubbles",
+   "save-button"
+  ],
+  "alt_regions": [
+   "masthead",
+   "geometric-blocks",
+   "gallery-grid",
+   "form-panel"
+  ]
+ },
+ "bilibili": {
+  "archetype": "video-card-feed",
+  "regions": [
+   "top-nav",
+   "chip-row",
+   "gallery-grid",
+   "feed-list"
+  ],
+  "flow": "顶栏分区或搜索进入，刷视频卡网格点开播放",
+  "signature": [
+   "16:9封面时长角标卡",
+   "分区行加粉投稿钮",
+   "播放弹幕数元信息"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "sidebar",
+   "save-button"
+  ],
+  "alt_regions": [
+   "top-nav",
+   "video-stage",
+   "comment-list",
+   "feed-list"
+  ]
+ },
+ "brutalist": {
+  "archetype": "raw-poster-table",
+  "regions": [
+   "poster-type",
+   "geometric-blocks",
+   "timeline",
+   "form-panel"
+  ],
+  "flow": "超大标题压边抓住眼球，粗线表格与原始表单直接办事",
+  "signature": [
+   "粗黑边硬偏移阴影",
+   "原始链接蓝下划线",
+   "3px粗黑表格"
+  ],
+  "forbidden": [
+   "bottom-tabs",
+   "chat-bubbles",
+   "kpi-row"
+  ],
+  "alt_regions": [
+   "masthead",
+   "geometric-blocks",
+   "checklist",
+   "form-panel"
+  ]
+ },
+ "canva": {
+  "archetype": "design-editor-canvas",
+  "regions": [
+   "app-topbar",
+   "icon-rail",
+   "gallery-grid",
+   "canvas"
+  ],
+  "flow": "左图标栏切模板元素面板，点缩略图落到中央画布再选中编辑",
+  "signature": [
+   "双列模板墙",
+   "紫选中框加手柄",
+   "青紫渐变创建钮"
+  ],
+  "forbidden": [
+   "data-table",
+   "kpi-row",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "top-nav",
+   "search-header",
+   "chip-row",
+   "gallery-grid",
+   "bottom-tabs"
+  ]
+ },
+ "carbon": {
+  "archetype": "enterprise-resource-console",
+  "regions": [
+   "app-topbar",
+   "window-sidebar",
+   "breadcrumb-bar",
+   "chart-panel",
+   "data-table"
+  ],
+  "flow": "黑顶栏与左导航定位资源，看监控图后在方角数据表批量操作",
+  "signature": [
+   "0px方角一切",
+   "灰阶层级不靠影",
+   "蓝60单交互色"
+  ],
+  "forbidden": [
+   "hero",
+   "chat-bubbles",
+   "bottom-tabs",
+   "composer"
+  ],
+  "alt_regions": [
+   "app-topbar",
+   "window-sidebar",
+   "tab-header",
+   "detail-panel",
+   "timeline"
+  ]
+ },
+ "chatgpt": {
+  "archetype": "chat-thread-plain",
+  "regions": [
+   "icon-rail",
+   "thread-sidebar",
+   "model-bar",
+   "chat-plain",
+   "composer"
+  ],
+  "flow": "侧栏选历史对话，顶部选模型，在居中窄列里纯文本轮次对话",
+  "signature": [
+   "用户灰气泡助手无气泡",
+   "大圆角输入框",
+   "置顶项目最近分组"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "chart-panel"
+  ],
+  "alt_regions": [
+   "icon-rail",
+   "thread-sidebar",
+   "prompt-box",
+   "suggestion-chips"
+  ]
+ },
+ "claude": {
+  "archetype": "paper-chat-artifact",
+  "regions": [
+   "thread-sidebar",
+   "mode-switch",
+   "doc-body",
+   "composer"
+  ],
+  "flow": "暖灰侧栏进项目或最近，Chat/Code切换后在纸面列慢读对话",
+  "signature": [
+   "衬线问候标题",
+   "陶土橙点缀",
+   "框下模型与思考强度"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "bottom-tabs"
+  ],
+  "alt_regions": [
+   "thread-sidebar",
+   "doc-body",
+   "detail-panel",
+   "composer"
+  ]
+ },
+ "claymorphism": {
+  "archetype": "clay-habit-app",
+  "regions": [
+   "profile-header",
+   "chip-row",
+   "checklist",
+   "calendar"
+  ],
+  "flow": "看个人进度后勾选今日黏土任务，在日历里回看坚持天数",
+  "signature": [
+   "鼓面大圆角黏土卡",
+   "内高光加彩色外影",
+   "按钮按压凹陷回弹"
+  ],
+  "forbidden": [
+   "data-table",
+   "sidebar",
+   "top-nav"
+  ],
+  "alt_regions": [
+   "hero",
+   "chip-row",
+   "gallery-grid",
+   "pricing-table"
+  ]
+ },
+ "copilot": {
+  "archetype": "acrylic-assistant-home",
+  "regions": [
+   "thread-sidebar",
+   "model-bar",
+   "prompt-box",
+   "suggestion-chips"
+  ],
+  "flow": "侧栏进Library或历史，顶栏选Auto档位，点建议药丸或直接提问",
+  "signature": [
+   "Auto三档模式菜单",
+   "亚克力毛玻璃输入框",
+   "建议药丸行"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "bottom-tabs"
+  ],
+  "alt_regions": [
+   "thread-sidebar",
+   "model-bar",
+   "answer-card",
+   "source-cards",
+   "composer"
+  ]
+ },
+ "cursor": {
+  "archetype": "agent-code-editor",
+  "regions": [
+   "file-tree",
+   "breadcrumb-bar",
+   "code-editor",
+   "diff-panel",
+   "composer"
+  ],
+  "flow": "文件树定位，标签与面包屑确认路径，审diff后在Agent输入框下指令",
+  "signature": [
+   "Agent模式药丸",
+   "Completed绿勾加diff计数",
+   "行号代码绿红diff行"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "hero",
+   "bottom-tabs",
+   "save-button"
+  ],
+  "alt_regions": [
+   "file-tree",
+   "task-queue",
+   "checklist",
+   "composer"
+  ]
+ },
+ "cyberpunk": {
+  "archetype": "neon-hud-console",
+  "regions": [
+   "command-bar",
+   "profile-stats",
+   "gallery-grid",
+   "detail-panel"
+  ],
+  "flow": "命令栏下指令，HUD读数与图表盯状态，终端流追事件",
+  "signature": [
+   "切角HUD角框",
+   "故障RGB分离标题",
+   "扫描线加数据流"
+  ],
+  "forbidden": [
+   "chat-bubbles",
+   "bottom-tabs",
+   "save-button"
+  ],
+  "alt_regions": [
+   "profile-header",
+   "geometric-blocks",
+   "gallery-grid",
+   "detail-panel"
+  ]
+ },
+ "deepseek": {
+  "archetype": "reasoning-search-chat",
+  "regions": [
+   "thread-sidebar",
+   "timeline",
+   "chat-plain",
+   "composer"
+  ],
+  "flow": "侧栏按日期选会话，展开推理折叠与搜索来源核对答案后追问",
+  "signature": [
+   "深度思考智能搜索双开关",
+   "推理折叠左蓝条",
+   "已搜索N个网页来源行"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "bottom-tabs"
+  ],
+  "alt_regions": [
+   "thread-sidebar",
+   "poster-type",
+   "prompt-box",
+   "mode-switch"
+  ]
+ },
+ "dingtalk": {
+  "archetype": "work-im-inbox",
+  "regions": [
+   "icon-rail",
+   "search-bar",
+   "chat-bubbles",
+   "composer"
+  ],
+  "flow": "左图标导航切模块，会话列表找群，蓝白气泡里处理工作通知卡与DING",
+  "signature": [
+   "DING强提醒",
+   "群类型色标头像",
+   "审批考勤通知卡入流"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "data-table",
+   "save-button"
+  ],
+  "alt_regions": [
+   "icon-rail",
+   "app-topbar",
+   "gallery-grid",
+   "calendar",
+   "checklist"
+  ]
+ },
+ "discord": {
+  "archetype": "community-channel-chat",
+  "regions": [
+   "server-rail",
+   "channel-sidebar",
+   "chat-plain",
+   "composer"
+  ],
+  "flow": "服务器轨切社区，频道栏选频道，平铺消息流里聊天看成员状态",
+  "signature": [
+   "圆标形变服务器轨",
+   "#频道分类大写小字",
+   "无气泡平铺消息加反应胶囊"
+  ],
+  "forbidden": [
+   "chat-bubbles",
+   "kpi-row",
+   "hero",
+   "save-button",
+   "top-nav"
+  ],
+  "alt_regions": [
+   "server-rail",
+   "channel-sidebar",
+   "thread-list",
+   "comment-list",
+   "composer"
+  ]
+ },
+ "doubao": {
+  "archetype": "multimodal-assistant-home",
+  "regions": [
+   "thread-sidebar",
+   "mode-switch",
+   "chat-plain",
+   "chip-row",
+   "composer"
+  ],
+  "flow": "对话工作双段切换，输入框提问或点框下功能药丸生成PPT图像视频",
+  "signature": [
+   "对话工作双段切换",
+   "功能按钮药丸排",
+   "打电话语音入口"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table"
+  ],
+  "alt_regions": [
+   "library-sidebar",
+   "tab-header",
+   "gallery-grid",
+   "prompt-box"
+  ]
+ },
+ "douyin": {
+  "archetype": "fullscreen-short-video",
+  "regions": [
+   "tab-header",
+   "video-stage",
+   "comment-list",
+   "bottom-tabs"
+  ],
+  "flow": "关注推荐页签间上下滑全屏视频，右栏互动或上滑看评论",
+  "signature": [
+   "9:16全屏视频舞台",
+   "右互动栏纵排",
+   "底栏青红错位加号"
+  ],
+  "forbidden": [
+   "sidebar",
+   "kpi-row",
+   "data-table",
+   "hero"
+  ],
+  "alt_regions": [
+   "profile-header",
+   "profile-stats",
+   "gallery-grid",
+   "bottom-tabs"
+  ]
+ }
+}
