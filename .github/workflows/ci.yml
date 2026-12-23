@@ -26,7 +26,9 @@ jobs:
         with:
           node-version: "20"
       - name: 安装 tests 依赖
-        run: cd tests && npm ci
+        run: cd tests && npm ci --ignore-scripts
+      - name: 装配套 Chromium（对比度护栏用）
+        run: cd tests && npx playwright-core install --with-deps chromium
       - name: 对比度自测
         run: node scripts/check_case_contrast.mjs --self-test
       - name: 案例对比度检查
