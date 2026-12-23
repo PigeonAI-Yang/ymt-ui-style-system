@@ -40,7 +40,30 @@ import { fileURLToPath } from 'node:url';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const require = createRequire(path.join(ROOT, 'tests', 'package.json'));
 const { chromium } = require('playwright-core');
+// Browser resolution: explicit CHROME_PATH first, then the Chromium
+// that `playwright-core install chromium` downloaded for this exact
+// playwright-core version (~/.cache/ms-playwright), then system
+// Chrome/Chromium. CI must not rely on the runner's preinstalled
+// Chrome: its version drifts ahead of the pinned playwright-core
+// and the launch/CDP handshake breaks (PR #23, 2026-12-23: self-test
+// failed in 3s on ubuntu-latest while passing locally).
+function playwrightChromium() {
+  const cache = path.join(process.env.HOME || '', '.cache',
+    'ms-playwright');
+  try {
+    for (const dir of fs.readdirSync(cache).sort().reverse()) {
+      if (!dir.startsWith('chromium')) continue;
+      for (const rel of ['chrome-linux/chrome',
+        'chrome-linux/headless_shell']) {
+        const p = path.join(cache, dir, rel);
+        if (fs.existsSync(p)) return p;
+      }
+    }
+  } catch { /* no playwright browser cache */ }
+  return null;
+}
 const EXE = [process.env.CHROME_PATH,
+  playwrightChromium(),
   '/opt/hatch/bin/hatch-chromium-sandbox',
   '/usr/bin/google-chrome', '/usr/bin/google-chrome-stable',
   '/usr/bin/chromium', '/usr/bin/chromium-browser',
