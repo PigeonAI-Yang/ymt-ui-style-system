@@ -11,7 +11,7 @@ signature components: 会话列表行:圆角方头像+昵称+摘要+时间+未�
 icon system: 微信图标语言:24网格描边线宽分档(≥24px档1.9,21-23px档1.7,≤22px档1.5,≤21px档1.4;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给选中底栏与红点;特征形状=双气泡+通讯录人形+指南针发现+笑脸表情+加号;禁止对方logo地球图与表情包复刻
 donts: 不要绿色铺底冒充(绿只给行动点)；不要放对方logo地球启动图；不要大圆角阴影渐变冒充；不要同一骨架换色冒充本风格
 contrast adjustments (>=4.5 vs bg #ededed and surface #ffffff): none needed; text #191919 15.02/17.58, muted #5f5f5f 5.45/6.39 -->
-<style>:root{--bg:#ededed;--surface:#ffffff;--surface-solid:#ffffff;--line:#e0e0e0;--text:#191919;--muted:#5f5f5f;--on-bg:#191919;--accent:#067a42;--muted-on-bg:#5f5f5f;--accent-on-bg:#067a42;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#067a42;--radius:8px;--shadow:0 1px 4px rgba(25,25,25,.06);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:180ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
+<style>:root{--bg:#ededed;--surface:#ffffff;--surface-solid:#ffffff;--line:#e0e0e0;--text:#191919;--muted:#5f5f5f;--on-bg:#191919;--accent:#067a42;--muted-on-bg:#5f5f5f;--accent-on-bg:#06703d;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#067a42;--radius:8px;--shadow:0 1px 4px rgba(25,25,25,.06);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:180ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}
