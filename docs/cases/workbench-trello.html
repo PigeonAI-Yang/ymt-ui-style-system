@@ -10,8 +10,8 @@ motion: 拖卡浮起缩放加影+占位空隙,放下回弹
 signature components: 卡片拖拽:浮起缩放1.03加影,目标列占位空隙,放下回弹；标签条点开展开成带字标签；加卡行展开输入+蓝色Add钮真加卡
 icon system: 线宽分档圆端点描边特征形状; Trello图标语言:24网格描边线宽分档(≥24px档1.5,≤22px档1.35,≤21px档1.3;线宽/字形比例上限0.09,字形占网格19-20单位),圆端,灰蓝描边;特征形状=日历截止+清单勾选+回形针+评论气泡+加号加卡+三点菜单;禁止对方logo与彩色图标(彩色只在标签条)
 donts: 不要白底看板(看板底必须定调,经典蓝)；不要卡片彩色底(白卡+标签条)；不要蓝字压蓝底(墨只在浅面,底上白字)；不要放对方logo或冒充官网
-contrast adjustments (>=4.5 vs bg #0079bf and surface #f1f2f4): on-bg -> #fdfdfd; text #172b4d 3.01/12.59, muted #44546f 1.64/6.83 -->
-<style>:root{--bg:#0079bf;--surface:#f1f2f4;--surface-solid:#f1f2f4;--line:#bdbec3;--text:#172b4d;--muted:#44546f;--on-bg:#fdfdfd;--accent:#0c66e4;--muted-on-bg:#fdfdfd;--accent-on-bg:#fdfdff;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#0c66e4;--radius:12px;--shadow:0 1px 2px rgba(23,43,77,.16);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:180ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:3px}
+contrast adjustments (>=4.5 vs bg #0079bf and surface #f1f2f4): bg overlay rgba(0,0,0,.22) for on-bg contrast; on-bg -> #fdfefe; accent-text #0c66e4 -> #0b5ed2; text #172b4d 3.01/12.59, muted #44546f 1.64/6.83 -->
+<style>:root{--bg:#0079bf;--surface:#f1f2f4;--surface-solid:#f1f2f4;--line:#bdbec3;--text:#172b4d;--muted:#44546f;--on-bg:#fdfefe;--accent:#0c66e4;--muted-on-bg:#fefefe;--accent-on-bg:#d1e2fa;--bg-overlay:rgba(0,0,0,.22);--accent-ink:#ffffff;--accent-text:#0b5ed2;--radius:12px;--shadow:0 1px 2px rgba(23,43,77,.16);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:180ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:3px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}

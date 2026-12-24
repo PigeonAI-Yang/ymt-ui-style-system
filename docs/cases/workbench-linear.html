@@ -10,8 +10,8 @@ motion: 克制:150ms淡入,无hover抬升,高亮行瞬时切换;数字可计数
 signature components: 命令面板:⌘K唤起,搜索框+结果行+快捷键标记,键盘上下/回车可用；Issue式列表行:状态圆点+标题+标签+负责人头像,hover显操作；快捷键标记kbd:细边小方框等宽字
 icon system: 单色细线SVG:1.5px描边,16px网格,灰阶,仅选中态靛蓝。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
 donts: 不要用渐变；不要用大圆角；不要用多色点缀；不要同一骨架换色冒充本风格
-contrast adjustments (>=4.5 vs bg #08090a and surface #111214): accent-text #5e6ad2 -> #6b76d6; text #f5f5f5 18.28/17.19, muted #9a9da3 7.33/6.90 -->
-<style>:root{--bg:#08090a;--surface:#111214;--surface-solid:#111214;--line:#454649;--text:#f5f5f5;--muted:#9a9da3;--on-bg:#f5f5f5;--accent:#5e6ad2;--muted-on-bg:#9a9da3;--accent-on-bg:#6b76d6;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#6b76d6;--radius:6px;--shadow:none;--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
+contrast adjustments (>=4.5 vs bg #08090a and surface #111214): accent-text #5e6ad2 -> #7781d9; text #f5f5f5 18.28/17.19, muted #9a9da3 7.33/6.90 -->
+<style>:root{--bg:#08090a;--surface:#111214;--surface-solid:#111214;--line:#454649;--text:#f5f5f5;--muted:#9a9da3;--on-bg:#f5f5f5;--accent:#5e6ad2;--muted-on-bg:#9a9da3;--accent-on-bg:#7781d9;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#7781d9;--radius:6px;--shadow:none;--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}

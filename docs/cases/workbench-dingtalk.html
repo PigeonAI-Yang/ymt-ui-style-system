@@ -10,8 +10,8 @@ motion: DING卡橙标脉冲+气泡入场上移+未读胶囊弹跳
 signature components: DING强提醒:输入区DING钮+消息卡橙标强提醒态；群色标头像:内部蓝/部门橙/合作绿方圆头像区分组织类型；工作通知卡入流:审批/考勤卡白底蓝钮,已读人数回执行
 icon system: 钉钉图标语言:24网格描边线宽分档(≥24px档1.6,≤22px档1.4,≤21px档1.2;线宽/字形比例上限0.09),圆角端点,选中填充蓝;特征形状=气泡消息+文档+日历+宫格工作+通讯录人形+闪电DING,禁止对方logo冒充
 donts: 不要绿气泡冒充(钉钉自己蓝气泡)；不要放对方logo冒充；不要无工作台/DING冒充(办公强提醒是签名)；不要同一骨架换色冒充本风格
-contrast adjustments (>=4.5 vs bg #f5f7fa and surface #ffffff): none needed; text #171a1d 16.28/17.47, muted #5a6b7f 5.09/5.46 -->
-<style>:root{--bg:#f5f7fa;--surface:#ffffff;--surface-solid:#ffffff;--line:#e3e8ef;--text:#171a1d;--muted:#5a6b7f;--on-bg:#171a1d;--accent:#0f6fde;--muted-on-bg:#5a6b7f;--accent-on-bg:#0e66cc;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#0f6fde;--radius:8px;--shadow:0 2px 10px rgba(23,26,29,.08);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:6px}
+contrast adjustments (>=4.5 vs bg #f5f7fa and surface #ffffff): accent-text #0f6fde -> #0e66cc; text #171a1d 16.28/17.47, muted #5a6b7f 5.09/5.46 -->
+<style>:root{--bg:#f5f7fa;--surface:#ffffff;--surface-solid:#ffffff;--line:#e3e8ef;--text:#171a1d;--muted:#5a6b7f;--on-bg:#171a1d;--accent:#0f6fde;--muted-on-bg:#536275;--accent-on-bg:#0d5ebc;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#0e66cc;--radius:8px;--shadow:0 2px 10px rgba(23,26,29,.08);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:6px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}

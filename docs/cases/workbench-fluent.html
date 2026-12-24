@@ -11,7 +11,7 @@ signature components: Reveal光效:卡片/按钮边框高光跟随指针位置(J
 icon system: Fluent图标式SVG:20px网格,描边+填充双态,选中填充蓝。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
 donts: 不要用纯黑底；不要用粗野大色块；不要用等宽字体做正文；不要同一骨架换色冒充本风格
 contrast adjustments (>=4.5 vs bg #e6eef7 and surface #f5f8fc): none needed; text #1b1b1b 14.71/16.17, muted #5a5a5a 5.89/6.47 -->
-<style>:root{--bg:#e6eef7;--surface:rgba(255,255,255,0.6);--surface-solid:#f5f8fc;--line:#f2f6fb;--text:#1b1b1b;--muted:#5a5a5a;--on-bg:#1b1b1b;--accent:#0067b8;--muted-on-bg:#5a5a5a;--accent-on-bg:#0067b8;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#0067b8;--radius:8px;--shadow:0 4px 16px rgba(0,0,0,0.08);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:250ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
+<style>:root{--bg:#e6eef7;--surface:rgba(255,255,255,0.6);--surface-solid:#f5f8fc;--line:#f2f6fb;--text:#1b1b1b;--muted:#5a5a5a;--on-bg:#1b1b1b;--accent:#0067b8;--muted-on-bg:#5a5a5a;--accent-on-bg:#005fa9;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#0067b8;--radius:8px;--shadow:0 4px 16px rgba(0,0,0,0.08);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:250ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}
