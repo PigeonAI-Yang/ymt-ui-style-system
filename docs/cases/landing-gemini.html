@@ -10,8 +10,8 @@ motion: 星光微闪+渐变光晕缓慢漂移,发送钮按压缩放
 signature components: Ask胶囊输入框:+工具菜单(Canvas/Deep Research/图片)+模型/思考选择+语音/渐变发送；建议chips点击填入并发送,聊天/任务切换；侧栏新对话/库/图片/已排程/笔记本可点,四角星SVG+星光
 icon system: Gemini图标语言:24网格,线宽2.6px粗描边圆角端点round cap,Material Symbols式圆润;特征形状=短粗上箭头(非纸飞机)+四角星渐变,加号粗圆端,麦克风填充胶囊,搜索粗描边;禁止对方logo
 donts: 不要黑白极简冒充；不要放对方logo或冒充官网；不要渐变压正文导致对比度不足；不要同一骨架换色冒充本风格
-contrast adjustments (>=4.5 vs bg #ffffff and surface #f0f4f9): accent-text #4285f4 -> #3368be; text #1f1f1f 16.48/14.92, muted #5f6368 6.05/5.48 -->
-<style>:root{--bg:#ffffff;--surface:#f0f4f9;--surface-solid:#f0f4f9;--line:#dbe4f0;--text:#1f1f1f;--muted:#5f6368;--on-bg:#1f1f1f;--accent:#4285f4;--muted-on-bg:#5f6368;--accent-on-bg:#3871cf;--bg-overlay:rgba(0,0,0,0);--accent-ink:#111111;--accent-text:#3368be;--radius:28px;--shadow:0 2px 16px rgba(66,133,244,.14);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:240ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
+contrast adjustments (>=4.5 vs bg #ffffff and surface #f0f4f9): accent-text #4285f4 -> #2f5faf; text #1f1f1f 16.48/14.92, muted #5f6368 6.05/5.48 -->
+<style>:root{--bg:#ffffff;--surface:#f0f4f9;--surface-solid:#f0f4f9;--line:#dbe4f0;--text:#1f1f1f;--muted:#5f6368;--on-bg:#1f1f1f;--accent:#4285f4;--muted-on-bg:#5f6368;--accent-on-bg:#3368be;--bg-overlay:rgba(0,0,0,0);--accent-ink:#111111;--accent-text:#2f5faf;--radius:28px;--shadow:0 2px 16px rgba(66,133,244,.14);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:240ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}

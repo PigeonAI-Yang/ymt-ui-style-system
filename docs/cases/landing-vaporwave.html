@@ -10,8 +10,8 @@ motion: 故障抖动/网格滚动(可关)
 signature components: 条纹落日:圆形渐变+横条遮罩SVG；透视网格地面:transform倾斜网格；棕榈/罗马柱剪影SVG+故障标题RGB分离
 icon system: 霓虹描边SVG+剪影图形。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
 donts: 不要用白底；不要用柔和商务风；不要在每天用的工作台用；不要和玻璃拟态撞脸：蒸汽波是深紫落日加霓虹描边加网格地面，不是霜面玻璃
-contrast adjustments (>=4.5 vs bg #20094d and surface #270d52): none needed; text #ffffff 17.39/16.59, muted #ffd6ec 13.32/12.71 -->
-<style>:root{--bg:linear-gradient(180deg, #20094d, #571c7d 46%, #93306e 80%, #b84a5e);--surface:rgba(43,16,85,0.6);--surface-solid:#270d52;--line:#ff71ce;--text:#ffffff;--muted:#ffd6ec;--on-bg:#ffffff;--accent:#01cdfe;--muted-on-bg:#fff2f9;--accent-on-bg:#e2f9ff;--bg-overlay:rgba(0,0,0,0);--accent-ink:#111111;--accent-text:#01cdfe;--radius:4px;--shadow:0 0 20px rgba(255,113,206,0.4);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:300ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
+contrast adjustments (>=4.5 vs bg #20094d and surface #270d52): bg overlay rgba(0,0,0,.22) for on-bg contrast; text #ffffff 17.39/16.59, muted #ffd6ec 13.32/12.71 -->
+<style>:root{--bg:linear-gradient(180deg, #20094d, #571c7d 46%, #93306e 80%, #b84a5e);--surface:rgba(43,16,85,0.6);--surface-solid:#270d52;--line:#ff71ce;--text:#ffffff;--muted:#ffd6ec;--on-bg:#ffffff;--accent:#01cdfe;--muted-on-bg:#ffffff;--accent-on-bg:#91e9ff;--bg-overlay:rgba(0,0,0,.22);--accent-ink:#111111;--accent-text:#01cdfe;--radius:4px;--shadow:0 0 20px rgba(255,113,206,0.4);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:300ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}
