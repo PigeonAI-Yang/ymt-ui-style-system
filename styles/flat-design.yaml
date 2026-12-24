@@ -194,3 +194,12 @@ fidelity:
   - 半径4px封顶6px
   - display 28px,正文15px
   - 手机磁贴逐张堆叠
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "flat-tile-dashboard"
+  regions: [window-sidebar, geometric-blocks, kpi-row, chart-panel, data-table]
+  flow: "纯色顶栏与色块侧栏分区，白内容区先纯色磁贴指标、再平涂图表、后无阴影数据表，靠色块而非层级阴影分层"
+  signature_blocks: ["kpi-row", "chart-panel"]
+  forbidden_blocks: [chat-bubbles, composer, hero]
+  alt_regions: [top-nav, geometric-blocks, checklist, form-panel]

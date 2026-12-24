@@ -220,3 +220,12 @@ fidelity:
   - 近黑#0a0b0d画布白发送钮无彩色chrome
   - 图标20px线宽1.6/1.4指南针魔杖文件夹
   - 手机双列图墙输入52px发送34px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "dark-image-generation-gallery"
+  regions: [window-sidebar, prompt-box, chip-row, gallery-grid, detail-panel]
+  flow: "左近黑导航 Explore/Create/Edit/Organize，顶部全宽 Imagine 提示条回车出四图，Hot/Random/Top 筛选排下社区图墙，点图右详情看提示词与参数、悬停 Upscale/Vary"
+  signature_blocks: ["prompt-box", "gallery-grid"]
+  forbidden_blocks: [chat-bubbles, kpi-row, hero, bottom-tabs, save-button]
+  alt_regions: [window-sidebar, prompt-box, queue-list, detail-panel]

@@ -220,3 +220,12 @@ fidelity:
   - PRO皇冠小角标在付费模板右上
   - 手机底栏5格中央渐变FAB+编辑器底工具轨
   - 图标24px圆润描边线宽1.7/1.5分档
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "design-editor-canvas"
+  regions: [app-topbar, icon-rail, gallery-grid, canvas]
+  flow: "左图标栏切模板元素面板，点缩略图落到中央画布再选中编辑"
+  signature_blocks: ["双列模板墙", "紫选中框加手柄", "青紫渐变创建钮"]
+  forbidden_blocks: [data-table, kpi-row, chat-bubbles]
+  alt_regions: [top-nav, search-header, chip-row, gallery-grid, bottom-tabs]

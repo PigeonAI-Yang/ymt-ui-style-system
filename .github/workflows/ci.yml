@@ -22,3 +22,14 @@ jobs:
         run: pip install pyyaml
       - name: 跑 CI 检查（25 风格定义、注册表、测试配置、证据包）
         run: python3 scripts/ci_check.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: 安装 tests 依赖
+        run: cd tests && npm ci --ignore-scripts
+      - name: 装配套 Chromium（对比度护栏用）
+        run: cd tests && npx playwright-core install --with-deps chromium
+      - name: 对比度自测
+        run: node scripts/check_case_contrast.mjs --self-test
+      - name: 案例对比度检查
+        run: node scripts/check_case_contrast.mjs --width 1180,390 --jobs 3

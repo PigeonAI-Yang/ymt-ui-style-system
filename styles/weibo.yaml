@@ -219,3 +219,12 @@ fidelity:
   - 灰底#f1f2f5白卡圆角12px橙单点
   - 图标20px线宽1.6/1.4转发气泡红心
   - 手机单列边距16px底栏54px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "hot-search-feed"
+  regions: [top-nav, tab-header, composer, feed-list, queue-list]
+  flow: "顶栏与关注推荐页签定信息源，发布框承接新鲜事，单字号信息流卡以九宫格图和转评赞三等分展开，右侧热搜榜以排名与沸爆标签制造热点入口"
+  signature_blocks: ["tab-header", "feed-list", "queue-list"]
+  forbidden_blocks: [kpi-row, data-table, chart-panel, checklist]
+  alt_regions: [tab-header, feed-list, comment-list, bottom-tabs]

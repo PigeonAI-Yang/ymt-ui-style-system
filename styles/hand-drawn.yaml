@@ -194,3 +194,12 @@ fidelity:
   - 不规则圆角16/14/18/15px
   - display手写34px正文15px
   - 手机单列便利贴不遮挡
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "notebook-sticky-notes"
+  regions: [masthead, note-list, doc-blocks, checklist]
+  flow: "纸面横线底上先手写刊头，便利贴卡微旋转散布成笔记列，涂鸦箭头串起正文块，最后手写勾选清单收尾，像一页个人笔记本而非后台"
+  signature_blocks: ["masthead", "note-list", "checklist"]
+  forbidden_blocks: [data-table, chart-panel, kpi-row, top-nav, bottom-tabs]
+  alt_regions: [hero, note-list, gallery-grid, form-panel]

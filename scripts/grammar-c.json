@@ -1,0 +1,666 @@
+{
+ "netflix": {
+  "archetype": "streaming-billboard-rows",
+  "regions": [
+   "top-nav",
+   "hero",
+   "gallery-grid",
+   "playlist"
+  ],
+  "flow": "透明顶栏压在全幅Billboard主视觉上，向下进入16:9横排行与Top10海报行，悬停卡片展开详情面板",
+  "signature": [
+   "Billboard全幅主视觉：左下渐变压暗+片名大字+白播放/灰更多信息双钮",
+   "Top10描边大数字压海报左下+红徽章",
+   "继续观看红进度条贴卡底，红只给播放/徽章/进度"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "checklist",
+   "composer",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "top-nav",
+   "search-header",
+   "gallery-grid",
+   "bottom-tabs"
+  ]
+ },
+ "neumorphism": {
+  "archetype": "soft-embossed-control-surface",
+  "regions": [
+   "app-topbar",
+   "gallery-grid",
+   "form-panel",
+   "detail-panel"
+  ],
+  "flow": "同色画布上以凸起卡与凹陷轨道分区，表单控件靠凸/凹表状态，设置行与详情卡同为柔和浮雕",
+  "signature": [
+   "凸起按钮按下变凹陷的inset双影",
+   "凹陷输入框/轨道配凸起滑块",
+   "圆形凸起播放/开关控件，无强对比边框"
+  ],
+  "forbidden": [
+   "hero",
+   "chart-panel",
+   "data-table",
+   "chat-bubbles",
+   "top-nav"
+  ],
+  "alt_regions": [
+   "app-topbar",
+   "profile-stats",
+   "calendar",
+   "checklist",
+   "bottom-tabs"
+  ]
+ },
+ "notion": {
+  "archetype": "page-tree-block-document-database",
+  "regions": [
+   "file-tree",
+   "breadcrumb-bar",
+   "doc-blocks",
+   "data-table"
+  ],
+  "flow": "浅灰页面树在左，面包屑顶栏定位置，居中文档列由可拖拽块组成，块内嵌数据库表格视图",
+  "signature": [
+   "块hover显拖拽柄，段落/标题/callout/引用分型",
+   "斜杠菜单弹出块类型选择",
+   "数据库表格/看板切换，灰色标签pill，无卡片无阴影"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "hero",
+   "chat-bubbles",
+   "bottom-tabs",
+   "chart-panel"
+  ],
+  "alt_regions": [
+   "file-tree",
+   "breadcrumb-bar",
+   "doc-body",
+   "kanban"
+  ]
+ },
+ "obsidian": {
+  "archetype": "vault-file-tree-graph-editor",
+  "regions": [
+   "icon-rail",
+   "file-tree",
+   "tab-header",
+   "doc-body",
+   "outline-rail"
+  ],
+  "flow": "最左48px图标带切工具，文件树选笔记，中央标签页Markdown编辑，右栏大纲/反向链接跟随当前笔记",
+  "signature": [
+   "[[双链]]紫字+#标签紫药丸，悬停预览",
+   "关系图谱节点连线，当前节点紫色发光",
+   "⌘P命令面板与快速切换"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "save-button",
+   "composer",
+   "chat-bubbles",
+   "bottom-tabs"
+  ],
+  "alt_regions": [
+   "icon-rail",
+   "command-bar",
+   "canvas",
+   "outline-rail"
+  ]
+ },
+ "perplexity": {
+  "archetype": "cited-answer-search",
+  "regions": [
+   "thread-sidebar",
+   "source-cards",
+   "answer-card",
+   "composer"
+  ],
+  "flow": "骨白侧栏列会话，主区来源卡行排在带引用角标的答案上方，Related追问收进答案尾部，底部追问框续问",
+  "signature": [
+   "来源卡行在答案上方，点击高亮对应[1][2]引用角标",
+   "Search/Computer药丸切换同步模式卡",
+   "大圆角输入框：Model下拉+右箭头三态发送圆"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "checklist",
+   "chart-panel",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "search-header",
+   "answer-card",
+   "source-cards",
+   "composer"
+  ]
+ },
+ "pinduoduo": {
+  "archetype": "group-buy-waterfall-commerce",
+  "regions": [
+   "search-header",
+   "chip-row",
+   "feed-waterfall",
+   "bottom-tabs"
+  ],
+  "flow": "顶长条搜索加红搜索钮，频道横滑条以百亿补贴打头，主区双列瀑布商品卡密流，底栏四格收尾",
+  "signature": [
+   "拼单价红大字打头+单买价灰字双价",
+   "百亿补贴红角标+补贴价+假一赔十标",
+   "已拼件数与限时秒杀倒计时制造紧迫"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "composer",
+   "chat-bubbles",
+   "sidebar"
+  ],
+  "alt_regions": [
+   "search-header",
+   "category-rail",
+   "product-list",
+   "bottom-tabs"
+  ]
+ },
+ "pinterest": {
+  "archetype": "pin-waterfall-discovery",
+  "regions": [
+   "top-nav",
+   "search-bar",
+   "chip-row",
+   "feed-waterfall",
+   "detail-panel"
+  ],
+  "flow": "白顶栏大搜索pill占满中部，话题chips筛选后进入等宽不等高瀑布Pin墙，点Pin开详情",
+  "signature": [
+   "不等高瀑布流，Pin图圆角16px无边无影",
+   "hover暗罩+右上红Save pill，一屏一红动作",
+   "选中chip深灰白字，其余暖灰pill"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "checklist",
+   "composer",
+   "chat-bubbles",
+   "sidebar"
+  ],
+  "alt_regions": [
+   "top-nav",
+   "profile-header",
+   "profile-stats",
+   "gallery-grid",
+   "bottom-tabs"
+  ]
+ },
+ "pixel-art": {
+  "archetype": "8bit-game-window",
+  "regions": [
+   "window-toolbar",
+   "profile-stats",
+   "gallery-grid",
+   "detail-panel"
+  ],
+  "flow": "像素边框游戏窗内，顶部状态栏显HP/分数式指标，中部像素格陈列，底部游戏对话框承接叙事与选择",
+  "signature": [
+   "像素字体标题/数字，硬边无抗锯齿",
+   "方块格填充的像素块条形而非平滑条",
+   "像素角框对话框+▶光标"
+  ],
+  "forbidden": [
+   "search-bar",
+   "hero",
+   "chart-panel",
+   "data-table",
+   "composer",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "window-toolbar",
+   "gallery-grid",
+   "checklist",
+   "detail-panel"
+  ]
+ },
+ "polaris": {
+  "archetype": "design-system-component-specimen",
+  "regions": [
+   "library-sidebar",
+   "app-topbar",
+   "table-toolbar",
+   "data-table",
+   "form-panel"
+  ],
+  "flow": "左组件目录导航选组件，主区Page标题下陈列IndexTable标本与表单标本行，是组件系统陈列面而非商家后台",
+  "signature": [
+   "IndexTable复选框+批量操作栏+Badge语义tone",
+   "Banner语义横幅与近黑触感按钮按下下沉",
+   "Card软环影浮卡，AnnotatedSection左题右卡"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "chart-panel",
+   "composer",
+   "chat-bubbles",
+   "bottom-tabs"
+  ],
+  "alt_regions": [
+   "library-sidebar",
+   "tab-header",
+   "settings-list",
+   "detail-panel"
+  ]
+ },
+ "qwen": {
+  "archetype": "assistant-with-life-services",
+  "regions": [
+   "thread-sidebar",
+   "chat-plain",
+   "source-cards",
+   "mode-switch",
+   "suggestion-chips",
+   "composer"
+  ],
+  "flow": "浅紫灰侧栏列历史会话，主区平铺对话并列参考资料行，输入框上方左思考研究开关、右生活入口药丸",
+  "signature": [
+   "思考研究开关激活为浅紫药丸+研究步骤行",
+   "已参考N篇资料可展开来源卡",
+   "工作助理/生活帮手/AI生图入口组"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "checklist",
+   "chart-panel",
+   "hero"
+  ],
+  "alt_regions": [
+   "thread-sidebar",
+   "prompt-box",
+   "suggestion-chips",
+   "mode-switch"
+  ]
+ },
+ "raycast": {
+  "archetype": "floating-command-palette",
+  "regions": [
+   "command-bar",
+   "file-list",
+   "detail-panel",
+   "suggestion-chips"
+  ],
+  "flow": "近黑虚空背景上悬浮居中命令面板，顶部搜索输入过滤命令结果行，选中项在侧边出详情与动作",
+  "signature": [
+   "结果行彩色扩展图标块+命令名+类型灰字+快捷键键帽",
+   "键帽渐变底+发线边+底影的物理按键感",
+   "底栏动作提示Open/Actions，珊瑚红单点"
+  ],
+  "forbidden": [
+   "sidebar",
+   "top-nav",
+   "bottom-tabs",
+   "hero",
+   "kpi-row",
+   "save-button",
+   "data-table"
+  ],
+  "alt_regions": [
+   "command-bar",
+   "inbox-list",
+   "detail-panel",
+   "suggestion-chips"
+  ]
+ },
+ "reddit": {
+  "archetype": "community-post-feed",
+  "regions": [
+   "top-nav",
+   "channel-sidebar",
+   "chip-row",
+   "feed-list",
+   "comment-list"
+  ],
+  "flow": "白顶栏居中搜索pill，左导航列社区，排序chips下是帖子流卡，右栏趋势社区卡",
+  "signature": [
+   "投票pill上箭头+计数+下箭头一体，上投橙下投紫",
+   "帖卡r/社区行+大标题+媒体圆角+动作pill行",
+   "全pill几何，橙只给动作"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "data-table",
+   "checklist",
+   "chart-panel"
+  ],
+  "alt_regions": [
+   "top-nav",
+   "channel-sidebar",
+   "detail-panel",
+   "comment-list",
+   "composer"
+  ]
+ },
+ "retro-newspaper": {
+  "archetype": "broadsheet-front-page",
+  "regions": [
+   "masthead",
+   "newspaper-columns",
+   "data-table",
+   "detail-panel"
+  ],
+  "flow": "居中刊头加双线与日期期号信息行，衬线大标题跨栏，正文多栏排版配栏线，细线小表与广告式框线收尾",
+  "signature": [
+   "报头刊名大衬线+日期/期号/天气信息行",
+   "首字下沉drop cap+分栏正文",
+   "黑白细线表格与广告式框线callout，无圆角无渐变"
+  ],
+  "forbidden": [
+   "top-nav",
+   "sidebar",
+   "bottom-tabs",
+   "search-bar",
+   "hero",
+   "kpi-row",
+   "save-button",
+   "composer",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "masthead",
+   "newspaper-columns",
+   "gallery-grid",
+   "detail-panel"
+  ]
+ },
+ "runway": {
+  "archetype": "ai-video-generation-studio",
+  "regions": [
+   "workspace-rail",
+   "prompt-box",
+   "chip-row",
+   "gallery-grid",
+   "video-stage",
+   "timeline"
+  ],
+  "flow": "近黑左导航进Home，顶部Agent提示框发起生成，Ideas分类与最近生成视频卡网格在中，预览舞台下接多轨时间线",
+  "signature": [
+   "Agent提示框@加参考/技能，上箭头发送",
+   "Sessions生成流按时间排、最新在底",
+   "Studio多轨片段带+播放头，Generate计credits"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "checklist",
+   "chart-panel",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "workspace-rail",
+   "form-panel",
+   "video-stage",
+   "queue-list",
+   "timeline"
+  ]
+ },
+ "shopify": {
+  "archetype": "merchant-order-admin",
+  "regions": [
+   "store-header",
+   "window-sidebar",
+   "kpi-row",
+   "table-toolbar",
+   "order-list"
+  ],
+  "flow": "深色顶栏店铺名加全局搜索，左商家导航，灰画布白卡上先今日销售指标，再筛选药丸与订单表",
+  "signature": [
+   "订单号蓝链接+Paid/Fulfilled语义徽章",
+   "深色顶栏全局搜索居中作商家后台身份锚",
+   "近黑主按钮，蓝只给链接，绿只是成功徽章"
+  ],
+  "forbidden": [
+   "hero",
+   "composer",
+   "chat-bubbles",
+   "bottom-tabs"
+  ],
+  "alt_regions": [
+   "store-header",
+   "window-sidebar",
+   "table-toolbar",
+   "product-list",
+   "detail-panel"
+  ]
+ },
+ "skeuomorphism": {
+  "archetype": "physical-object-scene",
+  "regions": [
+   "window-toolbar",
+   "tab-header",
+   "gallery-grid",
+   "form-panel",
+   "detail-panel"
+  ],
+  "flow": "木桌皮面场景上金属工具栏与实物分隔页签，纸面正文承接阅读，表单与详情如黄铜皮革面板",
+  "signature": [
+   "皮质/木纹/金属真实纹理，SVG噪点非纯渐变",
+   "虚线缝线沿面板边缘",
+   "金属按钮多层渐变+内高光+按下深度"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "chart-panel",
+   "data-table",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "profile-header",
+   "calendar",
+   "checklist",
+   "detail-panel"
+  ]
+ },
+ "slack": {
+  "archetype": "workspace-channel-messaging",
+  "regions": [
+   "workspace-rail",
+   "channel-sidebar",
+   "chat-plain",
+   "composer"
+  ],
+  "flow": "最左工作区轨切工作区，茄紫频道栏选频道，顶搜索下白消息区平铺消息，底部富文本输入框带格式工具行",
+  "signature": [
+   "茄紫侧栏白字频道行，未读粗白，选中蓝底",
+   "平铺消息方圆角头像+粗名时间，绝不用气泡",
+   "话题行小头像组+蓝字N replies，提及红胶囊"
+  ],
+  "forbidden": [
+   "chat-bubbles",
+   "kpi-row",
+   "save-button",
+   "hero",
+   "data-table",
+   "checklist",
+   "chart-panel"
+  ],
+  "alt_regions": [
+   "workspace-rail",
+   "channel-sidebar",
+   "chat-plain",
+   "thread-list",
+   "composer"
+  ]
+ },
+ "spotify": {
+  "archetype": "music-library-player",
+  "regions": [
+   "library-sidebar",
+   "search-header",
+   "chip-row",
+   "album-grid",
+   "playlist",
+   "player-bar"
+  ],
+  "flow": "黑壳内左Your Library歌单行，主区搜索与All/Music/Podcasts chips下是方封面货架与歌单，底部全宽now-playing条常驻",
+  "signature": [
+   "绿圆播放钮卡hover右下浮现，绿只给播放/激活/进度",
+   "1:1方封面卡+粗标题灰副题",
+   "底部播放条左封面曲名、中控制进度、右队列音量"
+  ],
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "checklist",
+   "composer",
+   "chat-bubbles",
+   "hero"
+  ],
+  "alt_regions": [
+   "library-sidebar",
+   "profile-header",
+   "playlist",
+   "player-bar"
+  ]
+ },
+ "stripe": {
+  "archetype": "payments-marketing-dashboard",
+  "regions": [
+   "top-nav",
+   "hero",
+   "kpi-row",
+   "chart-panel",
+   "data-table"
+  ],
+  "flow": "顶部导航紫下划线，斜切渐变网格英雄带引入，向下大数字指标、带坐标轴的真实图表与金额数据表",
+  "signature": [
+   "clip-path斜切多色渐变网格作英雄背景",
+   "折线/面积图SVG带坐标轴与hover数值",
+   "金额等宽右对齐，状态标签绿/灰"
+  ],
+  "forbidden": [
+   "sidebar",
+   "bottom-tabs",
+   "composer",
+   "chat-bubbles",
+   "checklist"
+  ],
+  "alt_regions": [
+   "top-nav",
+   "pricing-table",
+   "form-panel",
+   "detail-panel"
+  ]
+ },
+ "suno": {
+  "archetype": "ai-song-creation-workspace",
+  "regions": [
+   "window-sidebar",
+   "mode-switch",
+   "form-panel",
+   "playlist",
+   "player-bar"
+  ],
+  "flow": "近黑左导航进Create，Simple/Custom切换后填Lyrics/Styles表单，右栏workspace歌曲列表出两首，底部播放条通栏",
+  "signature": [
+   "Simple一句话与Custom三框互换，Advanced滑杆",
+   "歌曲行封面+风格标签+波形条+时长",
+   "橙紫渐变Create钮，渐变只给钮与波形"
+  ],
+  "forbidden": [
+   "hero",
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "checklist",
+   "chart-panel",
+   "chat-bubbles"
+  ],
+  "alt_regions": [
+   "window-sidebar",
+   "search-bar",
+   "album-grid",
+   "playlist",
+   "player-bar"
+  ]
+ },
+ "supabase": {
+  "archetype": "database-console-table-editor",
+  "regions": [
+   "icon-rail",
+   "file-tree",
+   "app-topbar",
+   "table-toolbar",
+   "data-table"
+  ],
+  "flow": "左56px工具图标栏切Table/SQL/Auth，表列表侧栏选表，顶栏绿色Connect钮，主区电子表格网格行内编辑",
+  "signature": [
+   "表网格列头类型徽章uuid/text/timestamp，单元格可点编辑",
+   "SQL等宽代码关键字绿+绿色Run钮出结果",
+   "发丝边结构非阴影，翡翠绿唯一信号色"
+  ],
+  "forbidden": [
+   "hero",
+   "composer",
+   "chat-bubbles",
+   "bottom-tabs",
+   "checklist"
+  ],
+  "alt_regions": [
+   "icon-rail",
+   "code-editor",
+   "data-table",
+   "terminal-stream"
+  ]
+ },
+ "swiss": {
+  "archetype": "grid-poster-editorial",
+  "regions": [
+   "poster-type",
+   "doc-body",
+   "data-table",
+   "detail-panel"
+  ],
+  "flow": "海报式大标题跨栏压住版面，红色几何块与规则线切分网格，正文左对齐齐头尾，细线数字表按栏对齐",
+  "signature": [
+   "红黑大字Helvetica气质，严格基线网格",
+   "01/02红色编号系统",
+   "细线与红色规则线，无圆角无渐变"
+  ],
+  "forbidden": [
+   "hero",
+   "sidebar",
+   "bottom-tabs",
+   "search-bar",
+   "save-button",
+   "composer",
+   "chat-bubbles",
+   "chart-panel"
+  ],
+  "alt_regions": [
+   "poster-type",
+   "geometric-blocks",
+   "checklist",
+   "detail-panel"
+  ]
+ }
+}

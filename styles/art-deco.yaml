@@ -194,3 +194,12 @@ fidelity:
   - 圆角0阴影none无亮彩色
   - 正文15px/1.7居中列640px
   - 手机保持对称与纹样边框
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "deco-symmetric-poster"
+  regions: [masthead, geometric-blocks, gallery-grid, timeline]
+  flow: "沿中轴对称读标题与扇形纹样，再看展品或节目陈列"
+  signature_blocks: ["扇形日出纹样", "金线菱形序号", "阶梯细线边框"]
+  forbidden_blocks: [search-bar, bottom-tabs, kpi-row, chat-bubbles, sidebar]
+  alt_regions: [masthead, geometric-blocks, timeline, form-panel]

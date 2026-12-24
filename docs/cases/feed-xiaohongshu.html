@@ -4,20 +4,22 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>发现页 · 小红书风格 | ymt-ui-style-system</title>
-<!-- case feed-xiaohongshu: scene=feed style=xiaohongshu family=feed
+<!-- case feed-xiaohongshu: scene=feed style=xiaohongshu archetype=note-waterfall-discovery regions=['tab-header', 'chip-row', 'feed-waterfall', 'detail-panel', 'bottom-tabs'] forbidden=['kpi-row', 'data-table', 'chart-panel', 'hero']
 tokens from styles/xiaohongshu.yaml; typography: Inter / Noto Sans SC(Google Fonts真加载) (system stack, no external fonts so the case stays self-contained)
 motion: 双列卡逐张淡入上浮,页签红下划线滑动,点赞心形弹跳变红,发布面板上滑
 signature components: 双列瀑布流卡:数据卡封面(21条/18.4万/+312等复盘数)+标题+羊毛团圆头像+心形数,点卡切换右侧笔记详情标题/封面/计数；笔记详情:关注药丸可点切换已关注,心/星可点切换填充与计数,蓝色话题,图角标与红点指示；频道行与页签:推荐/直播/穿搭/旅行/动漫与关注/发现/附近可点切换选中态
 icon system: 小红书图标语言:24网格描边线宽分档(≥24px档1.8,21-23px档1.6,≤20px档1.35;线宽/字形比例上限0.09,字形占网格19-20单位),圆角端点,描边为主填充只给点赞红心/收藏黄星/红加号白十字;特征形状=心形点赞+星形收藏+圆气泡评论+分享弯箭头+红底白加号+放大镜搜索;禁止对方logo字标复
 donts: 不要蓝紫渐变星光冒充；不要放对方logo字标或冒充官网；不要单列大图流冒充(发现页是双列瀑布流卡)；不要同一骨架换色冒充本风格
-contrast adjustments (>=4.5 vs bg #ffffff and surface #ffffff): none needed; text #262626 15.13/15.13, muted #5c5c5c 6.69/6.69 -->
-<style>:root{--bg:#ffffff;--surface:#ffffff;--surface-solid:#ffffff;--line:#eeeeee;--text:#262626;--muted:#5c5c5c;--accent:#d91b36;--accent-ink:#ffffff;--accent-text:#d91b36;--radius:8px;--shadow:0 1px 6px rgba(38,38,38,.06);--font:ui-rounded,"SF Pro Rounded",-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
+contrast adjustments (>=4.5 vs bg #ffffff and surface #ffffff): accent-text #d91b36 -> #c81932; text #262626 15.13/15.13, muted #5c5c5c 6.69/6.69 -->
+<style>:root{--bg:#ffffff;--surface:#ffffff;--surface-solid:#ffffff;--line:#eeeeee;--text:#262626;--muted:#5c5c5c;--on-bg:#262626;--accent:#d91b36;--muted-on-bg:#5c5c5c;--accent-on-bg:#c81932;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#c81932;--radius:8px;--shadow:0 1px 6px rgba(38,38,38,.06);--font:ui-rounded,"SF Pro Rounded",-apple-system,"PingFang SC","Noto Sans CJK SC",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);
+body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
+body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
 font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased}
 h1{font-size:30px;line-height:1.25;margin:0;letter-spacing:-.01em}
 h2{font-size:17px;margin:0}h3{font-size:15.5px;margin:0;line-height:1.45}
-p{margin:0}.muted{color:var(--muted)}.sub{color:var(--muted);margin-top:6px}
+p{margin:0}.muted{color:var(--muted-on-bg,var(--muted))}.sub{color:var(--muted-on-bg,var(--muted));margin-top:6px}
+.card .muted,.panel .muted,.stat .muted,.sidebar .muted,.bubble .muted,.composer .muted,.bottombar .muted,.playerbar .muted,.permissionbar .muted,.canvas .muted,.geoblock .muted,.notecard .muted,.search .muted,.card .sub,.panel .sub{color:var(--muted)}
 button{font:inherit;color:inherit;background:none;border:none;cursor:pointer}
 :focus-visible{outline:3px solid var(--accent-text);outline-offset:2px;border-radius:6px}
 .ic{width:21px;height:21px;flex:none}.ic.sm{width:17px;height:17px}
@@ -45,20 +47,21 @@ border:1px solid var(--line);color:var(--text);font-size:13px;white-space:nowrap
 button.chip{min-height:44px}
 .chip.on{background:var(--accent);color:var(--accent-ink);border-color:transparent}
 .chiprow{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0}
-.sample{font-size:12px;color:var(--muted);border:1px solid var(--line);
+.sample{font-size:12px;color:var(--muted);background:var(--surface);border:1px solid var(--line);
 border-radius:999px;padding:2px 9px;white-space:nowrap}
 .brand{display:flex;align-items:center;gap:9px;min-width:0}
 .brand strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .search{display:flex;align-items:center;gap:8px;background:var(--surface);
 border:1px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;
 flex:1 1 180px;max-width:420px;color:var(--muted)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:1}
 .search input{border:none;background:transparent;color:var(--text);
 font:inherit;width:100%;min-width:0;outline:none;min-height:42px}
 .topbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
 padding:14px 0 18px}
 .topactions{display:flex;align-items:center;gap:8px;margin-left:auto}
 .headblock{margin:6px 0 20px}
-.card,.panel{background:var(--surface);border:1px solid var(--line);
+.card,.panel{color:var(--text);background:var(--surface);border:1px solid var(--line);
 border-radius:var(--radius);box-shadow:var(--shadow);padding:20px;
 transition:transform var(--dur) var(--ease)}
 .card:hover{transform:translateY(calc(var(--lift) * -1))}
@@ -67,7 +70,7 @@ transition:transform var(--dur) var(--ease)}
 gap:12px;margin-bottom:14px;flex-wrap:wrap}
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;
 margin:0 0 20px}
-.stat{background:var(--surface);border:1px solid var(--line);
+.stat{color:var(--text);background:var(--surface);border:1px solid var(--line);
 border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;
 display:flex;flex-direction:column;gap:2px;min-width:0}
 .sl{color:var(--muted);font-size:13px}
@@ -91,7 +94,7 @@ stroke-linecap:round;stroke-linejoin:round}
 .area{fill:var(--accent);opacity:.16}
 .bar{fill:var(--accent)}
 .dot{fill:var(--surface-solid);stroke:var(--accent-text);stroke-width:2.5}
-.axis{fill:var(--muted);font-size:13px;text-anchor:middle}
+.axis{fill:var(--text);font-size:16px;text-anchor:middle}
 .donut{width:118px;height:118px;flex:none;transform:rotate(-90deg)}
 .donut-bg{fill:none;stroke:var(--line);stroke-width:13}
 .donut-fg{fill:none;stroke:var(--accent-text);stroke-width:13;
@@ -152,17 +155,17 @@ scroll-behavior:auto!important}}
 
 .layout-sidebar,.layout-chat,.layout-doc{display:grid;
 grid-template-columns:248px minmax(0,1fr);min-height:100vh}
-.sidebar{border-right:1px solid var(--line);background:var(--surface);
+.sidebar{color:var(--text);border-right:1px solid var(--line);background:var(--surface);
 padding:20px 14px;display:flex;flex-direction:column;gap:14px;
 position:sticky;top:0;height:100vh;overflow-y:auto}
 .sidebar .search{flex:none;width:100%;max-width:none}
 .sidebrand{display:flex;align-items:center;gap:9px;padding:4px 8px}
 .sidebrand .iconbtn{margin-left:auto}
 .sidenav{display:grid;gap:3px}
-.navitem{display:flex;align-items:center;gap:11px;min-height:48px;
+.navitem{color:var(--text);display:flex;align-items:center;gap:11px;min-height:48px;
 padding:8px 12px;border-radius:calc(var(--radius) - 2px);text-align:left;
 font-weight:550;width:100%}
-.navitem:hover{background:var(--bg)}
+.navitem:hover{background:rgba(127,127,127,.16)}
 .navitem.on{background:var(--accent);color:var(--accent-ink)}
 .sidefoot{margin-top:auto;display:flex;align-items:center;gap:10px;
 padding:10px 8px;border-top:1px solid var(--line)}
@@ -182,28 +185,28 @@ color:var(--accent-ink)}
 .sessions{display:grid;gap:3px}
 .session{display:flex;align-items:center;gap:11px;min-height:56px;
 padding:8px 10px;border-radius:14px;text-align:left;width:100%}
-.session:hover{background:var(--bg)}
-.session.on{background:var(--bg);outline:1px solid var(--line)}
+.session:hover{background:rgba(127,127,127,.14)}
+.session.on{background:rgba(127,127,127,.18);outline:1px solid var(--line)}
 .smeta{display:flex;flex-direction:column;line-height:1.35;min-width:0;flex:1}
 .smeta strong,.smeta .muted{white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis}
-.stream{display:grid;gap:18px;padding:8px 0 22px}
+.stream{display:grid;gap:12px;padding:8px 0 22px}
 .msg{display:flex;gap:11px;align-items:flex-start}
 .msg.mine{flex-direction:row-reverse}
-.bubble{max-width:min(640px,86%);padding:13px 17px;border-radius:20px;
+.bubble{color:var(--text);max-width:min(640px,86%);padding:13px 17px;border-radius:20px;
 background:var(--surface);border:1px solid var(--line)}
 .bubble p{line-height:1.7}
 .bubble time{display:block;color:var(--muted);font-size:12px;margin-top:5px}
 .msg.mine .bubble{border-bottom-right-radius:6px}
 .msg:not(.mine) .bubble{border-bottom-left-radius:6px}
-.composer{display:flex;align-items:center;gap:6px;background:var(--surface);
+.composer{color:var(--text);display:flex;align-items:center;gap:6px;background:var(--surface);
 border:1px solid var(--line);border-radius:999px;padding:6px 8px 6px 6px;
 box-shadow:var(--shadow);margin:0 0 22px;position:sticky;bottom:18px;z-index:5}
 .composer textarea{flex:1;min-width:0;border:none;background:transparent;
 color:var(--text);font:inherit;resize:none;outline:none;padding:10px 6px;
 max-height:110px}
 .sendbtn{width:44px;height:44px;flex:none;border-radius:50%;
-background:var(--line);color:var(--muted);display:grid;place-items:center;
+background:var(--surface);border:1px solid var(--line);color:var(--muted);display:grid;place-items:center;
 transition:all var(--dur) var(--ease)}
 .sendbtn.ready{background:var(--accent);color:var(--accent-ink)}
 .sendbtn.generating{background:var(--text);color:var(--surface-solid)}
@@ -218,8 +221,12 @@ background:currentColor;border-radius:3px}
 .posternav,.shopbar,.feedhead,.termbar{display:flex;align-items:center;
 gap:16px;flex-wrap:wrap;padding:16px 30px;max-width:1180px;margin:0 auto;
 width:100%}
-.topnav{display:flex;gap:2px;flex-wrap:wrap}
-.topnav .navitem{width:auto;min-height:44px}
+.topnav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
+.topbar-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.region-top-nav .sidebar{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.region-top-nav .sidefoot{display:none}
+.topnav .navitem{width:auto;min-height:44px;color:var(--on-bg,var(--text))}
+.topnav .navitem.on,.sidebar .navitem.on{color:var(--accent-ink)}
 .hero{padding:34px 0 8px}
 .bigtitle{font-size:clamp(44px,8vw,88px);line-height:1.08;font-weight:850;
 letter-spacing:-.03em;margin:10px 0 22px;overflow-wrap:anywhere}
@@ -230,8 +237,8 @@ letter-spacing:-.03em;margin:10px 0 22px;overflow-wrap:anywhere}
 .cover{position:relative;border-radius:calc(var(--radius) - 2px);
 min-height:150px;display:flex;align-items:flex-end;padding:14px;
 margin:-6px -6px 4px}
-.covernum{font-size:26px;font-weight:850;color:#fff;
-text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.covernum{font-size:26px;font-weight:850;color:#fff;background:rgba(0,0,0,.48);
+border-radius:10px;padding:2px 12px;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 .product{display:flex;flex-direction:column;gap:7px}
 .product .muted{font-size:13.5px}
 .buyrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -283,8 +290,8 @@ user-select:none}
 .codeline.del{background:rgba(229,72,77,.13)}
 .feeds{display:flex;gap:26px}
 .feeds button{min-height:48px;font-size:17px;font-weight:600;
-color:var(--muted);border-bottom:3px solid transparent;padding:8px 2px}
-.feeds button.on{color:var(--text);border-bottom-color:#ff2442}
+color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;padding:8px 2px}
+.feeds button.on{color:var(--on-bg,var(--text));border-bottom-color:#ff2442}
 .waterfall{columns:2;column-gap:16px;margin:0 0 22px}
 .notecard{break-inside:avoid;margin:0 0 16px;padding:12px}
 .notecard .cover{margin:0 0 10px;min-height:0}
@@ -293,7 +300,7 @@ color:var(--muted);border-bottom:3px solid transparent;padding:8px 2px}
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}
@@ -307,7 +314,7 @@ font-size:13.5px;line-height:1.9}
 color:var(--text);font:inherit;outline:none;min-height:44px}
 .masthead{text-align:center;padding:30px 20px 4px;max-width:1180px;
 margin:0 auto;width:100%}
-.dateline{color:var(--muted);font-size:13.5px;letter-spacing:.08em}
+.dateline{color:var(--muted-on-bg,var(--muted));font-size:13.5px;letter-spacing:.08em}
 .papername{font-size:clamp(40px,7vw,72px);font-weight:900;margin:8px 0 4px}
 .paperbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;
 justify-content:space-between;padding:10px 0;text-align:left}
@@ -371,7 +378,7 @@ td.num{text-align:right}
 .phone{border:none;border-radius:0;min-height:100vh}
 .phonemain{padding-bottom:104px}
 .bottombar{display:flex;position:fixed;left:10px;right:10px;bottom:10px;
-z-index:20;background:var(--surface);border:1px solid var(--line);
+z-index:20;background:var(--surface-solid,var(--surface));border:1px solid var(--line);
 border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.18);
 backdrop-filter:blur(18px) saturate(1.6);padding:5px}
 .layout-mobile .bottombar{left:50%;right:auto;transform:translateX(-50%);
@@ -388,119 +395,171 @@ color:var(--muted);border-radius:18px;padding:5px 2px}
 .hero{padding-top:18px}}
 @media print{.bottombar,.toast,.composer{display:none!important}
 body{background:#fff}}
-.card,.panel{border:1px solid #f0f0f0;box-shadow:0 1px 6px rgba(38,38,38,.05);border-radius:12px}.btn{background:#d91b36;color:#fff;border-radius:999px}.plusbtn{width:48px;height:38px;border-radius:11px;background:#ff2442;color:#fff;border:none;display:grid;place-items:center;cursor:pointer}.plusbtn .ic{width:24px;height:24px}</style>
+
+.layout-grammar.has-side{display:grid;grid-template-columns:248px minmax(0,1fr);min-height:100vh}
+.layout-grammar.has-side.sides-2{grid-template-columns:64px 248px minmax(0,1fr)}
+.layout-grammar.has-side.sides-3{grid-template-columns:64px 228px minmax(0,1fr) 208px}
+.layout-grammar.has-side.sides-3 .grammar-main{grid-column:3;grid-row:1}
+.layout-grammar.has-side.sides-3 .region-outline-rail{grid-column:4;grid-row:1}
+.layout-grammar.has-side.sides-2 .sidebar:first-child{padding:20px 8px;align-items:center}
+.layout-grammar.has-side.sides-2 .sidebar:first-child .sidebrand strong,.layout-grammar.has-side.sides-2 .sidebar:first-child .sidefoot,.layout-grammar.has-side.sides-3 .sidebar:first-child .sidebrand strong,.layout-grammar.has-side.sides-3 .sidebar:first-child .sidefoot{display:none}
+.layout-grammar .main{padding:22px 26px 110px;max-width:1180px;margin:0 auto;width:100%}
+.layout-grammar.has-side .main{margin:0;max-width:none}
+.grammar-main{display:flex;flex-direction:column;min-height:calc(100vh - 44px)}
+.region{margin:0 0 20px}
+.region-chat-plain,.region-chat-bubbles{padding-bottom:88px}
+.region-composer{margin-top:auto;padding-top:24px;padding-bottom:14px;background:var(--bg);border-radius:var(--radius)}
+.region-composer .composer{margin-bottom:0}
+.has-bottomtabs .region-composer{bottom:92px}
+.coverart{position:absolute;inset:0;width:100%;height:100%;display:block}
+.itemcard .cover{height:132px;min-height:132px;width:calc(100% + 12px)}
+.notecard .cover{position:relative}
+.cover{overflow:hidden}
+.igcover{overflow:hidden;position:relative;aspect-ratio:1}.igcover .coverart{aspect-ratio:1}
+.recentgrid{margin-top:26px}.recentgrid h2{margin-bottom:12px}
+.recentcard{display:grid;gap:6px;text-align:left;min-height:104px;align-content:start}
+.agenda{margin-top:16px}
+.grammar-main{min-height:calc(100vh - 44px)}
+.region-composer{width:100%}
+.postlist .post:last-child{border-bottom:none}
+.itemcard h3{margin-top:2px}
+.waterfall .cover{border-radius:calc(var(--radius) - 4px)}
+.rowthumb{position:relative;width:64px;height:44px;border-radius:8px;overflow:hidden;flex:none}.region-chat-plain .stream{max-width:680px;margin:0 auto}
+.region-chat-bubbles .stream{max-width:760px;margin:0 auto}
+[data-style="slack"] .stream,[data-style="discord"] .stream{max-width:980px}
+.layout-grammar.has-threadcol{grid-template-columns:320px minmax(0,1fr)}
+.layout-grammar.has-threadcol.sides-2{grid-template-columns:64px 300px minmax(0,1fr)}
+.layout-grammar.has-threadcol.sides-3{grid-template-columns:64px 248px 300px minmax(0,1fr)}
+.threadcol{border-right:1px solid var(--line);padding:18px 14px;min-height:100vh}
+.threadpanel{box-shadow:none}
+.threadrow.on{background:rgba(127,127,127,.16);
+box-shadow:inset 3px 0 0 var(--accent)}
+.has-chatplain .region-composer{max-width:680px;margin-left:auto;
+margin-right:auto}
+.modes{display:inline-flex;gap:4px;background:var(--surface);
+border:1px solid var(--line);border-radius:999px;padding:4px}
+.modes button{min-height:40px;padding:6px 18px;border-radius:999px;
+font-weight:600}
+.modes button.on{background:var(--accent);color:var(--accent-ink)}
+.cover{min-height:104px}
+.itemcard .cover{margin:0 0 12px;align-self:stretch;width:100%}
+.threadmeta{display:grid;justify-items:end;gap:4px}
+.unread{min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+background:#c92a30;color:#fff;font-size:12px;font-weight:700;
+display:inline-grid;place-items:center}
+.avatar.sq{border-radius:9px}
+.chathead{display:flex;align-items:center;gap:10px;padding:12px 4px;
+border-bottom:1px solid var(--line);margin-bottom:16px}
+.chathead .sample{margin-left:auto}
+.region-chat-bubbles .msg.mine .bubble{background:var(--accent);
+color:var(--accent-ink);border-color:transparent}
+.region-chat-bubbles .msg.mine .bubble time{color:inherit}
+.bubblewrap{display:grid;gap:3px;max-width:min(640px,86%)}
+.bubblewrap .bubble{max-width:none}
+.msgname{font-size:12.5px;color:var(--muted-on-bg,var(--muted));padding-left:4px}
+.msg.flat{align-items:flex-start}
+.flatbody{min-width:0}
+.flathead{display:flex;gap:8px;align-items:baseline}
+.flathead time{color:var(--muted-on-bg,var(--muted));font-size:12px}
+.crumbs{display:flex;gap:8px;align-items:center;color:var(--muted-on-bg,var(--muted));padding:6px 0}
+.tabhead{display:flex;gap:26px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabhead button{min-height:48px;font-weight:600;color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent}
+.tabhead button.on{color:var(--on-bg,var(--text));border-bottom-color:var(--accent)}
+.wintool{display:flex;gap:8px;align-items:center;padding:8px 0}
+.wintool .sample{margin-left:auto}
+.igpost{max-width:520px;margin:0 auto 28px}.igpost header{display:flex;gap:10px;align-items:center;padding:10px 0}.igcover{aspect-ratio:1;border-radius:var(--radius)}
+.post{display:flex;gap:12px;padding:16px 4px;border-bottom:1px solid var(--line)}
+.postacts{display:flex;gap:18px;margin-top:8px;color:var(--muted-on-bg,var(--muted))}
+.videostage.vertical{max-width:430px;margin:0 auto}
+.videostage.vertical .videocover{aspect-ratio:9/14;position:relative;background:linear-gradient(160deg,#1a1a2e,#533483 60%,#e94560)}
+.videorail{position:absolute;right:12px;bottom:90px;display:grid;gap:16px;color:#fff}
+.videorail button{display:grid;justify-items:center;gap:3px;color:#fff;font-size:12px;min-height:44px;background:rgba(0,0,0,.45);border-radius:12px;padding:6px 8px}
+.videocap{position:absolute;left:14px;right:76px;bottom:16px;color:#fff;text-align:left;background:rgba(0,0,0,.45);border-radius:12px;padding:8px 12px}
+.designframe{display:grid;gap:14px;padding:28px}
+.df-title{font-size:28px;font-weight:800}
+.df-bar{height:12px;border-radius:6px;background:var(--line);width:72%}
+.df-bar.short{width:46%}
+.df-row{display:flex;gap:12px}.df-box{flex:1;height:84px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line)}
+.df-box.alt{background:var(--accent);opacity:.55}
+.hero.compact .bigtitle{font-size:32px}
+.moderow{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.detailfield{display:flex;justify-content:space-between;gap:16px;
+padding:9px 0;border-bottom:1px solid var(--line)}
+.detailactions{display:flex;gap:10px;margin-top:16px}
+.geogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
+.geoblock{min-height:56px;align-items:center;border-radius:var(--radius);padding:16px;background:var(--surface);border:1px solid var(--line);
+display:flex;gap:8px;color:var(--text)}
+.has-bottomtabs .region-player-bar .playerbar{position:static;margin:0}
+.msg.plain{justify-content:flex-start}.msg.mine.plain{flex-direction:row;justify-content:flex-end}
+.plainreply{max-width:88%;line-height:1.75;padding:6px 2px}
+.modelbar{display:flex;align-items:center;gap:12px;padding:10px 0}
+.modelbar .sample{margin-left:auto}
+.rowlist{display:grid;gap:2px;width:100%}
+.rowitem{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+min-height:56px;padding:9px 10px;border-radius:12px}
+.rowitem:hover{background:rgba(127,127,127,.14)}
+.rowitem .smeta{flex:1;min-width:0;display:grid}
+.card .rowval,.panel .rowval{color:var(--muted)}
+.rowval{color:var(--muted-on-bg,var(--muted));font-variant-numeric:tabular-nums;white-space:nowrap}
+.taskstate{font-size:12px;font-weight:700;border:1px solid var(--line);
+border-radius:999px;padding:3px 10px;white-space:nowrap}
+.permissionbar{display:flex;align-items:center;gap:10px;background:var(--surface);
+border:1px solid var(--line);border-radius:999px;padding:8px 16px;flex-wrap:wrap}
+.kanban{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.kcol{display:grid;gap:12px}.kcard{padding:16px}
+.calgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.calcell{min-height:52px;border:1px solid var(--line);border-radius:10px;position:relative}
+.calcell.on{background:var(--accent);color:var(--accent-ink)}
+.calcell i{position:absolute;left:50%;bottom:7px;width:6px;height:6px;border-radius:50%;
+background:var(--accent-text);transform:translateX(-50%)}
+.timeline{display:grid;gap:16px}
+.tlitem{display:flex;gap:14px}.tldot{width:12px;height:12px;border-radius:50%;
+background:var(--accent);margin-top:7px;flex:none}
+.videostage{display:grid;gap:12px}
+.videocover{aspect-ratio:16/7;border-radius:var(--radius);display:grid;place-items:center;
+background:linear-gradient(140deg,var(--accent),var(--surface-solid))}
+.storyrail{display:flex;gap:18px;overflow-x:auto;padding:6px 2px}
+.story{display:grid;justify-items:center;gap:6px;min-width:64px;min-height:44px}
+.story .avatar{width:54px;height:54px;border:3px solid var(--accent)}
+.region-player-bar{position:sticky;bottom:14px;z-index:6}
+body:has(.region-player-bar) .sidebar{height:calc(100vh - 98px)}.playerbar{position:static;display:flex;align-items:center;gap:14px;
+background:var(--surface-solid,var(--surface));border:1px solid var(--line);border-radius:999px;
+padding:10px 18px;margin:0 16px 16px;box-shadow:var(--shadow);z-index:5}
+.playerbar .smeta{display:grid;flex:0 1 190px;min-width:130px}
+.playerbar .track{flex:1;min-width:70px}
+.canvas{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;
+background:var(--surface);border:1px dashed var(--line);border-radius:var(--radius);padding:22px}
+.canvasframe{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.docblock{display:flex;gap:12px;padding:12px 8px;border-bottom:1px solid var(--line)}
+.blockhandle{color:var(--muted-on-bg,var(--muted))}
+.field{display:grid;gap:6px;margin:0 0 14px}
+.field input{min-height:48px;border:1px solid var(--line);border-radius:10px;
+background:var(--surface);color:var(--text);padding:0 14px;font:inherit}
+.profilehead{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.avatar.big{width:72px;height:72px;font-size:26px}
+.profilestats{display:flex;gap:34px;flex-wrap:wrap}
+.profilestats div{display:grid}.profilestats span{color:var(--muted-on-bg,var(--muted));font-size:13px}
+.tabletoolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.serverrail,.iconrail{display:grid;gap:10px;justify-items:center}
+.serverrail .avatar{width:48px;height:48px;cursor:pointer}
+.samplefoot{margin-top:26px}.region-app-topbar .brand{max-width:calc(100% - 168px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.region-bottom-tabs .bottombar{display:flex;position:sticky;bottom:10px;margin:0 12px 12px}
+@media(max-width:820px){
+.layout-grammar.has-side,.layout-grammar.has-side.sides-2,
+.layout-grammar.has-side.sides-3,.layout-grammar.has-threadcol,
+.layout-grammar.has-threadcol.sides-2,
+.layout-grammar.has-threadcol.sides-3{grid-template-columns:minmax(0,1fr)}
+.layout-grammar.has-threadcol .threadcol{display:none}
+.layout-grammar.has-side .sidebar{position:static;height:auto;border-right:none;
+border-bottom:1px solid var(--line)}
+.layout-grammar .main{padding:16px 16px 110px}
+.kanban,.canvas{grid-template-columns:minmax(0,1fr)}
+.region-bottom-tabs .bottombar{position:fixed;left:10px;right:10px;bottom:10px;margin:0}
+}
+.card,.panel{border:1px solid #f0f0f0;box-shadow:0 1px 6px rgba(38,38,38,.05);border-radius:12px}.btn{background:var(--accent);color:var(--accent-ink);border-radius:999px}.plusbtn{width:48px;height:38px;border-radius:11px;background:#ff2442;color:#fff;border:none;display:grid;place-items:center;cursor:pointer}.plusbtn .ic{width:24px;height:24px}</style>
 </head>
-<body>
-<div class="layout-feed">
-<header class="feedhead"><nav class="feeds" aria-label="频道页签">
-<button data-toast="关注页">关注</button><button class="on" data-toast="发现页">发现</button>
-<button data-toast="附近页">附近</button></nav>
-<label class="search"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" data-search placeholder="搜索笔记" aria-label="搜索笔记"></label>
-<button class="iconbtn" data-toast="3 条新消息" aria-label="消息"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16v-5a6 6 0 0 1 12 0v5l1.5 3h-15z"/><path d="M10 21a2.2 2.2 0 0 0 4 0"/></svg><i class="dotbadge"></i></button></header>
-<main class="main feedmain">
-<p class="sub">示例数据 · 12月19日</p><div class="sig"><button class="plusbtn" data-toast="发布面板已打开" aria-label="发布"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><span class="chip">市集</span><span class="chip">消息</span></div>
-<div class="chiprow"><button class="chip on" data-toast="已切到推荐">推荐</button><button class="chip" data-toast="已切到直播">直播</button><button class="chip" data-toast="已切到穿搭">穿搭</button><button class="chip" data-toast="已切到旅行">旅行</button><button class="chip" data-toast="已切到美食">美食</button><button class="chip" data-toast="已切到家居">家居</button></div><section class="stats" aria-label="关键数字"><div class="stat"><span class="sl">本周发帖</span><strong class="sv">21</strong><span class="sd">+4</span></div><div class="stat"><span class="sl">总曝光</span><strong class="sv">18.4万</strong><span class="sd">+12%</span></div><div class="stat"><span class="sl">新增关注</span><strong class="sv">312</strong><span class="sd">+58</span></div><div class="stat"><span class="sl">待处理</span><strong class="sv">7</strong><span class="sd">-3</span></div></section>
-<section class="waterfall"><article class="card notecard" data-filter-item>
-<div class="cover" style="height:210px;background:linear-gradient(150deg,hsl(8 68% 74%),hsl(54 60% 50%))">
-<span class="covernum">1,284</span></div>
-<h3>冬日陶艺课结业作品</h3>
-<div class="notemeta"><span class="avatar sm">阿</span>
-<span class="muted">阿岚</span>
-<button class="likebtn" data-like aria-label="点赞冬日陶艺课结业作品"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,284</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:150px;background:linear-gradient(150deg,hsl(200 68% 74%),hsl(246 60% 50%))">
-<span class="covernum">2,460</span></div>
-<h3>京都町屋民宿实拍</h3>
-<div class="notemeta"><span class="avatar sm">纸</span>
-<span class="muted">纸飞机</span>
-<button class="likebtn" data-like aria-label="点赞京都町屋民宿实拍"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>2,460</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:180px;background:linear-gradient(150deg,hsl(36 68% 74%),hsl(82 60% 50%))">
-<span class="covernum">986</span></div>
-<h3>手冲参数抄作业</h3>
-<div class="notemeta"><span class="avatar sm">山</span>
-<span class="muted">山丘咖啡</span>
-<button class="likebtn" data-like aria-label="点赞手冲参数抄作业"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>986</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:240px;background:linear-gradient(150deg,hsl(160 68% 74%),hsl(206 60% 50%))">
-<span class="covernum">3,102</span></div>
-<h3>江边晨雾 6 点</h3>
-<div class="notemeta"><span class="avatar sm">白</span>
-<span class="muted">白塔</span>
-<button class="likebtn" data-like aria-label="点赞江边晨雾 6 点"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>3,102</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:160px;background:linear-gradient(150deg,hsl(280 68% 74%),hsl(326 60% 50%))">
-<span class="covernum">1,756</span></div>
-<h3>碳板鞋 200 公里报告</h3>
-<div class="notemeta"><span class="avatar sm">夜</span>
-<span class="muted">夜跑者</span>
-<button class="likebtn" data-like aria-label="点赞碳板鞋 200 公里报告"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,756</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:200px;background:linear-gradient(150deg,hsl(96 68% 74%),hsl(142 60% 50%))">
-<span class="covernum">2,208</span></div>
-<h3>巴川纸手账排版</h3>
-<div class="notemeta"><span class="avatar sm">纸</span>
-<span class="muted">纸间</span>
-<button class="likebtn" data-like aria-label="点赞巴川纸手账排版"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>2,208</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:150px;background:linear-gradient(150deg,hsl(330 68% 74%),hsl(376 60% 50%))">
-<span class="covernum">1,432</span></div>
-<h3>雪松蜡烛冬夜氛围</h3>
-<div class="notemeta"><span class="avatar sm">栖</span>
-<span class="muted">栖木</span>
-<button class="likebtn" data-like aria-label="点赞雪松蜡烛冬夜氛围"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,432</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:220px;background:linear-gradient(150deg,hsl(52 68% 74%),hsl(98 60% 50%))">
-<span class="covernum">3,864</span></div>
-<h3>猫砂除臭实测一周</h3>
-<div class="notemeta"><span class="avatar sm">团</span>
-<span class="muted">团团</span>
-<button class="likebtn" data-like aria-label="点赞猫砂除臭实测一周"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>3,864</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:190px;background:linear-gradient(150deg,hsl(210 68% 74%),hsl(256 60% 50%))">
-<span class="covernum">4,512</span></div>
-<h3>免费额度汇总更新</h3>
-<div class="notemeta"><span class="avatar sm">羊</span>
-<span class="muted">羊毛团</span>
-<button class="likebtn" data-like aria-label="点赞免费额度汇总更新"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>4,512</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:140px;background:linear-gradient(150deg,hsl(24 68% 74%),hsl(70 60% 50%))">
-<span class="covernum">876</span></div>
-<h3>老城修鞋摊还在</h3>
-<div class="notemeta"><span class="avatar sm">散</span>
-<span class="muted">散步者</span>
-<button class="likebtn" data-like aria-label="点赞老城修鞋摊还在"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>876</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:170px;background:linear-gradient(150deg,hsl(120 68% 74%),hsl(166 60% 50%))">
-<span class="covernum">1,098</span></div>
-<h3>深蹲 100kg 达成</h3>
-<div class="notemeta"><span class="avatar sm">阿</span>
-<span class="muted">阿强</span>
-<button class="likebtn" data-like aria-label="点赞深蹲 100kg 达成"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,098</span></button></div>
-</article><article class="card notecard" data-filter-item>
-<div class="cover" style="height:230px;background:linear-gradient(150deg,hsl(300 68% 74%),hsl(346 60% 50%))">
-<span class="covernum">2,734</span></div>
-<h3>夜市收摊前的灯</h3>
-<div class="notemeta"><span class="avatar sm">雾</span>
-<span class="muted">雾岛</span>
-<button class="likebtn" data-like aria-label="点赞夜市收摊前的灯"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>2,734</span></button></div>
-</article></section>
-<div class="grid2"><section class="panel chartpanel">
-<div class="phead"><h2>曝光趋势</h2>
-<div class="tabs" role="tablist">
-<button class="tab on" data-tab="line" role="tab">折线</button>
-<button class="tab" data-tab="bar" role="tab">柱状</button></div></div>
-<div class="chartwrap">
-<div class="tabpane on" data-pane="line"><svg class="chart" viewBox="0 0 560 180" role="img" aria-label="趋势图"><line x1="18" y1="18" x2="542" y2="18" class="gridline"/><line x1="18" y1="66" x2="542" y2="66" class="gridline"/><line x1="18" y1="114" x2="542" y2="114" class="gridline"/><line x1="18" y1="162" x2="542" y2="162" class="gridline"/><polygon points="18,162 18,107 105,90 193,99 280,71 367,79 455,47 542,37 542,162" class="area"/><polyline points="18,107 105,90 193,99 280,71 367,79 455,47 542,37" class="line"/><circle cx="18" cy="107" r="4" class="dot"/><circle cx="105" cy="90" r="4" class="dot"/><circle cx="193" cy="99" r="4" class="dot"/><circle cx="280" cy="71" r="4" class="dot"/><circle cx="367" cy="79" r="4" class="dot"/><circle cx="455" cy="47" r="4" class="dot"/><circle cx="542" cy="37" r="4" class="dot"/><text x="18" y="178" class="axis">一</text><text x="105" y="178" class="axis">二</text><text x="193" y="178" class="axis">三</text><text x="280" y="178" class="axis">四</text><text x="367" y="178" class="axis">五</text><text x="455" y="178" class="axis">六</text><text x="542" y="178" class="axis">日</text></svg></div>
-<div class="tabpane" data-pane="bar"><svg class="chart" viewBox="0 0 560 180" role="img" aria-label="趋势图"><line x1="18" y1="18" x2="542" y2="18" class="gridline"/><line x1="18" y1="66" x2="542" y2="66" class="gridline"/><line x1="18" y1="114" x2="542" y2="114" class="gridline"/><line x1="18" y1="162" x2="542" y2="162" class="gridline"/><rect x="-3" y="107" width="41" height="55" rx="4" class="bar"/><rect x="85" y="90" width="41" height="72" rx="4" class="bar"/><rect x="172" y="99" width="41" height="63" rx="4" class="bar"/><rect x="259" y="71" width="41" height="91" rx="4" class="bar"/><rect x="347" y="79" width="41" height="83" rx="4" class="bar"/><rect x="434" y="47" width="41" height="115" rx="4" class="bar"/><rect x="521" y="37" width="41" height="125" rx="4" class="bar"/><text x="18" y="178" class="axis">一</text><text x="105" y="178" class="axis">二</text><text x="193" y="178" class="axis">三</text><text x="280" y="178" class="axis">四</text><text x="367" y="178" class="axis">五</text><text x="455" y="178" class="axis">六</text><text x="542" y="178" class="axis">日</text></svg></div>
-<svg class="donut" viewBox="0 0 140 140" role="img" aria-label="达成率 65%"><circle cx="70" cy="70" r="52" class="donut-bg"/><circle cx="70" cy="70" r="52" class="donut-fg" stroke-dasharray="212 327"/><text x="70" y="68" class="donut-num">65%</text><text x="70" y="90" class="donut-lab">达成率</text></svg></div></section><section class="panel checkpanel">
-<div class="phead"><h2>待办</h2><span class="count" data-count>1 / 5</span></div>
-<ul class="checks"><li><label class="check"><input type="checkbox" checked><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">核对额度到期日</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">补两张实测截图</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">回复置顶评论</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">更新价格表日期</span></label></li><li><label class="check"><input type="checkbox"><span class="box"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg></span><span class="ctext">排下周三篇选题</span></label></li></ul>
-<div class="progress"><i data-progress style="width:20%"></i></div>
-</section></div>
-<section class="panel"><div class="phead"><h2>热榜</h2></div>
-<div class="tablewrap" tabindex="0"><table><thead><tr><th>笔记</th><th>作者</th><th class=num>点赞</th></tr></thead><tbody><tr data-filter-item><td data-label="笔记"><span class="tname">冬日陶艺课结业作品</span></td><td data-label="作者"><span class="chip">阿岚</span></td><td data-label="点赞" class="num">1,284</td></tr><tr data-filter-item><td data-label="笔记"><span class="tname">京都町屋民宿实拍</span></td><td data-label="作者"><span class="chip">纸飞机</span></td><td data-label="点赞" class="num">2,460</td></tr><tr data-filter-item><td data-label="笔记"><span class="tname">手冲参数抄作业</span></td><td data-label="作者"><span class="chip">山丘咖啡</span></td><td data-label="点赞" class="num">986</td></tr><tr data-filter-item><td data-label="笔记"><span class="tname">江边晨雾 6 点</span></td><td data-label="作者"><span class="chip">白塔</span></td><td data-label="点赞" class="num">3,102</td></tr><tr data-filter-item><td data-label="笔记"><span class="tname">碳板鞋 200 公里报告</span></td><td data-label="作者"><span class="chip">夜跑者</span></td><td data-label="点赞" class="num">1,756</td></tr></tbody></table></div><p class="scrollhint">左右滑动看全表</p></section>
-</main></div><nav class="bottombar" aria-label="底部导航"><button class="bitem on" data-toast="已切到首页"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9.5 20v-6h5v6"/></svg><span>首页</span></button><button class="bitem" data-toast="已切到市集"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg><span>市集</span></button><button class="bitem pluscell" data-toast="发布面板已打开" aria-label="发布"><span class="plusbtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><button class="bitem" data-toast="已切到消息"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>消息</span></button><button class="bitem" data-toast="已切到我"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span>我</span></button></nav>
+<body data-style="xiaohongshu" data-scene="feed">
+<div class="layout-grammar has-bottomtabs"><main class="main grammar-main"><div data-region="tab-header" class="region region-tab-header"><nav class="tabhead" role="tablist"><button class="on" data-toast="已切到推荐">推荐</button><button class="" data-toast="已切到关注">关注</button></nav></div><div data-region="chip-row" class="region region-chip-row"><div class="chiprow"><button class="chip on" data-toast="已切到推荐">推荐</button><button class="chip" data-toast="已切到穿搭">穿搭</button><button class="chip" data-toast="已切到美食">美食</button><button class="chip" data-toast="已切到旅行">旅行</button><button class="chip" data-toast="已切到家居">家居</button></div></div><div data-region="feed-waterfall" class="region region-feed-waterfall"><section class="waterfall"><article class="card notecard" data-filter-item><div class="cover" style="height:210px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(28 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(118 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(68 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(118 45% 42%)" opacity=".8"/></svg></div><h3>冬日陶艺课结业作品</h3><div class="notemeta"><span class="avatar sm">阿</span><span class="muted">阿岚</span><button class="likebtn" data-like aria-label="点赞冬日陶艺课结业作品"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,284</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:150px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(143 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(233 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(183 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(233 45% 42%)" opacity=".8"/></svg></div><h3>京都町屋民宿实拍</h3><div class="notemeta"><span class="avatar sm">纸</span><span class="muted">纸飞机</span><button class="likebtn" data-like aria-label="点赞京都町屋民宿实拍"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>2,460</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:180px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(353 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(83 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(33 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(83 45% 42%)" opacity=".8"/></svg></div><h3>手冲参数抄作业</h3><div class="notemeta"><span class="avatar sm">山</span><span class="muted">山丘咖啡</span><button class="likebtn" data-like aria-label="点赞手冲参数抄作业"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>986</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:240px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(10 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(100 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(50 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(100 45% 42%)" opacity=".8"/></svg></div><h3>江边晨雾 6 点</h3><div class="notemeta"><span class="avatar sm">白</span><span class="muted">白塔</span><button class="likebtn" data-like aria-label="点赞江边晨雾 6 点"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>3,102</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:160px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(119 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(209 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(159 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(209 45% 42%)" opacity=".8"/></svg></div><h3>碳板鞋 200 公里报告</h3><div class="notemeta"><span class="avatar sm">夜</span><span class="muted">夜跑者</span><button class="likebtn" data-like aria-label="点赞碳板鞋 200 公里报告"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,756</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:200px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(352 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(82 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(32 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(82 45% 42%)" opacity=".8"/></svg></div><h3>巴川纸手账排版</h3><div class="notemeta"><span class="avatar sm">纸</span><span class="muted">纸间</span><button class="likebtn" data-like aria-label="点赞巴川纸手账排版"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>2,208</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:150px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(214 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(304 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(254 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(304 45% 42%)" opacity=".8"/></svg></div><h3>雪松蜡烛冬夜氛围</h3><div class="notemeta"><span class="avatar sm">栖</span><span class="muted">栖木</span><button class="likebtn" data-like aria-label="点赞雪松蜡烛冬夜氛围"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,432</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:220px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(337 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(67 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(17 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(67 45% 42%)" opacity=".8"/></svg></div><h3>猫砂除臭实测一周</h3><div class="notemeta"><span class="avatar sm">团</span><span class="muted">团团</span><button class="likebtn" data-like aria-label="点赞猫砂除臭实测一周"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>3,864</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:190px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(185 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(275 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(225 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(275 45% 42%)" opacity=".8"/></svg></div><h3>免费额度汇总更新</h3><div class="notemeta"><span class="avatar sm">羊</span><span class="muted">羊毛团</span><button class="likebtn" data-like aria-label="点赞免费额度汇总更新"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>4,512</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:140px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(324 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(54 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(4 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(54 45% 42%)" opacity=".8"/></svg></div><h3>老城修鞋摊还在</h3><div class="notemeta"><span class="avatar sm">散</span><span class="muted">散步者</span><button class="likebtn" data-like aria-label="点赞老城修鞋摊还在"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>876</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:170px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(277 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(7 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(317 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(7 45% 42%)" opacity=".8"/></svg></div><h3>深蹲 100kg 达成</h3><div class="notemeta"><span class="avatar sm">阿</span><span class="muted">阿强</span><button class="likebtn" data-like aria-label="点赞深蹲 100kg 达成"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>1,098</span></button></div></article><article class="card notecard" data-filter-item><div class="cover" style="height:230px"><svg class="coverart" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="100" height="60" fill="hsl(197 42% 86%)"/><circle cx="78" cy="18" r="9" fill="hsl(287 45% 42%)" opacity=".85"/><path d="M0 47 L28 25 L52 41 L74 23 L100 43 L100 60 L0 60 Z" fill="hsl(237 42% 62%)"/><path d="M0 53 L36 35 L64 50 L100 36 L100 60 L0 60 Z" fill="hsl(287 45% 42%)" opacity=".8"/></svg></div><h3>夜市收摊前的灯</h3><div class="notemeta"><span class="avatar sm">雾</span><span class="muted">雾岛</span><button class="likebtn" data-like aria-label="点赞夜市收摊前的灯"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7.5-4.6-9.3-9A5.2 5.2 0 0 1 12 6.4 5.2 5.2 0 0 1 21.3 11C19.5 15.4 12 20 12 20z"/></svg><span data-like-num>2,734</span></button></div></article></section></div><div data-region="detail-panel" class="region region-detail-panel"><aside class="panel detailpanel"><h2>abstract</h2><p class="muted">抽象的</p><p class="price">复习中</p><div class="detailfield"><span class="muted"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg> 说明</span><strong>抽象的</strong></div><div class="detailfield"><span class="muted"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg> 数值</span><strong>复习中</strong></div><div class="detailfield"><span class="muted"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12.5l5 5L19.5 7"/></svg> 更新</span><strong>刚刚</strong></div><div class="detailactions"><button class="btn" data-toast="已打开abstract"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>打开</button><button class="btn ghost" data-toast="链接已复制"><svg class="ic sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5l7-2-2 7M21 3l-9 9"/><path d="M19 13v7H5V5h7"/></svg>分享</button></div></aside></div><p class="samplefoot"><span class="sample">示例数据</span></p></main></div><div data-region="bottom-tabs" class="region region-bottom-tabs"><nav class="bottombar" aria-label="底部导航"><button class="bitem on" data-toast="已切到首页"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11l8-7 8 7v9H4z"/><path d="M9.5 20v-6h5v6"/></svg><span>首页</span></button><button class="bitem" data-toast="已切到市集"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 4.5v9L12 21l-9-4.5v-9z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg><span>市集</span></button><button class="bitem pluscell" data-toast="发布面板已打开" aria-label="发布"><span class="plusbtn"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span></button><button class="bitem" data-toast="已切到消息"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span>消息</span></button><button class="bitem" data-toast="已切到我"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></svg><span>我</span></button></nav></div>
 <script>
 const toastEl=document.createElement('div');toastEl.className='toast';
 toastEl.setAttribute('role','status');document.body.appendChild(toastEl);

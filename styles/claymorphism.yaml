@@ -194,3 +194,12 @@ fidelity:
   - display 30px圆润粗字,正文15px/500
   - 间距宽松卡距26px
   - 手机单列鼓卡不挤影
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "clay-habit-app"
+  regions: [profile-header, chip-row, checklist, calendar]
+  flow: "看个人进度后勾选今日黏土任务，在日历里回看坚持天数"
+  signature_blocks: ["鼓面大圆角黏土卡", "内高光加彩色外影", "按钮按压凹陷回弹"]
+  forbidden_blocks: [data-table, sidebar, top-nav]
+  alt_regions: [hero, chip-row, gallery-grid, pricing-table]

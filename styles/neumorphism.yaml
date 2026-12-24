@@ -193,3 +193,12 @@ fidelity:
   - 文字加重500保4.5:1,说明淡浮雕取舍
   - 卡半径16px,卡距28px留影呼吸
   - 手机单列凸卡,间距足够显阴影
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "soft-embossed-control-surface"
+  regions: [app-topbar, gallery-grid, form-panel, detail-panel]
+  flow: "同色画布上以凸起卡与凹陷轨道分区，表单控件靠凸/凹表状态，设置行与详情卡同为柔和浮雕"
+  signature_blocks: ["凸起按钮按下变凹陷的inset双影", "凹陷输入框/轨道配凸起滑块", "圆形凸起播放/开关控件，无强对比边框"]
+  forbidden_blocks: [hero, chart-panel, data-table, chat-bubbles, top-nav]
+  alt_regions: [app-topbar, profile-stats, calendar, checklist, bottom-tabs]

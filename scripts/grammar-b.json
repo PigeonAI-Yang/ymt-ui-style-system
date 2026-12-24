@@ -1,0 +1,617 @@
+{
+ "feishu": {
+  "alt_regions": [
+   "icon-rail",
+   "thread-list",
+   "outline-rail",
+   "doc-body",
+   "composer"
+  ],
+  "archetype": "collab-im-doc-bitable",
+  "flow": "最左应用轨切换消息/日历/云文档，会话列选群后主区用页签在全左气泡、文档卡与多维表格彩签表间切换，底部工具栏输入框纸飞机发送",
+  "forbidden": [
+   "kpi-row",
+   "hero",
+   "save-button"
+  ],
+  "regions": [
+   "icon-rail",
+   "thread-list",
+   "tab-header",
+   "chat-bubbles",
+   "calendar",
+   "composer"
+  ],
+  "signature": [
+   "thread-list",
+   "chat-bubbles",
+   "data-table"
+  ]
+ },
+ "figma": {
+  "alt_regions": [
+   "file-list",
+   "canvas",
+   "comment-list",
+   "detail-panel"
+  ],
+  "archetype": "design-editor-canvas",
+  "flow": "最左导航条进文件，左栏 Pages/Layers 树选图层，中画布灰底白 Frame 带蓝选框手柄，右栏改属性数值，画布底部悬浮工具条切 Move/Frame/Pen",
+  "forbidden": [
+   "kpi-row",
+   "chat-bubbles",
+   "hero",
+   "data-table",
+   "checklist"
+  ],
+  "regions": [
+   "icon-rail",
+   "layers-panel",
+   "canvas",
+   "mode-switch",
+   "comment-list"
+  ],
+  "signature": [
+   "layers-panel",
+   "canvas",
+   "detail-panel"
+  ]
+ },
+ "flat-design": {
+  "alt_regions": [
+   "top-nav",
+   "geometric-blocks",
+   "checklist",
+   "form-panel"
+  ],
+  "archetype": "flat-tile-dashboard",
+  "flow": "纯色顶栏与色块侧栏分区，白内容区先纯色磁贴指标、再平涂图表、后无阴影数据表，靠色块而非层级阴影分层",
+  "forbidden": [
+   "chat-bubbles",
+   "composer",
+   "hero"
+  ],
+  "regions": [
+   "window-sidebar",
+   "geometric-blocks",
+   "kpi-row",
+   "chart-panel",
+   "data-table"
+  ],
+  "signature": [
+   "kpi-row",
+   "chart-panel"
+  ]
+ },
+ "fluent": {
+  "alt_regions": [
+   "window-toolbar",
+   "icon-rail",
+   "calendar",
+   "checklist"
+  ],
+  "archetype": "windows-navigationview-workbench",
+  "flow": "窗口标题栏带最小化/最大化/关闭，左 NavigationView 蓝选中条切模块，顶部命令栏放图标加文字动作，亚克力内容面里排日程与任务清单",
+  "forbidden": [
+   "hero",
+   "chat-bubbles",
+   "kpi-row",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "window-toolbar",
+   "window-sidebar",
+   "command-bar",
+   "calendar",
+   "checklist"
+  ],
+  "signature": [
+   "window-sidebar",
+   "command-bar"
+  ]
+ },
+ "gemini": {
+  "alt_regions": [
+   "thread-sidebar",
+   "chat-plain",
+   "composer",
+   "suggestion-chips"
+  ],
+  "archetype": "ai-chat-greeting-home",
+  "flow": "左浅蓝灰侧栏管搜索/新对话/库/笔记本，主区渐变问候标题下居中 Ask 胶囊输入框，框内选模型与思考级别，框下建议 chips 点选即发、聊天与任务可切换",
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "thread-sidebar",
+   "hero",
+   "composer",
+   "suggestion-chips",
+   "mode-switch"
+  ],
+  "signature": [
+   "hero",
+   "composer",
+   "suggestion-chips"
+  ]
+ },
+ "github": {
+  "alt_regions": [
+   "top-nav",
+   "search-bar",
+   "issue-list",
+   "comment-list",
+   "detail-panel"
+  ],
+  "archetype": "repo-code-readme",
+  "flow": "深色顶栏搜索导航下是 owner/name 仓库头与计数行，下划线标签页切 Code/Issues/PR，分支提交条后文件树盒，README 卡在下、About 详情栏在右",
+  "forbidden": [
+   "composer",
+   "chat-bubbles",
+   "kpi-row",
+   "hero",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "top-nav",
+   "breadcrumb-bar",
+   "tab-header",
+   "file-tree",
+   "doc-body",
+   "detail-panel"
+  ],
+  "signature": [
+   "tab-header",
+   "file-tree",
+   "doc-body"
+  ]
+ },
+ "glass": {
+  "alt_regions": [
+   "hero",
+   "gallery-grid",
+   "pricing-table",
+   "form-panel"
+  ],
+  "archetype": "frosted-glass-cover",
+  "flow": "全幅深饱和渐变加光斑色球垫底，霜面面板浮在场景上：先大标题区、再玻璃登录/表单卡、后半透明条形图与个人数据，信息密度刻意低",
+  "forbidden": [
+   "data-table",
+   "checklist",
+   "sidebar",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "hero",
+   "form-panel",
+   "chart-panel",
+   "profile-stats"
+  ],
+  "signature": [
+   "hero",
+   "form-panel",
+   "chart-panel"
+  ]
+ },
+ "grok": {
+  "alt_regions": [
+   "icon-rail",
+   "gallery-grid",
+   "prompt-box",
+   "detail-panel"
+  ],
+  "archetype": "minimal-ai-ask",
+  "flow": "56px 图标轨收起历史，主区顶 Ask/Imagine/Build 药丸切换，居中大胶囊输入框内切 Fast/Auto/Expert 模式，框下三行纯文字建议，回答时用户描边气泡、助手无气泡正文",
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "hero"
+  ],
+  "regions": [
+   "icon-rail",
+   "tab-header",
+   "chat-plain",
+   "suggestion-chips",
+   "composer"
+  ],
+  "signature": [
+   "tab-header",
+   "composer",
+   "suggestion-chips"
+  ]
+ },
+ "hand-drawn": {
+  "alt_regions": [
+   "hero",
+   "note-list",
+   "gallery-grid",
+   "form-panel"
+  ],
+  "archetype": "notebook-sticky-notes",
+  "flow": "纸面横线底上先手写刊头，便利贴卡微旋转散布成笔记列，涂鸦箭头串起正文块，最后手写勾选清单收尾，像一页个人笔记本而非后台",
+  "forbidden": [
+   "data-table",
+   "chart-panel",
+   "kpi-row",
+   "top-nav",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "masthead",
+   "note-list",
+   "doc-blocks",
+   "checklist"
+  ],
+  "signature": [
+   "masthead",
+   "note-list",
+   "checklist"
+  ]
+ },
+ "huggingface": {
+  "alt_regions": [
+   "search-header",
+   "tab-header",
+   "doc-body",
+   "detail-panel"
+  ],
+  "archetype": "model-catalog-directory",
+  "flow": "顶栏居中搜索加 Models/Datasets/Spaces 导航，左筛选栏按任务/参数/许可勾选过滤，主区模型行等宽 org/name 带黄任务标签与下载点赞，下接 Spaces 卡行",
+  "forbidden": [
+   "composer",
+   "chat-bubbles",
+   "hero",
+   "kpi-row",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "search-header",
+   "category-rail",
+   "repo-list",
+   "gallery-grid"
+  ],
+  "signature": [
+   "search-header",
+   "repo-list",
+   "gallery-grid"
+  ]
+ },
+ "instagram": {
+  "alt_regions": [
+   "profile-header",
+   "profile-stats",
+   "tab-header",
+   "gallery-grid",
+   "bottom-tabs"
+  ],
+  "archetype": "photo-feed-stories",
+  "flow": "左导航图标加名词，中间窄列先渐变故事环横排、再贴边零圆角媒体帖子流（心/评论/纸飞机/收藏行），右列推荐关注详情，媒体本身是主角",
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "composer",
+   "hero",
+   "save-button"
+  ],
+  "regions": [
+   "icon-rail",
+   "story-rail",
+   "feed-list",
+   "detail-panel"
+  ],
+  "signature": [
+   "story-rail",
+   "feed-list"
+  ]
+ },
+ "ios": {
+  "alt_regions": [
+   "app-topbar",
+   "search-bar",
+   "gallery-grid",
+   "bottom-tabs"
+  ],
+  "archetype": "ios-grouped-settings",
+  "flow": "手机壳内大标题顶栏下先个人资料卡，再分组白卡设置列表（彩色图标块加标签加右箭头/开关），底部悬浮玻璃胶囊底栏加独立搜索岛，玻璃只给控制层",
+  "forbidden": [
+   "sidebar",
+   "top-nav",
+   "data-table",
+   "kpi-row",
+   "hero"
+  ],
+  "regions": [
+   "app-topbar",
+   "profile-header",
+   "settings-list",
+   "bottom-tabs"
+  ],
+  "signature": [
+   "settings-list",
+   "bottom-tabs"
+  ]
+ },
+ "jd": {
+  "alt_regions": [
+   "store-header",
+   "tab-header",
+   "product-grid",
+   "order-list",
+   "bottom-tabs"
+  ],
+  "archetype": "ecommerce-floors-seckill",
+  "flow": "顶部红描边搜索框加购物车与热词，品类导航与活动入口排下楼层纵排：秒杀楼层红标题倒计时横滑商品卡在前，猜你喜欢双列商品网格在后，手机五格底栏收尾",
+  "forbidden": [
+   "composer",
+   "chat-bubbles",
+   "kpi-row",
+   "checklist",
+   "save-button"
+  ],
+  "regions": [
+   "search-header",
+   "category-rail",
+   "product-list",
+   "order-list",
+   "bottom-tabs"
+  ],
+  "signature": [
+   "search-header",
+   "product-list",
+   "product-grid"
+  ]
+ },
+ "kimi": {
+  "alt_regions": [
+   "thread-sidebar",
+   "doc-body",
+   "source-cards",
+   "composer"
+  ],
+  "archetype": "long-doc-ai-chat",
+  "flow": "左近白侧栏黑药丸新建会话加历史，主区白底长文回答，附件文件卡堆在输入框上方，模型选择器固定输入框左下，框下深度研究/PPT/文档/表格功能入口排切模式",
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "hero"
+  ],
+  "regions": [
+   "thread-sidebar",
+   "chat-plain",
+   "detail-panel",
+   "suggestion-chips",
+   "composer"
+  ],
+  "signature": [
+   "file-list",
+   "model-bar",
+   "chip-row"
+  ]
+ },
+ "linear-dark": {
+  "alt_regions": [
+   "window-sidebar",
+   "kanban",
+   "issue-list",
+   "detail-panel"
+  ],
+  "archetype": "dark-issue-list-workbench",
+  "flow": "近黑框架左细线导航，⌘K 命令面板唤起搜索与快捷键，视图页签下 Issue 列表行（状态圆点/标题/标签/负责人）为主、不用卡片墙，选中后右详情面板展开",
+  "forbidden": [
+   "hero",
+   "chat-bubbles",
+   "composer",
+   "chart-panel",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "window-sidebar",
+   "command-bar",
+   "tab-header",
+   "issue-list",
+   "checklist"
+  ],
+  "signature": [
+   "command-bar",
+   "issue-list"
+  ]
+ },
+ "liquid-glass": {
+  "alt_regions": [
+   "search-bar",
+   "album-grid",
+   "player-bar",
+   "bottom-tabs"
+  ],
+  "archetype": "bright-liquid-glass-media",
+  "flow": "明亮壁纸场景上内容在其下滚动透出：先通透大标题区、再专辑/照片网格，播放条与悬浮胶囊底栏是折射玻璃控制层，深色字压明亮玻璃，与深底霜面玻璃拟态相反",
+  "forbidden": [
+   "data-table",
+   "checklist",
+   "sidebar",
+   "kpi-row"
+  ],
+  "regions": [
+   "hero",
+   "album-grid",
+   "player-bar",
+   "bottom-tabs"
+  ],
+  "signature": [
+   "album-grid",
+   "player-bar",
+   "bottom-tabs"
+  ]
+ },
+ "lovable": {
+  "alt_regions": [
+   "app-topbar",
+   "chat-plain",
+   "canvas",
+   "deploy-list",
+   "composer"
+  ],
+  "archetype": "prompt-to-app-builder",
+  "flow": "顶部细导航下奶油底渐变英雄带居中大标题，主 CTA 就是大圆角输入框（Build/Plan 模式切换加发送），下方项目卡网格；进编辑器后左聊右预览、右上 Publish",
+  "forbidden": [
+   "kpi-row",
+   "data-table",
+   "chat-bubbles",
+   "bottom-tabs"
+  ],
+  "regions": [
+   "top-nav",
+   "hero",
+   "prompt-box",
+   "mode-switch",
+   "gallery-grid"
+  ],
+  "signature": [
+   "hero",
+   "prompt-box",
+   "gallery-grid"
+  ]
+ },
+ "macos": {
+  "alt_regions": [
+   "window-toolbar",
+   "album-grid",
+   "detail-panel",
+   "checklist"
+  ],
+  "archetype": "macos-window-sidebar",
+  "flow": "窗口标题栏红黄绿圆点加文档名与工具栏搜索，224px 半透明毛玻璃侧边栏分组列表蓝底白字选中，内容列文件列表点开后正文预览，桌面窗口而非网页顶栏",
+  "forbidden": [
+   "bottom-tabs",
+   "hero",
+   "chat-bubbles",
+   "kpi-row"
+  ],
+  "regions": [
+   "window-toolbar",
+   "window-sidebar",
+   "doc-body",
+   "checklist"
+  ],
+  "signature": [
+   "window-toolbar",
+   "window-sidebar"
+  ]
+ },
+ "material": {
+  "alt_regions": [
+   "app-topbar",
+   "gallery-grid",
+   "detail-panel",
+   "bottom-tabs"
+  ],
+  "archetype": "material-app-rail-cards",
+  "flow": "顶应用栏加导航轨，搜索条下 tonal 卡片网格铺内容，涟漪与状态层给反馈，手机收成底部导航加右下 FAB 预留安全区，纸面层级靠 elevation 阴影",
+  "forbidden": [
+   "sidebar",
+   "chat-bubbles",
+   "hero"
+  ],
+  "regions": [
+   "app-topbar",
+   "icon-rail",
+   "search-bar",
+   "gallery-grid",
+   "bottom-tabs"
+  ],
+  "signature": [
+   "app-topbar",
+   "gallery-grid",
+   "bottom-tabs"
+  ]
+ },
+ "memphis": {
+  "alt_regions": [
+   "masthead",
+   "geometric-blocks",
+   "timeline",
+   "checklist"
+  ],
+  "archetype": "memphis-poster-collage",
+  "flow": "奶油底上撞色海报大字先行，锯齿波点几何块散布错位分隔，贴纸式价格表微旋转，报名表单收尾；拼贴失衡构图，绝不做每天盯的工作台",
+  "forbidden": [
+   "data-table",
+   "chart-panel",
+   "sidebar",
+   "bottom-tabs",
+   "kpi-row"
+  ],
+  "regions": [
+   "poster-type",
+   "geometric-blocks",
+   "gallery-grid",
+   "form-panel"
+  ],
+  "signature": [
+   "poster-type",
+   "geometric-blocks"
+  ]
+ },
+ "midjourney": {
+  "alt_regions": [
+   "window-sidebar",
+   "prompt-box",
+   "queue-list",
+   "detail-panel"
+  ],
+  "archetype": "dark-image-generation-gallery",
+  "flow": "左近黑导航 Explore/Create/Edit/Organize，顶部全宽 Imagine 提示条回车出四图，Hot/Random/Top 筛选排下社区图墙，点图右详情看提示词与参数、悬停 Upscale/Vary",
+  "forbidden": [
+   "chat-bubbles",
+   "kpi-row",
+   "hero",
+   "bottom-tabs",
+   "save-button"
+  ],
+  "regions": [
+   "window-sidebar",
+   "prompt-box",
+   "chip-row",
+   "gallery-grid",
+   "detail-panel"
+  ],
+  "signature": [
+   "prompt-box",
+   "gallery-grid"
+  ]
+ },
+ "muse": {
+  "alt_regions": [
+   "icon-rail",
+   "task-queue",
+   "checklist",
+   "composer"
+  ],
+  "archetype": "personal-assistant-chat",
+  "flow": "顶栏左白圆汉堡、居中头像名牌、右白胶囊，消息流用户浅蓝气泡右/助手浅灰气泡左，审批选项卡嵌在流内等批准，底部灰胶囊输入框加五图标底栏",
+  "forbidden": [
+   "kpi-row",
+   "save-button",
+   "data-table",
+   "hero",
+   "sidebar"
+  ],
+  "regions": [
+   "app-topbar",
+   "chat-bubbles",
+   "permission-bar",
+   "composer",
+   "bottom-tabs"
+  ],
+  "signature": [
+   "chat-bubbles",
+   "permission-bar",
+   "bottom-tabs"
+  ]
+ }
+}

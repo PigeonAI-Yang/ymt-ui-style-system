@@ -219,3 +219,12 @@ fidelity:
   - 近黑#0f0f12面#1c1c22细边
   - 图标20px线宽1.6/1.4播放三角波形条
   - 手机单列输入52px播放钮36px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "ai-song-creation-workspace"
+  regions: [window-sidebar, mode-switch, form-panel, playlist, player-bar]
+  flow: "近黑左导航进Create，Simple/Custom切换后填Lyrics/Styles表单，右栏workspace歌曲列表出两首，底部播放条通栏"
+  signature_blocks: ["Simple一句话与Custom三框互换，Advanced滑杆", "歌曲行封面+风格标签+波形条+时长", "橙紫渐变Create钮，渐变只给钮与波形"]
+  forbidden_blocks: [hero, kpi-row, save-button, data-table, checklist, chart-panel, chat-bubbles]
+  alt_regions: [window-sidebar, search-bar, album-grid, playlist, player-bar]

@@ -216,3 +216,12 @@ fidelity:
   - 标题28px/600正文16px/1.75阅读列760px
   - 图标20px线宽1.6/1.4文件幻灯片
   - 手机文件卡横滑220px输入88px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "long-doc-ai-chat"
+  regions: [thread-sidebar, chat-plain, detail-panel, suggestion-chips, composer]
+  flow: "左近白侧栏黑药丸新建会话加历史，主区白底长文回答，附件文件卡堆在输入框上方，模型选择器固定输入框左下，框下深度研究/PPT/文档/表格功能入口排切模式"
+  signature_blocks: ["file-list", "model-bar", "chip-row"]
+  forbidden_blocks: [kpi-row, save-button, data-table, hero]
+  alt_regions: [thread-sidebar, doc-body, source-cards, composer]

@@ -216,3 +216,12 @@ fidelity:
   - 多人彩色光标带名牌同屏协作
   - 图标16px线宽1.4钢笔文本
   - 评论针蓝白水滴形带未读点
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "design-editor-canvas"
+  regions: [icon-rail, layers-panel, canvas, mode-switch, comment-list]
+  flow: "最左导航条进文件，左栏 Pages/Layers 树选图层，中画布灰底白 Frame 带蓝选框手柄，右栏改属性数值，画布底部悬浮工具条切 Move/Frame/Pen"
+  signature_blocks: ["layers-panel", "canvas", "detail-panel"]
+  forbidden_blocks: [kpi-row, chat-bubbles, hero, data-table, checklist]
+  alt_regions: [file-list, canvas, comment-list, detail-panel]

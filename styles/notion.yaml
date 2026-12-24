@@ -194,3 +194,12 @@ fidelity:
   - 正文15px/1.65,标题28px封顶不做海报字
   - 全场无阴影(浮层菜单除外)无渐变
   - 手机目录双列在正文流内,表格逐行堆叠
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "page-tree-block-document-database"
+  regions: [file-tree, breadcrumb-bar, doc-blocks, data-table]
+  flow: "浅灰页面树在左，面包屑顶栏定位置，居中文档列由可拖拽块组成，块内嵌数据库表格视图"
+  signature_blocks: ["块hover显拖拽柄，段落/标题/callout/引用分型", "斜杠菜单弹出块类型选择", "数据库表格/看板切换，灰色标签pill，无卡片无阴影"]
+  forbidden_blocks: [kpi-row, save-button, hero, chat-bubbles, bottom-tabs, chart-panel]
+  alt_regions: [file-tree, breadcrumb-bar, doc-body, kanban]

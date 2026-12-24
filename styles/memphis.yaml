@@ -194,3 +194,12 @@ fidelity:
   - 几何涂鸦图标锯齿圆点三角
   - display 36px,正文15px黑字
   - 手机拼贴收敛保留图形语言
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "memphis-poster-collage"
+  regions: [poster-type, geometric-blocks, gallery-grid, form-panel]
+  flow: "奶油底上撞色海报大字先行，锯齿波点几何块散布错位分隔，贴纸式价格表微旋转，报名表单收尾；拼贴失衡构图，绝不做每天盯的工作台"
+  signature_blocks: ["poster-type", "geometric-blocks"]
+  forbidden_blocks: [data-table, chart-panel, sidebar, bottom-tabs, kpi-row]
+  alt_regions: [masthead, geometric-blocks, timeline, checklist]

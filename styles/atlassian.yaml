@@ -216,3 +216,12 @@ fidelity:
   - 状态胶囊浅底下拉
   - 图标24px线宽1.8九宫格看板
   - 手机列横滑272px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "issue-kanban"
+  regions: [app-topbar, library-sidebar, tab-header, kanban, detail-panel]
+  flow: "顶栏搜索或Create，左导航进项目，在看板列间拖工单并打开详情"
+  signature_blocks: ["沉井灰看板列", "工单键号加类型图标", "状态胶囊下拉"]
+  forbidden_blocks: [hero, chat-bubbles, bottom-tabs]
+  alt_regions: [app-topbar, library-sidebar, breadcrumb-bar, issue-list, comment-list]

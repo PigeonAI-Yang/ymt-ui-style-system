@@ -216,3 +216,12 @@ fidelity:
   - 必填红星校验红字
   - 图标16px线宽1.6
   - 手机表格转卡分页保留
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "admin-protable"
+  regions: [window-sidebar, breadcrumb-bar, form-panel, table-toolbar, data-table]
+  flow: "侧栏进列表页，查询表单筛选后在ProTable里处理行操作与分页"
+  signature_blocks: ["查询表单加ProTable", "状态圆点Badge", "侧栏选中浅蓝底"]
+  forbidden_blocks: [hero, chat-bubbles, bottom-tabs, composer]
+  alt_regions: [window-sidebar, breadcrumb-bar, kpi-row, chart-panel, data-table]

@@ -218,3 +218,12 @@ fidelity:
   - 蓝#1d9bf0转绿赞粉角色色
   - 图标20px线宽1.6/1.4房子铃铛信封
   - 手机单列边距16px底栏54px浮钮
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "realtime-timeline"
+  regions: [icon-rail, tab-header, composer, timeline, search-bar, queue-list]
+  flow: "左导航图标加名词与发帖药丸，中栏For You与Following页签下接发帖框和发丝线分隔的时间线，右栏搜索灰药丸与趋势榜把热点摆在流的旁边"
+  signature_blocks: ["tab-header", "timeline", "queue-list"]
+  forbidden_blocks: [kpi-row, hero, data-table, checklist]
+  alt_regions: [profile-header, profile-stats, timeline, bottom-tabs]

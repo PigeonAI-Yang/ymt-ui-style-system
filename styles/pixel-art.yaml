@@ -194,3 +194,12 @@ fidelity:
   - image-rendering pixelated整数缩放
   - 圆角0硬影4px,深蓝底#1a1a2e
   - 手机单列像素框不糊边
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "8bit-game-window"
+  regions: [window-toolbar, profile-stats, gallery-grid, detail-panel]
+  flow: "像素边框游戏窗内，顶部状态栏显HP/分数式指标，中部像素格陈列，底部游戏对话框承接叙事与选择"
+  signature_blocks: ["像素字体标题/数字，硬边无抗锯齿", "方块格填充的像素块条形而非平滑条", "像素角框对话框+▶光标"]
+  forbidden_blocks: [search-bar, hero, chart-panel, data-table, composer, chat-bubbles]
+  alt_regions: [window-toolbar, gallery-grid, checklist, detail-panel]

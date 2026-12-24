@@ -193,3 +193,12 @@ fidelity:
   - 图标24px填充/描边双态切换
   - 正文15px,标签12px字距.4px
   - 触控目标全场≥48px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "material-app-rail-cards"
+  regions: [app-topbar, icon-rail, search-bar, gallery-grid, bottom-tabs]
+  flow: "顶应用栏加导航轨，搜索条下 tonal 卡片网格铺内容，涟漪与状态层给反馈，手机收成底部导航加右下 FAB 预留安全区，纸面层级靠 elevation 阴影"
+  signature_blocks: ["app-topbar", "gallery-grid", "bottom-tabs"]
+  forbidden_blocks: [sidebar, chat-bubbles, hero]
+  alt_regions: [app-topbar, gallery-grid, detail-panel, bottom-tabs]

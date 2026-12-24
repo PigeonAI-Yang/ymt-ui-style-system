@@ -216,3 +216,12 @@ fidelity:
   - 标题26px/600正文16px/1.7阅读列760px
   - 图标20px线宽1.7/1.5听筒相机
   - 手机输入60px圆角30px相机打电话钮
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "multimodal-assistant-home"
+  regions: [thread-sidebar, mode-switch, chat-plain, chip-row, composer]
+  flow: "对话工作双段切换，输入框提问或点框下功能药丸生成PPT图像视频"
+  signature_blocks: ["对话工作双段切换", "功能按钮药丸排", "打电话语音入口"]
+  forbidden_blocks: [kpi-row, save-button, data-table]
+  alt_regions: [library-sidebar, tab-header, gallery-grid, prompt-box]

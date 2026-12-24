@@ -194,3 +194,12 @@ fidelity:
   - 圆角≤4px,无柔和pastel
   - 辉光两层青+粉,正文不加文字辉光
   - 手机HUD单列,对比度不被发光吃掉
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "neon-hud-console"
+  regions: [command-bar, profile-stats, gallery-grid, detail-panel]
+  flow: "命令栏下指令，HUD读数与图表盯状态，终端流追事件"
+  signature_blocks: ["切角HUD角框", "故障RGB分离标题", "扫描线加数据流"]
+  forbidden_blocks: [chat-bubbles, bottom-tabs, save-button]
+  alt_regions: [profile-header, geometric-blocks, gallery-grid, detail-panel]

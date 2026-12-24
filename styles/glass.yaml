@@ -196,3 +196,12 @@ fidelity:
   - 半透明条形图:玻璃轨+亮填充
   - 卡半径20px影0 8px 32px一档
   - 手机单列霜卡,色球边缘露弧不切正文
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "frosted-glass-cover"
+  regions: [hero, form-panel, chart-panel, profile-stats]
+  flow: "全幅深饱和渐变加光斑色球垫底，霜面面板浮在场景上：先大标题区、再玻璃登录/表单卡、后半透明条形图与个人数据，信息密度刻意低"
+  signature_blocks: ["hero", "form-panel", "chart-panel"]
+  forbidden_blocks: [data-table, checklist, sidebar, bottom-tabs]
+  alt_regions: [hero, gallery-grid, pricing-table, form-panel]

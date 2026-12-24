@@ -194,3 +194,12 @@ fidelity:
   - 正文14px密排,数字等宽对齐
   - hover只提亮面色,不抬升不放大
   - 手机命令清单式导航在正文流内
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "dark-issue-list-workbench"
+  regions: [window-sidebar, command-bar, tab-header, issue-list, checklist]
+  flow: "近黑框架左细线导航，⌘K 命令面板唤起搜索与快捷键，视图页签下 Issue 列表行（状态圆点/标题/标签/负责人）为主、不用卡片墙，选中后右详情面板展开"
+  signature_blocks: ["command-bar", "issue-list"]
+  forbidden_blocks: [hero, chat-bubbles, composer, chart-panel, bottom-tabs]
+  alt_regions: [window-sidebar, kanban, issue-list, detail-panel]

@@ -228,3 +228,12 @@ fidelity:
   - 多维表格单选彩签浅底深字pill
   - 工具栏输入10px圆角高72px三态纸飞机34/44
   - 手机单列会话气泡表格卡底栏60px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "collab-im-doc-bitable"
+  regions: [icon-rail, thread-list, tab-header, chat-bubbles, calendar, composer]
+  flow: "最左应用轨切换消息/日历/云文档，会话列选群后主区用页签在全左气泡、文档卡与多维表格彩签表间切换，底部工具栏输入框纸飞机发送"
+  signature_blocks: ["thread-list", "chat-bubbles", "data-table"]
+  forbidden_blocks: [kpi-row, hero, save-button]
+  alt_regions: [icon-rail, thread-list, outline-rail, doc-body, composer]

@@ -245,3 +245,12 @@ fidelity:
   - 图标线宽三档1.5/1.35/1.3比≤0.09
   - 宽翼圆端上箭头翼展11.2竖杆12.2
   - 手机正文15px标题26px边距16px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "personal-assistant-chat"
+  regions: [app-topbar, chat-bubbles, permission-bar, composer, bottom-tabs]
+  flow: "顶栏左白圆汉堡、居中头像名牌、右白胶囊，消息流用户浅蓝气泡右/助手浅灰气泡左，审批选项卡嵌在流内等批准，底部灰胶囊输入框加五图标底栏"
+  signature_blocks: ["chat-bubbles", "permission-bar", "bottom-tabs"]
+  forbidden_blocks: [kpi-row, save-button, data-table, hero, sidebar]
+  alt_regions: [icon-rail, task-queue, checklist, composer]

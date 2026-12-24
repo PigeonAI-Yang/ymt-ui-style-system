@@ -194,3 +194,12 @@ fidelity:
   - 圆角0阴影none,无彩色渐变
   - caption 12px灰,正文15px/1.75两端对齐
   - 手机单栏保留刊头栏线首字下沉
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "broadsheet-front-page"
+  regions: [masthead, newspaper-columns, data-table, detail-panel]
+  flow: "居中刊头加双线与日期期号信息行，衬线大标题跨栏，正文多栏排版配栏线，细线小表与广告式框线收尾"
+  signature_blocks: ["报头刊名大衬线+日期/期号/天气信息行", "首字下沉drop cap+分栏正文", "黑白细线表格与广告式框线callout，无圆角无渐变"]
+  forbidden_blocks: [top-nav, sidebar, bottom-tabs, search-bar, hero, kpi-row, save-button, composer, chat-bubbles]
+  alt_regions: [masthead, newspaper-columns, gallery-grid, detail-panel]

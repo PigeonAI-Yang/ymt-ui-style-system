@@ -216,3 +216,12 @@ fidelity:
   - 标题40px/600正文15.5px/1.65列880px
   - 图标18px线宽1.6/1.4眼睛代码括号
   - 手机顶切换预览单列输入92px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "prompt-to-preview"
+  regions: [thread-sidebar, prompt-box, suggestion-chips, canvas, deploy-list]
+  flow: "左侧历史侧栏回看旧生成，主区居中提示框一句话描述界面、框下示例药丸降低起步成本，生成后切Preview与Code预览画布，最后从部署列表拿生产链接"
+  signature_blocks: ["prompt-box", "suggestion-chips", "canvas"]
+  forbidden_blocks: [chat-bubbles, kpi-row, bottom-tabs, data-table]
+  alt_regions: [thread-sidebar, chat-plain, file-tree, code-editor, deploy-list]

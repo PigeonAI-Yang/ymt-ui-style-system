@@ -216,3 +216,12 @@ fidelity:
   - 标题44px/600正文16px/1.65英雄列880px
   - 图标20px线宽1.6/1.4火箭眼睛
   - 手机渐变头标题两行输入104px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "prompt-to-app-builder"
+  regions: [top-nav, hero, prompt-box, mode-switch, gallery-grid]
+  flow: "顶部细导航下奶油底渐变英雄带居中大标题，主 CTA 就是大圆角输入框（Build/Plan 模式切换加发送），下方项目卡网格；进编辑器后左聊右预览、右上 Publish"
+  signature_blocks: ["hero", "prompt-box", "gallery-grid"]
+  forbidden_blocks: [kpi-row, data-table, chat-bubbles, bottom-tabs]
+  alt_regions: [app-topbar, chat-plain, canvas, deploy-list, composer]

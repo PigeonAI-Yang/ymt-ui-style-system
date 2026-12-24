@@ -216,3 +216,12 @@ fidelity:
   - 继续观看红进度条贴卡底
   - 图标24px线宽1.8播放三角填充
   - 手机2:3竖海报行+底栏
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "streaming-billboard-rows"
+  regions: [top-nav, hero, gallery-grid, playlist]
+  flow: "透明顶栏压在全幅Billboard主视觉上，向下进入16:9横排行与Top10海报行，悬停卡片展开详情面板"
+  signature_blocks: ["Billboard全幅主视觉：左下渐变压暗+片名大字+白播放/灰更多信息双钮", "Top10描边大数字压海报左下+红徽章", "继续观看红进度条贴卡底，红只给播放/徽章/进度"]
+  forbidden_blocks: [kpi-row, save-button, data-table, checklist, composer, chat-bubbles]
+  alt_regions: [top-nav, search-header, gallery-grid, bottom-tabs]

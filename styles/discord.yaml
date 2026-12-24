@@ -216,3 +216,12 @@ fidelity:
   - '输入框#383a40圆角8px占位Message #'
   - 图标20px线宽1.7井号喇叭
   - 底部用户条状态点绿
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "community-channel-chat"
+  regions: [server-rail, channel-sidebar, chat-plain, composer]
+  flow: "服务器轨切社区，频道栏选频道，平铺消息流里聊天看成员状态"
+  signature_blocks: ["圆标形变服务器轨", "#频道分类大写小字", "无气泡平铺消息加反应胶囊"]
+  forbidden_blocks: [chat-bubbles, kpi-row, hero, save-button, top-nav]
+  alt_regions: [server-rail, channel-sidebar, thread-list, comment-list, composer]

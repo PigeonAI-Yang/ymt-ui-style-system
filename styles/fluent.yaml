@@ -193,3 +193,12 @@ fidelity:
   - 图标20px双态,选中填充蓝#0067b8
   - 正文15px Segoe/系统栈,标题28px
   - 手机命令栏在顶/底,内容不被遮
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "windows-navigationview-workbench"
+  regions: [window-toolbar, window-sidebar, command-bar, calendar, checklist]
+  flow: "窗口标题栏带最小化/最大化/关闭，左 NavigationView 蓝选中条切模块，顶部命令栏放图标加文字动作，亚克力内容面里排日程与任务清单"
+  signature_blocks: ["window-sidebar", "command-bar"]
+  forbidden_blocks: [hero, chat-bubbles, kpi-row, bottom-tabs]
+  alt_regions: [window-toolbar, icon-rail, calendar, checklist]

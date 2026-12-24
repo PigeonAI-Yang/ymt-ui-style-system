@@ -220,3 +220,12 @@ fidelity:
   - 发送36/44空态灰#cdcdcd三态
   - 导航行高40px选中#e5e5e5 hover#f0f0f0
   - 手机推定单列任务流胶囊高36px注明推定
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "ai-task-workbench"
+  regions: [workspace-rail, mode-switch, task-queue, file-list, permission-bar, composer]
+  flow: "左侧工作区栏管任务与技能入口，主区先切Working或Coding模式，任务队列与引用文件列明要做的事，权限条在输入框下先说清工作区与授权范围，最后大圆角输入框下达任务"
+  signature_blocks: ["workspace-rail", "mode-switch", "permission-bar", "composer"]
+  forbidden_blocks: [kpi-row, data-table, chart-panel, bottom-tabs, save-button]
+  alt_regions: [workspace-rail, task-queue, permission-bar, composer]

@@ -219,3 +219,12 @@ fidelity:
   - 粉#d6336c蓝#008ac5双色分工
   - 图标20px线宽1.6/1.4播放弹幕硬币
   - 手机双列卡边距14px底栏54px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "video-card-feed"
+  regions: [top-nav, chip-row, gallery-grid, feed-list]
+  flow: "顶栏分区或搜索进入，刷视频卡网格点开播放"
+  signature_blocks: ["16:9封面时长角标卡", "分区行加粉投稿钮", "播放弹幕数元信息"]
+  forbidden_blocks: [kpi-row, data-table, sidebar, save-button]
+  alt_regions: [top-nav, video-stage, comment-list, feed-list]

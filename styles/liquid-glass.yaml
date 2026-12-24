@@ -195,3 +195,12 @@ fidelity:
   - 按压scale.96回弹,弹簧曲线带过冲
   - 卡半径24-32px,影0 8px 32px一档
   - 手机胶囊预留区,不悬浮遮正文
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "bright-liquid-glass-media"
+  regions: [hero, album-grid, player-bar, bottom-tabs]
+  flow: "明亮壁纸场景上内容在其下滚动透出：先通透大标题区、再专辑/照片网格，播放条与悬浮胶囊底栏是折射玻璃控制层，深色字压明亮玻璃，与深底霜面玻璃拟态相反"
+  signature_blocks: ["album-grid", "player-bar", "bottom-tabs"]
+  forbidden_blocks: [data-table, checklist, sidebar, kpi-row]
+  alt_regions: [search-bar, album-grid, player-bar, bottom-tabs]

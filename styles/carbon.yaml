@@ -216,3 +216,12 @@ fidelity:
   - 按钮文字左箭头右下高48px
   - 输入灰底底边线焦点2px蓝框
   - 图标20px线宽1.4直角端
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "enterprise-resource-console"
+  regions: [app-topbar, window-sidebar, breadcrumb-bar, chart-panel, data-table]
+  flow: "黑顶栏与左导航定位资源，看监控图后在方角数据表批量操作"
+  signature_blocks: ["0px方角一切", "灰阶层级不靠影", "蓝60单交互色"]
+  forbidden_blocks: [hero, chat-bubbles, bottom-tabs, composer]
+  alt_regions: [app-topbar, window-sidebar, tab-header, detail-panel, timeline]

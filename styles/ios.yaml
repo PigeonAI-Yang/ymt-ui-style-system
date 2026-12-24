@@ -216,3 +216,12 @@ fidelity:
   - 玻璃只在控制层内容卡不玻璃
   - 图标25px线宽2.0/1.8
   - 触控≥44px底栏标签11px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "ios-grouped-settings"
+  regions: [app-topbar, profile-header, settings-list, bottom-tabs]
+  flow: "手机壳内大标题顶栏下先个人资料卡，再分组白卡设置列表（彩色图标块加标签加右箭头/开关），底部悬浮玻璃胶囊底栏加独立搜索岛，玻璃只给控制层"
+  signature_blocks: ["settings-list", "bottom-tabs"]
+  forbidden_blocks: [sidebar, top-nav, data-table, kpi-row, hero]
+  alt_regions: [app-topbar, search-bar, gallery-grid, bottom-tabs]

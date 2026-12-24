@@ -194,3 +194,12 @@ fidelity:
   - 圆角0阴影none,扫描线极淡不降对比
   - 原始链接感与退出码式状态短词
   - 手机单列命令流字号≥14px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "command-stream"
+  regions: [window-toolbar, terminal-stream, timeline, checklist]
+  flow: "终端窗标题栏与路径先定位，全部内容以命令回显和输出流逐段展开，ASCII条与[x]清单混在输出里，底部命令输入回车跳转章节"
+  signature_blocks: ["terminal-stream", "command-bar"]
+  forbidden_blocks: [hero, kpi-row, chart-panel, save-button, bottom-tabs, chat-bubbles]
+  alt_regions: [window-toolbar, terminal-stream, checklist]

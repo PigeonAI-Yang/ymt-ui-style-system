@@ -216,3 +216,12 @@ fidelity:
   - 发线边+大影0 24px 80px
   - 图标20px线宽1.5
   - 手机面板全屏键帽行保留
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "floating-command-palette"
+  regions: [command-bar, file-list, detail-panel, suggestion-chips]
+  flow: "近黑虚空背景上悬浮居中命令面板，顶部搜索输入过滤命令结果行，选中项在侧边出详情与动作"
+  signature_blocks: ["结果行彩色扩展图标块+命令名+类型灰字+快捷键键帽", "键帽渐变底+发线边+底影的物理按键感", "底栏动作提示Open/Actions，珊瑚红单点"]
+  forbidden_blocks: [sidebar, top-nav, bottom-tabs, hero, kpi-row, save-button, data-table]
+  alt_regions: [command-bar, inbox-list, detail-panel, suggestion-chips]

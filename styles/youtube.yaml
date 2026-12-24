@@ -217,3 +217,12 @@ fidelity:
   - Subscribe黑pill红仅LIVE/进度
   - 图标24px线宽1.8房屋闪电叠层
   - 手机五格底栏单列大图
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "video-library"
+  regions: [search-header, icon-rail, chip-row, gallery-grid, bottom-tabs]
+  flow: "顶栏搜索pill居中承接找视频意图，左侧guide分Home、Shorts、Subscriptions，分类chips横滑筛选，下方16:9缩略图网格以时长标和频道头像供挑选，手机底栏五格收口"
+  signature_blocks: ["search-header", "chip-row", "gallery-grid"]
+  forbidden_blocks: [kpi-row, data-table, checklist, composer, chat-bubbles]
+  alt_regions: [search-header, video-stage, comment-list, playlist]

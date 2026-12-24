@@ -41,6 +41,76 @@ Each `styles/<name>.yaml` must define, concretely and executably — no empty fi
 13. `design_tokens` — **设计语言数值必填且分档（新风格强制）**: quantifiable numbers, not atmosphere words, written as `design_tokens: {desktop: "...", mobile: "..."}` — 两套数值，**禁止桌面数值直接缩放/硬塞手机** (2026-12-15 杨手机实测: 桌面输入框+44px黑圆发送钮塞进390 = 输入框巨大、发送钮大黑圈无箭头). 每档必填: 字号层级/字重/行高, 图标尺寸与图标-文字比例+间距, 间距系统, 圆角/边框, 图标线宽/填充, 颜色层级, hover/selected 态, 阅读列宽/段距; 对话类风格另必填 输入框高/圆角、发送钮视觉直径+命中区+箭头图标尺寸. Mobile hard ranges (checker-enforced): 正文 15–16px, 大标题 ≤28px, 行高 ≥1.6, 边距 14–20px, 输入框高 48–72px, 图标按钮**视觉直径 ≤40px 但命中区 ≥44px** (视觉小圆+透明命中区, 不许把命中区画成实心大圆), 发送钮必须有可见箭头 SVG. `tests/styles/<id>.json` `numericChecks` must include kinds `send-diameter`, `composer-height`, `mobile-body-font`, `arrow-icon` measured at 390 (plus desktop checks). Checker enforces all for new styles; original 25 grandfathered, must not be retro-broken.
 
 
+## Layout grammar (2026-12-21 Yang — mandatory, all 85 styles)
+
+Yang caught cases sharing one skeleton: ChatGPT and WorkBuddy both got
+KPI four-cards + search + a save button, because the case generator had
+10 layout families and stuffed the same content blocks into every style.
+Numeric fidelity did not stop it; the layout grammar was never distilled.
+
+- Every `styles/<id>.yaml` carries `layout_grammar`: archetype, ordered
+  `regions` (the product's own information architecture), primary flow,
+  signature blocks, `forbidden_blocks` (generic blocks this product
+  never has — chat/task styles forbid `kpi-row` and `save-button`),
+  and `alt_regions` for a second case. Source of truth for generation:
+  `scripts/grammar-*.json`, mirrored into the YAML; drift fails CI.
+- Cases are assembled from the style's region sequence
+  (`scripts/build_cases.py` grammar renderer), never from a shared
+  family template. A block appears only if the grammar calls for it.
+  ChatGPT = icon rail + thread sidebar + model bar + plain chat stream
+  (user grey bubble right, assistant no bubble) + composer, no KPI
+  cards, no save button. WorkBuddy = workspace rail + Working/Coding
+  mode switch + task queue + file list + permission bar + composer.
+- Guardrail `scripts/check_layout_grammar.py` (in CI, with
+  `--self-test` deliberate-break verification): 85 grammars present and
+  in sync, no identical region sequences, pairwise grammar Jaccard
+  <= 0.65, every case's `data-region` DOM skeleton matches its grammar
+  (alt for second case), forbidden blocks absent, pairwise case
+  skeleton LCS <= 0.75. Injecting KPI cards + save into ChatGPT or
+  duplicating a skeleton must fail — and is tested every CI run.
+- Distilling a new style now includes distilling its layout grammar
+  from real samples: regions in order, what the primary flow is, and
+  which generic blocks are forbidden. Colour/radius-only distillation
+  without grammar is incomplete.
+- **One coherent screen per case (2026-12-21 duplicate-rendering
+  defect).** Grammar regions must not each re-render the same dataset:
+  DeepSeek showed one conversation as a timeline list *and* a chat
+  stream, WeChat stacked the message list above the chat page,
+  ChatGPT's group chat read as two unrelated monologues with the
+  wrong thread selected. Rules: each region claims its own dataset
+  slice (second list/card/table region shows different content, the
+  signature component renders once, detail panels show the selected
+  item's fields — not the whole checklist again); a conversation
+  list beside a chat stream is a desktop split column (mobile: chat
+  screen only), never two screens stacked; the selected thread is
+  the conversation shown; AI chat styles get 你/助手 conversations,
+  messenger styles get named group conversations. The guardrail
+  fails any substantial text block rendered by two content regions
+  (chrome titles, list summaries and capped master-detail repeats
+  exempt) and any un-split thread-list+chat, with deliberate-break
+  self-tests in CI.
+
+
+- **Generator root rules (2026-12-21 full 110-case audit: only 18
+  clean).** (1) Scene decides the dataset, never region tokens — a
+  search page must not inherit finance nav/KPIs from its rail, an
+  admin page must not show a social feed. (2) The case title renders
+  exactly once: sidebar brand is the product/workspace, chrome
+  tokens (breadcrumb/tab/window/command) are differentiated, a
+  second hero/poster/profile never re-renders title or subtitle as
+  a giant heading. (3) Contrast is per ground: card text adjusts
+  against the surface, page chrome against the page background
+  (`--on-bg`) — adjusting one colour against both whitened Trello
+  text on white cards; gradient backgrounds sit under texture
+  layers, never replaced by them. (4) Chat composer is pinned:
+  main column is flex, composer `margin-top:auto` + sticky bottom.
+  (5) Generic tokens render product content (HF model rows, Canva
+  templates, YouTube videos, shop waterfall prices, style-aware
+  detail fields/nav/file trees), never the case's generic item
+  list with like buttons. Guardrail: one `<h1>`, chat composer
+  present + pinned, scene bans on generic blocks, deliberate-break
+  self-tests in CI.
+
 ## Case copy rules (2026-12-18 Yang)
 
 - Cases use real scenario content only: workbench = task queue, chat = conversation, document = body text, dashboard = numbers. No slogan hero, no invented motto repeated across styles (the old shared "先定规则，再出图" design-manual content in all 35 cases was rejected).
@@ -133,7 +203,7 @@ State flow, in order, each a hard gate:
 - **icons** — in: `icon_system`. Out: SVG icon inventory in this style's language. Text/emoji icons, one set with changed stroke width, macOS traffic lights outside macOS = fail.
 - **motion** — in: `motion.signature` + motion tokens. Out: motion inventory + reduced-motion evidence. One fade-in renamed = fail.
 - **render** — in: all previous outputs + tokens + donts. Out: screenshots at 1180/768/390 actually opened (mobile auto-tier proof), interaction exercise log, proof style-specific CSS classes actually apply. Code-inspection-only, sample-based batch claims, dead style blocks = fail.
-- **contrast_audit** — in: screenshots + tokens. Out: scripted contrast report, zero groups <4.5:1 on actual composited background across tiers/schemes/previews/states. Eyeballing instead of script = fail.
+- **contrast_audit** — in: screenshots + tokens. Out: scripted contrast report, zero groups <4.5:1 on actual composited background across tiers/schemes/previews/states. Eyeballing instead of script = fail. **Measure rendered pixels, never declared variables** (2026-12-21: Yang caught white-on-white in case images that token-math guardrails passed — inheritance, gradient ends, translucent surfaces over the light stop, placeholder default opacity, and wrong-ground tokens all escape variable checks). For the case library the gate is `node scripts/check_case_contrast.mjs` (110 cases x 1180/390, double-screenshot glyph-vs-actual-background per text node, `--self-test` must catch injected white-on-white; wired into CI). Generator rules that came out of it: surface-ground ink (`--text/--muted/--accent-text`) and page-bg ink (`--on-bg/--muted-on-bg/--accent-on-bg`) are separate tokens, never one colour judged against both; a translucent surface is composited over **every** background stop (hex and strong rgba washes), not the first; `::placeholder` is explicit muted at opacity 1; hover/selected states tint the current ground instead of swapping to the other ground; hard-coded brand button grounds use the contrast-adjusted `--accent`/`--accent-ink`; token adjustment targets 5.2:1, not the audit's 4.5 — a lone thin glyph (landing-y2k's em-dash like-count, muted at a theoretical 4.65) read 2.95 in CI's font environment while passing locally (2026-12-23), so token math carries margin for antialiasing thinning and font-fallback variance, and small count/label text is semibold, never a hairline glyph on a marginal colour.
 - **signature_check** — in: reference checklist + acceptance + donts. Out: name-hidden verdict per original feature, neighbour-distinction verdict, donts audit. Numeric pass but unrecognisable/confusable, or any signature layer missing = fail.
 - **fix_loop** — in: any fail evidence. Out: fix record (failed state, root cause, change, states rerun). Fix in the owning state, rerun it and all downstream states with new evidence; patching downstream only or skipping the failed state = fail.
 - **deliver** — in: pass evidence records for every previous state. Out: delivery evidence package (intake, brief, reference checklist, three-tier layouts, components, font/material/icon/motion evidence, three screenshots, interaction log, zero-failing contrast report, name-hidden + neighbour verdicts, donts audit, fix records, unchecked items named plainly). **Missing one state = not done**, however good it looks.

@@ -219,3 +219,12 @@ fidelity:
   - 四底栏微信通讯录发现我选中绿
   - 图标24px线宽1.9/1.5双气泡指南针
   - 手机气泡72%输入40px底栏56px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "social-messenger"
+  regions: [thread-list, chat-bubbles, composer, bottom-tabs]
+  flow: "会话列表以方头像、摘要与未读红点排优先级，点进灰底聊天区白绿气泡对谈，输入栏有字时加号变绿色发送钮，底栏四格在微信、通讯录、发现、我之间切换"
+  signature_blocks: ["thread-list", "chat-bubbles", "composer", "bottom-tabs"]
+  forbidden_blocks: [kpi-row, save-button, hero, chart-panel, data-table]
+  alt_regions: [search-bar, settings-list, bottom-tabs]

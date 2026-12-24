@@ -218,3 +218,12 @@ fidelity:
   - 渐变只给故事环蓝#0070c9关注
   - 图标24px线宽2.0/1.5房子放大镜心
   - 手机贴边单列边距16px底栏54px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "photo-feed-stories"
+  regions: [icon-rail, story-rail, feed-list, detail-panel]
+  flow: "左导航图标加名词，中间窄列先渐变故事环横排、再贴边零圆角媒体帖子流（心/评论/纸飞机/收藏行），右列推荐关注详情，媒体本身是主角"
+  signature_blocks: ["story-rail", "feed-list"]
+  forbidden_blocks: [kpi-row, data-table, composer, hero, save-button]
+  alt_regions: [profile-header, profile-stats, tab-header, gallery-grid, bottom-tabs]

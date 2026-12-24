@@ -216,3 +216,12 @@ fidelity:
   - 命令面板⌘P等宽行
   - 图标18px线宽1.5
   - 手机抽屉+底部工具栏
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "vault-file-tree-graph-editor"
+  regions: [icon-rail, file-tree, tab-header, doc-body, outline-rail]
+  flow: "最左48px图标带切工具，文件树选笔记，中央标签页Markdown编辑，右栏大纲/反向链接跟随当前笔记"
+  signature_blocks: ["[[双链]]紫字+#标签紫药丸，悬停预览", "关系图谱节点连线，当前节点紫色发光", "⌘P命令面板与快速切换"]
+  forbidden_blocks: [hero, kpi-row, save-button, composer, chat-bubbles, bottom-tabs]
+  alt_regions: [icon-rail, command-bar, canvas, outline-rail]

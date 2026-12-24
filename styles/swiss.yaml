@@ -194,3 +194,12 @@ fidelity:
   - 圆角0阴影none无渐变
   - 几何符号直角黑红,无圆端
   - 手机单栏仍守网格边距20px
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "grid-poster-editorial"
+  regions: [poster-type, doc-body, data-table, detail-panel]
+  flow: "海报式大标题跨栏压住版面，红色几何块与规则线切分网格，正文左对齐齐头尾，细线数字表按栏对齐"
+  signature_blocks: ["红黑大字Helvetica气质，严格基线网格", "01/02红色编号系统", "细线与红色规则线，无圆角无渐变"]
+  forbidden_blocks: [hero, sidebar, bottom-tabs, search-bar, save-button, composer, chat-bubbles, chart-panel]
+  alt_regions: [poster-type, geometric-blocks, checklist, detail-panel]

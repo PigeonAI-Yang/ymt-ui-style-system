@@ -216,3 +216,12 @@ fidelity:
   - 置顶条显示共x条可展开
   - 导航图标21px线宽1.35
   - 未读红胶囊计数靠右
+
+# 排版语法(2026-12-21杨批评:不同风格不许共用同一骨架;案例按此区域序列组装,禁用块护栏拦截)
+layout_grammar:
+  archetype: "enterprise-messenger"
+  regions: [icon-rail, thread-list, chat-bubbles, detail-panel, composer]
+  flow: "最左图标导航分消息、通讯录、工作台、文档，中间会话列表带外部联系人橙标，右侧聊天区置顶栏压在浅蓝与白气泡之上，底部输入工具行处理办公附件"
+  signature_blocks: ["icon-rail", "thread-list", "chat-bubbles"]
+  forbidden_blocks: [kpi-row, hero, chart-panel, save-button]
+  alt_regions: [icon-rail, settings-list, detail-panel]
