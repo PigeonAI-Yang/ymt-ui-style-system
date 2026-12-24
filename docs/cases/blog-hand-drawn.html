@@ -10,8 +10,8 @@ motion: 笔触描边动画,贴纸微旋转hover
 signature components: 抖动边框:SVG滤镜feTurbulence位移或手绘路径；胶带条:半透明色带压卡角；手写勾选:SVG笔触勾,涂鸦箭头/圈注
 icon system: 手绘笔触SVG图标:抖动描边,非几何精确图标。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
 donts: 不要用严肃商务蓝；不要用完美直线网格；不要用机器感字体做标题；不要同一骨架换色冒充本风格
-contrast adjustments (>=4.5 vs bg #fffdf5 and surface #ffffff): accent-text #ff6b35 -> #b74d26; text #222222 15.62/15.91, muted #666666 5.64/5.74 -->
-<style>:root{--bg:#fffdf5;--surface:#ffffff;--surface-solid:#ffffff;--line:#222222;--text:#222222;--muted:#666666;--on-bg:#222222;--accent:#ff6b35;--muted-on-bg:#666666;--accent-on-bg:#b74d26;--bg-overlay:rgba(0,0,0,0);--accent-ink:#111111;--accent-text:#b74d26;--radius:16px;--shadow:3px 3px 0 rgba(0,0,0,0.15);--font:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--dur:250ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
+contrast adjustments (>=4.5 vs bg #fffdf5 and surface #ffffff): accent-text #ff6b35 -> #a84723; text #222222 15.62/15.91, muted #666666 5.64/5.74 -->
+<style>:root{--bg:#fffdf5;--surface:#ffffff;--surface-solid:#ffffff;--line:#222222;--text:#222222;--muted:#666666;--on-bg:#222222;--accent:#ff6b35;--muted-on-bg:#666666;--accent-on-bg:#a84723;--bg-overlay:rgba(0,0,0,0);--accent-ink:#111111;--accent-text:#a84723;--radius:16px;--shadow:3px 3px 0 rgba(0,0,0,0.15);--font:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--dur:250ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}

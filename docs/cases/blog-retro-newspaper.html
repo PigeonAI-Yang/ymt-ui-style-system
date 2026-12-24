@@ -11,7 +11,7 @@ signature components: 报头:刊名大衬线+日期/期号/天气式信息行；
 icon system: 衬线/线刻式SVG小图标,黑单色,无彩色底。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
 donts: 不要用圆角；不要用彩色渐变；不要用无衬线大标题以外的装饰；不要同一骨架换色冒充本风格
 contrast adjustments (>=4.5 vs bg #f4efe4 and surface #fdfbf5): none needed; text #1a1a1a 15.18/16.82, muted #6b6558 5.05/5.59 -->
-<style>:root{--bg:#f4efe4;--surface:#fdfbf5;--surface-solid:#fdfbf5;--line:#1a1a1a;--text:#1a1a1a;--muted:#6b6558;--on-bg:#1a1a1a;--accent:#b91c1c;--muted-on-bg:#6b6558;--accent-on-bg:#b91c1c;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#b91c1c;--radius:0px;--shadow:none;--font:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--dur:150ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
+<style>:root{--bg:#f4efe4;--surface:#fdfbf5;--surface-solid:#fdfbf5;--line:#1a1a1a;--text:#1a1a1a;--muted:#6b6558;--on-bg:#1a1a1a;--accent:#b91c1c;--muted-on-bg:#625d51;--accent-on-bg:#b91c1c;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#b91c1c;--radius:0px;--shadow:none;--font:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;--dur:150ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:0px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}

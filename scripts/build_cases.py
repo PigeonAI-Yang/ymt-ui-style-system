@@ -184,9 +184,17 @@ def contrast(a_hex, b_hex):
     return (hi + 0.05) / (lo + 0.05)
 
 
-def adjust_for_contrast(color_hex, backgrounds, target=4.6):
+def adjust_for_contrast(color_hex, backgrounds, target=5.2):
     """Darken on light grounds / lighten on dark grounds until >= target
-    against every background. Returns (hex, changed)."""
+    against every background. Returns (hex, changed).
+
+    Target 5.2, not the audit's 4.5: the rendered-pixel guardrail
+    measures antialiased glyph cores, and a lone thin glyph (the
+    em-dash like-count in landing-y2k, muted #666688 at a theoretical
+    4.65 on the card) read 2.95 in CI's font environment while
+    passing locally — 2026-12-23, PR #23. Token math must carry
+    margin for AA thinning and font fallback variance, the same
+    reason gradient-clipped text stops each clear 4.9."""
     rgb = list(hex_rgb(color_hex))
     dark_ground = luminance(hex_rgb(backgrounds[0])) < 0.18
     changed = False
@@ -2747,7 +2755,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}
@@ -2957,7 +2965,7 @@ def render_case(slug):
     # card low on a vaporwave/glass gradient sits on the light end,
     # and token math against the dark first stop passed white-on-
     # near-white text. Same for on-bg colours vs every stop; when no
-    # ink can reach 4.6 against the worst stop (white on the rose
+    # ink can reach 5.2 against the worst stop (white on the rose
     # end of a gradient), a translucent overlay darkens/lightens the
     # whole backdrop until it can.
     stops = re.findall(r"#[0-9a-fA-F]{6}", bg_raw) or [bg_base]
@@ -2974,8 +2982,8 @@ def render_case(slug):
     muted_on_bg, _ = adjust_for_contrast(
         first_hex(tok.get("muted", "#666666")), stops)
     bg_overlay = "rgba(0,0,0,0)"
-    if min(contrast(on_bg, s) for s in stops) < 4.6 or \
-            min(contrast(muted_on_bg, s) for s in stops) < 4.6:
+    if min(contrast(on_bg, s) for s in stops) < 5.2 or \
+            min(contrast(muted_on_bg, s) for s in stops) < 5.2:
         dark_ink = luminance(hex_rgb(on_bg)) < 0.5
         bg_overlay = ("rgba(255,255,255,.22)" if dark_ink
                       else "rgba(0,0,0,.22)")

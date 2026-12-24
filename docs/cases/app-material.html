@@ -10,8 +10,8 @@ motion: 涟漪扩散+容器变换,200-300ms标准缓动
 signature components: FAB:圆形/圆角方形悬浮按钮带图标,点击有反馈；涟漪:点击处圆形扩散(JS/SVG),按钮/列表行均有；状态层:hover/pressed叠加accent色透明层
 icon system: Material Symbols式SVG:24px网格,填充/描边双态,圆角端点。图标必须SVG,禁止文字/字形/emoji凑图标,禁止一套符号改线宽冒充各风格系统
 donts: 不要用无边框无阴影的卡片；不要用模糊背景；不要用霓虹；不要同一骨架换色冒充本风格
-contrast adjustments (>=4.5 vs bg #fafafa and surface #ffffff): accent-text #1a73e8 -> #186ad5; text #202124 15.42/16.10, muted #5f6368 5.80/6.05 -->
-<style>:root{--bg:#fafafa;--surface:#ffffff;--surface-solid:#ffffff;--line:rgba(0,0,0,.14);--text:#202124;--muted:#5f6368;--on-bg:#202124;--accent:#1a73e8;--muted-on-bg:#5f6368;--accent-on-bg:#186ad5;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#186ad5;--radius:8px;--shadow:0 2px 8px rgba(0,0,0,0.12);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
+contrast adjustments (>=4.5 vs bg #fafafa and surface #ffffff): accent-text #1a73e8 -> #1661c4; text #202124 15.42/16.10, muted #5f6368 5.80/6.05 -->
+<style>:root{--bg:#fafafa;--surface:#ffffff;--surface-solid:#ffffff;--line:rgba(0,0,0,.14);--text:#202124;--muted:#5f6368;--on-bg:#202124;--accent:#1a73e8;--muted-on-bg:#5f6368;--accent-on-bg:#1661c4;--bg-overlay:rgba(0,0,0,0);--accent-ink:#ffffff;--accent-text:#1661c4;--radius:8px;--shadow:0 2px 8px rgba(0,0,0,0.12);--font:-apple-system,"SF Pro Text","PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;--dur:200ms;--ease:cubic-bezier(.2,.8,.25,1);--lift:2px}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--on-bg,var(--text));position:relative}
 body::before{content:'';position:fixed;inset:0;background:linear-gradient(var(--bg-overlay),var(--bg-overlay)),var(--bg);z-index:-1}font-family:var(--font);
@@ -300,7 +300,7 @@ color:var(--muted-on-bg,var(--muted));border-bottom:3px solid transparent;paddin
 .notemeta .muted{flex:1;min-width:0;white-space:nowrap;overflow:hidden;
 text-overflow:ellipsis;font-size:13px}
 .likebtn{display:inline-flex;align-items:center;gap:5px;min-height:44px;
-padding:6px 8px;color:var(--muted);font-size:13px}
+padding:6px 8px;color:var(--muted);font-size:13px;font-weight:600}
 .likebtn.liked{color:#d91b36}
 .likebtn.liked svg{fill:#d91b36}
 .termbar{font-family:ui-monospace,Menlo,monospace}
